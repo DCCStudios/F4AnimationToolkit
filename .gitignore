@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+# Maya and tool leftovers
+*.swatches
+*.bak
+*.fo4new
+HaxExporterOutputLog.txt
+# local work
+/work/
+/progress/
+/ingame_test/
+/tests_export/
+# the Hax Game Exporter, fetched from its own repository by the installer
+/exporter/
+/exporter.fetching/

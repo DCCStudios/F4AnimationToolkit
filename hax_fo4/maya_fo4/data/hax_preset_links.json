@@ -1,0 +1,24 @@
+{
+ "_comment": [
+  "Hax Game Exporter presets (the exporter's own Preset list, by name) that also set Fallout 4 settings for the export. The exporter's preset files hold FBX options and the joint list only, and saving one from the exporter rewrites it, so the link is by name. Only the settings listed are laid over the scene's Fallout 4 settings; every other setting stays as the scene has it. The log names the link on every export.",
+  "Paired Lead and Paired Partner: as the export presets paired_lead_3rd and paired_partner_3rd (export_presets.json)."
+ ],
+ "links": {
+  "Fallout 4 - Human - 3rd - Paired Lead": {
+   "settings": {
+    "pairedClip": "on",
+    "alignToRoot": false,
+    "alignZ": false
+   },
+   "says": "paired clip, lead actor: SyncAnimOffset from the scene, Root track kept"
+  },
+  "Fallout 4 - Human - 3rd - Paired Partner": {
+   "settings": {
+    "pairedClip": "on",
+    "alignToRoot": true,
+    "alignZ": true
+   },
+   "says": "paired clip, partner or victim: SyncAnimOffset from the scene, Root aligned to the origin"
+  }
+ }
+}

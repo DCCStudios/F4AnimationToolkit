@@ -1,0 +1,1332 @@
+{
+ "generated": "2026-11-14",
+ "generator": "hax_fo4/build_tools/weapons/build_anio_table.py",
+ "plugins": {
+  "Fallout4.esm": 145,
+  "DLCRobot.esm": 2,
+  "DLCworkshop01.esm": 0,
+  "DLCCoast.esm": 4,
+  "DLCworkshop02.esm": 0,
+  "DLCworkshop03.esm": 4,
+  "DLCNukaWorld.esm": 13,
+  "ImmersiveAnimationFramework.esp": 48,
+  "IAF - Far Harbor & Nuka World.esp": 0,
+  "IAFReanimation-Chems.esp": 4
+ },
+ "anio": {
+  "AO_SodaStationCupA": {
+   "model": "meshes\\dlc06\\animobjects\\ao_sodastationcupa.nif",
+   "plugin": "DLCworkshop03.esm",
+   "form_id": "010058A0",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AO_SodaStationCupB": {
+   "model": "meshes\\dlc06\\animobjects\\ao_sodastationcupb.nif",
+   "plugin": "DLCworkshop03.esm",
+   "form_id": "010058A1",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AO_SodaStationCupC": {
+   "model": "meshes\\dlc06\\animobjects\\ao_sodastationcupc.nif",
+   "plugin": "DLCworkshop03.esm",
+   "form_id": "010058A2",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjDrillGun": {
+   "model": "meshes\\animobjects\\animobjdrillgun.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00128D4B",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjDuster": {
+   "model": "meshes\\animobjects\\duster.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0017B3AE",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjInstScanner01": {
+   "model": "meshes\\animobjects\\animobjinstscanner01.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001E88C1",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjInstiDriver01": {
+   "model": "meshes\\animobjects\\animobjinstidriver01.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001E37F5",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjMrHandyGlass": {
+   "model": "meshes\\animobjects\\animobjectmrhandyglass.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00184C52",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjecInsUVSweeper01": {
+   "model": "meshes\\furniture\\broom\\insuvsweeper01.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001DFDE5",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObject44": {
+   "model": "meshes\\animobjects\\animobject44.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00059494",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectAssaultronLaserFX": {
+   "model": "meshes\\animobjects\\animobjectassaultronlaserfx.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001B88E5",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectAssaultronLaserFX02": {
+   "model": "meshes\\animobjects\\animobjectassaultronlaserfx02.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001C44D5",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectAssaultronStabBackBlood": {
+   "model": "meshes\\animobjects\\animobjectassaultronstabbackblood.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0021C3E8",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectAssaultronStabChestBlood": {
+   "model": "meshes\\animobjects\\animobjectassaultronstabchestblood.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0021C3E9",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectAssaultronTakeDownStabChestBlood": {
+   "model": "meshes\\animobjects\\animobjectassaultrontakedownstabchestblood.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0021C3EB",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectAssaultronTakedownStabBackBlood": {
+   "model": "meshes\\animobjects\\animobjectassaultrontakedownstabbackblood.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0021C3EA",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectBabyBundled": {
+   "model": "meshes\\animobjects\\babybundled.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001AF073",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectBarberMirror": {
+   "model": "meshes\\animobjects\\barbermirror.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00047991",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectBartenderCup": {
+   "model": "meshes\\animobjects\\animobjbartenderdrinkingcup.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00144A68",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectBaseballBat": {
+   "model": "meshes\\animobjects\\animobjectbaseballbat.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00138040",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectBlacksmithForgeHammer": {
+   "model": "meshes\\animobjects\\animobjecthammer_wall.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0000397C",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectBlowTorch": {
+   "model": "meshes\\animobjects\\animobjectblowtorch.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00130536",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectBook": {
+   "model": "meshes\\animobjects\\animobjectbook.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00004DE4",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectBookPage": {
+   "model": "meshes\\animobjects\\animobjectbookpage.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00004DE5",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectBostonBugle": {
+   "model": "meshes\\animobjects\\animobjectbostonbugle.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00046D34",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectBowlOfNoodlesInHand": {
+   "model": "meshes\\animobjects\\bowlofnoodlesinhand.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0003FBD7",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectBowlOfNoodlesOnCounter": {
+   "model": "meshes\\animobjects\\bowlofnoodlesoncounter.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0003FBD8",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectChalk": {
+   "model": "meshes\\animobjects\\animobjectchalk.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001439A1",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectChem1": {
+   "model": "meshes\\animobjects\\animobjectchem1.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001487C0",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectChem2": {
+   "model": "meshes\\animobjects\\animobjectchem2.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001487BF",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectChopsticks": {
+   "model": "meshes\\animobjects\\chopsticks.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0003FBD6",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectCigarette": {
+   "model": "meshes\\animobjects\\cigarette.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "000C1AF5",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectCigaretteMQ203": {
+   "model": "meshes\\animobjects\\cigarettemq203.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0023F643",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectClipboard": {
+   "model": "meshes\\animobjects\\clipboard.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0011DA05",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectClipboardLeftHand": {
+   "model": "meshes\\animobjects\\clipboardlefthand.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00182A63",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectClipboardLeftHandChargen": {
+   "model": "meshes\\animobjects\\clipboardlefthand.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001C9A66",
+   "unload_event": "AnimObjUnequipAlt"
+  },
+  "AnimObjectClipboardSalesmanChargen": {
+   "model": "meshes\\animobjects\\clipboard.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001EE1F8",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectClipboardVaultTec": {
+   "model": "meshes\\animobjects\\clipboard.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001EE1F6",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectCoffeeCupFemale": {
+   "model": "meshes\\animobjects\\animobjectprewarcoffeecupfemale.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00046D36",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectCoffeeCupMale": {
+   "model": "meshes\\animobjects\\animobjectprewarcoffeecup.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00046D35",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectCyberImplant": {
+   "model": "meshes\\animobjects\\animobjectcyberimplant.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "000498BE",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDLC04SacKnife": {
+   "model": "meshes\\dlc04\\animobjects\\dlc04sacknife.nif",
+   "plugin": "DLCNukaWorld.esm",
+   "form_id": "01020186",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDLC06PryBar": {
+   "model": "meshes\\dlc06\\animobjects\\animobjectdlc06prybar.nif",
+   "plugin": "DLCworkshop03.esm",
+   "form_id": "01001122",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDeathclawRipApartRaider": {
+   "model": "meshes\\animobjects\\animobjectdeathclawripapartraider.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00221251",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDishRag": {
+   "model": "meshes\\animobjects\\rag01.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0016A636",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDishRag_glass": {
+   "model": "meshes\\animobjects\\dishrag_glass.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0016A635",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDogScrape": {
+   "model": "meshes\\animobjects\\dogdirtscrapeanimobject.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00175124",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDogmeatTeddyBear": {
+   "model": "meshes\\animobjects\\animobjectdogmeatteddybear.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001C7B16",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDogmeatThroatBiteDogsNeckA": {
+   "model": "meshes\\animobjects\\animobjectdogmeatthroatbitedogsnecka.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00214B79",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDogmeatThroatBiteDogsNeckB": {
+   "model": "meshes\\animobjects\\animobjectdogmeatthroatbitedogsneckb.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00214B78",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDogmeatThroatBiteGhoulNeckA": {
+   "model": "meshes\\animobjects\\animobjectdogmeatthroatbiteghoulnecka.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00214B7F",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDogmeatThroatBiteGhoulNeckB": {
+   "model": "meshes\\animobjects\\animobjectdogmeatthroatbiteghoulneckb.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00214B7E",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDogmeatThroatBiteHoundNeckA": {
+   "model": "meshes\\animobjects\\animobjectdogmeatthroatbitehoundnecka.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00214B7D",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDogmeatThroatBiteJaw": {
+   "model": "meshes\\markers\\dogmeatthroatbitejawanimobject.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001B8D8B",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDogmeatThroatBiteMoleratNeckA": {
+   "model": "meshes\\animobjects\\animobjectdogmeatthroatbitemoleratnecka.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00214B7C",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDogmeatThroatBiteMutantNeckA": {
+   "model": "meshes\\animobjects\\animobjectdogmeatthroatbitemutantnecka.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00214B7B",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDogmeatThroatBiteMutantNeckB": {
+   "model": "meshes\\animobjects\\animobjectdogmeatthroatbitemutantneckb.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00214B7A",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDogmeatThroatBiteNPCNeck": {
+   "model": "meshes\\markers\\dogmeatthroatbitenpcneckanimobject.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001B8D8C",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDrillGun": {
+   "model": "meshes\\animobjects\\animobjectdrillgun.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00128D5C",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDrinkingCup": {
+   "model": "meshes\\animobjects\\cupanimobject.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0013615A",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectDrinkingHandWater": {
+   "model": "meshes\\animobjects\\drinkinghandwateranimobject.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "000EDFBA",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectExamineClipboard": {
+   "model": "meshes\\animobjects\\animobjectexamineclipboard.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001C25FA",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectFPNukaCola": {
+   "model": "meshes\\dlc04\\animobjects\\animobjectfpnukacola.nif",
+   "plugin": "DLCNukaWorld.esm",
+   "form_id": "0101E962",
+   "unload_event": "reloadStateExit"
+  },
+  "AnimObjectFPNukaColaCap": {
+   "model": "meshes\\dlc04\\animobjects\\animobjectfpnukacolacap.nif",
+   "plugin": "DLCNukaWorld.esm",
+   "form_id": "0101E963",
+   "unload_event": "reloadStateExit"
+  },
+  "AnimObjectFPNukaColaCherry": {
+   "model": "meshes\\dlc04\\animobjects\\animobjectfpnukacolacherry.nif",
+   "plugin": "DLCNukaWorld.esm",
+   "form_id": "01044DAC",
+   "unload_event": "reloadStateExit"
+  },
+  "AnimObjectFPNukaColaQuantum": {
+   "model": "meshes\\dlc04\\animobjects\\animobjectfpnukacolaquantum.nif",
+   "plugin": "DLCNukaWorld.esm",
+   "form_id": "01044DA9",
+   "unload_event": "reloadStateExit"
+  },
+  "AnimObjectFireInHand": {
+   "model": "meshes\\animobjects\\fineinhandanimobject.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0012BC0A",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectFish": {
+   "model": "meshes\\dlc04\\animobjects\\animobjectfish.nif",
+   "plugin": "DLCNukaWorld.esm",
+   "form_id": "010341A3",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectFishFarm_Basket": {
+   "model": "meshes\\dlc03\\animobjects\\animobjectfishfarm_basket.nif",
+   "plugin": "DLCCoast.esm",
+   "form_id": "01023B31",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectFly": {
+   "model": "meshes\\animobjects\\dogmeatflyanimobject.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0014DE0A",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectFoodPlateOnTable": {
+   "model": "meshes\\animobjects\\animobjfoodplateontable.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0013615B",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectFusionCore01": {
+   "model": "meshes\\animobjects\\fusioncore01.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00057A88",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectGiverFolder": {
+   "model": "meshes\\animobjects\\animobjectgiverfolder.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00220F5E",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectGlassVial": {
+   "model": "meshes\\animobjects\\animobjectglassvial.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0018358E",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectHammer": {
+   "model": "meshes\\animobjects\\animobjecthammer.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "000E1D2F",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectHancockKnife": {
+   "model": "meshes\\animobjects\\hancockknife.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001E7773",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectHandCup": {
+   "model": "meshes\\animobjects\\animobjecthandcup.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001BE8AC",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectHandFolder": {
+   "model": "meshes\\animobjects\\animobjecthandfolder.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001CFDCA",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectHandyHedgeFX": {
+   "model": "meshes\\animobjects\\animobjecthandyhedgefx.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001C4F0D",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectHandyWelding": {
+   "model": "meshes\\animobjects\\handyweldingsparksfxanimobject.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001ACAA0",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectHoe": {
+   "model": "meshes\\animobjects\\hoe.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00003931",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectJet": {
+   "model": "meshes\\animobjects\\animobjectjet.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001B515E",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectKellogBrain": {
+   "model": "meshes\\animobjects\\animobjkellogbrain.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001FFC61",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectKellogGun": {
+   "model": "meshes\\animobjects\\animobjectkelloggun.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00100509",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectKellogGunNoFX": {
+   "model": "meshes\\animobjects\\animobjectkelloggunnofx.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00246872",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectLPAgitator": {
+   "model": "meshes\\animobjects\\animobjectlpagitator.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0014F7DA",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectLPBomb": {
+   "model": "meshes\\animobjects\\animobjectlpbomb.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001AFD70",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectLaserCutter": {
+   "model": "meshes\\animobjects\\animobjectlasercutter.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001D2A84",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectLeftHandFork": {
+   "model": "meshes\\animobjects\\animobjlefthandfork.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0013615C",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectLowerScissorBlade": {
+   "model": "meshes\\animobjects\\lowerscissorblade.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0003F7FD",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectMQ206DiagramNPC": {
+   "model": "meshes\\animobjects\\animobjectmq206diagramnpc.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001D5E49",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectMQ206PAReadingPlans": {
+   "model": "meshes\\animobjects\\animobjectmq206diagram.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001C9829",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectMQueenLegAttack": {
+   "model": "meshes\\animobjects\\mqueenanimobject.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0017D860",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectMQueenSAttack": {
+   "model": "meshes\\animobjects\\mqueensattackanimobject.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0017D861",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectMachete": {
+   "model": "meshes\\animobjects\\animobjectmachete.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001865BD",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectMeatShank": {
+   "model": "meshes\\animobjects\\animobjectmeatshank.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001865BB",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectMeatShankChunk": {
+   "model": "meshes\\animobjects\\animobjectmeatshankchunk.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001865BC",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectMechanistHelmet": {
+   "model": "meshes\\dlc01\\animobjects\\animobjectsmechanisthelmet.nif",
+   "plugin": "DLCRobot.esm",
+   "form_id": "01009DA8",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectMedX": {
+   "model": "meshes\\animobjects\\medx.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0015BF27",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectMoleratDigDust": {
+   "model": "meshes\\animobjects\\moleratdigdustanimobject.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00019AA0",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectMrHandyBabyRattle": {
+   "model": "meshes\\animobjects\\animobjectmrhandybabyrattle.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00019B55",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectMrHandyCoffeePot": {
+   "model": "meshes\\animobjects\\animobjectmrhandycoffeepot.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00019B5E",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectMrHandyFoodSugarBombs": {
+   "model": "meshes\\animobjects\\mrhandyfoodsugarbombs.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "000666B8",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectMrHandyFoodSugarBombsPreWar": {
+   "model": "meshes\\animobjects\\mrhandyfoodsugarbombsprewar.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001D1AD1",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectMrHandyHolotape": {
+   "model": "meshes\\animobjects\\mrhandyholotape.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0005C533",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectMrHandyPlate": {
+   "model": "meshes\\animobjects\\animobjectmrhandyplate.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0001968B",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectMrHandyStimpak": {
+   "model": "meshes\\animobjects\\animobjectmrhandystimpak.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0013952A",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectMrHandyWater": {
+   "model": "meshes\\animobjects\\animobjectmrhandywater.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001394C2",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectMutFruit": {
+   "model": "meshes\\animobjects\\animobjectmutfruit.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0023AF77",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectNPCBeerChug": {
+   "model": "meshes\\dlc04\\animobjects\\animobjectgwinstout.nif",
+   "plugin": "DLCNukaWorld.esm",
+   "form_id": "0104B660",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectNailBoard": {
+   "model": "meshes\\animobjects\\animobjectnailboard.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00178F34",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectNewsPaperLeftHand": {
+   "model": "meshes\\animobjects\\newspaperleft.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001340C3",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectNewsPaperRighthand": {
+   "model": "meshes\\animobjects\\newspaperrighthand.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00133534",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectNewspaperRolled01": {
+   "model": "meshes\\animobjects\\animobjectnewspaperrolled01.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0013A103",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectNukaColaEmpty": {
+   "model": "meshes\\dlc04\\animobjects\\animobjectnukacola.nif",
+   "plugin": "DLCNukaWorld.esm",
+   "form_id": "01019518",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectPAWrench": {
+   "model": "meshes\\animobjects\\animobjectpawrench.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0018AE0C",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectPaintbrush": {
+   "model": "meshes\\animobjects\\paintbrush.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0011E6C8",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectPairedDeathclawRaiderSlam": {
+   "model": "meshes\\animobjects\\animobjectpaireddeathclawraiderslam.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00221252",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectPairedKillRadstag": {
+   "model": "meshes\\animobjects\\animobjectradstagpairedkillanimneck.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00218ADF",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectPairedKillYaoGuai": {
+   "model": "meshes\\animobjects\\animobjectyaoguaipairedkillanimneck.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00218AE0",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectPaper": {
+   "model": "meshes\\animobjects\\animobjectpaper.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001439A0",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectPen": {
+   "model": "meshes\\animobjects\\animobjectpen.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00183AD3",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectPencil": {
+   "model": "meshes\\animobjects\\animobjectpencil.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0014399F",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectPerkCannibalFeedBlood_LHand": {
+   "model": "meshes\\animobjects\\animobjectperkcannibalfeedblood_lhand.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0022BC1A",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectPerkCannibalFeedBlood_RHand": {
+   "model": "meshes\\animobjects\\animobjectperkcannibalfeedblood_rhand.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0022BC19",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectPipBoyPowerArmorPlug": {
+   "model": "meshes\\animobjects\\animobjectpipboypowerarmorplug.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0013BD09",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectPipboyPlug": {
+   "model": "meshes\\animobjects\\pipboypluganimobject.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0005BB68",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectPipeRifleReceiver": {
+   "model": "meshes\\animobjects\\animobjectpiperiflereceiver.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0017B3A3",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectPlate": {
+   "model": "meshes\\animobjects\\animobjectplate.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0022D216",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectProtectronWoodenSpoon": {
+   "model": "meshes\\animobjects\\protectronwoodenspoon\\protectronwoodspoon.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00102233",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectPsycho": {
+   "model": "meshes\\animobjects\\animobjectpsycho.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0018AB50",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectPushBroom": {
+   "model": "meshes\\animobjects\\pushbroom.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "000366B5",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectReceiverFolder": {
+   "model": "meshes\\animobjects\\animobjectreceiverfolder.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00220F5D",
+   "unload_event": "AnimObjUnequipAlt"
+  },
+  "AnimObjectRightHandKnife": {
+   "model": "meshes\\animobjects\\animobjrighthandknife.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0013615D",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectSandmanKnife": {
+   "model": "meshes\\animobjects\\animobjectsandmanknife.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "000C4EAC",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectSewing": {
+   "model": "meshes\\animobjects\\animobjectsewing.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0019962E",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectStealthBoyBody": {
+   "model": "meshes\\animobjects\\animobjectstealthboybody.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00181E2C",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectStealthBoyElectrode": {
+   "model": "meshes\\animobjects\\animobjectstealthboyelectrode.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00181E2E",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectStealthBoyLid": {
+   "model": "meshes\\animobjects\\animobjectstealthboylid.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00181E2D",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectStimpak": {
+   "model": "meshes\\animobjects\\stimpakanimobject.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00083821",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectStimpakSkinned": {
+   "model": "meshes\\animobjects\\animobjectstimpackskinned.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001C0E5C",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectSupermutantCure01": {
+   "model": "meshes\\animobjects\\animobjectsupermutantcure01.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00155869",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectSweeping": {
+   "model": "meshes\\animobjects\\animobjectsweeping.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "00003930",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectSynthChipLeftHand": {
+   "model": "meshes\\animobjects\\synthchiplefthand.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0015A1D7",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectT60aHelmet": {
+   "model": "meshes\\animobjects\\animobjectt60ahelmet.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001848E0",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectTopScissorBlade": {
+   "model": "meshes\\animobjects\\topscissorblade.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0003F7FC",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectTorchBottle": {
+   "model": "meshes\\animobjects\\animobjecttorchbottle.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0013BD0A",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectValentineScrewDriver": {
+   "model": "meshes\\animobjects\\valentinescrewdriver.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001EB157",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectVaultSuitPackage": {
+   "model": "meshes\\animobjects\\animobjectvaultsuitpackage.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001E9930",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectVaultSuitPackageReceive": {
+   "model": "meshes\\animobjects\\animobjectvaultsuitpackagereceive.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001E9931",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectWallDiggingShovel": {
+   "model": "meshes\\animobjects\\animobjectwalldiggingshovel.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "000FFC1F",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectWeldingMask": {
+   "model": "meshes\\animobjects\\animobjectweldingmask.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0014EAB4",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectWoodenSpoon": {
+   "model": "meshes\\animobjects\\animobjectwoodenspoon.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0010C3B8",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectWorkBenchArmorHammer": {
+   "model": "meshes\\animobjects\\animobjectworkbencharmorhammer.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0014D051",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectWorkBenchArmorIron": {
+   "model": "meshes\\animobjects\\animobjectworkbencharmorriron.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0014D050",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectWrench": {
+   "model": "meshes\\animobjects\\animobjectwrench.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "000E1D30",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectWritingAtTablePaper": {
+   "model": "meshes\\animobjects\\writingattablepaper.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001D244B",
+   "unload_event": "AnimObjUnequip"
+  },
+  "AnimObjectWritingPen": {
+   "model": "meshes\\animobjects\\animobjectwritingpen.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "001D244C",
+   "unload_event": "AnimObjUnequip"
+  },
+  "DLC01AnimObjectRepairKit": {
+   "model": "meshes\\dlc01\\animobjects\\animobjectrobotrepairkit.nif",
+   "plugin": "DLCRobot.esm",
+   "form_id": "0100F65C",
+   "unload_event": "AnimObjUnequip"
+  },
+  "DLC04AnimObjectBook": {
+   "model": "meshes\\dlc04\\animobjects\\dlc04animobjectbook.nif",
+   "plugin": "DLCNukaWorld.esm",
+   "form_id": "010253A6",
+   "unload_event": "AnimObjUnequip"
+  },
+  "DLC04AnimObjectDishRag": {
+   "model": "meshes\\dlc04\\animobjects\\dlc04animobjectdishrag.nif",
+   "plugin": "DLCNukaWorld.esm",
+   "form_id": "01021D95",
+   "unload_event": "AnimObjUnequip"
+  },
+  "DLC04AnimObjectHandmadeAR": {
+   "model": "meshes\\dlc04\\animobjects\\dlc04animobjecthandmadear.nif",
+   "plugin": "DLCNukaWorld.esm",
+   "form_id": "01036F69",
+   "unload_event": "AnimObjUnequip"
+  },
+  "DLC04AnimObjectHandmadeARBolt": {
+   "model": "meshes\\dlc04\\animobjects\\dlc04animobjecthandmadearbolt.nif",
+   "plugin": "DLCNukaWorld.esm",
+   "form_id": "01036F6A",
+   "unload_event": "AnimObjUnequip"
+  },
+  "DLC04AnimObjectHandmadeARMagazine": {
+   "model": "meshes\\dlc04\\animobjects\\dlc04animobjecthandmadearmagazine.nif",
+   "plugin": "DLCNukaWorld.esm",
+   "form_id": "01036F6B",
+   "unload_event": "AnimObjUnequip"
+  },
+  "FogCrawlerAttack2AnimObject": {
+   "model": "meshes\\dlc03\\animobjects\\fogcrawlerattack2animobject.nif",
+   "plugin": "DLCCoast.esm",
+   "form_id": "0104DC03",
+   "unload_event": "AnimObjUnequip"
+  },
+  "FogCrawlerAttack3AnimObject": {
+   "model": "meshes\\dlc03\\animobjects\\fogcrawlerattack3animobject.nif",
+   "plugin": "DLCCoast.esm",
+   "form_id": "0104DC02",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAO_Cauterizer": {
+   "model": "meshes\\animobjects\\doctorbag\\institute_cauterizer01.nif",
+   "plugin": "IAFReanimation-Chems.esp",
+   "form_id": "02000006",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAO_DoctorBag": {
+   "model": "meshes\\animobjects\\doctorbag\\doctorbag.nif",
+   "plugin": "IAFReanimation-Chems.esp",
+   "form_id": "02000005",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAO_SugicalScissor": {
+   "model": "meshes\\animobjects\\doctorbag\\surgicalscissors.nif",
+   "plugin": "IAFReanimation-Chems.esp",
+   "form_id": "02000008",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAO_Tweezer": {
+   "model": "meshes\\animobjects\\doctorbag\\institute_tweezer.nif",
+   "plugin": "IAFReanimation-Chems.esp",
+   "form_id": "02000007",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectBandage": {
+   "model": "meshes\\animobjects\\iafanimobjectbandage.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000914",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectBottle": {
+   "model": "meshes\\animobjects\\iafanimobjectbottle.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "0100084C",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectBottleCap": {
+   "model": "meshes\\animobjects\\iafanimobjectbottlecap.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "0100084D",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectBourbon": {
+   "model": "meshes\\animobjects\\iafanimobjectbourbon.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "0100084E",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectDaddyO": {
+   "model": "meshes\\animobjects\\iafanimobjectdaddyo.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000835",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectDaddyOPiston": {
+   "model": "meshes\\animobjects\\iafanimobjectdaddyopiston.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000836",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectDaddyOPiston3P": {
+   "model": "meshes\\animobjects\\iafanimobjectdaddyopiston3p.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000837",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectFood": {
+   "model": "meshes\\animobjects\\iafanimobjectfoodmeat01.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "0100085A",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectFoodBowl": {
+   "model": "meshes\\animobjects\\iafanimobjectfoodbowlbits01.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "0100085B",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectFoodSpoon": {
+   "model": "meshes\\animobjects\\iafanimobjectutensilspoonmetal.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "0100085C",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectJet": {
+   "model": "meshes\\animobjects\\iafanimobjectjet.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000838",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectJet1P": {
+   "model": "meshes\\animobjects\\iafanimobjectjet1p.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000839",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectJetInhaler": {
+   "model": "meshes\\animobjects\\iafanimobjectjetinhaler.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "0100083A",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectMedX": {
+   "model": "meshes\\animobjects\\iafanimobjectmedx.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "0100083B",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectMedXPiston": {
+   "model": "meshes\\animobjects\\iafanimobjectmedxpiston.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "0100083C",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectMedXPiston3P": {
+   "model": "meshes\\animobjects\\iafanimobjectmedxpiston3p.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "0100083D",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectMilk": {
+   "model": "meshes\\animobjects\\iafanimobjectmilk.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000917",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectNuka": {
+   "model": "meshes\\animobjects\\iafanimobjectnukareal.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "0100084A",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectNukaCap": {
+   "model": "meshes\\animobjects\\iafanimobjectnukacap.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "0100084B",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectNukaEmpty": {
+   "model": "meshes\\animobjects\\iafanimobjectnukaempty.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "0100092C",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectPsycho": {
+   "model": "meshes\\animobjects\\iafanimobjectpsycho.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "0100083E",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectPsychoPiston": {
+   "model": "meshes\\animobjects\\iafanimobjectpsychopiston.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "0100083F",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectPsychoPiston3P": {
+   "model": "meshes\\animobjects\\iafanimobjectpsychopiston3p.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000840",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectRadAway": {
+   "model": "meshes\\animobjects\\iafanimobjectradaway.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000841",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectRadAwayPiston": {
+   "model": "meshes\\animobjects\\iafanimobjectradawaypiston.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000842",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectRadAwayPiston3P": {
+   "model": "meshes\\animobjects\\iafanimobjectradawaypiston3p.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000843",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectRum": {
+   "model": "meshes\\animobjects\\iafanimobjectrum.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "0100084F",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectRumCap": {
+   "model": "meshes\\animobjects\\iafanimobjectrumcap.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000850",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectRumCapRight": {
+   "model": "meshes\\animobjects\\iafanimobjectrumcapright.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000851",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectSarsaparilla": {
+   "model": "meshes\\animobjects\\iafanimobjectsarsaparilla.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000918",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectSerum": {
+   "model": "meshes\\animobjects\\iafanimobjectlorenzoserum.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000844",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectSmallFood": {
+   "model": "meshes\\animobjects\\iafanimobjectsmallfood.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000859",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectSurgicalTool": {
+   "model": "meshes\\animobjects\\iafanimobjectsurgicaltoolscalpel.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000915",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectSurgicalToolBullet": {
+   "model": "meshes\\animobjects\\iafanimobjectsurgicaltoolbullet.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000916",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectVim": {
+   "model": "meshes\\animobjects\\iafanimobjectvim.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000848",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectVimCap": {
+   "model": "meshes\\animobjects\\iafanimobjectvimcap.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000849",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectVodka": {
+   "model": "meshes\\animobjects\\iafanimobjectvodka.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000852",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectVodkaCap": {
+   "model": "meshes\\animobjects\\iafanimobjectvodkacap.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000853",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectVodkaCapRight": {
+   "model": "meshes\\animobjects\\iafanimobjectvodkacapright.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000854",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectWaterBottle": {
+   "model": "meshes\\animobjects\\iafanimobjectwaterbottle.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "0100093E",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectWaterCarton": {
+   "model": "meshes\\animobjects\\iafanimobjectwatercarton.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000847",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectWaterFlask": {
+   "model": "meshes\\animobjects\\iafanimobjectwaterflask.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000936",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectWaterPurified": {
+   "model": "meshes\\animobjects\\iafanimobjectwaterpurified.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000846",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectWhiskey": {
+   "model": "meshes\\animobjects\\iafanimobjectwhiskey.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000855",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectWine": {
+   "model": "meshes\\animobjects\\iafanimobjectwine.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000856",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectWineCap": {
+   "model": "meshes\\animobjects\\iafanimobjectwinecap.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000857",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectWineCapRight": {
+   "model": "meshes\\animobjects\\iafanimobjectwinecapright.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000858",
+   "unload_event": "AnimObjUnequip"
+  },
+  "IAFAnimObjectXCell": {
+   "model": "meshes\\animobjects\\iafanimobjectxcell.nif",
+   "plugin": "ImmersiveAnimationFramework.esp",
+   "form_id": "01000845",
+   "unload_event": "AnimObjUnequip"
+  },
+  "LibertyPrimeAnimObject": {
+   "model": "meshes\\animobjects\\libertyprimeanimobject.nif",
+   "plugin": "Fallout4.esm",
+   "form_id": "0017E1D2",
+   "unload_event": "AnimObjUnequip"
+  }
+ }
+}

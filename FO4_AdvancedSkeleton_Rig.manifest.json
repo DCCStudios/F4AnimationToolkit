@@ -1,0 +1,7765 @@
+{
+ "breakingChanges": {
+  "controlAxes": "control axes equal the game joint axes (left: game); rotate orders unchanged; old scenes: fo4_rig_tools.convert_scene_axes",
+  "ikControlJoints": "rig 2.1.0: IKArm_L/R, IKLeg_L/R, IKExtraArm_L/R and IKExtraLeg_L/R are joints (node type joint, tag fo4ControlJoint); rotate channels keep the game joint axes of 2.0.0, translate channels are world X, Y, Z at rest (2.0.0: the game joint's frame). Scenes with IK keys made on 2.0.0: fo4_rig_tools.convert_scene_axes(namespace, source='2.0.0'); on 1.3.0 or 1.4.0: source='1.4.0'. No control or keyable attribute removed or renamed.",
+  "ikSpaces": "rig 2.2.0: IKArm_L/R and IKLeg_L/R have a keyable space enum (hands COG default, World, the other hand; feet World default, COG) in place of AdvancedSkeleton's followMain, followRoot and followChest, which are out of the channel box and drive nothing. The IK hands' default changed from World (AS followMain 10) to COG. Scenes made on 2.1.x or older with IK hand or foot keys: fo4_rig_tools.convert_scene_spaces(namespace) (keeps the world motion).",
+  "lines": [
+   "IKArm_L: node type transform -> joint",
+   "IKArm_R: node type transform -> joint",
+   "IKExtraArm_L: node type transform -> joint",
+   "IKExtraArm_R: node type transform -> joint",
+   "IKExtraLeg_L: node type transform -> joint",
+   "IKExtraLeg_R: node type transform -> joint",
+   "IKLeg_L: node type transform -> joint",
+   "IKLeg_R: node type transform -> joint"
+  ]
+ },
+ "controls": {
+  "AnimObjectA_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "AnimObjectB_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "AnimObjectL1_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "AnimObjectL2_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "AnimObjectL3_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "AnimObjectR1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "AnimObjectR2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "AnimObjectR3_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "CamTarget_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "CameraControl_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "Camera_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKAnkle_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 3
+  },
+  "FKAnkle_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 3
+  },
+  "FKChest_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKElbow_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKElbow_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKExtraAnkle_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 3
+  },
+  "FKExtraAnkle_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 3
+  },
+  "FKExtraChest_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraElbow_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKExtraElbow_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKExtraHead_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKExtraHip_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 2
+  },
+  "FKExtraHip_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 2
+  },
+  "FKExtraIndexFinger1_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraIndexFinger1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraIndexFinger2_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraIndexFinger2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraIndexFinger3_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraIndexFinger3_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraKnee_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 2
+  },
+  "FKExtraKnee_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 2
+  },
+  "FKExtraMiddleFinger1_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraMiddleFinger1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraMiddleFinger2_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraMiddleFinger2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraMiddleFinger3_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraMiddleFinger3_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraNeck_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKExtraPinkyFinger1_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraPinkyFinger1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraPinkyFinger2_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraPinkyFinger2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraPinkyFinger3_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraPinkyFinger3_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraRingFinger1_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraRingFinger1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraRingFinger2_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraRingFinger2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraRingFinger3_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraRingFinger3_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraRoot_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraScapula_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 2
+  },
+  "FKExtraScapula_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 2
+  },
+  "FKExtraShoulder_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKExtraShoulder_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKExtraSpine1_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraSpine2_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraThumbFinger1_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraThumbFinger1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraThumbFinger2_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraThumbFinger2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraThumbFinger3_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraThumbFinger3_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKExtraToes_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKExtraToes_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKExtraWrist_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKExtraWrist_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKHead_M": {
+   "attributes": {
+    "Global": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKHip_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 2
+  },
+  "FKHip_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 2
+  },
+  "FKIKArm_L": {
+   "attributes": {
+    "FKIKBlend": {
+     "default": 10.0,
+     "type": "double"
+    },
+    "FKVis": {
+     "default": 1.0,
+     "type": "bool"
+    },
+    "IKVis": {
+     "default": 1.0,
+     "type": "bool"
+    },
+    "autoForearmTwist": {
+     "default": 1.0,
+     "type": "bool"
+    },
+    "autoUpperArmTwist": {
+     "default": 1.0,
+     "type": "bool"
+    },
+    "autoVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKIKArm_R": {
+   "attributes": {
+    "FKIKBlend": {
+     "default": 10.0,
+     "type": "double"
+    },
+    "FKVis": {
+     "default": 1.0,
+     "type": "bool"
+    },
+    "IKVis": {
+     "default": 1.0,
+     "type": "bool"
+    },
+    "autoForearmTwist": {
+     "default": 1.0,
+     "type": "bool"
+    },
+    "autoUpperArmTwist": {
+     "default": 1.0,
+     "type": "bool"
+    },
+    "autoVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKIKLeg_L": {
+   "attributes": {
+    "FKIKBlend": {
+     "default": 10.0,
+     "type": "double"
+    },
+    "FKVis": {
+     "default": 1.0,
+     "type": "bool"
+    },
+    "IKVis": {
+     "default": 1.0,
+     "type": "bool"
+    },
+    "autoVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "footLock": {
+     "default": 1.0,
+     "type": "double"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKIKLeg_R": {
+   "attributes": {
+    "FKIKBlend": {
+     "default": 10.0,
+     "type": "double"
+    },
+    "FKVis": {
+     "default": 1.0,
+     "type": "bool"
+    },
+    "IKVis": {
+     "default": 1.0,
+     "type": "bool"
+    },
+    "autoVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "footLock": {
+     "default": 1.0,
+     "type": "double"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKIKSpine_M": {
+   "attributes": {
+    "FKIKBlend": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "FKVis": {
+     "default": 1.0,
+     "type": "bool"
+    },
+    "IKVis": {
+     "default": 1.0,
+     "type": "bool"
+    },
+    "autoVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKIndexFinger1_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKIndexFinger1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKIndexFinger2_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKIndexFinger2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKIndexFinger3_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKIndexFinger3_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKKnee_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 2
+  },
+  "FKKnee_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 2
+  },
+  "FKMiddleFinger1_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKMiddleFinger1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKMiddleFinger2_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKMiddleFinger2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKMiddleFinger3_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKMiddleFinger3_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKNeck_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKPinkyFinger1_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKPinkyFinger1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKPinkyFinger2_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKPinkyFinger2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKPinkyFinger3_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKPinkyFinger3_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKRingFinger1_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKRingFinger1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKRingFinger2_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKRingFinger2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKRingFinger3_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKRingFinger3_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKRoot_M": {
+   "attributes": {
+    "legLock": {
+     "default": 10.0,
+     "keyable": false,
+     "type": "double"
+    },
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKScapula_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 2
+  },
+  "FKScapula_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 2
+  },
+  "FKShoulder_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKShoulder_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKSpine1_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSpine2_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubAnkle_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 3
+  },
+  "FKSubAnkle_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 3
+  },
+  "FKSubChest_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubElbow_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKSubElbow_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKSubHead_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKSubHip_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 2
+  },
+  "FKSubHip_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 2
+  },
+  "FKSubIndexFinger1_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubIndexFinger1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubIndexFinger2_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubIndexFinger2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubIndexFinger3_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubIndexFinger3_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubKnee_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 2
+  },
+  "FKSubKnee_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 2
+  },
+  "FKSubMiddleFinger1_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubMiddleFinger1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubMiddleFinger2_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubMiddleFinger2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubMiddleFinger3_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubMiddleFinger3_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubNeck_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKSubPinkyFinger1_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubPinkyFinger1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubPinkyFinger2_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubPinkyFinger2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubPinkyFinger3_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubPinkyFinger3_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubRingFinger1_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubRingFinger1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubRingFinger2_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubRingFinger2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubRingFinger3_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubRingFinger3_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubRoot_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubScapula_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 2
+  },
+  "FKSubScapula_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 2
+  },
+  "FKSubShoulder_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKSubShoulder_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKSubSpine1_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubSpine2_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubThumbFinger1_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubThumbFinger1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubThumbFinger2_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubThumbFinger2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubThumbFinger3_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubThumbFinger3_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKSubToesTemp_L": {
+   "attributes": {
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKSubToesTemp_R": {
+   "attributes": {
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKSubToes_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKSubToes_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKSubWrist_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKSubWrist_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKThumbFinger1_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKThumbFinger1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKThumbFinger2_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKThumbFinger2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKThumbFinger3_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKThumbFinger3_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "FKToes_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKToes_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKWrist_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "FKWrist_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "Fingers_L": {
+   "attributes": {
+    "indexCurl": {
+     "default": 0.0,
+     "type": "float"
+    },
+    "middleCurl": {
+     "default": 0.0,
+     "type": "float"
+    },
+    "pinkyCurl": {
+     "default": 0.0,
+     "type": "float"
+    },
+    "ringCurl": {
+     "default": 0.0,
+     "type": "float"
+    },
+    "spread": {
+     "default": 0.0,
+     "type": "float"
+    },
+    "thumbCurl": {
+     "default": 0.0,
+     "type": "float"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "Fingers_R": {
+   "attributes": {
+    "indexCurl": {
+     "default": 0.0,
+     "type": "float"
+    },
+    "middleCurl": {
+     "default": 0.0,
+     "type": "float"
+    },
+    "pinkyCurl": {
+     "default": 0.0,
+     "type": "float"
+    },
+    "ringCurl": {
+     "default": 0.0,
+     "type": "float"
+    },
+    "spread": {
+     "default": 0.0,
+     "type": "float"
+    },
+    "thumbCurl": {
+     "default": 0.0,
+     "type": "float"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "HipSwinger_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKArm_L": {
+   "attributes": {
+    "Fatness1": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "Fatness2": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "Lenght1": {
+     "default": 1.0,
+     "type": "double"
+    },
+    "Lenght2": {
+     "default": 1.0,
+     "type": "double"
+    },
+    "antiPop": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "COG:World:RightHand:Weapon",
+     "type": "enum"
+    },
+    "stretchy": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "swivel": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "volume": {
+     "default": 10.0,
+     "type": "double"
+    }
+   },
+   "nodeType": "joint",
+   "rotateOrder": 0
+  },
+  "IKArm_R": {
+   "attributes": {
+    "Fatness1": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "Fatness2": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "Lenght1": {
+     "default": 1.0,
+     "type": "double"
+    },
+    "Lenght2": {
+     "default": 1.0,
+     "type": "double"
+    },
+    "antiPop": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "COG:World:LeftHand:Weapon",
+     "type": "enum"
+    },
+    "stretchy": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "swivel": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "volume": {
+     "default": 10.0,
+     "type": "double"
+    }
+   },
+   "nodeType": "joint",
+   "rotateOrder": 0
+  },
+  "IKExtraArm_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "joint",
+   "rotateOrder": 0
+  },
+  "IKExtraArm_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "joint",
+   "rotateOrder": 0
+  },
+  "IKExtraLeg_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "joint",
+   "rotateOrder": 0
+  },
+  "IKExtraLeg_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "joint",
+   "rotateOrder": 0
+  },
+  "IKExtraSpine1_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKExtraSpine2_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKExtraSpine3_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKExtraToes_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "IKExtraToes_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "IKLeg_L": {
+   "attributes": {
+    "Fatness1": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "Fatness2": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "Lenght1": {
+     "default": 1.0,
+     "type": "double"
+    },
+    "Lenght2": {
+     "default": 1.0,
+     "type": "double"
+    },
+    "antiPop": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "roll": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "rollEndAngle": {
+     "default": 60.0,
+     "type": "double"
+    },
+    "rollStartAngle": {
+     "default": 30.0,
+     "type": "double"
+    },
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "World:COG",
+     "type": "enum"
+    },
+    "stretchy": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "swivel": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "volume": {
+     "default": 10.0,
+     "type": "double"
+    }
+   },
+   "nodeType": "joint",
+   "rotateOrder": 0
+  },
+  "IKLeg_R": {
+   "attributes": {
+    "Fatness1": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "Fatness2": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "Lenght1": {
+     "default": 1.0,
+     "type": "double"
+    },
+    "Lenght2": {
+     "default": 1.0,
+     "type": "double"
+    },
+    "antiPop": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "roll": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "rollEndAngle": {
+     "default": 60.0,
+     "type": "double"
+    },
+    "rollStartAngle": {
+     "default": 30.0,
+     "type": "double"
+    },
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "World:COG",
+     "type": "enum"
+    },
+    "stretchy": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "swivel": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "volume": {
+     "default": 10.0,
+     "type": "double"
+    }
+   },
+   "nodeType": "joint",
+   "rotateOrder": 0
+  },
+  "IKLocalArm_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "IKLocalArm_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "IKLocalExtraArm_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "IKLocalExtraArm_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "IKSpine1_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "stiff": {
+     "default": 5.0,
+     "type": "double"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKSpine2_M": {
+   "attributes": {
+    "followEnd": {
+     "default": 5.0,
+     "type": "double"
+    },
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKSpine3_M": {
+   "attributes": {
+    "followMain": {
+     "default": 10.0,
+     "type": "double"
+    },
+    "followRoot": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "ikCvVis": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "ikHybridVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "stiff": {
+     "default": 5.0,
+     "type": "double"
+    },
+    "stretchEven": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "stretchy": {
+     "default": 10.0,
+     "type": "double"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "volume": {
+     "default": 10.0,
+     "type": "double"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKSubArm_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKSubArm_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKSubLeg_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKSubLeg_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKSubSpine1_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKSubSpine2_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKSubSpine3_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKToes_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "IKToes_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "subControl": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 5
+  },
+  "IKcvExtraSpine1_M": {
+   "attributes": {
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKcvExtraSpine2_M": {
+   "attributes": {
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKcvSpine1_M": {
+   "attributes": {
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKcvSpine2_M": {
+   "attributes": {
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKhybridExtraSpine1_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKhybridExtraSpine2_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKhybridExtraSpine3_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKhybridSpine1_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKhybridSpine2_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "IKhybridSpine3_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "Main": {
+   "attributes": {
+    "aimFKVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "aimLRVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "aimVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "animObjectsVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "arrowVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "bendVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "bodyMesh": {
+     "default": 0.0,
+     "enum": "male:female",
+     "keyable": false,
+     "type": "enum"
+    },
+    "cameraVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "drvSysVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "fingerVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "fkIkVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "fkVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "helpersVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "ikVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "jointVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "outfit": {
+     "default": 1.0,
+     "enum": "None:Vault111",
+     "keyable": false,
+     "type": "enum"
+    },
+    "rootMotionVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "twistVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "visibility": {
+     "default": 1.0,
+     "type": "bool"
+    },
+    "weaponPartsVis": {
+     "default": 0.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "weaponRest": {
+     "default": 0.0,
+     "enum": "ThirdPerson:FirstPerson",
+     "keyable": false,
+     "type": "enum"
+    },
+    "weaponVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "Master_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "PipboyBone_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "PoleArm_L": {
+   "attributes": {
+    "followArm": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "followChest": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "followMain": {
+     "default": 10.0,
+     "type": "double"
+    },
+    "followRoot": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "lock": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "PoleArm_R": {
+   "attributes": {
+    "followArm": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "followChest": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "followMain": {
+     "default": 10.0,
+     "type": "double"
+    },
+    "followRoot": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "lock": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "PoleExtraArm_L": {
+   "attributes": {
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "PoleExtraArm_R": {
+   "attributes": {
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "PoleExtraLeg_L": {
+   "attributes": {
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "PoleExtraLeg_R": {
+   "attributes": {
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "PoleLeg_L": {
+   "attributes": {
+    "followLeg": {
+     "default": 10.0,
+     "type": "double"
+    },
+    "followMain": {
+     "default": 10.0,
+     "type": "double"
+    },
+    "followRoot": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "lock": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "PoleLeg_R": {
+   "attributes": {
+    "followLeg": {
+     "default": 10.0,
+     "type": "double"
+    },
+    "followMain": {
+     "default": 10.0,
+     "type": "double"
+    },
+    "followRoot": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "lock": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "RibHelper_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "RibHelper_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "RollExtraHeel_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "RollExtraHeel_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "RollExtraToesEnd_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "RollExtraToesEnd_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "RollExtraToes_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "RollExtraToes_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "RollHeel_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "RollHeel_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "RollToesEnd_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "RollToesEnd_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "RollToes_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "RollToes_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "RootExtraX_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "RootMotion_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "RootX_M": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "visibility": {
+     "default": 1.0,
+     "type": "bool"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 3
+  },
+  "TwistForeArm2_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "twistOffset": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "twistWeight": {
+     "default": 0.335,
+     "type": "double"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "TwistForeArm2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "twistOffset": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "twistWeight": {
+     "default": 0.335,
+     "type": "double"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "TwistForeArm3_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "twistOffset": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "twistWeight": {
+     "default": 0.671,
+     "type": "double"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "TwistForeArm3_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "twistOffset": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "twistWeight": {
+     "default": 0.671,
+     "type": "double"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "TwistUpperArm1_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "twistOffset": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "twistWeight": {
+     "default": 0.047,
+     "type": "double"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "TwistUpperArm1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "twistOffset": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "twistWeight": {
+     "default": 0.047,
+     "type": "double"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "TwistUpperArm2_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "twistOffset": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "twistWeight": {
+     "default": 0.532,
+     "type": "double"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "TwistUpperArm2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "twistOffset": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "twistWeight": {
+     "default": 0.532,
+     "type": "double"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "View_M": {
+   "attributes": {
+    "animObjectControls": {
+     "default": 0.0,
+     "enum": "Hidden:Shown",
+     "keyable": false,
+     "type": "enum"
+    },
+    "bodyMesh": {
+     "default": 0.0,
+     "enum": "male:female",
+     "keyable": false,
+     "type": "enum"
+    },
+    "camTargetControl": {
+     "default": 0.0,
+     "enum": "Hidden:Shown",
+     "keyable": false,
+     "type": "enum"
+    },
+    "cameraVis": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "fov": {
+     "default": 80.0,
+     "type": "double"
+    },
+    "hair": {
+     "default": 0.0,
+     "enum": "Hidden:Shown",
+     "keyable": false,
+     "type": "enum"
+    },
+    "hairColor": {
+     "default": 12.0,
+     "enum": "LightRed:LightBrown:GoldenBlond:Silver:Graying:Red:White:Bleached:Gray:SteelGray:WarmBlack:CoolBrown:JetBlack:DarkBrown:DeepRed:Blond:PlatinumBlond:DeepBrown:DirtyBlond:ChestnutBrown:Brown:Auburn",
+     "keyable": false,
+     "type": "enum"
+    },
+    "meshMode": {
+     "default": 0.0,
+     "enum": "ThirdPerson:FirstPerson:HeadHidden:Hidden",
+     "type": "enum"
+    },
+    "nearClip": {
+     "default": 1.0,
+     "type": "double"
+    },
+    "orbitDistance": {
+     "default": 160.0,
+     "type": "double"
+    },
+    "orbitPitch": {
+     "default": -8.0,
+     "type": "double"
+    },
+    "orbitYaw": {
+     "default": 180.0,
+     "type": "double"
+    },
+    "outfit": {
+     "default": 1.0,
+     "enum": "None:Vault111",
+     "keyable": false,
+     "type": "enum"
+    },
+    "pipboy": {
+     "default": 1.0,
+     "enum": "Hidden:Shown",
+     "keyable": false,
+     "type": "enum"
+    },
+    "sightedBlend": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "worldFov": {
+     "default": 70.0,
+     "keyable": false,
+     "type": "double"
+    },
+    "zoomOffsetX": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "zoomOffsetY": {
+     "default": 0.0,
+     "type": "double"
+    },
+    "zoomOffsetZ": {
+     "default": 0.0,
+     "type": "double"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "WeaponBolt_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "Weapon:RightHand:LeftHand:World:COG",
+     "type": "enum"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "WeaponExtra1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "Weapon:RightHand:LeftHand:World:COG",
+     "type": "enum"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "WeaponExtra2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "Weapon:RightHand:LeftHand:World:COG",
+     "type": "enum"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "WeaponExtra3_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "Weapon:RightHand:LeftHand:World:COG",
+     "type": "enum"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "WeaponIKTargetLMirror_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "Weapon:RightHand:LeftHand:World:COG",
+     "type": "enum"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "WeaponIKTargetL_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "Weapon:RightHand:LeftHand:World:COG",
+     "type": "enum"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "WeaponIKTargetRMirror_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "Weapon:RightHand:LeftHand:World:COG",
+     "type": "enum"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "WeaponIKTargetR_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "Weapon:RightHand:LeftHand:World:COG",
+     "type": "enum"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "WeaponLeft_L": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 1.0,
+     "enum": "RightHand:LeftHand:World:COG",
+     "type": "enum"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "WeaponMagazineChild1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "Weapon:RightHand:LeftHand:World:COG",
+     "type": "enum"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "WeaponMagazineChild2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "Weapon:RightHand:LeftHand:World:COG",
+     "type": "enum"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "WeaponMagazineChild3_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "Weapon:RightHand:LeftHand:World:COG",
+     "type": "enum"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "WeaponMagazineChild4_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "Weapon:RightHand:LeftHand:World:COG",
+     "type": "enum"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "WeaponMagazineChild5_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "Weapon:RightHand:LeftHand:World:COG",
+     "type": "enum"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "WeaponMagazine_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "Weapon:RightHand:LeftHand:World:COG",
+     "type": "enum"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "WeaponOptics1_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "Weapon:RightHand:LeftHand:World:COG",
+     "type": "enum"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "WeaponOptics2_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "Weapon:RightHand:LeftHand:World:COG",
+     "type": "enum"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "WeaponTrigger_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "Weapon:RightHand:LeftHand:World:COG",
+     "type": "enum"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  },
+  "Weapon_R": {
+   "attributes": {
+    "rotateX": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateY": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "rotateZ": {
+     "default": 0.0,
+     "type": "doubleAngle"
+    },
+    "space": {
+     "default": 0.0,
+     "enum": "RightHand:LeftHand:World:COG",
+     "type": "enum"
+    },
+    "translateX": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateY": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    },
+    "translateZ": {
+     "default": 0.0,
+     "type": "doubleLinear"
+    }
+   },
+   "nodeType": "transform",
+   "rotateOrder": 0
+  }
+ }
+}

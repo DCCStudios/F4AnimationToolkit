@@ -1,0 +1,4 @@
+{
+ "_comment": "Extra space-switch entries for controls a rig does not list in fo4RigInfo.spaceSwitch. Same keys as a rig entry: control, plug, spaces, targets, default, group. Add values (space name to number) when the plug is not an enum.",
+ "controls": []
+}

@@ -1,0 +1,25 @@
+// F4 Animation Toolkit: drag this file into Maya's viewport to install or update, with Maya open.
+// It does the same as install.bat, for the Maya that is running, and adds the F4Toolkit button to the open shelf.
+// Keep it in the folder you downloaded: the installer and the rig files are found beside it.
+
+global proc f4_animation_toolkit_install()
+{
+    string $where = `whatIs "f4_animation_toolkit_install"`;
+    string $path = $where;
+    if (startsWith($where, "Mel procedure found in: ")) {
+        $path = substring($where, 25, size($where));
+    }
+    string $root = dirname($path);
+    string $haxDir = $root + "/hax_fo4";
+    if (!`filetest -f ($haxDir + "/install_fo4_tools.py")`) {
+        confirmDialog -title "F4 Animation Toolkit"
+            -message ("hax_fo4/install_fo4_tools.py was not found beside this file:\n" + $root + "\n\nDrag INSTALL_IN_MAYA.mel from the folder you downloaded or cloned, with everything else still in it.")
+            -button "OK";
+        return;
+    }
+    print("F4 Animation Toolkit installer: " + $root + "\n");
+    putenv "F4_TOOLKIT_INSTALL_FROM" $haxDir;
+    python("import os, sys, importlib\nf4_p = os.environ.get('F4_TOOLKIT_INSTALL_FROM', '')\nf4_added = f4_p not in sys.path\nif f4_added: sys.path.insert(0, f4_p)\ntry:\n    import install_fo4_tools\n    importlib.reload(install_fo4_tools)\n    install_fo4_tools.install_from_maya()\nfinally:\n    if f4_added and f4_p in sys.path: sys.path.remove(f4_p)");
+}
+
+f4_animation_toolkit_install();

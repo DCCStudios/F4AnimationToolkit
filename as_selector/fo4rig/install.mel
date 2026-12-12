@@ -1,0 +1,22 @@
+//Adds a shelf button for the FO4 Selector page "fo4rig" (AdvancedSkeleton Selector page format).
+//Drag this file onto a Maya viewport, or source it.
+global proc string asFO4SelectorInstallLocation_fo4rig ()
+{
+string $whatIs=`whatIs asFO4SelectorInstallLocation_fo4rig`;
+string $fullPath=`substring $whatIs 25 999`;
+$fullPath=`substitute "\\\\" $fullPath "/"`;
+string $buffer[];
+int $numTok=`tokenize $fullPath "/" $buffer`;
+int $numLetters=size($fullPath);
+int $numLettersLastFolder=size($buffer[$numTok-1]);
+return `substring $fullPath 1 ($numLetters-$numLettersLastFolder)`;
+}
+{
+global string $gShelfTopLevel;
+string $here=`asFO4SelectorInstallLocation_fo4rig`;
+string $sourceFile=$here+"../fo4rig.mel";
+string $currentShelf=`tabLayout -q -selectTab $gShelfTopLevel`;
+setParent $currentShelf;
+shelfButton -c ("source \""+$sourceFile+"\"") -ann "Selector:fo4rig" -l "fo4rig" -iol "fo4rig" -i "commandButton.png";
+print ("// Shelf button \"Selector:fo4rig\" added to the shelf "+$currentShelf+".\n");
+}

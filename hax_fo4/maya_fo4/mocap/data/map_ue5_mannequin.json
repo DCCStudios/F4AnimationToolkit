@@ -1,0 +1,65 @@
+{
+ "label": "UE5 mannequin (Manny, Quinn)",
+ "notes": "UE5 skeleton: five spine joints map onto the FO4 rig's three (spine_01, spine_03, spine_05), neck_02 rides along. Twist, corrective and IK bones are not mapped; the rig's autotwist makes the twist.",
+ "side": {
+  "right": "r",
+  "left": "l",
+  "middle": "",
+  "before_name": false,
+  "underscore": true
+ },
+ "joints": {
+  "Root": "pelvis",
+  "Spine1": "spine_01",
+  "Spine2": "spine_03",
+  "Chest": "spine_05",
+  "Neck": "neck_01",
+  "Head": "head",
+  "Scapula": "clavicle",
+  "Shoulder": "upperarm",
+  "Elbow": "lowerarm",
+  "Wrist": "hand",
+  "Hip": "thigh",
+  "Knee": "calf",
+  "Ankle": "foot",
+  "Toes": "ball",
+  "IndexFinger1": "index_01",
+  "IndexFinger2": "index_02",
+  "IndexFinger3": "index_03",
+  "MiddleFinger1": "middle_01",
+  "MiddleFinger2": "middle_02",
+  "MiddleFinger3": "middle_03",
+  "RingFinger1": "ring_01",
+  "RingFinger2": "ring_02",
+  "RingFinger3": "ring_03",
+  "PinkyFinger1": "pinky_01",
+  "PinkyFinger2": "pinky_02",
+  "PinkyFinger3": "pinky_03",
+  "ThumbFinger1": "thumb_01",
+  "ThumbFinger2": "thumb_02",
+  "ThumbFinger3": "thumb_03"
+ },
+ "detect": {
+  "all": [
+   "pelvis",
+   "spine_05",
+   "upperarm_l",
+   "thigh_l"
+  ],
+  "any": [
+   "ik_foot_root",
+   "spine_04"
+  ]
+ },
+ "rest": {
+  "method": "file",
+  "file": "ue5_mannequin_rest.json"
+ },
+ "root_bone": "root",
+ "pole_children": {
+  "Elbow": "hand",
+  "Knee": "foot"
+ },
+ "name": "ue5_mannequin",
+ "format": "fo4_mocap_mapping 1"
+}

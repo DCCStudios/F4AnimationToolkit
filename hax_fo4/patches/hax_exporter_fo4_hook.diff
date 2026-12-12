@@ -1,0 +1,220 @@
+--- a/HaxGameExporter.py
++++ b/HaxGameExporter.py
+@@ -3086,6 +3086,7 @@
+                     return
+         log_message("\n-- Starting export of %d clips --" % len(clips_to_export))
+         session_root = root
++        export_process_clip_module = load_export_process_clip_module()  # FO4 HOOK
+         for i, (clip, out_path) in enumerate(clips_to_export):
+             # A sequence or namespace-stripped clip exports a temporary duplicate
+             # and points root at it; that duplicate is deleted afterwards, so
+@@ -3153,7 +3154,7 @@
+                     pos_rot_anim = move_to_origin(root_for_origin, use_anim_layer=True)
+                     log_message("Moved %s to origin using additive animation layer" % root_for_origin)
+                 # Bake from constraints if enabled (before namespace removal)
+-                if export_settings.get("bakeFromConstraints", False):
++                if export_settings.get("bakeFromConstraints", False) and not export_process_blocks_scene_bake(export_process_clip_module):  # FO4 HOOK
+                     log_message("Bake from Constraints enabled - baking animation on joints")
+                     bake_joints_animation(root, bake_start, bake_end)
+                 
+@@ -3259,6 +3260,26 @@
+                     log_message("Export completed successfully! (%.2f seconds)" % duration)
+                     successful_exports += 1
+                     exported_fbx_paths.append(out_path)  # Track for Skyrim conversion
++                    # FO4 HOOK: let the export process read the scene while the clip setup is live
++                    run_export_process_clip_step(export_process_clip_module, {
++                        "clip": dict(clip),
++                        "fbx_path": out_path,
++                        "root": root,
++                        "export_joints": list(export_joints),
++                        "start": adjusted_start,
++                        "end": adjusted_end,
++                        "fps": clip_fps,
++                        "scene_fps": orig_fps,
++                        "is_sequence": sequence_segments is not None,
++                        "namespace": namespace,
++                        "original_root": original_root,
++                        "original_export_joints": list(joints_for_export),
++                        "sequence_segments": [list(seg) for seg in sequence_segments] if sequence_segments is not None else None,
++                        "continuous_root": clip.get(SEQUENCE_ROOT_KEY, True),
++                        "remove_namespaces": bool(export_settings.get("removeNamespaces", False)),
++                        "move_to_origin": bool(export_settings.get("moveToOrigin", False)),
++                        "rotation_offset": bool((export_settings.get("rotationOffset") or {}).get("enabled", False)),
++                    })
+                 else:
+                     log_message("Export failed - file was not created")
+                     raise Exception("Export failed - file was not created")
+@@ -5237,6 +5258,71 @@
+         log_message('Error in export processing: %s\n%s' % (str(e), traceback.format_exc()))
+         return False
+ 
++# >>> FO4 HOOK BEGIN (hax_fo4): per-clip export process step
++def load_export_process_clip_module():
++    """
++    Load HaxExporterSettings once for an export session, but only when the active
++    export process declares a per-clip step. Returns the module, or None.
++
++    None is the result for the Default process, for the Skyrim process and for an
++    older HaxExporterSettings.py, so those exports run exactly as before.
++    """
++    try:
++        if sys.version_info[0] < 3:
++            return None
++        # No settings node means the Default process. Looking further would create the
++        # node, and creating a node changes the selection the export is about to use.
++        if not cmds.objExists("haxExportProcessSettings"):
++            return None
++        script_path = find_export_process_script()
++        if not script_path:
++            return None
++        import importlib.util
++        spec = importlib.util.spec_from_file_location("HaxExporterSettings", script_path)
++        module = importlib.util.module_from_spec(spec)
++        spec.loader.exec_module(module)
++        if not hasattr(module, "process_declares_clip_step"):
++            return None
++        process_id = module.get_export_process()
++        if process_id == "default" or not module.process_declares_clip_step(process_id):
++            return None
++        log_message("Export process '%s' has a per-clip step" % process_id)
++        return module
++    except Exception as e:
++        log_message('Error loading the per-clip export step: %s\n%s' % (str(e), traceback.format_exc()))
++        return None
++
++
++def run_export_process_clip_step(module, context):
++    """Run the active process's per-clip step. Does nothing when module is None."""
++    if module is None:
++        return True
++    try:
++        result = module.process_clip_in_scene(context)
++        if not result:
++            log_message("WARNING: per-clip export step failed for %s" % context.get("fbx_path", ""))
++        return result
++    except Exception as e:
++        log_message('Error in per-clip export step: %s\n%s' % (str(e), traceback.format_exc()))
++        return False
++
++
++def export_process_blocks_scene_bake(module):
++    """True if the active process forbids Bake from Constraints. Says so in the log and as a warning."""
++    if module is None:
++        return False
++    try:
++        if module.process_blocks_scene_bake():
++            message = ("Bake from Constraints is ignored: the active export process samples the joints "
++                       "directly, and baking would destroy the constraints between the rig and the game skeleton.")
++            log_message(message)
++            cmds.warning(message)
++            return True
++    except Exception as e:
++        log_message('Error checking the export process bake rule: %s' % str(e))
++    return False
++# <<< FO4 HOOK END
++
+ # Namespace dropdown and filtering logic
+ NAMESPACE_MENU = "namespaceDropdown"
+ 
+--- a/hax_exporter_data/Process/HaxExporterSettings.py
++++ b/hax_exporter_data/Process/HaxExporterSettings.py
+@@ -54,7 +54,9 @@
+ def get_settings_node():
+     """Get or create settings storage node"""
+     if not cmds.objExists(SETTINGS_NODE):
+-        cmds.createNode("script", name=SETTINGS_NODE)
++        # FO4 HOOK: skipSelect keeps the selection. Without it, an export in a scene that had no
++        # settings node created the node mid-export, lost the joint selection and wrote 0 joints.
++        cmds.createNode("script", name=SETTINGS_NODE, skipSelect=True)
+     return SETTINGS_NODE
+ 
+ 
+@@ -102,7 +104,8 @@
+         log_message("Error setting verbose logging: %s" % str(e))
+ 
+ 
+-def register_export_process(process_id, display_name, widget_class, process_func):
++def register_export_process(process_id, display_name, widget_class, process_func,
++                            clip_func=None, blocks_scene_bake=False):  # FO4 HOOK: two optional arguments
+     """
+     Register an export process with the settings system.
+     
+@@ -116,7 +119,9 @@
+         "id": process_id,
+         "name": display_name,
+         "widget_class": widget_class,
+-        "process_func": process_func
++        "process_func": process_func,
++        "clip_func": clip_func,  # FO4 HOOK: optional per-clip step, called inside the export loop
++        "blocks_scene_bake": blocks_scene_bake  # FO4 HOOK: process forbids Bake from Constraints
+     }
+     log_message("Registered export process: %s" % display_name)
+ 
+@@ -244,6 +249,67 @@
+     return get_verbose_logging()
+ 
+ 
++# >>> FO4 HOOK BEGIN (hax_fo4): per-clip export process step
++def process_declares_clip_step(process_id):
++    """
++    True if an ExportProcess_*.py file declares a per-clip step for this process id.
++
++    A process file opts in with a top-level line: HAX_PROCESS_CLIP_STEP = "<process id>"
++    The files are only read as text here, so a process without the line is never
++    loaded during the export loop and behaves exactly as before.
++    """
++    import re
++    process_folder = os.path.dirname(os.path.abspath(__file__))
++    pattern = re.compile(r'^HAX_PROCESS_CLIP_STEP\s*=\s*["\']([^"\']+)["\']', re.MULTILINE)
++    for script_path in glob.glob(os.path.join(process_folder, "ExportProcess_*.py")):
++        try:
++            with open(script_path, "r") as f:
++                text = f.read()
++        except Exception:
++            continue
++        if process_id in pattern.findall(text):
++            return True
++    return False
++
++
++def _clip_step_process_info():
++    """Registry entry of the active process, loading the process files once per module instance."""
++    process_id = get_export_process()
++    if process_id == "default":
++        return None
++    if not _registered_processes:
++        discover_and_load_processes()
++    return _registered_processes.get(process_id)
++
++
++def process_clip_in_scene(context):
++    """
++    Per-clip step of the active export process. The exporter calls it once per clip,
++    right after the FBX is written and while the export setup (layers, time unit,
++    temporary duplicates) is still live.
++
++    Returns: True if there was nothing to do or the step succeeded, False on error
++    """
++    process_info = _clip_step_process_info()
++    clip_func = process_info.get("clip_func") if process_info else None
++    if not clip_func:
++        return True
++    try:
++        return clip_func(context)
++    except Exception as e:
++        import traceback
++        log_message("Error in per-clip export step: %s" % str(e))
++        log_message(traceback.format_exc())
++        return False
++
++
++def process_blocks_scene_bake():
++    """True if the active export process forbids baking the scene's own joints."""
++    process_info = _clip_step_process_info()
++    return bool(process_info and process_info.get("blocks_scene_bake"))
++# <<< FO4 HOOK END
++
++
+ # ---------------------------------------------------------------------------
+ # Global exporter config (shared with HaxGameExporter.py, which reads it):
+ # <user scripts>/hax_exporter_data/global_config.json

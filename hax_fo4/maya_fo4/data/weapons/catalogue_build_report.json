@@ -1,0 +1,24 @@
+{
+ "weapons": 100,
+ "all_sockets_resolved": 100,
+ "clip_verified": 37,
+ "by_category": {
+  "pistol": 8,
+  "rifle": 11,
+  "automatic": 5,
+  "shotgun": 2,
+  "energy": 10,
+  "heavy": 8,
+  "launcher": 2,
+  "melee": 35,
+  "thrown": 19
+ },
+ "by_source": {
+  "Fallout4": 81,
+  "DLCNukaWorld": 10,
+  "DLCCoast": 5,
+  "DLCRobot": 4
+ },
+ "failures": [],
+ "partial": []
+}

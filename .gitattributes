@@ -1,0 +1,5 @@
+# Keep every file byte for byte (rig scenes, scripts, data): no line ending conversion.
+* -text
+*.bat text eol=crlf
+LICENSE text
+README.md text

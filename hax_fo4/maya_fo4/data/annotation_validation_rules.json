@@ -1,0 +1,360 @@
+{
+ "_comment": "Copied by build_annotation_vocabulary.py from the project audit file annotation_validation_rules.json. Proposed annotation validation rules for the Maya FO4 exporter and annotation editor. severity: error = block export unless overridden, warning = export but report, hint = editor tip. clipType patterns match the export file name (case-insensitive, without .hkx). Evidence numbers come from vanilla_census.json (8334 human clips) and mods_census.json (5571 clips). Labels: Verified / Inferred / Assumed. blocksExport marks the rules that stop an export; the exporter reads it from here, so the validator and the exporter agree.",
+ "clipTypes": {
+  "fire": {
+   "pattern": "^(sneak)?wpnfire(single|auto)",
+   "exclude": "slave",
+   "note": "Vanilla WPNFire*Slave clips carry no annotations (138 clips); bolt-charge clips are not fire clips."
+  },
+  "boltCharge": {
+   "pattern": "wpnboltcharge"
+  },
+  "reload": {
+   "pattern": "^wpnreload",
+   "note": "Cover reloads (riflereloadcover*) and additive reloads are excluded: 45 of 80 cover reloads carry no reloadComplete in vanilla."
+  },
+  "throw": {
+   "pattern": "(grenade|mine)throw"
+  },
+  "meleeAttack": {
+   "pattern": "^(attack|wpnmelee|power|bash)|attack",
+   "note": "1st person melee attacks carry HitFrame in 98% of clips."
+  },
+  "equip": {
+   "pattern": "^wpnequip|^equip"
+  },
+  "locomotionCycle": {
+   "pattern": "(walk|run|sprint|jog)(forward|backward|left|right|backpedal)?",
+   "exclude": "(to_|_to|enter|exit|start|stop)"
+  },
+  "paired": {
+   "pattern": "^paired|killmove"
+  }
+ },
+ "rules": [
+  {
+   "id": "E001",
+   "severity": "error",
+   "check": "text is empty or whitespace only",
+   "message": "Empty annotation.",
+   "evidence": "1 vanilla clip and 10 mod clips (64 annotations) carry empty text; an empty name matches no graph event.",
+   "confidence": "Verified (occurrence) / Inferred (no effect)",
+   "blocksExport": true
+  },
+  {
+   "id": "E002",
+   "severity": "error",
+   "check": "text has whitespace anywhere (leading, trailing or inside) or a control character",
+   "message": "Remove the spaces, tabs or line breaks from the annotation text.",
+   "evidence": "Vanilla has 8 such strings (e.g. 'SoundPlay.WPNHandmadeRiflePipeAReloadA ', 'furnitureIdleSlavePA\\r\\n'); mods have 'iii\\r\\n', 'empty\\r\\n'. Whether the engine trims them is untested.",
+   "confidence": "Assumed (effect)",
+   "blocksExport": true
+  },
+  {
+   "id": "E003",
+   "severity": "error",
+   "check": "text holds characters outside [A-Za-z0-9_.,:-] (whitespace is E002)",
+   "message": "Not an event: annotation text must be one event name with an optional .parameter.",
+   "evidence": "No vanilla event name contains a space; mod clips carry watermark sentences ('Never use this animation without permission') and '>SoundPlay...' that cannot match an event.",
+   "confidence": "Verified",
+   "blocksExport": false
+  },
+  {
+   "id": "E004",
+   "severity": "error",
+   "check": "time < 0 or time > clip duration + 0.5 frame",
+   "message": "Annotation lies outside the clip and never fires.",
+   "evidence": "0 vanilla annotations beyond the duration; 53 in mods (e.g. H2H attacks with attackWinEnd 0.3 s past the end).",
+   "confidence": "Verified (vanilla never does it) / Inferred (does not fire)",
+   "blocksExport": true
+  },
+  {
+   "id": "E005",
+   "severity": "error",
+   "check": "event head is one of SoundPlay, SoundPlayAt, SoundStop, AnimObjLoad, AnimObjDraw, CullBone, UncullBone, CullFurnitureBone, UncullFurnitureBone, CameraShake, FaceEmotion, SyncDeferDeath, StartAnimatedCamera, weaponAttach and the parameter is missing or empty",
+   "message": "This event needs a parameter: <Event>.<value>.",
+   "evidence": "Vanilla parametrised events always carry one, except 1 'CameraShake.' and 1 'SoundStop.' with an empty value.",
+   "confidence": "Verified",
+   "blocksExport": true
+  },
+  {
+   "id": "E006",
+   "severity": "error",
+   "check": "event head equals a SNDR EditorID (vanilla record list or loaded plugins) and is not prefixed",
+   "message": "Sound EditorID without the SoundPlay. prefix; it will not play.",
+   "evidence": "Vanilla ships 2 clips with bare 'NPCHumanIdleSitGenericDown', which is not a graph event.",
+   "confidence": "Verified (occurrence) / Inferred (no effect)",
+   "blocksExport": false
+  },
+  {
+   "id": "E007",
+   "severity": "error",
+   "check": "CameraShake parameter is not 2 or 3 comma separated decimal numbers",
+   "message": "CameraShake value must look like CameraShake.1.0,0.35,0.1.",
+   "evidence": "All vanilla values match except one typo '0.9.35,0.1'.",
+   "confidence": "Verified (format) / Assumed (field meaning)",
+   "blocksExport": false
+  },
+  {
+   "id": "E008",
+   "severity": "error",
+   "check": "event head is within edit distance 2 of a known event (case-insensitive) but is not itself a known event",
+   "message": "Probable typo of <suggestion>; the misspelt event never fires.",
+   "evidence": "Mods: 'weaopnfire' (AK74M, 4 fire clips), 'emptty'; vanilla: 'AnimObjectUnequip' (not a graph event).",
+   "confidence": "Inferred",
+   "blocksExport": false
+  },
+  {
+   "id": "E101",
+   "severity": "warning",
+   "appliesTo": "clipType fire",
+   "check": "no weaponFire annotation",
+   "message": "Fire clip without weaponFire: the weapon will not shoot.",
+   "evidence": "Every vanilla WPNFire single/auto clip that is not a Slave clip has weaponFire (1st person 91% of the whole fire category, 100% of the WPNFire* bases).",
+   "confidence": "Verified (vanilla convention) / Inferred (no shot without it; the engine has WeaponFireHandler and no graph transition uses weaponFire)",
+   "blocksExport": false
+  },
+  {
+   "id": "E102",
+   "severity": "warning",
+   "appliesTo": "clipType reload",
+   "check": "no reloadComplete",
+   "message": "Reload without reloadComplete: the magazine is never refilled.",
+   "evidence": "100% of vanilla WPNReload/WPNReloadLoop clips (143). OAR log: replaced reloads that never sent reloadComplete never completed.",
+   "confidence": "Verified",
+   "blocksExport": false
+  },
+  {
+   "id": "E103",
+   "severity": "warning",
+   "appliesTo": "clipType throw",
+   "check": "missing weaponAttach.2 or weaponFire.2",
+   "message": "Throw clip needs weaponAttach.2 then weaponFire.2.",
+   "evidence": "139 of 140 vanilla throw clips carry both; weaponAttach.2 6 to 22 frames before weaponFire.2.",
+   "confidence": "Verified (convention) / Inferred (effect)",
+   "blocksExport": false
+  },
+  {
+   "id": "E104",
+   "severity": "warning",
+   "appliesTo": "clipType meleeAttack",
+   "check": "no HitFrame",
+   "message": "Melee attack without HitFrame deals no damage.",
+   "evidence": "1st person melee 98% carry HitFrame; HitFrameHandler exists in the exe.",
+   "confidence": "Inferred",
+   "blocksExport": false
+  },
+  {
+   "id": "W101",
+   "severity": "warning",
+   "check": "event head matches a known event case-insensitively but not with the canonical spelling",
+   "message": "Use the canonical spelling <canonical>.",
+   "evidence": "Vanilla mixes cases (hitFrame x12, startanimatedcamera x5, Soundplay x1); mods use weaponfire x473, soundplay x274. The engine compares event names case-insensitively as far as the evidence goes: its own strings are WeaponFire, ReloadComplete, AttackWinStart while the graphs declare weaponFire, reloadComplete, attackWinStart.",
+   "confidence": "Inferred",
+   "blocksExport": false
+  },
+  {
+   "id": "W102",
+   "severity": "warning",
+   "check": "event head is not declared in any vanilla human behavior graph and not in the project's allow-list",
+   "message": "Unknown event: no vanilla graph declares <event>, so it only works with a custom behavior or a plugin that sinks it.",
+   "evidence": "All vanilla annotation heads are vanilla graph events except 4 defects (weldingEffectStart/Stop, AnimObjectUnequip, bare SNDR).",
+   "confidence": "Verified",
+   "blocksExport": false
+  },
+  {
+   "id": "W103",
+   "severity": "warning",
+   "check": "event head is a graph event never annotated in vanilla (graphOnlyEvents), e.g. attackStart, reloadStart, weapEquip, sprintStart, jumpStart",
+   "message": "<event> is an input event the game sends to the graph; annotating it can retrigger graph transitions.",
+   "evidence": "1002 graph events are never annotated in vanilla; the old vocabulary offered 429 of them as auto-complete.",
+   "confidence": "Inferred",
+   "blocksExport": false
+  },
+  {
+   "id": "W104",
+   "severity": "warning",
+   "appliesTo": "clipType reload",
+   "check": "no reloadEnd",
+   "message": "Reload without reloadEnd: the graph leaves the reload state on reloadEnd.",
+   "evidence": "88 of 95 3rd person and 44 of 44 1st person WPNReload clips; 10 vanilla graph transitions use reloadEnd.",
+   "confidence": "Verified (transitions) / Inferred (stuck-state risk)",
+   "blocksExport": false
+  },
+  {
+   "id": "W105",
+   "severity": "warning",
+   "check": "reloadComplete at or after reloadEnd, or within 0.5 frame of the clip end",
+   "message": "reloadComplete must come before reloadEnd and before the clip end.",
+   "evidence": "Vanilla: reloadComplete is 2 to 77 frames before reloadEnd and 11 to 87 frames before the end, never at the end.",
+   "confidence": "Verified (convention)",
+   "blocksExport": false
+  },
+  {
+   "id": "W106",
+   "severity": "warning",
+   "check": "AnimObjDraw.<X> without AnimObjLoad.<X> at or before it in the same clip",
+   "message": "AnimObjDraw needs the object loaded first (AnimObjLoad.<X>).",
+   "evidence": "185 of 199 vanilla clips with AnimObjDraw also carry AnimObjLoad, at or before it, 0 or 1 frame earlier in 40% of pairs (same-object match not counted separately).",
+   "confidence": "Verified (convention)",
+   "blocksExport": false
+  },
+  {
+   "id": "W107",
+   "severity": "warning",
+   "check": "CullBone.<B> without a later UncullBone.<B> in the clip",
+   "message": "Bone stays hidden after the clip unless another clip unculls it.",
+   "evidence": "61 of 80 vanilla clips with CullBone uncull the same bone later; the rest are multi-clip sequences (furniture loops).",
+   "confidence": "Verified (convention)",
+   "blocksExport": false
+  },
+  {
+   "id": "W108",
+   "severity": "hint",
+   "check": "SoundPlay/SoundStop/SoundPlayAt EditorID not found in vanilla records or the project's plugins; names from the plugins the user lists (fo4AnnotationPlugins) count as known",
+   "message": "Unknown sound descriptor <id>; it will be silent.",
+   "evidence": "100 vanilla SoundPlay annotations reference IDs no vanilla plugin defines (e.g. WPNPistol44magReloadCharge); 4004 mod annotations reference mod-added SNDRs.",
+   "confidence": "Verified (occurrence) / Inferred (silent)",
+   "blocksExport": false
+  },
+  {
+   "id": "W109",
+   "severity": "hint",
+   "check": "AnimObjLoad/AnimObjDraw EditorID not found in ANIO records; names from the plugins the user lists (fo4AnnotationPlugins) count as known",
+   "message": "Unknown animation object <id>.",
+   "evidence": "Vanilla: 1 unresolved (AnimObjectFolderPapers), 1 truncated typo (AnimObjectDrinkingHandWate).",
+   "confidence": "Verified",
+   "blocksExport": false
+  },
+  {
+   "id": "W110",
+   "severity": "warning",
+   "check": "CullBone/UncullBone bone not in the skeleton bone list (case-insensitive)",
+   "message": "Bone <B> is not a skeleton bone; fine only if the weapon NIF has a node of that name.",
+   "evidence": "All vanilla and mod cull targets are skeleton bones; mods write them in other cases (weaponextra3, Weaponmagazine).",
+   "confidence": "Verified (occurrence)",
+   "blocksExport": false
+  },
+  {
+   "id": "W111",
+   "severity": "hint",
+   "check": "two annotations with the same time and the same text",
+   "message": "Duplicate annotation at the same time; vanilla has 237 such duplicates in 60 clips, so it is a hint.",
+   "evidence": "Vanilla has 237 exact duplicates in 60 clips (whole sets appended twice, e.g. piperiflesa WPNReload), mods 219 in 31 clips.",
+   "confidence": "Verified (occurrence) / Assumed (double fire)",
+   "blocksExport": false
+  },
+  {
+   "id": "W112",
+   "severity": "warning",
+   "check": "time is not within 0.001 frame of a whole frame at the export frame rate",
+   "message": "Snap the annotation to a whole frame.",
+   "evidence": "22759 of 22764 vanilla annotations sit on the 30 fps grid; the 5 exceptions are PlayerTerminalEnter placed 0.006 frame before a frame.",
+   "confidence": "Verified",
+   "blocksExport": false
+  },
+  {
+   "id": "W113",
+   "severity": "warning",
+   "appliesTo": "clipType equip",
+   "check": "weaponDraw annotation present",
+   "message": "Vanilla equip clips do not carry weaponDraw; the behavior graph's clip triggers already send it.",
+   "evidence": "0 vanilla WPNEquip clips carry weaponDraw; 4 behavior clip triggers send weaponDraw.",
+   "confidence": "Verified (convention) / Assumed (double draw)",
+   "blocksExport": false
+  },
+  {
+   "id": "W114",
+   "severity": "warning",
+   "check": "HitFrame present without weaponSwing/preHitFrame in a meleeAttack clip",
+   "message": "Add weaponSwing and preHitFrame about 5 frames before HitFrame.",
+   "evidence": "preHitFrame is 5 frames before HitFrame in 85%; weaponSwing shares preHitFrame's time in 88%.",
+   "confidence": "Verified (convention)",
+   "blocksExport": false
+  },
+  {
+   "id": "W115",
+   "severity": "warning",
+   "check": "weaponAttach.N without weaponFire.N later",
+   "message": "weaponAttach.N should be followed by weaponFire.N.",
+   "evidence": "Every vanilla weaponAttach.2 is followed by weaponFire.2.",
+   "confidence": "Verified",
+   "blocksExport": false
+  },
+  {
+   "id": "H201",
+   "severity": "hint",
+   "check": "always",
+   "message": "Write annotations on annotation track 0, sorted by time.",
+   "evidence": "22751 of 22764 vanilla annotations are on track 0 (13 on tracks 66/67, all head tracking in furniture); 45 vanilla clips store unsorted lists, so the engine does not need sorting, but sorted output is easier to diff.",
+   "confidence": "Verified",
+   "blocksExport": false
+  },
+  {
+   "id": "H202",
+   "severity": "hint",
+   "check": "always",
+   "message": "Exact frame times are fine; vanilla HCT exports add +1e-5 s to 79% of times. Adding it is optional.",
+   "evidence": "Offset histogram: +10 us 17962, 0 us 4332.",
+   "confidence": "Verified (data) / Assumed (no behavioural difference)",
+   "blocksExport": false
+  },
+  {
+   "id": "H203",
+   "severity": "hint",
+   "check": "always",
+   "message": "Same-time events have no required order.",
+   "evidence": "Vanilla writes FootLeft before SyncLeft 909 times and SyncLeft before FootLeft 566 times.",
+   "confidence": "Verified",
+   "blocksExport": false
+  },
+  {
+   "id": "H204",
+   "severity": "hint",
+   "appliesTo": "clipType locomotionCycle",
+   "check": "FootLeft/FootRight without SyncLeft/SyncRight at the same time",
+   "message": "Add SyncLeft/SyncRight with each foot plant so blends stay in phase.",
+   "evidence": "69% of 3rd person locomotion clips carry sync points; 92% sit on the same time as the foot event; SyncLeft/Right are FLAG_SYNC_POINT events.",
+   "confidence": "Verified",
+   "blocksExport": false
+  },
+  {
+   "id": "H205",
+   "severity": "hint",
+   "appliesTo": "clipType reload",
+   "check": "initiateStart missing or not 1 frame before reloadEnd",
+   "message": "Vanilla puts initiateStart 1 frame before reloadEnd.",
+   "evidence": "188 of 227 vanilla pairs: 1 frame.",
+   "confidence": "Verified (convention) / Inferred (meaning)",
+   "blocksExport": false
+  },
+  {
+   "id": "H206",
+   "severity": "hint",
+   "check": "HeadTrackingOff without HeadTrackingOn, StartAnimatedCamera without EndAnimatedCamera, AnimObjLoad without AnimObjUnequip, SyncDeferDeath.Enter without .Exit",
+   "message": "State opened but not closed in this clip; fine for a clip in a sequence that closes it later.",
+   "evidence": "Vanilla furniture sequences open and close these across enter/idle/exit clips.",
+   "confidence": "Verified (convention)",
+   "blocksExport": false
+  },
+  {
+   "id": "H207",
+   "severity": "hint",
+   "appliesTo": "clipType paired",
+   "check": "PairEnd without pairedStop at the same time",
+   "message": "Vanilla puts PairEnd, pairedStop and ReevaluateGraphState on the same frame.",
+   "evidence": "81 of 83 pairs share the time.",
+   "confidence": "Verified",
+   "blocksExport": false
+  },
+  {
+   "id": "H208",
+   "severity": "hint",
+   "check": "export frame rate is not 30",
+   "message": "Annotation times are seconds, so any rate works, but vanilla clips are all 30 fps.",
+   "evidence": "Mods export at 60, 120, 240, 480, 960 fps; vanilla only 30 (pose clips are 2-frame).",
+   "confidence": "Verified",
+   "blocksExport": false
+  }
+ ]
+}

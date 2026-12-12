@@ -1,0 +1,60 @@
+{
+ "label": "Mixamo",
+ "notes": "Mixamo names with the mixamorig namespace removed by the importer's namespace field. AdvancedSkeleton's own Mixamo.txt skips Spine; this preset maps Spine, Spine1, Spine2 onto the rig's three spine joints.",
+ "side": {
+  "right": "Right",
+  "left": "Left",
+  "middle": "",
+  "before_name": true,
+  "underscore": false
+ },
+ "joints": {
+  "Root": "Hips",
+  "Spine1": "Spine",
+  "Spine2": "Spine1",
+  "Chest": "Spine2",
+  "Neck": "Neck",
+  "Head": "Head",
+  "Scapula": "Shoulder",
+  "Shoulder": "Arm",
+  "Elbow": "ForeArm",
+  "Wrist": "Hand",
+  "Hip": "UpLeg",
+  "Knee": "Leg",
+  "Ankle": "Foot",
+  "Toes": "ToeBase",
+  "IndexFinger1": "HandIndex1",
+  "IndexFinger2": "HandIndex2",
+  "IndexFinger3": "HandIndex3",
+  "MiddleFinger1": "HandMiddle1",
+  "MiddleFinger2": "HandMiddle2",
+  "MiddleFinger3": "HandMiddle3",
+  "RingFinger1": "HandRing1",
+  "RingFinger2": "HandRing2",
+  "RingFinger3": "HandRing3",
+  "PinkyFinger1": "HandPinky1",
+  "PinkyFinger2": "HandPinky2",
+  "PinkyFinger3": "HandPinky3",
+  "ThumbFinger1": "HandThumb1",
+  "ThumbFinger2": "HandThumb2",
+  "ThumbFinger3": "HandThumb3"
+ },
+ "detect": {
+  "all": [
+   "Hips",
+   "LeftUpLeg",
+   "RightForeArm",
+   "Spine2"
+  ]
+ },
+ "rest": {
+  "method": "bind"
+ },
+ "root_bone": null,
+ "pole_children": {
+  "Elbow": "Hand",
+  "Knee": "Foot"
+ },
+ "name": "mixamo",
+ "format": "fo4_mocap_mapping 1"
+}

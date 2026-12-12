@@ -1,0 +1,1907 @@
+{
+ "generated": "2026-11-15",
+ "plugins": [
+  "Fallout4.esm",
+  "DLCRobot.esm",
+  "DLCworkshop01.esm",
+  "DLCCoast.esm",
+  "DLCworkshop02.esm",
+  "DLCworkshop03.esm",
+  "DLCNukaWorld.esm"
+ ],
+ "weapons_read": 480,
+ "families": {
+  "10mm_pistol": {
+   "id": "10mm_pistol",
+   "receiver": "meshes\\weapons\\10mmpistol\\10mmpistol.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "10mm",
+   "weapon_name": "10mm",
+   "template": "Pistol",
+   "template_reason": "template 'Pistol' matches pistol",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Barrel": [
+     null,
+     "meshes\\weapons\\handmade\\muzzles\\handmademuzzleparentobject.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_10mm_NonPlayable",
+    "CompPiper10mm"
+   ]
+  },
+  "44_revolver": {
+   "id": "44_revolver",
+   "receiver": "meshes\\weapons\\44\\44.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "44",
+   "weapon_name": ".44",
+   "template": "",
+   "template_reason": "the template the game spawns for the base form ()",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_44_NonPlayable",
+    "MrGutsy_44_Left",
+    "MrGutsy_44_Right",
+    "RESceneKMK_MQ202KelloggWeapon",
+    "DLC04_44_Disciples"
+   ]
+  },
+  "deliverer": {
+   "id": "deliverer",
+   "receiver": "meshes\\weapons\\covertsidearm\\covertsidearm.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "Deliverer",
+   "weapon_name": "Deliverer",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "flare_gun": {
+   "id": "flare_gun",
+   "receiver": "meshes\\weapons\\flaregun\\flaregun.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "FlareGun",
+   "weapon_name": "Flare Gun",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "pipe_revolver": {
+   "id": "pipe_revolver",
+   "receiver": "meshes\\weapons\\handmade\\recievers\\revolverreceiver.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "PipeRevolver",
+   "weapon_name": "Pipe Revolver",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Barrel": [
+     "meshes\\weapons\\handmade\\barrels\\coppershortbarrel.nif",
+     "meshes\\weapons\\handmade\\muzzles\\handmademuzzleparentobject.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "CompValentinePipeRevolver"
+   ]
+  },
+  "pipe_revolver_rifle": {
+   "id": "pipe_revolver_rifle",
+   "receiver": "meshes\\weapons\\handmade\\recievers\\revolverreceiver.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "PipeRevolver",
+   "weapon_name": "Pipe Revolver",
+   "template": "Simple Rifle",
+   "template_reason": "template 'Simple Rifle' matches rifle",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Barrel": [
+     "meshes\\weapons\\handmade\\barrels\\copperlongbarrel.nif",
+     "meshes\\weapons\\handmade\\barrels\\longbarrel.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "CompValentinePipeRevolver"
+   ]
+  },
+  "pipe_pistol": {
+   "id": "pipe_pistol",
+   "receiver": "meshes\\weapons\\handmade\\recievers\\piperifle.nif",
+   "match": "same folder, shared parts",
+   "status": "related weapon only: AAA_StandardGun, CombatRifle, CombatShotgun, CompValentinePipeRevolver",
+   "default_source": "rule"
+  },
+  "pipe_pistol_sa": {
+   "id": "pipe_pistol_sa",
+   "receiver": "meshes\\weapons\\handmade\\recievers\\piperiflesa.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "PipeGun",
+   "weapon_name": "Pipe",
+   "template": "Semi-Auto Pistol",
+   "template_reason": "template 'Semi-Auto Pistol' matches pistol, semi-auto",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Barrel": [
+     "meshes\\weapons\\handmade\\barrels\\coppershortbarrel.nif",
+     "meshes\\weapons\\handmade\\muzzles\\handmademuzzleparentobject.nif"
+    ],
+    "Mag": [
+     "meshes\\weapons\\handmade\\magazines\\45straightmag.nif",
+     "meshes\\weapons\\handmade\\magazines\\45straightmagshort.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_PipeGun_NonPlayable",
+    "AAA_StandardGun",
+    "DLC05PaintballGunRed",
+    "DLC05PaintballGunGlow",
+    "DLC05PaintballGunBlue"
+   ]
+  },
+  "western_revolver": {
+   "id": "western_revolver",
+   "receiver": "meshes\\dlc04\\weapons\\44western\\44western.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DLC04_Revolver",
+   "weapon_name": "Western Revolver",
+   "template": "",
+   "template_reason": "the template the game spawns for the base form ()",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Grip": [
+     "meshes\\dlc04\\weapons\\44western\\44gripswestern.nif",
+     "meshes\\dlc04\\weapons\\44western\\44magwesternwoodengrips.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "hunting_rifle": {
+   "id": "hunting_rifle",
+   "receiver": "meshes\\weapons\\huntingrifle\\huntingriflereceiver.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "HuntingRifle",
+   "weapon_name": "Hunting Rifle",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Barrel": [
+     "meshes\\weapons\\huntingrifle\\huntingriflebarrel.nif",
+     null
+    ],
+    "Grip": [
+     "meshes\\weapons\\huntingrifle\\huntingriflestock.nif",
+     "meshes\\weapons\\huntingrifle\\huntingriflestockshort.nif"
+    ],
+    "Mag": [
+     "meshes\\weapons\\huntingrifle\\308smallmag.nif",
+     "meshes\\ammo\\308\\308smallmag.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_HuntingRifle_NonPlayable",
+    "CompDeaconHuntingRifle",
+    "CompMcCreadyHuntingRifle",
+    "DLC03_TestHuntingRifle"
+   ]
+  },
+  "combat_rifle": {
+   "id": "combat_rifle",
+   "receiver": "meshes\\weapons\\combatshotgun\\combatrifle.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "CombatRifle",
+   "weapon_name": "Combat Rifle",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Grip": [
+     "meshes\\weapons\\combatshotgun\\stock.nif",
+     "meshes\\weapons\\combatshotgun\\stockshort.nif"
+    ],
+    "Mag": [
+     "meshes\\weapons\\combatshotgun\\combatriflemagsmall.nif",
+     "meshes\\weapons\\combatshotgun\\combatriflemagmedium.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_CombatRifle_NonPlayable"
+   ]
+  },
+  "gauss_rifle": {
+   "id": "gauss_rifle",
+   "receiver": "meshes\\weapons\\gaussrifle\\gaussrifle.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "GaussRifle",
+   "weapon_name": "Gauss Rifle",
+   "template": "",
+   "template_reason": "the template the game spawns for the base form ()",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Barrel": [
+     "meshes\\weapons\\gaussrifle\\gaussriflebarrelshroud.nif",
+     null
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_GaussRifle_NonPlayable"
+   ]
+  },
+  "railway_rifle": {
+   "id": "railway_rifle",
+   "receiver": "meshes\\weapons\\railwayrifle\\railwayriflepiston.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "RailwayRifle",
+   "weapon_name": "Railway Rifle",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "pipe_rifle_sa": {
+   "id": "pipe_rifle_sa",
+   "receiver": "meshes\\weapons\\handmade\\recievers\\piperiflesa.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "PipeGun",
+   "weapon_name": "Pipe",
+   "template": "Simple Rifle",
+   "template_reason": "template 'Simple Rifle' matches rifle",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Barrel": [
+     "meshes\\weapons\\handmade\\barrels\\coppershortbarrel.nif",
+     "meshes\\weapons\\handmade\\barrels\\longbarrel.nif"
+    ],
+    "Mag": [
+     "meshes\\weapons\\handmade\\magazines\\45straightmag.nif",
+     "meshes\\weapons\\handmade\\magazines\\45straightmagshort.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_PipeGun_NonPlayable",
+    "AAA_StandardGun",
+    "DLC05PaintballGunRed",
+    "DLC05PaintballGunGlow",
+    "DLC05PaintballGunBlue"
+   ]
+  },
+  "pipe_bolt_action": {
+   "id": "pipe_bolt_action",
+   "receiver": "meshes\\weapons\\handmade\\recievers\\piperifleboltaction.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "PipeBoltAction",
+   "weapon_name": "Pipe Bolt-Action",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Barrel": [
+     "meshes\\weapons\\handmade\\barrels\\copperlongbarrel.nif",
+     "meshes\\weapons\\handmade\\muzzles\\handmademuzzleparentobject.nif"
+    ],
+    "Grip": [
+     "meshes\\weapons\\handmade\\grips\\pipestock.nif",
+     "meshes\\weapons\\handmade\\grips\\handmadepistolgrip.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "syringer": {
+   "id": "syringer",
+   "receiver": "meshes\\weapons\\handmade\\recievers\\syringer.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "PipeSyringer",
+   "weapon_name": "Syringer",
+   "template": "",
+   "template_reason": "the template the game spawns for the base form ()",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Mag": [
+     "meshes\\weapons\\handmade\\magazines\\syringermag.nif",
+     null
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "lever_action_rifle": {
+   "id": "lever_action_rifle",
+   "receiver": "meshes\\dlc03\\weapons\\levergun\\levergun.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DLC03_LeverGun",
+   "weapon_name": "Lever Action Rifle",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "DLC03_CompLeverGun"
+   ]
+  },
+  "thirst_zapper": {
+   "id": "thirst_zapper",
+   "receiver": "meshes\\dlc04\\weapons\\thirstzapper\\thirstzapper.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DLC04_ThirstZapper",
+   "weapon_name": "Thirst Zapper",
+   "template": "",
+   "template_reason": "the template the game spawns for the base form ()",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "acid_soaker": {
+   "id": "acid_soaker",
+   "receiver": "meshes\\dlc04\\weapons\\acidsoaker\\acidsoaker.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DLC04_AcidSoaker",
+   "weapon_name": "Acid Soaker",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "assault_rifle": {
+   "id": "assault_rifle",
+   "receiver": "meshes\\weapons\\machinegun\\machinegunreceiver.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "AssaultRifle",
+   "weapon_name": "Assault Rifle",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Grip": [
+     "meshes\\weapons\\machinegun\\mgstockstandard.nif",
+     "meshes\\weapons\\machinegun\\mgstockcollapsed.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_AssaultRifle_NonPlayable"
+   ]
+  },
+  "submachine_gun": {
+   "id": "submachine_gun",
+   "receiver": "meshes\\weapons\\combatshotgun\\tgunreceiver.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "SubmachineGun",
+   "weapon_name": "Submachine Gun",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Grip": [
+     "meshes\\weapons\\combatshotgun\\tgungrip01.nif",
+     "meshes\\weapons\\combatshotgun\\tgungripshort.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "pipe_gun": {
+   "id": "pipe_gun",
+   "receiver": "meshes\\weapons\\handmade\\recievers\\piperifle.nif",
+   "match": "same folder, shared parts",
+   "status": "related weapon only: AAA_StandardGun, CombatRifle, CombatShotgun, CompValentinePipeRevolver",
+   "default_source": "rule"
+  },
+  "radium_rifle": {
+   "id": "radium_rifle",
+   "receiver": "meshes\\dlc03\\weapons\\gammarifle\\gammariflereceiver.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DLC03_RadiumRifle",
+   "weapon_name": "Radium Rifle",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Barrel": [
+     "meshes\\dlc03\\weapons\\gammarifle\\gammariflebarrelstandard.nif",
+     null
+    ],
+    "Grip": [
+     "meshes\\dlc03\\weapons\\gammarifle\\gammariflestockstandard.nif",
+     "meshes\\dlc03\\weapons\\gammarifle\\gammariflestockshort.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "handmade_rifle": {
+   "id": "handmade_rifle",
+   "receiver": "meshes\\dlc04\\weapons\\raiderguns\\hmarstandard.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DLC04_HandMadeGun",
+   "weapon_name": "Handmade Rifle",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Barrel": [
+     "meshes\\dlc04\\weapons\\raiderguns\\barrellight.nif",
+     "meshes\\dlc04\\weapons\\raiderguns\\barrelweldedshortlight.nif"
+    ],
+    "Grip": [
+     "meshes\\dlc04\\weapons\\raiderguns\\stocklight.nif",
+     "meshes\\dlc04\\weapons\\raiderguns\\grippistolwooden.nif"
+    ],
+    "Mag": [
+     "meshes\\dlc04\\weapons\\raiderguns\\mag30.nif",
+     "meshes\\dlc04\\weapons\\raiderguns\\mag10.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [
+    "meshes\\dlc04\\weapons\\raiderguns\\scopeironsights.nif"
+   ],
+   "other_weapons": [
+    "DLC04COMGageHandMadeGun"
+   ]
+  },
+  "combat_shotgun": {
+   "id": "combat_shotgun",
+   "receiver": "meshes\\weapons\\combatshotgun\\combatshotgun.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "CombatShotgun",
+   "weapon_name": "Combat Shotgun",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Grip": [
+     "meshes\\weapons\\combatshotgun\\stock.nif",
+     "meshes\\weapons\\combatshotgun\\stockshort.nif"
+    ],
+    "Scope": [
+     "meshes\\weapons\\combatshotgun\\combatshotgunringsights.nif",
+     "meshes\\weapons\\combatshotgun\\combatriflesightsiron.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_CombatShotgun_NonPlayable",
+    "TurretMountedShotgun01",
+    "MrGutsy_CombatRifle_Left",
+    "MrGutsy_CombatRifle_Right",
+    "Gutsy02LeftArmCombatRifle"
+   ]
+  },
+  "double_barrel_shotgun": {
+   "id": "double_barrel_shotgun",
+   "receiver": "meshes\\weapons\\shotgun\\shotgun.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DoubleBarrelShotgun",
+   "weapon_name": "Double-Barrel Shotgun",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Barrel": [
+     "meshes\\weapons\\shotgun\\shotgunbarrelshort.nif",
+     "meshes\\weapons\\shotgun\\shotgunbarrelmedium.nif"
+    ],
+    "Grip": [
+     "meshes\\weapons\\shotgun\\shotgunstock.nif",
+     "meshes\\weapons\\shotgun\\shotgunstockshort.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "CompCaitDoubleBarrelShotgun",
+    "CompHancockDoubleBarrelShotgun"
+   ]
+  },
+  "laser_pistol": {
+   "id": "laser_pistol",
+   "receiver": "meshes\\weapons\\laserweapons\\laserreceiver.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "LaserGun",
+   "weapon_name": "Laser",
+   "template": "Simple Pistol",
+   "template_reason": "template 'Simple Pistol' matches pistol",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_LaserGun_NonPlayable",
+    "CompCurieLaserGun",
+    "CompDanseLaserGun",
+    "CompIngramLaserGun",
+    "Gutsy02LeftArmLaserGunAuto"
+   ]
+  },
+  "laser_rifle": {
+   "id": "laser_rifle",
+   "receiver": "meshes\\weapons\\laserweapons\\laserreceiver.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "LaserGun",
+   "weapon_name": "Laser",
+   "template": "Simple Rifle",
+   "template_reason": "template 'Simple Rifle' matches rifle",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Grip": [
+     "meshes\\weapons\\laserweapons\\laserriflestock.nif",
+     "meshes\\weapons\\laserweapons\\laserriflegrip.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_LaserGun_NonPlayable",
+    "CompCurieLaserGun",
+    "CompDanseLaserGun",
+    "CompIngramLaserGun",
+    "Gutsy02LeftArmLaserGunAuto"
+   ]
+  },
+  "laser_rifle_automatic": {
+   "id": "laser_rifle_automatic",
+   "receiver": "meshes\\weapons\\laserweapons\\laserreceiver.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "LaserGun",
+   "weapon_name": "Laser",
+   "template": "Simple Rifle",
+   "template_reason": "template 'Simple Rifle' matches rifle",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Barrel": [
+     "meshes\\weapons\\laserweapons\\laserassaultbarrel.nif",
+     "meshes\\weapons\\laserweapons\\laserriflebarrel.nif"
+    ],
+    "Grip": [
+     "meshes\\weapons\\laserweapons\\laserriflestock.nif",
+     "meshes\\weapons\\laserweapons\\laserriflegrip.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_LaserGun_NonPlayable",
+    "CompCurieLaserGun",
+    "CompDanseLaserGun",
+    "CompIngramLaserGun",
+    "Gutsy02LeftArmLaserGunAuto"
+   ]
+  },
+  "institute_laser": {
+   "id": "institute_laser",
+   "receiver": "meshes\\weapons\\laserweapons\\institute\\receiver.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "InstituteLaserGun",
+   "weapon_name": "Institute",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_InstituteLaserGun_NonPlayable",
+    "MQ203InstituteLaserGun",
+    "CompX6-88InstituteLaserRifle"
+   ]
+  },
+  "laser_musket": {
+   "id": "laser_musket",
+   "receiver": "meshes\\weapons\\lasermusket\\lasermusket.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "LaserMusket",
+   "weapon_name": "Laser Musket",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Barrel": [
+     "meshes\\weapons\\lasermusket\\lasermusketcompactshort.nif",
+     "meshes\\weapons\\lasermusket\\lasermusketcompact.nif"
+    ],
+    "Grip": [
+     "meshes\\weapons\\lasermusket\\lasermusketwoodstock.nif",
+     "meshes\\weapons\\lasermusket\\lasermusketmareslegstock.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "CompPrestonLaserMusket",
+    "LibertyPrimeLaser",
+    "Protectron03HeadLaser",
+    "Protectron02HeadLaser"
+   ]
+  },
+  "plasma_pistol": {
+   "id": "plasma_pistol",
+   "receiver": "meshes\\weapons\\plasma\\plasmareceiver.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "PlasmaGun",
+   "weapon_name": "Plasma",
+   "template": "Simple Pistol",
+   "template_reason": "template 'Simple Pistol' matches pistol",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Barrel": [
+     null,
+     "meshes\\weapons\\handmade\\muzzles\\handmademuzzleparentobject.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_PlasmaGun_NonPlayable"
+   ]
+  },
+  "plasma_rifle": {
+   "id": "plasma_rifle",
+   "receiver": "meshes\\weapons\\plasma\\plasmareceiver.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "PlasmaGun",
+   "weapon_name": "Plasma",
+   "template": "Simple Rifle",
+   "template_reason": "template 'Simple Rifle' matches rifle",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Barrel": [
+     null,
+     "meshes\\weapons\\handmade\\muzzles\\handmademuzzleparentobject.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_PlasmaGun_NonPlayable"
+   ]
+  },
+  "gamma_gun": {
+   "id": "gamma_gun",
+   "receiver": "meshes\\weapons\\gammagun\\gammagun.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "GammaGun",
+   "weapon_name": "Gamma Gun",
+   "template": "",
+   "template_reason": "the template the game spawns for the base form ()",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Grip": [
+     "meshes\\weapons\\gammagun\\grip.nif",
+     null
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "TestGammaGun"
+   ]
+  },
+  "alien_blaster": {
+   "id": "alien_blaster",
+   "receiver": "meshes\\weapons\\alienblaster\\alienblaster.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "AlienBlaster",
+   "weapon_name": "Alien Blaster",
+   "template": "",
+   "template_reason": "the template the game spawns for the base form ()",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Barrel": [
+     "meshes\\weapons\\alienblaster\\barrel01.nif",
+     null
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_AlienBlaster_NonPlayable"
+   ]
+  },
+  "tesla_rifle": {
+   "id": "tesla_rifle",
+   "receiver": "meshes\\dlc01\\weapons\\lightninggun\\lightninggun.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DLC01LightningGun",
+   "weapon_name": "Tesla Rifle",
+   "template": "",
+   "template_reason": "the template the game spawns for the base form ()",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Barrel": [
+     "meshes\\dlc01\\weapons\\lightninggun\\lightninggunbarrel01.nif",
+     null
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "broadsider": {
+   "id": "broadsider",
+   "receiver": "meshes\\weapons\\broadsider\\broadsider.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "Broadsider",
+   "weapon_name": "Broadsider",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "MinFlareWeapon",
+    "MS02NukeMissileFar",
+    "WorkshopArtilleryWeapon",
+    "WorkshopArtilleryWeaponFar",
+    "WorkshopArtilleryWeaponClose"
+   ]
+  },
+  "cryolator": {
+   "id": "cryolator",
+   "receiver": "meshes\\weapons\\cryolator\\cryolator.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "Cryolator",
+   "weapon_name": "Cryolator",
+   "template": "",
+   "template_reason": "the template the game spawns for the base form ()",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Barrel": [
+     "meshes\\weapons\\cryolator\\barrel01.nif",
+     null
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "flamer": {
+   "id": "flamer",
+   "receiver": "meshes\\weapons\\flamer\\flamer.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "Flamer",
+   "weapon_name": "Flamer",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Muzzle": [
+     "meshes\\weapons\\flamer\\flamernozzlestandard.nif",
+     "meshes\\weapons\\flamer\\standardnozzle.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_Flamer_NonPlayable",
+    "WorkshopTrapFlamethrowerWeap02",
+    "WorkshopTrapFlamethrowerWeap01"
+   ]
+  },
+  "gatling_laser": {
+   "id": "gatling_laser",
+   "receiver": "meshes\\weapons\\laserweapons\\gatlinglaser\\gatlinglaser.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "GatlingLaser",
+   "weapon_name": "Gatling Laser",
+   "template": "",
+   "template_reason": "the template the game spawns for the base form ()",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Scope": [
+     "meshes\\weapons\\laserweapons\\gatlinglaser\\gatlingirons.nif",
+     "meshes\\weapons\\laserweapons\\gatlinglaser\\gatlingirons_1.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "DLC01BotWeapGatlingLaserLeft",
+    "DLC01BotWeapGatlingLaserRight"
+   ]
+  },
+  "junk_jet": {
+   "id": "junk_jet",
+   "receiver": "meshes\\weapons\\junkjet\\junkjet.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "JunkJet",
+   "weapon_name": "Junk Jet",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Barrel": [
+     "meshes\\weapons\\junkjet\\plainbarrel.nif",
+     "meshes\\weapons\\junkjet\\shortbarrel.nif"
+    ],
+    "Scope": [
+     "meshes\\weapons\\junkjet\\junkjetgunnersight.nif",
+     null
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "minigun": {
+   "id": "minigun",
+   "receiver": "meshes\\weapons\\minigun\\minigun.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "Minigun",
+   "weapon_name": "Minigun",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Scope": [
+     "meshes\\weapons\\minigun\\gunnersight.nif",
+     null
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_Minigun_NonPlayable",
+    "Minigun_Vertibird",
+    "Minigun_Vertibird_Player"
+   ]
+  },
+  "harpoon_gun": {
+   "id": "harpoon_gun",
+   "receiver": "meshes\\dlc03\\weapons\\harpoongun\\harpoongunreceiver.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DLC03_HarpoonGun",
+   "weapon_name": "Harpoon Gun",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Scope": [
+     "meshes\\dlc03\\weapons\\harpoongun\\harpoongunsight.nif",
+     null
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "assaultron_head": {
+   "id": "assaultron_head",
+   "receiver": "meshes\\dlc01\\weapons\\assaultronhead\\assaultronhead.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DLC01AssaultronHeadCharging",
+   "weapon_name": "Salvaged Assaultron Head",
+   "template": "",
+   "template_reason": "the template the game spawns for the base form ()",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "fat_man": {
+   "id": "fat_man",
+   "receiver": "meshes\\weapons\\fatman\\fatman.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "Fatman",
+   "weapon_name": "Fat Man",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "missile_launcher": {
+   "id": "missile_launcher",
+   "receiver": "meshes\\weapons\\missilelauncher\\missilelauncher.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "MissileLauncher",
+   "weapon_name": "Missile Launcher",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_MissileLauncher_NonPlayable"
+   ]
+  },
+  "ripper": {
+   "id": "ripper",
+   "receiver": "meshes\\weapons\\ripper\\ripper.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "Ripper",
+   "weapon_name": "Ripper",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "knife": {
+   "id": "knife",
+   "receiver": "meshes\\weapons\\knife\\knife.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "Knife",
+   "weapon_name": "Combat Knife",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "CompHancockKnife"
+   ]
+  },
+  "machete": {
+   "id": "machete",
+   "receiver": "meshes\\weapons\\machete\\hilt.nif",
+   "match": "same folder, shared parts",
+   "status": "related weapon only: Machete",
+   "default_source": "rule"
+  },
+  "switchblade": {
+   "id": "switchblade",
+   "receiver": "meshes\\weapons\\switchblade\\switchblade.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "Switchblade",
+   "weapon_name": "Switchblade",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "revolutionary_sword": {
+   "id": "revolutionary_sword",
+   "receiver": "meshes\\weapons\\swords\\revolutionarysword.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "RevolutionarySword",
+   "weapon_name": "Revolutionary Sword",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "shem_drowne_sword": {
+   "id": "shem_drowne_sword",
+   "receiver": "meshes\\weapons\\swords\\shemdrowesword.nif",
+   "match": "same folder, shared parts",
+   "status": "related weapon only: RevolutionarySword",
+   "default_source": "rule"
+  },
+  "chinese_officer_sword": {
+   "id": "chinese_officer_sword",
+   "receiver": "meshes\\weapons\\chineseofficersword\\chineseofficersword01.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "ChineseOfficerSword",
+   "weapon_name": "Chinese Officer Sword",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "baton": {
+   "id": "baton",
+   "receiver": "meshes\\weapons\\baton\\baton.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "Baton",
+   "weapon_name": "Baton",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "lead_pipe": {
+   "id": "lead_pipe",
+   "receiver": "meshes\\weapons\\leadpipe\\leadpipe.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "LeadPipe",
+   "weapon_name": "Lead Pipe",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "pipe_wrench": {
+   "id": "pipe_wrench",
+   "receiver": "meshes\\weapons\\pipewrench\\pipewrench.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "PipeWrench",
+   "weapon_name": "Pipe Wrench",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "MeleeMod": [
+     null,
+     "meshes\\weapons\\pipewrench\\wrenchtop.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "tire_iron": {
+   "id": "tire_iron",
+   "receiver": "meshes\\weapons\\tireiron\\tireiron.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "TireIron",
+   "weapon_name": "Tire Iron",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "walking_cane": {
+   "id": "walking_cane",
+   "receiver": "meshes\\weapons\\walkingcane\\walkingcane.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "WalkingCane",
+   "weapon_name": "Walking Cane",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "rolling_pin": {
+   "id": "rolling_pin",
+   "receiver": "meshes\\weapons\\rollingpin\\rollingpin01.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "RollingPin",
+   "weapon_name": "Rolling Pin",
+   "template": "Standard",
+   "template_reason": "the template the game spawns for the base form (Standard)",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Material": [
+     null,
+     "meshes\\weapons\\baseballbat\\mod_grip_ducttape.nif"
+    ]
+   },
+   "all_placed": false,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "shishkebab": {
+   "id": "shishkebab",
+   "receiver": "meshes\\weapons\\shishkebab\\shishkebab.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "Shishkebab",
+   "weapon_name": "Shishkebab",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "MeleeMod": [
+     "meshes\\weapons\\shishkebab\\standard.nif",
+     null
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "hammer": {
+   "id": "hammer",
+   "receiver": "meshes\\weapons\\hammer\\hammer.nif",
+   "match": "none",
+   "status": "no plugin weapon uses this receiver",
+   "default_source": "rule"
+  },
+  "baseball_bat": {
+   "id": "baseball_bat",
+   "receiver": "meshes\\weapons\\baseballbat\\baseballbat.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "BaseballBat",
+   "weapon_name": "Baseball Bat",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "Material": [
+     null,
+     "meshes\\weapons\\baseballbat\\mod_grip_leather.nif"
+    ]
+   },
+   "all_placed": false,
+   "unplaced": [],
+   "other_weapons": [
+    "DLC04_BaseballBat_Pack"
+   ]
+  },
+  "aluminum_bat": {
+   "id": "aluminum_bat",
+   "receiver": "meshes\\weapons\\baseballbat\\baseballbat_aluminium.nif",
+   "match": "same folder, shared parts",
+   "status": "related weapon only: BaseballBat, DLC04_BaseballBat_Pack",
+   "default_source": "rule"
+  },
+  "board": {
+   "id": "board",
+   "receiver": "meshes\\weapons\\nailboard\\board.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "Board",
+   "weapon_name": "Board",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_Board_NonPlayable",
+    "DLC04_Board_Pack"
+   ]
+  },
+  "pool_cue": {
+   "id": "pool_cue",
+   "receiver": "meshes\\weapons\\poolcue\\poolcue.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "PoolCue",
+   "weapon_name": "Pool Cue",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "sledgehammer": {
+   "id": "sledgehammer",
+   "receiver": "meshes\\weapons\\sledgehammer\\mod_sledgehammer_handle.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "Sledgehammer",
+   "weapon_name": "Sledgehammer",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_Sledgehammer_NonPlayable",
+    "CompStrongSledgehammer",
+    "DLC04_Sledgehammer_Pack"
+   ]
+  },
+  "super_sledge": {
+   "id": "super_sledge",
+   "receiver": "meshes\\weapons\\rockethammer\\rockethammer1st.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "SuperSledge",
+   "weapon_name": "Super Sledge",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "VRWorkshopShared_SuperSledge_NonPlayable"
+   ]
+  },
+  "grognak_axe": {
+   "id": "grognak_axe",
+   "receiver": "meshes\\weapons\\grognakaxe\\grognakaxe.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DN160_GrognakAxe",
+   "weapon_name": "Grognak's Axe",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "deathclaw_gauntlet": {
+   "id": "deathclaw_gauntlet",
+   "receiver": "meshes\\weapons\\deathclawgauntlet\\deathclawgauntlet.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DeathclawGauntlet",
+   "weapon_name": "Deathclaw Gauntlet",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "boxing_glove": {
+   "id": "boxing_glove",
+   "receiver": "meshes\\weapons\\boxinggloves\\boxinggloves.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "BoxingGlove",
+   "weapon_name": "Boxing Glove",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "knuckles": {
+   "id": "knuckles",
+   "receiver": "meshes\\weapons\\knuckles\\knuckles.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "Knuckles",
+   "weapon_name": "Knuckles",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "power_fist": {
+   "id": "power_fist",
+   "receiver": "meshes\\weapons\\powerfist\\powerfist.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "PowerFist",
+   "weapon_name": "Power Fist",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "super_mutant_board": {
+   "id": "super_mutant_board",
+   "receiver": "meshes\\weapons\\supermutant\\nailboard.nif",
+   "match": "none",
+   "status": "no plugin weapon uses this receiver",
+   "default_source": "rule"
+  },
+  "super_mutant_sledgehammer": {
+   "id": "super_mutant_sledgehammer",
+   "receiver": "meshes\\weapons\\supermutant\\supermutant_sledgehammer.nif",
+   "match": "none",
+   "status": "no plugin weapon uses this receiver",
+   "default_source": "rule"
+  },
+  "assaultron_blade": {
+   "id": "assaultron_blade",
+   "receiver": "meshes\\dlc01\\weapons\\assaultronblade\\assaultronblade.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DLC01_AssaultronBlade",
+   "weapon_name": "Assaultron Blade",
+   "template": "",
+   "template_reason": "the template the game spawns for the base form ()",
+   "random_default": false,
+   "changed": true,
+   "differences": {
+    "MeleeMod": [
+     null,
+     "meshes\\dlc01\\weapons\\assaultronblade\\vibroblade.nif"
+    ]
+   },
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "buzz_blade": {
+   "id": "buzz_blade",
+   "receiver": "meshes\\dlc01\\weapons\\buzzblade\\buzzblade.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DLC01MrHandyBuzzBlade",
+   "weapon_name": "Mr. Handy Buzz Blade",
+   "template": "",
+   "template_reason": "the template the game spawns for the base form ()",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "meat_hook": {
+   "id": "meat_hook",
+   "receiver": "meshes\\dlc03\\weapons\\meathook\\meathook.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DLC03_MeatHook",
+   "weapon_name": "Meat Hook",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "pole_hook": {
+   "id": "pole_hook",
+   "receiver": "meshes\\dlc03\\weapons\\fishgaff\\fishgaff.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DLC03_PoleHook",
+   "weapon_name": "Pole Hook",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "disciples_blade": {
+   "id": "disciples_blade",
+   "receiver": "meshes\\dlc04\\weapons\\sacrificialknife\\lknife.nif",
+   "match": "a mod is the receiver",
+   "status": "plugin",
+   "weapon": "DLC04_DisciplesBlade",
+   "weapon_name": "Disciples Blade",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "commie_whacker": {
+   "id": "commie_whacker",
+   "receiver": "meshes\\dlc04\\weapons\\raidermelee\\commiewhacker.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DLC04_CommieWhacker",
+   "weapon_name": "Commie Whacker",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "paddle_ball": {
+   "id": "paddle_ball",
+   "receiver": "meshes\\dlc04\\weapons\\paddleball\\paddleball.nif",
+   "match": "a mod is the receiver",
+   "status": "plugin",
+   "weapon": "DLC04_PaddleBall",
+   "weapon_name": "Paddle Ball",
+   "template": "Default",
+   "template_reason": "the template the game spawns for the base form (Default)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "frag_grenade": {
+   "id": "frag_grenade",
+   "receiver": "meshes\\weapons\\grenade\\grenadefrag.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "fragGrenade",
+   "weapon_name": "Fragmentation Grenade",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "RR301SynthTeleportGrenade",
+    "DLC04RaiderOverboss_FragGrenadeSingleNP"
+   ]
+  },
+  "plasma_grenade": {
+   "id": "plasma_grenade",
+   "receiver": "meshes\\weapons\\grenade\\plasmagrenade.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "PlasmaGrenade",
+   "weapon_name": "Plasma Grenade",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "pulse_grenade": {
+   "id": "pulse_grenade",
+   "receiver": "meshes\\weapons\\grenade\\pulsegrenade.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "PulseGrenade",
+   "weapon_name": "Pulse Grenade",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "DLC01_PulseGrenadeMechanist"
+   ]
+  },
+  "institute_em_pulse_grenade": {
+   "id": "institute_em_pulse_grenade",
+   "receiver": "meshes\\weapons\\grenade\\pulsegrenadeinstitute.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "PulseGrenadeInstitute",
+   "weapon_name": "Institute EM Pulse Grenade",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "SynthTeleportGrenade",
+    "InstituteBeaconGrenade"
+   ]
+  },
+  "cryo_grenade": {
+   "id": "cryo_grenade",
+   "receiver": "meshes\\weapons\\grenade\\cryogrenade.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "CryoGrenade",
+   "weapon_name": "Cryogenic Grenade",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "nuka_grenade": {
+   "id": "nuka_grenade",
+   "receiver": "meshes\\weapons\\grenade\\nukegrenade.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "nukaGrenade",
+   "weapon_name": "Nuka Grenade",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "baseball_grenade": {
+   "id": "baseball_grenade",
+   "receiver": "meshes\\weapons\\grenade\\baseballgrenade.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "BaseballGrenade",
+   "weapon_name": "Baseball Grenade",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "molotov_cocktail": {
+   "id": "molotov_cocktail",
+   "receiver": "meshes\\weapons\\grenade\\molotovcocktail.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "MolotovCocktail",
+   "weapon_name": "Molotov Cocktail",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "gas_grenade": {
+   "id": "gas_grenade",
+   "receiver": "meshes\\weapons\\grenade\\gasgrenade.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DN102_FrenzyGrenade",
+   "weapon_name": "HalluciGen Gas Grenade",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "frag_mine": {
+   "id": "frag_mine",
+   "receiver": "meshes\\weapons\\mine\\fragmine.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "fragMine",
+   "weapon_name": "Fragmentation Mine",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "plasma_mine": {
+   "id": "plasma_mine",
+   "receiver": "meshes\\weapons\\mine\\plasmamine.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "PlasmaMine",
+   "weapon_name": "Plasma Mine",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "pulse_mine": {
+   "id": "pulse_mine",
+   "receiver": "meshes\\weapons\\mine\\pulsemine.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "PulseMine",
+   "weapon_name": "Pulse Mine",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": [
+    "DLC01_PulseMineMechanist"
+   ]
+  },
+  "cryo_mine": {
+   "id": "cryo_mine",
+   "receiver": "meshes\\weapons\\mine\\cryomine.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "CryoMine",
+   "weapon_name": "Cryo Mine",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "nuka_mine": {
+   "id": "nuka_mine",
+   "receiver": "meshes\\weapons\\mine\\nukemine.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "NukeMine",
+   "weapon_name": "Nuke Mine",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "bottlecap_mine": {
+   "id": "bottlecap_mine",
+   "receiver": "meshes\\weapons\\mine\\bottlecapmine.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "BottlecapMine",
+   "weapon_name": "Bottlecap Mine",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "signal_flare": {
+   "id": "signal_flare",
+   "receiver": "meshes\\weapons\\flare\\flare01.nif",
+   "match": "none",
+   "status": "no plugin weapon uses this receiver",
+   "default_source": "rule"
+  },
+  "nuka_cherry_grenade": {
+   "id": "nuka_cherry_grenade",
+   "receiver": "meshes\\dlc04\\weapons\\raidergrenades\\nukegrenadecherry.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DLC04_NukaCherryGrenade",
+   "weapon_name": "Nuka Cherry Grenade",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "mirv_grenade": {
+   "id": "mirv_grenade",
+   "receiver": "meshes\\dlc04\\weapons\\raidergrenades\\mirvgrenadefrag.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DLC04_FragGrenadeMIRV",
+   "weapon_name": "Fragmentation Grenade MIRV",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  },
+  "frenzy_grenade": {
+   "id": "frenzy_grenade",
+   "receiver": "meshes\\dlc04\\weapons\\raidergrenades\\frenzygrenade.nif",
+   "match": "uses the receiver",
+   "status": "plugin",
+   "weapon": "DLC04DisciplesFrenzyGrenade",
+   "weapon_name": "Fury Grenade",
+   "template": "",
+   "template_reason": "no object template (single mesh weapon)",
+   "random_default": false,
+   "changed": false,
+   "differences": {},
+   "all_placed": true,
+   "unplaced": [],
+   "other_weapons": []
+  }
+ },
+ "count_fixes": [],
+ "summary": {
+  "families": 100,
+  "from_plugin": 91,
+  "rule_only": 9,
+  "defaults_changed": 36,
+  "all_parts_placed_from_plugin": 88,
+  "random_default_templates": 0
+ }
+}

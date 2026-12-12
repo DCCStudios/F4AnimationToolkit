@@ -1,0 +1,536 @@
+{
+ "_comment": [
+  "Control map for importing HKX animation onto an AdvancedSkeleton rig of the Fallout 4 human.",
+  "controls: control node, source bone (HKX name, case ignored), constraint (orient, parent, point, pole), group (body, fk, ik) and limb.",
+  "An fk or ik entry is used only when its limb is in that mode. A pole entry lists three bones: upper, middle, end.",
+  "limbs: the FK/IK switch attribute of each limb, its values, and the mode used by the 'mixed' import mode.",
+  "twist: twist controls, the bone each follows when baked, and the autotwist switch if the rig has one.",
+  "Entries whose control does not exist in the scene are skipped and listed in the import report.",
+  "Assumed side convention: _L controls drive the L bones. Finger numbering assumed: Finger1x thumb, 2x index, 3x middle, 4x ring, 5x pinky.",
+  "Built from AdvancedSkeleton's standard control names plus the names found in FO4_AdvancedSkeleton_Rig.ma on 2026-11-14 (RootMotion_M, Twist controls, autoForearmTwist and autoUpperArmTwist on FKIKArm_L and FKIKArm_R).",
+  "At import time the rig's own fo4RigInfo.controlBoneMap adds every control not listed here (weapon parts, camera, anim objects) as a parent constraint."
+ ],
+ "name": "AdvancedSkeleton biped, Fallout 4 human",
+ "limbs": {
+  "arm_L": {
+   "blend_attr": "FKIKArm_L.FKIKBlend",
+   "fk_value": 0,
+   "ik_value": 10,
+   "default_mode": "fk"
+  },
+  "leg_L": {
+   "blend_attr": "FKIKLeg_L.FKIKBlend",
+   "fk_value": 0,
+   "ik_value": 10,
+   "default_mode": "ik"
+  },
+  "arm_R": {
+   "blend_attr": "FKIKArm_R.FKIKBlend",
+   "fk_value": 0,
+   "ik_value": 10,
+   "default_mode": "fk"
+  },
+  "leg_R": {
+   "blend_attr": "FKIKLeg_R.FKIKBlend",
+   "fk_value": 0,
+   "ik_value": 10,
+   "default_mode": "ik"
+  }
+ },
+ "controls": [
+  {
+   "control": "RootMotion_M",
+   "bone": "Root",
+   "constraint": "parent",
+   "group": "body"
+  },
+  {
+   "control": "RootX_M",
+   "bone": "COM",
+   "constraint": "parent",
+   "group": "body"
+  },
+  {
+   "control": "FKRoot_M",
+   "bone": "Pelvis",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKSpine1_M",
+   "bone": "Spine1",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKSpine2_M",
+   "bone": "Spine2",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKChest_M",
+   "bone": "Chest",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKNeck_M",
+   "bone": "Neck",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKHead_M",
+   "bone": "Head",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKScapula_L",
+   "bone": "LArm_Collarbone",
+   "constraint": "parent",
+   "group": "body"
+  },
+  {
+   "control": "FKShoulder_L",
+   "bone": "LArm_UpperArm",
+   "constraint": "orient",
+   "group": "fk",
+   "limb": "arm_L"
+  },
+  {
+   "control": "FKElbow_L",
+   "bone": "LArm_ForeArm1",
+   "constraint": "orient",
+   "group": "fk",
+   "limb": "arm_L"
+  },
+  {
+   "control": "FKWrist_L",
+   "bone": "LArm_Hand",
+   "constraint": "orient",
+   "group": "fk",
+   "limb": "arm_L"
+  },
+  {
+   "control": "IKArm_L",
+   "bone": "LArm_Hand",
+   "constraint": "parent",
+   "group": "ik",
+   "limb": "arm_L"
+  },
+  {
+   "control": "PoleArm_L",
+   "bones": [
+    "LArm_UpperArm",
+    "LArm_ForeArm1",
+    "LArm_Hand"
+   ],
+   "constraint": "pole",
+   "group": "ik",
+   "limb": "arm_L",
+   "distance_scale": 1.0
+  },
+  {
+   "control": "FKHip_L",
+   "bone": "LLeg_Thigh",
+   "constraint": "orient",
+   "group": "fk",
+   "limb": "leg_L"
+  },
+  {
+   "control": "FKKnee_L",
+   "bone": "LLeg_Calf",
+   "constraint": "orient",
+   "group": "fk",
+   "limb": "leg_L"
+  },
+  {
+   "control": "FKAnkle_L",
+   "bone": "LLeg_Foot",
+   "constraint": "orient",
+   "group": "fk",
+   "limb": "leg_L"
+  },
+  {
+   "control": "FKToes_L",
+   "bone": "LLeg_Toe1",
+   "constraint": "orient",
+   "group": "fk",
+   "limb": "leg_L"
+  },
+  {
+   "control": "IKLeg_L",
+   "bone": "LLeg_Foot",
+   "constraint": "parent",
+   "group": "ik",
+   "limb": "leg_L"
+  },
+  {
+   "control": "IKToes_L",
+   "bone": "LLeg_Toe1",
+   "constraint": "orient",
+   "group": "ik",
+   "limb": "leg_L"
+  },
+  {
+   "control": "PoleLeg_L",
+   "bones": [
+    "LLeg_Thigh",
+    "LLeg_Calf",
+    "LLeg_Foot"
+   ],
+   "constraint": "pole",
+   "group": "ik",
+   "limb": "leg_L",
+   "distance_scale": 1.0
+  },
+  {
+   "control": "FKThumbFinger1_L",
+   "bone": "LArm_Finger11",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKThumbFinger2_L",
+   "bone": "LArm_Finger12",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKThumbFinger3_L",
+   "bone": "LArm_Finger13",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKIndexFinger1_L",
+   "bone": "LArm_Finger21",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKIndexFinger2_L",
+   "bone": "LArm_Finger22",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKIndexFinger3_L",
+   "bone": "LArm_Finger23",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKMiddleFinger1_L",
+   "bone": "LArm_Finger31",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKMiddleFinger2_L",
+   "bone": "LArm_Finger32",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKMiddleFinger3_L",
+   "bone": "LArm_Finger33",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKRingFinger1_L",
+   "bone": "LArm_Finger41",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKRingFinger2_L",
+   "bone": "LArm_Finger42",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKRingFinger3_L",
+   "bone": "LArm_Finger43",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKPinkyFinger1_L",
+   "bone": "LArm_Finger51",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKPinkyFinger2_L",
+   "bone": "LArm_Finger52",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKPinkyFinger3_L",
+   "bone": "LArm_Finger53",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKScapula_R",
+   "bone": "RArm_Collarbone",
+   "constraint": "parent",
+   "group": "body"
+  },
+  {
+   "control": "FKShoulder_R",
+   "bone": "RArm_UpperArm",
+   "constraint": "orient",
+   "group": "fk",
+   "limb": "arm_R"
+  },
+  {
+   "control": "FKElbow_R",
+   "bone": "RArm_ForeArm1",
+   "constraint": "orient",
+   "group": "fk",
+   "limb": "arm_R"
+  },
+  {
+   "control": "FKWrist_R",
+   "bone": "RArm_Hand",
+   "constraint": "orient",
+   "group": "fk",
+   "limb": "arm_R"
+  },
+  {
+   "control": "IKArm_R",
+   "bone": "RArm_Hand",
+   "constraint": "parent",
+   "group": "ik",
+   "limb": "arm_R"
+  },
+  {
+   "control": "PoleArm_R",
+   "bones": [
+    "RArm_UpperArm",
+    "RArm_ForeArm1",
+    "RArm_Hand"
+   ],
+   "constraint": "pole",
+   "group": "ik",
+   "limb": "arm_R",
+   "distance_scale": 1.0
+  },
+  {
+   "control": "FKHip_R",
+   "bone": "RLeg_Thigh",
+   "constraint": "orient",
+   "group": "fk",
+   "limb": "leg_R"
+  },
+  {
+   "control": "FKKnee_R",
+   "bone": "RLeg_Calf",
+   "constraint": "orient",
+   "group": "fk",
+   "limb": "leg_R"
+  },
+  {
+   "control": "FKAnkle_R",
+   "bone": "RLeg_Foot",
+   "constraint": "orient",
+   "group": "fk",
+   "limb": "leg_R"
+  },
+  {
+   "control": "FKToes_R",
+   "bone": "RLeg_Toe1",
+   "constraint": "orient",
+   "group": "fk",
+   "limb": "leg_R"
+  },
+  {
+   "control": "IKLeg_R",
+   "bone": "RLeg_Foot",
+   "constraint": "parent",
+   "group": "ik",
+   "limb": "leg_R"
+  },
+  {
+   "control": "IKToes_R",
+   "bone": "RLeg_Toe1",
+   "constraint": "orient",
+   "group": "ik",
+   "limb": "leg_R"
+  },
+  {
+   "control": "PoleLeg_R",
+   "bones": [
+    "RLeg_Thigh",
+    "RLeg_Calf",
+    "RLeg_Foot"
+   ],
+   "constraint": "pole",
+   "group": "ik",
+   "limb": "leg_R",
+   "distance_scale": 1.0
+  },
+  {
+   "control": "FKThumbFinger1_R",
+   "bone": "RArm_Finger11",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKThumbFinger2_R",
+   "bone": "RArm_Finger12",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKThumbFinger3_R",
+   "bone": "RArm_Finger13",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKIndexFinger1_R",
+   "bone": "RArm_Finger21",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKIndexFinger2_R",
+   "bone": "RArm_Finger22",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKIndexFinger3_R",
+   "bone": "RArm_Finger23",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKMiddleFinger1_R",
+   "bone": "RArm_Finger31",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKMiddleFinger2_R",
+   "bone": "RArm_Finger32",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKMiddleFinger3_R",
+   "bone": "RArm_Finger33",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKRingFinger1_R",
+   "bone": "RArm_Finger41",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKRingFinger2_R",
+   "bone": "RArm_Finger42",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKRingFinger3_R",
+   "bone": "RArm_Finger43",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKPinkyFinger1_R",
+   "bone": "RArm_Finger51",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKPinkyFinger2_R",
+   "bone": "RArm_Finger52",
+   "constraint": "orient",
+   "group": "body"
+  },
+  {
+   "control": "FKPinkyFinger3_R",
+   "bone": "RArm_Finger53",
+   "constraint": "orient",
+   "group": "body"
+  }
+ ],
+ "twist": [
+  {
+   "control": "TwistForeArm2_L",
+   "bone": "LArm_ForeArm2",
+   "autotwist_attr": "FKIKArm_L.autoForearmTwist",
+   "on_value": 1,
+   "off_value": 0,
+   "offset_attr": "twistOffset"
+  },
+  {
+   "control": "TwistForeArm3_L",
+   "bone": "LArm_ForeArm3",
+   "autotwist_attr": "FKIKArm_L.autoForearmTwist",
+   "on_value": 1,
+   "off_value": 0,
+   "offset_attr": "twistOffset"
+  },
+  {
+   "control": "TwistUpperArm1_L",
+   "bone": "LArm_UpperTwist1",
+   "autotwist_attr": "FKIKArm_L.autoUpperArmTwist",
+   "on_value": 1,
+   "off_value": 0,
+   "offset_attr": "twistOffset"
+  },
+  {
+   "control": "TwistUpperArm2_L",
+   "bone": "LArm_UpperTwist2",
+   "autotwist_attr": "FKIKArm_L.autoUpperArmTwist",
+   "on_value": 1,
+   "off_value": 0,
+   "offset_attr": "twistOffset"
+  },
+  {
+   "control": "TwistForeArm2_R",
+   "bone": "RArm_ForeArm2",
+   "autotwist_attr": "FKIKArm_R.autoForearmTwist",
+   "on_value": 1,
+   "off_value": 0,
+   "offset_attr": "twistOffset"
+  },
+  {
+   "control": "TwistForeArm3_R",
+   "bone": "RArm_ForeArm3",
+   "autotwist_attr": "FKIKArm_R.autoForearmTwist",
+   "on_value": 1,
+   "off_value": 0,
+   "offset_attr": "twistOffset"
+  },
+  {
+   "control": "TwistUpperArm1_R",
+   "bone": "RArm_UpperTwist1",
+   "autotwist_attr": "FKIKArm_R.autoUpperArmTwist",
+   "on_value": 1,
+   "off_value": 0,
+   "offset_attr": "twistOffset"
+  },
+  {
+   "control": "TwistUpperArm2_R",
+   "bone": "RArm_UpperTwist2",
+   "autotwist_attr": "FKIKArm_R.autoUpperArmTwist",
+   "on_value": 1,
+   "off_value": 0,
+   "offset_attr": "twistOffset"
+  }
+ ]
+}

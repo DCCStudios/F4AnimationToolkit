@@ -1,0 +1,29 @@
+// F4 Toolkit: drag and drop installer
+// Drag this file into Maya's viewport. It installs, for the Maya that is running:
+//   1. the F4 Toolkit and its shelf button (on the shelf that is open)
+//   2. the maya_fo4 package and the fo4hkx library
+//   3. the "Fallout 4" process of the Hax Game Exporter and the exporter's per-clip hook
+// Files it replaces are backed up first, in scripts\hax_exporter_data\fo4_backups.
+// It must be run from the project: this file sits in hax_fo4\f4_toolkit, and the
+// installer it calls, install_fo4_tools.py, sits one folder up.
+
+global proc install_f4_toolkit_drag_drop()
+{
+    string $where = `whatIs "install_f4_toolkit_drag_drop"`;
+    string $path = $where;
+    if (startsWith($where, "Mel procedure found in: ")) {
+        $path = substring($where, 25, size($where));
+    }
+    string $toolkitDir = dirname($path);
+    string $haxDir = dirname($toolkitDir);
+    if (!`filetest -f ($haxDir + "/install_fo4_tools.py")`) {
+        confirmDialog -title "F4 Toolkit installer"
+            -message ("install_fo4_tools.py was not found in:\n" + $haxDir + "\n\nDrag INSTALL_F4_TOOLKIT.mel from the project's hax_fo4\f4_toolkit folder, not from an installed copy.")
+            -button "OK";
+        return;
+    }
+    print("F4 Toolkit installer: " + $haxDir + "\n");
+    python("import sys, importlib\nf4_p = r'" + $haxDir + "'\nif f4_p not in sys.path: sys.path.insert(0, f4_p)\nimport install_fo4_tools\nimportlib.reload(install_fo4_tools)\ninstall_fo4_tools.install_from_maya()");
+}
+
+install_f4_toolkit_drag_drop();

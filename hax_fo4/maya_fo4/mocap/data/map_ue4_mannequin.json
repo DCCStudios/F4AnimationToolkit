@@ -1,0 +1,64 @@
+{
+ "label": "UE4 mannequin",
+ "notes": "UE4 skeleton (spine_01 to spine_03). The same names as AdvancedSkeleton's own Unreal.txt preset plus Spine2 = spine_02.",
+ "side": {
+  "right": "r",
+  "left": "l",
+  "middle": "",
+  "before_name": false,
+  "underscore": true
+ },
+ "joints": {
+  "Root": "pelvis",
+  "Spine1": "spine_01",
+  "Spine2": "spine_02",
+  "Chest": "spine_03",
+  "Neck": "neck_01",
+  "Head": "head",
+  "Scapula": "clavicle",
+  "Shoulder": "upperarm",
+  "Elbow": "lowerarm",
+  "Wrist": "hand",
+  "Hip": "thigh",
+  "Knee": "calf",
+  "Ankle": "foot",
+  "Toes": "ball",
+  "IndexFinger1": "index_01",
+  "IndexFinger2": "index_02",
+  "IndexFinger3": "index_03",
+  "MiddleFinger1": "middle_01",
+  "MiddleFinger2": "middle_02",
+  "MiddleFinger3": "middle_03",
+  "RingFinger1": "ring_01",
+  "RingFinger2": "ring_02",
+  "RingFinger3": "ring_03",
+  "PinkyFinger1": "pinky_01",
+  "PinkyFinger2": "pinky_02",
+  "PinkyFinger3": "pinky_03",
+  "ThumbFinger1": "thumb_01",
+  "ThumbFinger2": "thumb_02",
+  "ThumbFinger3": "thumb_03"
+ },
+ "detect": {
+  "all": [
+   "pelvis",
+   "spine_03",
+   "upperarm_l",
+   "thigh_l"
+  ],
+  "none": [
+   "spine_04",
+   "spine_05"
+  ]
+ },
+ "rest": {
+  "method": "bind"
+ },
+ "root_bone": "root",
+ "pole_children": {
+  "Elbow": "hand",
+  "Knee": "foot"
+ },
+ "name": "ue4_mannequin",
+ "format": "fo4_mocap_mapping 1"
+}
