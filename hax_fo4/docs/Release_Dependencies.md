@@ -1,5 +1,7 @@
 # Release dependencies
 
+> **Development files.** This guide also mentions build scripts (`build_fo4_rig.py`, `build_fo4_pa_rig.py`), research notes (`docs\research`), tests and `work` folders. Those are for developing the toolkit and are not part of this download. You do not need them to use it.
+
 What a release of the Fallout 4 tools for Maya contains, and what the person who installs it brings. Written on 2026-11-14 in the integration pass and brought up to date in the clean-up pass of 2026-11-15; the packaging itself comes later.
 
 ## What the release contains

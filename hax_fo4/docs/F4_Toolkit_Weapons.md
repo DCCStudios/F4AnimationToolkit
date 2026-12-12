@@ -1,5 +1,7 @@
 # Weapon browser, Weapon builder and Props
 
+> **Development files.** This guide also mentions build scripts (`build_fo4_rig.py`, `build_fo4_pa_rig.py`), research notes (`docs\research`), tests and `work` folders. Those are for developing the toolkit and are not part of this download. You do not need them to use it.
+
 Three tools of the F4 Toolkit, all under "Rig". The Weapon browser shows game weapons and your own weapons with their textures and puts them on the rig. The Weapon builder turns a folder of modded weapon NIFs into a weapon for the browser. Props puts animation objects (stimpak, chems, food, tools) on the AnimObject bones. Status on 2026-11-14: scripted tests pass in mayapy and in GUI Maya. Nothing was checked in the game.
 
 All three show meshes for display only. A weapon or prop is a group at the top of the Outliner (`fo4Weapon_<rig>`, `fo4Prop_<rig>_<name>`), outside the rig, in no set but its shading groups, drawn as a reference so a viewport click does not pick it. The exporter never sees it. Each tool acts on the rig under Working on at the top of the toolkit (with several rigs, the one whose control you select, or the one you pick there).

@@ -1,5 +1,7 @@
 # Rig config: what a second rig must provide
 
+> **Development files.** This guide also mentions build scripts (`build_fo4_rig.py`, `build_fo4_pa_rig.py`), research notes (`docs\research`), tests and `work` folders. Those are for developing the toolkit and are not part of this download. You do not need them to use it.
+
 The rig build reads one Python module with a dict called `CONFIG`. The human rig's is `tools\fo4rig_config_human.py`. Another rig (power armor) writes its own module or file with the same keys and selects it on the command line:
 
 ```

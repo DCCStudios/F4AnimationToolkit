@@ -1,5 +1,7 @@
 # Deployment
 
+> **Development files.** This guide also mentions build scripts (`build_fo4_rig.py`, `build_fo4_pa_rig.py`), research notes (`docs\research`), tests and `work` folders. Those are for developing the toolkit and are not part of this download. You do not need them to use it.
+
 How to install the Fallout 4 tools into your own Maya 2025, check them, and take them out again. Rehearsed on 2026-11-15 on a fresh copy of your real `Documents\maya\2025` folder (scripts folder, `Maya.env`, shelf folder) under `work\deploy_rehearsal\`, against the promoted rig 2.1.0 and power armor 2.1.0-pa; your real folder was not touched.
 
 Rig 2.2.2 (and 2.2.2-pa): the IK hands also have a `Weapon` space. The HKX importer's "Hands in IK follow the weapon" and the Space switcher's "Weapon drives the hands" / "Hands drive the weapon" use it; on older rigs both stay hidden. Scenes made on 2.2.0 or 2.2.1 need no conversion. See the toolkit guide, "Hands in IK follow the weapon" and "Weapon and hands".

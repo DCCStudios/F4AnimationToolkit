@@ -1,5 +1,7 @@
 # F4 Toolkit: mocap onto the FO4 rigs
 
+> **Development files.** This guide also mentions build scripts (`build_fo4_rig.py`, `build_fo4_pa_rig.py`), research notes (`docs\research`), tests and `work` folders. Those are for developing the toolkit and are not part of this download. You do not need them to use it.
+
 This guide covers bringing FBX motion capture (UE5 and UE4 mannequin exports, Mixamo and similar skeletons) onto the human rig (`FO4_Rig_Final.ma`) and the power armor rig (`FO4_PA_Rig_Final.ma`).
 
 AdvancedSkeleton's own MoCap Matcher does the transfer. The toolkit panel "Mocap retarget" (Animation section) and the module `maya_fo4.mocap` add the steps the matcher has no button for, and they type everything into the matcher's own window, so you can always open that window and see what it will do.

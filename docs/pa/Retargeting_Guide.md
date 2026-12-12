@@ -1,5 +1,7 @@
 # Retargeting human animation to power armor
 
+> **Development files.** This guide also mentions build scripts (`build_fo4_rig.py`, `build_fo4_pa_rig.py`), research notes (`docs\research`), tests and `work` folders. Those are for developing the toolkit and are not part of this download. You do not need them to use it.
+
 Library: `<toolkit folder>\hax_fo4\maya_fo4_pa\`. The core (`skeletons.py`, `retarget.py`, `validate.py`) is plain Python on top of the HKX library `hax_fo4\fo4hkx` and runs in mayapy, Maya's script editor or a plain interpreter. `rig_apply.py` and the Maya functions in `retarget.py` need Maya. `retarget_ui.py` is a PySide6 widget a toolkit can host.
 
 ## Quick start

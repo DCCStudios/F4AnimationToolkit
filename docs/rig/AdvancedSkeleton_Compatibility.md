@@ -1,5 +1,7 @@
 # AdvancedSkeleton compatibility of the FO4 rigs
 
+> **Development files.** This guide also mentions build scripts (`build_fo4_rig.py`, `build_fo4_pa_rig.py`), research notes (`docs\research`), tests and `work` folders. Those are for developing the toolkit and are not part of this download. You do not need them to use it.
+
 Date: 2026-11-14, Picker and Selector section updated 2026-11-15. Rigs: human 1.2.0 (`FO4_AdvancedSkeleton_Rig.ma`), power armor 1.1.0-pa (`FO4_PA_AdvancedSkeleton_Rig.ma`); the matrix was measured on those. Human 1.3.0 and power armor 1.2.0-pa add head parts, textures and the AS picker tabs and Selector page (see "Selector and Picker"); the AS tools check repeats the core rows on them. AdvancedSkeleton 6.945 (`<AdvancedSkeleton folder>\AdvancedSkeleton.mel`; the Selector, picker and panel files embed the same 285 tool procedures, version 6.9406, identical to the main file's). Maya 2025.
 
 The question: do AdvancedSkeleton's own tools still work on these rigs after the FO4 layer (game skeleton driven by constraints and matrix nodes, swing-twist rings in place of the AS arm twist, left leg foot lock, 42 FO4 controls with proxy `space` attributes, camera and view control, fit joints removed, `Main` scale and `Group` locked, 837 dead channels non-keyable)?

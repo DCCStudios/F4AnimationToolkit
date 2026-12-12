@@ -1,5 +1,7 @@
 # fo4hkx
 
+> **Development files.** This guide also mentions build scripts (`build_fo4_rig.py`, `build_fo4_pa_rig.py`), research notes (`docs\research`), tests and `work` folders. Those are for developing the toolkit and are not part of this download. You do not need them to use it.
+
 Reads and writes Fallout 4 animation `.hkx` files (hk_2014.1.0-r1 packfiles, 64-bit) and runs the animation filters of Havok Content Tools 2014 without Havok. Pure Python 3.11, standard library only. It never imports `maya`, so it runs in `mayapy`, in Maya's script editor and in a plain interpreter alike.
 
 The package is `hax_fo4\fo4hkx`. Put `hax_fo4` on `sys.path` and `import fo4hkx`.

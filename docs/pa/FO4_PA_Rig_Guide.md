@@ -1,5 +1,7 @@
 # FO4 power armor rig guide
 
+> **Development files.** This guide also mentions build scripts (`build_fo4_rig.py`, `build_fo4_pa_rig.py`), research notes (`docs\research`), tests and `work` folders. Those are for developing the toolkit and are not part of this download. You do not need them to use it.
+
 Scene: `<toolkit folder>\FO4_PA_AdvancedSkeleton_Rig.ma`. Animate in `FO4_PA_Rig_Final.ma`, which references the rig (no namespace) and the shared `FO4_Environment.ma` (namespace `ENV`). Maya 2025, AdvancedSkeleton 6.945, 30 fps, 1 Maya unit is 1 game unit. The suit stands y up, faces +Z, and its head joint is 138.2 units high.
 
 This guide assumes you know the human rig (`docs\rig\FO4_Rig_Guide.md`). Control names are the human names wherever the function is the same, so your habits and tools carry over. The sections below list what differs.

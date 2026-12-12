@@ -1,5 +1,7 @@
 # FO4 rig guide
 
+> **Development files.** This guide also mentions build scripts (`build_fo4_rig.py`, `build_fo4_pa_rig.py`), research notes (`docs\research`), tests and `work` folders. Those are for developing the toolkit and are not part of this download. You do not need them to use it.
+
 Scene: `<toolkit folder>\FO4_AdvancedSkeleton_Rig.ma`. Maya 2025, AdvancedSkeleton 6.945, 30 fps, 1 Maya unit = 1 game unit. The character stands y up, faces +Z, and is 120.8 units tall at the head joint.
 
 This guide assumes you know `Skyrim_Basemesh.0037.ma`. The body rig is the same AdvancedSkeleton setup with the same build options (game engine, offset parent matrix, sub controllers). The parts that differ are listed first.

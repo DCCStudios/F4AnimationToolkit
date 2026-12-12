@@ -1,5 +1,7 @@
 # F4 Toolkit guide
 
+> **Development files.** This guide also mentions build scripts (`build_fo4_rig.py`, `build_fo4_pa_rig.py`), research notes (`docs\research`), tests and `work` folders. Those are for developing the toolkit and are not part of this download. You do not need them to use it.
+
 For the animator. The F4 Toolkit is one dockable window in Maya 2025 that holds the Fallout 4 animation tools for the FO4 AdvancedSkeleton rig. The Hax Game Exporter stays its own window. The toolkit opens it and holds everything else.
 
 Status on 2026-11-15, after the fixes for audit A9: the scripted tests pass in mayapy on rig version 1.3.0 (the GUI runs are listed in the A9 report's status section). Screenshots of every panel are in `progress\toolkit\`. Nothing has been loaded in the running game. The weapon and prop tools have their own guide, [F4_Toolkit_Weapons.md](F4_Toolkit_Weapons.md), with the [Weapon builder](F4_Toolkit_Weapons.md#weapon-builder) for your own weapons and the [textures](F4_Toolkit_Weapons.md#textures) section.

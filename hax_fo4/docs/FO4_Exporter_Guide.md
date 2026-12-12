@@ -1,5 +1,7 @@
 # Fallout 4 export in Maya
 
+> **Development files.** This guide also mentions build scripts (`build_fo4_rig.py`, `build_fo4_pa_rig.py`), research notes (`docs\research`), tests and `work` folders. Those are for developing the toolkit and are not part of this download. You do not need them to use it.
+
 For the animator. This covers the "Fallout 4" process of the Hax Game Exporter and how annotations reach the file. Maya 2025.
 
 Import is not part of the exporter. The HKX importer, the annotation editor, the space switcher and the other animation tools are in the F4 Toolkit, see `F4_Toolkit_Guide.md`. The toolkit also has a button that opens this exporter and sets a scene to the Fallout 4 process.
