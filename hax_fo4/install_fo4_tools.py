@@ -356,10 +356,26 @@ def refresh_exporter_bundle(out=print, timeout=30):
                 count += 1
         if not all(os.path.isfile(os.path.join(tmp, rel)) for rel in EXPORTER_FILES):
             raise ValueError("the download does not hold HaxGameExporter.py and HaxExporterSettings.py")
-        with open(os.path.join(tmp, "HaxGameExporter.py"), "rb") as fh:
-            compile(fh.read(), "HaxGameExporter.py", "exec")               # a page of HTML or a cut-off file stops here
-        shutil.rmtree(folder, ignore_errors=True)
-        os.replace(tmp, folder)
+        for rel in EXPORTER_FILES:
+            with open(os.path.join(tmp, rel), "rb") as fh:
+                compile(fh.read(), os.path.basename(rel), "exec")          # a page of HTML or a cut-off file stops here
+        try:
+            apply_hax_patch.prepare(tmp, "apply")
+        except apply_hax_patch.PatchError:
+            raise ValueError("the exporter there has changed in a way this version of the toolkit does not know; "
+                             "update the toolkit")
+        if os.path.isdir(folder):                                         # swap, so a locked file cannot leave half a copy
+            old = folder + ".old"
+            shutil.rmtree(old, ignore_errors=True)
+            os.replace(folder, old)
+            try:
+                os.replace(tmp, folder)
+            except OSError:
+                os.replace(old, folder)
+                raise
+            shutil.rmtree(old, ignore_errors=True)
+        else:
+            os.replace(tmp, folder)
         out("  Hax Game Exporter: fetched the current one from %s (%d files)." % (cfg.get("page") or cfg["zip_url"], count))
         return True
     except Exception as e:
@@ -405,6 +421,12 @@ def update_exporter(scripts, out=print):
             replaced.append((dst, backup))
             shutil.copy2(src, dst)
         apply_hax_patch.prepare(scripts, "apply")
+        helper_src, helper_dst = os.path.join(bundle, "HaxExporterHelper.py"), os.path.join(scripts, "HaxExporterHelper.py")
+        if replaced and os.path.isfile(helper_src) and os.path.isfile(helper_dst) and not _same_bytes(helper_src, helper_dst):
+            backup = "%s.bak_pre_f4toolkit_%s" % (helper_dst, stamp)
+            shutil.copy2(helper_dst, backup)
+            replaced.append((helper_dst, backup))
+            shutil.copy2(helper_src, helper_dst)
     except (OSError, apply_hax_patch.PatchError):
         undo_exporter(scripts, [], replaced, out=None)       # the shipped exporter did not help: theirs goes back
         return []
@@ -412,6 +434,23 @@ def update_exporter(scripts, out=print):
         out("  Hax Game Exporter: the one in %s is older than this toolkit needs, so its %d patched file(s) were replaced "
             "with the shipped ones. Yours are kept as *.bak_pre_f4toolkit_%s." % (scripts, len(replaced), stamp))
     return replaced
+
+
+def _copy_missing_exporter_files(scripts):
+    """The shipped exporter's files that are not in the scripts folder yet. Returns their relative paths."""
+    bundle = exporter_bundle()
+    copied = []
+    for folder, dirs, files in os.walk(bundle) if bundle else ():
+        dirs[:] = sorted(d for d in dirs if d != "__pycache__")
+        for name in sorted(files):
+            src = os.path.join(folder, name)
+            rel = os.path.relpath(src, bundle)
+            dst = os.path.join(scripts, rel)
+            if not os.path.exists(dst):
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copy2(src, dst)
+                copied.append(rel.replace("\\", "/"))
+    return copied
 
 
 def undo_exporter(scripts, copied, replaced, out=print):
@@ -1646,6 +1685,8 @@ def install(scripts, out=print, shelf="auto", rig="auto", maya_env="auto", textu
     try:
         _check_scripts(scripts)
         replaced = update_exporter(scripts, out)
+        if replaced:
+            copied += _copy_missing_exporter_files(scripts)
         lock = _Lock(_paths(scripts), out)
         lock.acquire()
         sessions = _wait_until_idle(scripts, out, wait)
@@ -1703,7 +1744,9 @@ def _install(scripts, out, shelf, rig, maya_env, textures, discard_journal, live
     try:
         patch_plans = apply_hax_patch.prepare(scripts, "apply")
     except apply_hax_patch.PatchError as e:
-        raise Refused("The exporter files cannot be patched, nothing was changed: %s" % e)
+        raise Refused("The Hax Game Exporter in this scripts folder is a version this toolkit cannot work with, and a "
+                      "current one could not be fetched to replace it. Connect to the internet and run the install "
+                      "again; if it still stops here, update the toolkit. Nothing was changed. (Detail: %s)" % e)
     # None: FO4_INSTALL_TEXTURES (test sandboxes set "skip"), else copy.
     textures = textures or os.environ.get("FO4_INSTALL_TEXTURES", "").strip() or "copy"
     if textures not in ("copy", "in-place", "skip"):

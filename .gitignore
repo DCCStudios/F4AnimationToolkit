@@ -14,3 +14,4 @@ HaxExporterOutputLog.txt
 # the Hax Game Exporter, fetched from its own repository by the installer
 /exporter/
 /exporter.fetching/
+/exporter.old/
