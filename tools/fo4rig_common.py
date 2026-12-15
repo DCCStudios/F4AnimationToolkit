@@ -79,6 +79,142 @@ def promote_folder(src, dst, backup):
     return n
 
 
+def sha256_file(path):
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def same_but_ids(a, b):
+    """True when two Maya ASCII scenes differ only in what Maya writes anew on every save: the "Last modified" line,
+    the file's UUID and the nodes' "rename -uid" lines."""
+    import re
+    skip = re.compile(r'^(//Last modified:|fileInfo "UUID"|\s*rename -uid )')
+
+    def lines(p):
+        with open(p, encoding="utf-8", errors="surrogateescape") as f:
+            return [ln.rstrip("\r\n") for ln in f if not skip.match(ln)]
+    return lines(a) == lines(b)
+
+
+def rig_version_in_file(path):
+    """fo4RigInfo.rigVersion as a Maya ASCII rig scene stores it, read from the text, or None."""
+    import re
+    with open(path, encoding="utf-8", errors="surrogateescape") as f:
+        for ln in f:
+            m = re.match(r'\s*setAttr "\.rigVersion" -type "string" "([^"]*)";', ln)
+            if m:
+                return m.group(1)
+    return None
+
+
+def from_rig_record(log_path, name):
+    """(source path, sha256) a --from-rig build recorded for the file `name` in its log, or None."""
+    import re
+    if not os.path.exists(log_path):
+        return None
+    for ln in open(log_path, encoding="utf-8", errors="replace"):
+        m = re.match(r"copied (.+) -> (.+) sha256 ([0-9a-f]{64})\s*$", ln)
+        if m and os.path.basename(m.group(1)) == name:
+            return m.group(1), m.group(3)
+    return None
+
+
+def promote_guards(staged_rig, verify_logs, final_pairs, from_rig_log, live_rig):
+    """Reasons a staged build must not be promoted, beyond its logs showing success: [] when there are none.
+    The live rig changed since a --from-rig build was staged from it (sha256 in its log); the staged rig scene is newer
+    than a verifier log (it was changed after it was checked); a final scene is newer than the log of the step that made
+    it. final_pairs: [(scene, log)]."""
+    out = []
+    rec = from_rig_record(from_rig_log, os.path.basename(live_rig)) if from_rig_log else None
+    if rec:
+        if not os.path.exists(live_rig):
+            out.append("this build was staged from %s, which is gone" % live_rig)
+        elif sha256_file(live_rig) != rec[1]:
+            out.append("the live rig %s changed since this build was staged from it (sha256 then %s..., now %s...). "
+                       "Stage again from the rig as it is now." % (live_rig, rec[1][:12], sha256_file(live_rig)[:12]))
+    for log in verify_logs:
+        if os.path.exists(log) and os.path.exists(staged_rig) and os.path.getmtime(staged_rig) > os.path.getmtime(log) + 2.0:
+            out.append("the staged rig scene %s is newer than %s: it changed after it was verified. Run the verifier on the "
+                       "staged build again (--verify-only --output-dir <staged>)." % (staged_rig, os.path.basename(log)))
+    for scene, log in final_pairs:
+        if os.path.exists(log) and os.path.exists(scene) and os.path.getmtime(scene) > os.path.getmtime(log) + 120.0:
+            out.append("the staged scene %s is newer than %s: it changed after the step that made it" % (scene, os.path.basename(log)))
+    return out
+
+
+def replace_files(items, log=print):
+    """Replace live files by staged ones, all or nothing. items: [(source, destination, backup path, transform)];
+    transform is None (a byte copy) or a function of the file's text. Every destination that exists is copied to its
+    backup path first. Each replacement goes through <destination>.promote_tmp and a rename. When one fails, every
+    file already replaced is put back from its backup (a file that did not exist before is removed) and no
+    .promote_tmp is left behind. Returns True when everything was replaced. When the way back fails too, the message
+    names each file that is still the new one and where its backup is."""
+    import shutil
+    for _s, dst, _b, _t in items:
+        if os.path.exists(dst + ".promote_tmp"):
+            os.remove(dst + ".promote_tmp")            # left by an earlier run that was stopped
+    for _s, dst, backup, _t in items:
+        if os.path.exists(dst):
+            os.makedirs(os.path.dirname(backup), exist_ok=True)
+            shutil.copy2(dst, backup)
+    done = []
+    try:
+        for src, dst, backup, transform in items:
+            tmp = dst + ".promote_tmp"
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            if transform is None:
+                shutil.copy2(src, tmp)
+            else:
+                with open(src, encoding="utf-8", errors="surrogateescape") as f:
+                    text = transform(f.read())
+                with open(tmp, "w", encoding="utf-8", errors="surrogateescape", newline="") as f:
+                    f.write(text)
+            existed = os.path.exists(dst)
+            os.replace(tmp, dst)
+            done.append((dst, backup if existed else None))
+            log("promoted %s" % dst)
+        return True
+    except Exception as e:
+        log("PROMOTE FAILED at %s: %s" % (items[len(done)][1] if len(done) < len(items) else "?", e))
+        stuck = []
+        for dst, backup in reversed(done):
+            try:
+                if backup is None:
+                    os.remove(dst)
+                else:
+                    shutil.copy2(backup, dst + ".promote_tmp")
+                    os.replace(dst + ".promote_tmp", dst)
+            except Exception as e2:
+                stuck.append((dst, backup, e2))
+        for _s, dst, _b, _t in items:
+            try:
+                if os.path.exists(dst + ".promote_tmp"):
+                    os.remove(dst + ".promote_tmp")
+            except Exception:
+                pass
+        if stuck:
+            log("PROMOTE FAILED AND THE WAY BACK FAILED TOO. These files are still the NEW ones; put the old ones back by hand:")
+            for dst, backup, e2 in stuck:
+                log("   %s   (old file: %s)   %s" % (dst, backup or "none, the file is new: delete it", e2))
+        else:
+            log("Every file already replaced (%d) was put back from the backup. The live rig is as it was." % len(done))
+        return False
+
+
+def folder_items(src, dst, backup):
+    """replace_files items for every file of a staged folder (files the staged folder lacks stay in the live one)."""
+    out = []
+    for base, _dirs, files in os.walk(src):
+        rel = os.path.relpath(base, src)
+        for f in sorted(files):
+            out.append((os.path.join(base, f), os.path.normpath(os.path.join(dst, rel, f)), os.path.normpath(os.path.join(backup, rel, f)), None))
+    return out
+
+
 _CONFIG = {}
 
 

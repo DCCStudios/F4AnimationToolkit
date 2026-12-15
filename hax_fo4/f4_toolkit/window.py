@@ -549,6 +549,16 @@ class CurrentPageStack(QtWidgets.QStackedWidget):
 
 
 class ToolkitWidget(QtWidgets.QWidget):
+
+    def keyPressEvent(self, event):
+        # Enter and Return stop here. A number box or a text field takes the key and then passes it on (Qt's spin boxes
+        # ignore it after use), and Maya's main window runs the Script Editor's current tab on the numeric keypad's
+        # Enter: with anything but code in that tab, every value typed into the toolkit ended in "# Error: invalid
+        # syntax" in the Script Editor.
+        if event.key() in (QtCore.Qt.Key_Enter, QtCore.Qt.Key_Return):
+            event.accept()
+            return
+        super(ToolkitWidget, self).keyPressEvent(event)
     def __init__(self, parent=None, extra_tool_folders=None):
         super(ToolkitWidget, self).__init__(parent)
         self.setObjectName(ROOT_NAME)
@@ -768,6 +778,11 @@ class ToolkitWidget(QtWidgets.QWidget):
             jobs.register_callback("toolkit_rig_references", add)
         except Exception as e:
             print("[F4 Toolkit] the Working on line will not follow scene changes by itself: %s" % e)
+        try:
+            # Alt navigation steers the first person camera in any viewport looking through it (Rig utilities switch)
+            common.maya_fo4("camera_steer").enable_auto()
+        except Exception as e:
+            print("[F4 Toolkit] first person camera steering will not start by itself: %s" % e)
 
     # ---- pages
     def spec(self, tool_id):
@@ -1205,8 +1220,13 @@ def on_closed():
     """The toolkit closed (its panel's close button, close(), or a Reload, which starts them again): its scriptJobs go,
     and AS's Mirror is given back when the toolkit installed the rig's fix and no FO4 rig is left. Never raises."""
     try:
-        from maya_fo4 import jobs, rig_axes
-        jobs.kill_all()
+        from maya_fo4 import jobs, rig_axes, camera_steer
+        try:
+            if camera_steer._steer_nodes():
+                camera_steer.stop()      # its callbacks go with kill_all; the free camera and the panel go here
+            camera_steer.hold_all()      # with the toolkit closed nothing takes a move onto Camera_M
+        finally:
+            jobs.kill_all()              # the watchers go even when stop() fails
         rig_axes.release_as_mirror_fix(log=lambda m: cmds.warning("[F4 Toolkit] " + m))
     except Exception as e:
         cmds.warning("[F4 Toolkit] clean-up at close failed: %s" % e)

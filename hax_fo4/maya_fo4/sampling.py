@@ -16,6 +16,7 @@ manager mode and cached playback never change the result. The scene is left as i
 current time, evaluation mode and cached playback are restored and nothing enters the undo
 queue.
 """
+import math
 import random
 import time
 
@@ -24,6 +25,7 @@ import maya.api.OpenMayaAnim as oma
 import maya.cmds as cmds
 import maya.mel as mel
 
+from . import bone_offsets
 from . import clip as clipmod
 from . import scene as scenemod
 from . import skeleton_data
@@ -114,9 +116,13 @@ def hkx_locals_from_world(world, space, skeleton):
 class _Plan(object):
     """Per bone: how to get its HKX local matrix on a frame."""
 
-    def __init__(self, game_skeleton, skeleton, missing, lock_translation=True, lock_source="hkx_reference"):
+    def __init__(self, game_skeleton, skeleton, missing, lock_translation=True, lock_source="hkx_reference", fix_offsets=False):
         self.skeleton = skeleton
         self.locked = {}                          # bone index -> exact translation
+        self.offset_plug = {}                     # bone index -> fo4BoneOffset plug of its joint (bone_offsets)
+        self.offset_seen = {}                     # bone index -> largest offset read while sampling
+        self.offset_broken = []                   # (bone, why): an offset that does not reach its joint, left out
+        self.offset_repaired = []                 # bones whose offset was reconnected before sampling
         self.count = len(skeleton)
         self.local_plug = [None] * self.count     # joint.matrix when the scene parent is the HKX parent
         self.world_plug = [None] * self.count
@@ -133,6 +139,25 @@ class _Plan(object):
                 continue
             dags[i] = _dag(path)
             self.world_plug[i] = _plug(dags[i], "worldMatrix", 0)
+            offset = bone_offsets.plug(path)
+            if offset is not None:
+                # What is written must be what the viewport shows: an offset in use has to reach its joint, in the
+                # frame of this skeleton's parent bone. One that does not is reconnected, or left out and named.
+                # Only an export changes the scene for this (fix_offsets): any other sampling (the import record's
+                # pose, the fidelity check) reads, and leaves out an offset that is not connected.
+                p = skeleton.parents[i]
+                if fix_offsets:
+                    state = bone_offsets.check_wiring(path, game_skeleton.joint_for(p) if p >= 0 else None)
+                elif bone_offsets.in_use(path) and bone_offsets.wiring(path) is None:
+                    state = ("broken", "it is not connected to the joint")
+                else:
+                    state = "ok"
+                if state == "repaired":
+                    self.offset_repaired.append(skeleton.bones[i])
+                if state in ("ok", "repaired"):
+                    self.offset_plug[i] = offset
+                else:
+                    self.offset_broken.append((skeleton.bones[i], state[1]))
             if lock_translation:
                 rest_t = scenemod.locked_translation(path, skeleton, i, lock_source)
                 if rest_t is not None:
@@ -177,6 +202,19 @@ class _Plan(object):
             cache["space"] = _matrix(self.space_plug)
         return cache["space"]
 
+    def offset(self, i):
+        """The joint's bone length offset on this frame (x, y, z), or None when it has none or it is zero."""
+        plug = self.offset_plug.get(i)
+        if plug is None:
+            return None
+        v = bone_offsets.read(plug)
+        if v[0] == 0.0 and v[1] == 0.0 and v[2] == 0.0:
+            return None
+        size = math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2])
+        if size > self.offset_seen.get(i, 0.0):
+            self.offset_seen[i] = size
+        return v
+
     def local(self, i, cache):
         if self.local_plug[i] is not None:
             return _matrix(self.local_plug[i])
@@ -196,7 +234,7 @@ def sample_clip(*args, **kwargs):
 
 def _sample_clip(start=None, end=None, fps=None, namespace=None, under=None, skeleton="auto", mode="sweep",
                  missing="rest", game_skeleton=None, log=None, lock_translation=True, times=None, order="forward",
-                 lock_source="hkx_reference", exclude=None, strict_namespace=False):
+                 lock_source="hkx_reference", exclude=None, strict_namespace=False, fix_offsets=False):
     """Sample frames start..end (scene frames, both ends included) into a neutral clip.
 
     fps        sample rate of the result. None means the scene rate, one sample per frame.
@@ -211,6 +249,9 @@ def _sample_clip(start=None, end=None, fps=None, namespace=None, under=None, ske
     missing    "rest" fills a bone that has no joint with its reference pose, "error" raises
     lock_translation  a joint with fo4AllowTranslate off gets an exact constant translation
     lock_source       "hkx_reference" (skeleton.hkx reference pose) or "nif_rest" (fo4RestLocalMatrix)
+    fix_offsets       the exporter's: a bone length offset (bone_offsets) in use that does not reach its joint, or is
+                      wired in the frame of another skeleton kind's parent bone, is reconnected before sampling. Off:
+                      nothing in the scene changes, and an offset that is not connected is left out and named
 
     Raises on a mirrored bone (negative determinant): an HKX track cannot hold it.
     """
@@ -221,7 +262,15 @@ def _sample_clip(start=None, end=None, fps=None, namespace=None, under=None, ske
     gs = game_skeleton or scenemod.find_game_skeleton(namespace=namespace, under=under, kind=skeleton,
                                                       exclude=exclude, strict_namespace=strict_namespace)
     skel = skeleton_data.get(gs.kind)
-    plan = _Plan(gs, skel, missing, lock_translation, lock_source)
+    if fix_offsets:
+        # An export of a scene whose offsets were made at import time on an older rig, against a rig that has them
+        # built in: the joints go back to the rig's own offset nodes and the scene's failed addAttr edits are removed
+        # (bone_offsets.adopt). Nothing happens in any other scene, and no value changes.
+        try:
+            bone_offsets.adopt(getattr(gs, "namespace", None), log)      # it logs what it did, with its counts
+        except Exception:
+            pass
+    plan = _Plan(gs, skel, missing, lock_translation, lock_source, fix_offsets)
     locked = plan.locked
     worst_lock = 0.0
     sfps = scene_fps()
@@ -281,10 +330,21 @@ def _sample_clip(start=None, end=None, fps=None, namespace=None, under=None, ske
                     nu = max(s) - min(s)
                     if nu > worst_nonuniform:
                         worst_nonuniform, nonuniform_bone = nu, skel.bones[i]
+                # A bone length offset (bone_offsets) is part of what the game gets: rest translation plus offset.
+                # The joint shows it through its offsetParentMatrix, which joint.matrix leaves out and the world
+                # matrices include, so it is added here for a locked bone and for a bone read from joint.matrix.
+                off = plan.offset(i) if plan.offset_plug else None
                 if i in locked:
                     rest_t = locked[i]
-                    worst_lock = max(worst_lock, abs(trs[0][0] - rest_t[0]), abs(trs[0][1] - rest_t[1]), abs(trs[0][2] - rest_t[2]))
+                    seen = trs[0]
+                    if off is not None:
+                        rest_t = (rest_t[0] + off[0], rest_t[1] + off[1], rest_t[2] + off[2])
+                        if plan.local_plug[i] is not None:
+                            seen = (seen[0] + off[0], seen[1] + off[1], seen[2] + off[2])
+                    worst_lock = max(worst_lock, abs(seen[0] - rest_t[0]), abs(seen[1] - rest_t[1]), abs(seen[2] - rest_t[2]))
                     trs = (rest_t, trs[1], trs[2])
+                elif off is not None and plan.local_plug[i] is not None:
+                    trs = ((trs[0][0] + off[0], trs[0][1] + off[1], trs[0][2] + off[2]), trs[1], trs[2])
                 row.append(trs)
             frames[k] = row
             space_world[k] = _flat(plan.space(cache))
@@ -320,6 +380,8 @@ def _sample_clip(start=None, end=None, fps=None, namespace=None, under=None, ske
         "max_nonuniform_scale": worst_nonuniform, "max_nonuniform_scale_bone": nonuniform_bone,
         "translation_locked_bones": len(locked), "max_locked_translation_drift": worst_lock,
         "lock_source": lock_source, "joints": {i: j for i, j in gs.joints.items()},
+        "bone_offsets": {skel.bones[i]: v for i, v in sorted(plan.offset_seen.items())},
+        "bone_offsets_broken": list(plan.offset_broken), "bone_offsets_repaired": list(plan.offset_repaired),
         "imported_root_motion": imported_rm, "imported_clip_info": imported_info or [], "unit_fps": sfps,
     }
     log("Sampled %d frames x %d bones in %.1f ms per frame (joints from %s, namespace %r)"
@@ -327,6 +389,15 @@ def _sample_clip(start=None, end=None, fps=None, namespace=None, under=None, ske
     if locked:
         log("%d bones have fo4AllowTranslate off and got their constant translation from the %s (largest drift replaced: %.5f units)"
             % (len(locked), "skeleton.hkx reference pose" if lock_source != "nif_rest" else "NIF rest pose", worst_lock))
+    if plan.offset_seen:
+        rows = sorted(plan.offset_seen.items(), key=lambda kv: -kv[1])
+        log("%d bone(s) carry a bone length offset on the rig and are written at the rest pose plus that offset: %s%s"
+            % (len(rows), ", ".join("%s %.2f" % (skel.bones[i], v) for i, v in rows[:6]),
+               ", and %d more" % (len(rows) - 6) if len(rows) > 6 else ""))
+    if plan.offset_repaired:
+        log("Bone Offset reconnected to its joint before sampling: %s" % ", ".join(plan.offset_repaired))
+    if plan.offset_broken:
+        log("WARNING: " + bone_offsets.export_warning({}, plan.offset_broken))
     if plan.missing:
         log("WARNING: no joint for %d bone(s), wrote their reference pose: %s" % (len(plan.missing), ", ".join(plan.missing)))
     if worst_shear > SHEAR_WARN:
@@ -421,7 +492,9 @@ def live_check(gs, clip, frame_index, scene_time, translation_tol=1e-3, angle_to
                 parent = (cmds.listRelatives(j, parent=True, fullPath=True) or [None])[0]
                 p = skel.parents[i]
                 want = space_long if p < 0 else joints.get(p)
-                if parent is not None and parent == want:
+                # A joint with a bone length offset shows it through its offsetParentMatrix, which .matrix leaves out:
+                # such a joint is read from the world matrices, so this check sees the offset the sampler added.
+                if parent is not None and parent == want and not bone_offsets.has(j):
                     direct[i] = om.MMatrix(cmds.getAttr(j + ".matrix"))
         finally:
             oma.MAnimControl.setCurrentTime(original_time)

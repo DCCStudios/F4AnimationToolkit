@@ -1,6 +1,6 @@
 //Maya ASCII 2025ff03 scene
 //Name: FO4_Rig_Final.ma
-//Last modified: Tue, Nov 17, 2026 04:09:58 PM
+//Last modified: Mon, Dec 14, 2026 06:23:31 PM
 //Codeset: 1252
 file -rdi 1 -ns "ENV" -rfn "ENVRN" -typ "mayaAscii" "$FO4RIG_ROOT/FO4_Environment.ma";
 file -rdi 1 -ns ":" -rfn "FO4RigRN" -typ "mayaAscii" "$FO4RIG_ROOT/FO4_AdvancedSkeleton_Rig.ma";
@@ -13,14 +13,14 @@ fileInfo "product" "Maya 2025";
 fileInfo "version" "2025";
 fileInfo "cutIdentifier" "202607282326-cffc1a54f2";
 fileInfo "osv" "Windows 11 Pro v2009 (Build: 26200)";
-fileInfo "UUID" "C269EB38-4FE1-CFA6-CD97-FF886E471CB0";
+fileInfo "UUID" "023DF3A9-4F99-7769-5F72-76A46DB21A37";
 createNode transform -s -n "persp";
-	rename -uid "0226AFE6-4923-8C29-5BC9-489E171913C4";
+	rename -uid "FDF16804-47F5-CDD2-861E-39AE7E999DD6";
 	setAttr ".v" no;
 	setAttr ".t" -type "double3" 0.80639999999999989 111.2475 240.7083 ;
 	setAttr ".r" -type "double3" -11.138000000000002 -2.2 0 ;
 createNode camera -s -n "perspShape" -p "persp";
-	rename -uid "07241BF7-40C2-F847-051E-0B9A9C6F0953";
+	rename -uid "DB28CA3A-4EE3-B9EC-CEC2-DFAF8FF0FC85";
 	setAttr -k off ".v" no;
 	setAttr ".coi" 250;
 	setAttr ".imn" -type "string" "persp";
@@ -28,12 +28,12 @@ createNode camera -s -n "perspShape" -p "persp";
 	setAttr ".man" -type "string" "persp_mask";
 	setAttr ".hc" -type "string" "viewSet -p %camera";
 createNode transform -s -n "top";
-	rename -uid "ACEE3D8F-4F02-5B75-78E0-38A190E75E53";
+	rename -uid "C240C66E-4D54-DE77-75FD-66A9E5D6B129";
 	setAttr ".v" no;
 	setAttr ".t" -type "double3" 0 1000.1 0 ;
 	setAttr ".r" -type "double3" -90 0 0 ;
 createNode camera -s -n "topShape" -p "top";
-	rename -uid "9DF08D01-4F9D-DFA8-A67C-278B008F6139";
+	rename -uid "EECF286C-4871-4B38-BD68-229098973912";
 	setAttr -k off ".v" no;
 	setAttr ".rnd" no;
 	setAttr ".coi" 1000.1;
@@ -44,11 +44,11 @@ createNode camera -s -n "topShape" -p "top";
 	setAttr ".hc" -type "string" "viewSet -t %camera";
 	setAttr ".o" yes;
 createNode transform -s -n "front";
-	rename -uid "DB588BE6-4C32-5C6B-C7F2-CF8626AE63D2";
+	rename -uid "BDD8E27B-42E1-9EC9-6BD8-2FBE6AC4F94F";
 	setAttr ".v" no;
 	setAttr ".t" -type "double3" 0 0 1000.1 ;
 createNode camera -s -n "frontShape" -p "front";
-	rename -uid "37BBC5D9-4CC9-9A0E-3987-15A299E28983";
+	rename -uid "5AC54D96-4ED7-7B0B-C4DF-C39DA39A6B8C";
 	setAttr -k off ".v" no;
 	setAttr ".rnd" no;
 	setAttr ".coi" 1000.1;
@@ -59,12 +59,12 @@ createNode camera -s -n "frontShape" -p "front";
 	setAttr ".hc" -type "string" "viewSet -f %camera";
 	setAttr ".o" yes;
 createNode transform -s -n "side";
-	rename -uid "1F094EBF-4451-B668-06F1-6BB173794C7C";
+	rename -uid "566C303B-4A4F-8BB6-71D9-5892F387BBBE";
 	setAttr ".v" no;
 	setAttr ".t" -type "double3" 1000.1 0 0 ;
 	setAttr ".r" -type "double3" 0 90 0 ;
 createNode camera -s -n "sideShape" -p "side";
-	rename -uid "BED5B00C-4F21-ADFD-3524-17B0BF56B18B";
+	rename -uid "3514AC7C-4CAD-F315-97C7-B2819D45CDCE";
 	setAttr -k off ".v" no;
 	setAttr ".rnd" no;
 	setAttr ".coi" 1000.1;
@@ -75,31 +75,31 @@ createNode camera -s -n "sideShape" -p "side";
 	setAttr ".hc" -type "string" "viewSet -s %camera";
 	setAttr ".o" yes;
 createNode lightLinker -s -n "lightLinker1";
-	rename -uid "E0258441-4C90-545C-1952-F2A0544255E2";
-	setAttr -s 61 ".lnk";
-	setAttr -s 61 ".slnk";
+	rename -uid "A8AFF0BA-478A-A08F-3E3A-468325F81C86";
+	setAttr -s 62 ".lnk";
+	setAttr -s 62 ".slnk";
 createNode shapeEditorManager -n "shapeEditorManager";
-	rename -uid "59530958-4372-167B-6F35-5F8CFDD0AA24";
+	rename -uid "F2705FD2-4EED-6D87-5396-87A819841C67";
 createNode poseInterpolatorManager -n "poseInterpolatorManager";
-	rename -uid "A88F5EBF-42AB-C7D4-D1B2-BF992CC68FB1";
+	rename -uid "48882B2D-4F87-DB0F-FA12-0F847F8FD9FF";
 createNode displayLayerManager -n "layerManager";
-	rename -uid "796E15C0-462D-684D-D1A7-D4A907835FD8";
+	rename -uid "B3C8FB16-475F-F8D5-DDF4-8692058F0F17";
 createNode displayLayer -n "defaultLayer";
-	rename -uid "49044C9A-4620-E3BC-4A3E-9498B677BE43";
+	rename -uid "B187AA91-4614-C5AE-FADE-8CA350725D38";
 	setAttr ".ufem" -type "stringArray" 0  ;
 createNode renderLayerManager -n "renderLayerManager";
-	rename -uid "07A56D41-4D7E-441B-92CC-B2841A2CAE5A";
+	rename -uid "D398C8C5-4568-4AD9-CAC8-909C03CB40AA";
 createNode renderLayer -n "defaultRenderLayer";
-	rename -uid "1B51E03C-42FA-C3A0-D890-1FA2E4F56030";
+	rename -uid "35B0D8A1-4784-84F4-BD3B-69875E8C59AB";
 	setAttr ".g" yes;
 createNode reference -n "ENVRN";
-	rename -uid "C2D8754F-4DE8-03E0-7B6F-38B79D86A9D2";
+	rename -uid "82ED5549-4B83-4BD1-636A-478332E7C321";
 	setAttr ".ed" -type "dataReferenceEdits" 
 		"ENVRN"
 		"ENVRN" 0;
 lockNode -l 1 ;
 createNode reference -n "FO4RigRN";
-	rename -uid "6C967D4C-48E2-F0A1-FFFF-1DB39A46409B";
+	rename -uid "12E6D39C-45A7-AF53-B688-F1A39E60AD13";
 	setAttr ".ed" -type "dataReferenceEdits" 
 		"FO4RigRN"
 		"FO4RigRN" 0
@@ -114,7 +114,7 @@ createNode reference -n "FO4RigRN";
 		" -k 1 10";
 lockNode -l 1 ;
 createNode script -n "uiConfigurationScriptNode1";
-	rename -uid "65A7B8A3-4EFF-633B-3126-BA8A135B02D7";
+	rename -uid "74CF51CF-4FCF-EE08-40E8-ECB2CD184C30";
 	setAttr ".b" -type "string" (
 		"// Maya Mel UI Configuration File.\n//\n//  This script is machine generated.  Edit at your own risk.\n//\n//\n\nglobal string $gMainPane;\nif (`paneLayout -exists $gMainPane`) {\n\n\tglobal int $gUseScenePanelConfig;\n\tint    $useSceneConfig = $gUseScenePanelConfig;\n\tint    $nodeEditorPanelVisible = stringArrayContains(\"nodeEditorPanel1\", `getPanel -vis`);\n\tint    $nodeEditorWorkspaceControlOpen = (`workspaceControl -exists nodeEditorPanel1Window` && `workspaceControl -q -visible nodeEditorPanel1Window`);\n\tint    $menusOkayInPanels = `optionVar -q allowMenusInPanels`;\n\tint    $nVisPanes = `paneLayout -q -nvp $gMainPane`;\n\tint    $nPanes = 0;\n\tstring $editorName;\n\tstring $panelName;\n\tstring $itemFilterName;\n\tstring $panelConfig;\n\n\t//\n\t//  get current state of the UI\n\t//\n\tsceneUIReplacement -update $gMainPane;\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Top View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Top View\")) -mbv $menusOkayInPanels  $panelName;\n"
 		+ "\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|top\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 1\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n"
@@ -157,7 +157,7 @@ createNode script -n "uiConfigurationScriptNode1";
 		+ "\t\t\t\t$configName;\n\n            setNamedPanelLayout (localizedPanelLabel(\"Current Layout\"));\n        }\n\n        panelHistory -e -clear mainPanelHistory;\n        sceneUIReplacement -clear;\n\t}\n\n\ngrid -spacing 5 -size 12 -divisions 5 -displayAxes yes -displayGridLines yes -displayDivisionLines yes -displayPerspectiveLabels no -displayOrthographicLabels no -displayAxesBold yes -perspectiveLabelPosition axis -orthographicLabelPosition edge;\nviewManip -drawCompass 0 -compassAngle 0 -frontParameters \"\" -homeParameters \"\" -selectionLockParameters \"\";\n}\n");
 	setAttr ".st" 3;
 createNode script -n "sceneConfigurationScriptNode1";
-	rename -uid "9182AEE7-48FC-8D9E-A590-A9B42047E990";
+	rename -uid "B058ECB3-491C-7962-8134-F7AFD19CF1DD";
 	setAttr ".b" -type "string" "playbackOptions -min 0 -max 30 -ast 0 -aet 60 ";
 	setAttr ".st" 6;
 select -ne :time1;
@@ -171,10 +171,10 @@ select -ne :hardwareRenderingGlobals;
 	setAttr ".fprt" yes;
 	setAttr ".rtfm" 1;
 select -ne :renderPartition;
-	setAttr -s 61 ".st";
+	setAttr -s 62 ".st";
 select -ne :renderGlobalsList1;
 select -ne :defaultShaderList1;
-	setAttr -s 64 ".s";
+	setAttr -s 65 ".s";
 select -ne :postProcessList1;
 	setAttr -s 2 ".p";
 select -ne :defaultRenderUtilityList1;

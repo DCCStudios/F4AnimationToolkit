@@ -43,10 +43,12 @@ class RigPanel(QtWidgets.QWidget):
                                        "Put every channel of the selected controls back to the rig's default (from the rig manifest)")
         self.reset_all = common.button("Reset pose (all controls)", self.reset_everything,
                                        "Put every control of the rig back to the rig's default pose. The FK/IK mode of each limb, the "
-                                       "space switches, the view settings and Master_M (where the character stands) stay as they are.")
+                                       "space switches, the view settings and Master_M (where the character stands) stay as they are, and "
+                                       "so do bone lengths from an imported clip (the log names them).")
         self.reset_defaults = common.button("Reset to rig defaults", self.reset_rig_defaults,
                                             "Everything back as the rig file opens: pose, FK/IK blends (arms and legs IK, spine FK on rig "
-                                            "1.4.0), space switches, view and mesh settings, Master_M. One undo step.")
+                                            "1.4.0), space switches, view and mesh settings, Master_M, and bone lengths from an imported clip "
+                                            "(Bone Offset back to zero). One undo step.")
         self.sel_ctrls = common.button("Select all controls", self.select_controls, "Select the members of the rig's ControlSet")
         self.sel_joints = common.button("Select export joints", self.select_joints, "Select the game joints in HKX bone order")
         self.check_button = common.button("Check the rig against its manifest", self.check_manifest,
@@ -55,6 +57,39 @@ class RigPanel(QtWidgets.QWidget):
         box.addWidget(common.row(self.sel_ctrls, self.sel_joints))
         box.addWidget(common.row(self.check_button))
         box.addWidget(common.note("Rig 1.4.0: move Master_M to place a character with its root; Main offsets the body over a fixed root."))
+        lay.addWidget(frame)
+
+        # Zero pose groups (maya_fo4.zero_pose; human rig 2.2.8, power armor 2.2.6-pa).
+        frame, box = common.section("Zero pose")
+        self.zp_note = common.note("")
+        self.zp_here = common.button("Zero here", self.zero_pose_here,
+                                     "The selected controls read zero on the current frame, in the pose they have there, and their rotate\n"
+                                     "channels become the object's own axes there (no gimbal lock). The pose goes into the control's zero\n"
+                                     "pose group (Zero<Control>); nothing moves on any frame. A control with keys is done over its whole\n"
+                                     "animation, or over the playback range with the box below; frames between far apart keys get keys\n"
+                                     "where the motion would otherwise change, and the log says how many. The frame is recorded on the group.\n"
+                                     "For the weapon controls, the anim object controls and the IK hands. One undo step.")
+        self.zp_back = common.button("Put back", self.zero_pose_back,
+                                     "The opposite: the group of each selected control goes back to zero and the pose is on the\n"
+                                     "control again. Nothing moves. One undo step.")
+        self.zp_scene = common.button("Zero the whole scene", self.zero_pose_scene,
+                                      "For a scene animated before the rig had the groups: every weapon control, anim object control and\n"
+                                      "IK hand is zeroed on each imported clip's reference frame: the first frame, unless another frame of\n"
+                                      "the clip (or the rest frame) leaves clearly fewer frames near gimbal lock (the log names those), the\n"
+                                      "same choice the import makes. The game bones keep their pose on every frame. One undo step.")
+        self.zp_select = common.button("Select the groups", self.zero_pose_select,
+                                       "Select the zero pose groups of the selected controls (all of the rig's with nothing selected), to\n"
+                                       "look at or edit what they hold. Editing a group moves its control.")
+        self.zp_range = QtWidgets.QCheckBox("Only the playback range")
+        self.zp_range.setToolTip("Zero here and Put back work on the frames of the playback range only. The group is then keyed with\n"
+                                 "stepped keys, so the frames outside the range keep what they had.")
+        self.zp_every = QtWidgets.QCheckBox("Key every frame")
+        self.zp_every.setToolTip("Key every frame of the range first. Without it the existing keys are rewritten and only the frames\n"
+                                 "between them whose pose would change get keys (on the channels that need them): the motion is the\n"
+                                 "same on every frame either way.")
+        box.addWidget(self.zp_note)
+        box.addWidget(common.row(self.zp_here, self.zp_back, self.zp_scene, self.zp_select))
+        box.addWidget(common.row(self.zp_range, self.zp_every))
         lay.addWidget(frame)
 
         frame, box = common.section("FK/IK switch with match")
@@ -76,6 +111,15 @@ class RigPanel(QtWidgets.QWidget):
                                        "Point the active viewport at the rig's first person camera")
         self.persp_button = common.button("Look through perspective", lambda: self.look(None), "Point the active viewport at the perspective camera")
         box.addWidget(common.row(self.fp_button, self.persp_button))
+        self.steer_button = QtWidgets.QCheckBox("Alt navigation steers the first person camera")
+        self.steer_button.setToolTip("On: with Camera_M selected, Maya's own navigation moves FirstPersonCam. Alt + left drag turns the\n"
+                                     "view about the eye, Alt + middle drag moves it sideways, Alt + right drag moves it forward. When you let\n"
+                                     "go of the mouse, the move goes onto Camera_M (Auto Key keys it as it keys any control), and one undo\n"
+                                     "puts the camera back. With Camera_M not selected, or this off, the camera does not move.\n"
+                                     "Needs human rig 2.2.11 or power armor rig 2.2.9-pa or later. Remembered between sessions.")
+        self.steer_button.toggled.connect(self.toggle_steer)
+        self.steer_key = common.button("Key camera", self.key_camera, "Key Camera_M's translate and rotate on this frame")
+        box.addWidget(common.row(self.steer_button, self.steer_key))
         form = QtWidgets.QFormLayout()
         box.addLayout(form)
         self.mesh_mode = QtWidgets.QComboBox()
@@ -176,6 +220,17 @@ class RigPanel(QtWidgets.QWidget):
         self.axes_note = common.note("")
         box.addWidget(common.row(self.convert_button))
         box.addWidget(self.axes_note)
+        # A scene made on a rig whose controls did not follow bone lengths, on a rig whose controls do: limbs imported
+        # in IK with an offset changed pose. The note says which; the button is the animator's word that the scene is right.
+        self.old_ik_note = common.note("")
+        self.old_ik_note.setVisible(False)
+        self.old_ik_button = common.button("I have checked this scene", self.mark_old_ik_checked,
+                                           "Stops the warning about limbs imported in IK with bone lengths on an older rig, for "
+                                           "this character in this scene, here and in every export. Press it after importing "
+                                           "the clip again or fixing the IK controls by hand. It changes no animation.")
+        self.old_ik_button.setVisible(False)
+        box.addWidget(self.old_ik_note)
+        box.addWidget(common.row(self.old_ik_button))
         self.dyn_button = common.button("Add dynamics to the selected controls", lambda: self.rig_tool("as_dyn_add"),
                                         "fo4_rig_tools.as_dyn_add: AdvancedSkeleton dynamics on the selected FO4 controls")
         self.selector_button = common.button("FO4 control picker", self.show_selector,
@@ -205,6 +260,130 @@ class RigPanel(QtWidgets.QWidget):
 
     def refresh(self):
         self.rebuild()
+
+    def refresh_old_ik(self, ns):
+        """The old rig IK warning for the working rig (bone_offsets.old_rig_ik_warning), shown only when there is one."""
+        try:
+            text = common.maya_fo4("bone_offsets").old_rig_ik_warning(ns)
+        except Exception:
+            text = ""
+        self.old_ik_note.setText(("WARNING. " + text) if text else "")
+        self.old_ik_note.setVisible(bool(text))
+        self.old_ik_button.setVisible(bool(text))
+        return text
+
+    # ----------------------------------------------------------------- zero pose
+
+    def refresh_zero_pose(self, ns):
+        """What the working rig's zero pose groups hold, or why the buttons are off."""
+        try:
+            zp = common.maya_fo4("zero_pose")
+            ok = zp.supported(ns) if ns != self.NO_RIG else False
+            why = "" if ok else (zp.unsupported_message(ns) if ns != self.NO_RIG else "")
+            for w in (self.zp_here, self.zp_back, self.zp_scene, self.zp_select, self.zp_range, self.zp_every):
+                self._enable(w, ok, why)
+            if not ok:
+                text = why
+            else:
+                rows = [r for r in zp.status(ns) if r["holds"]]
+                near = zp.candidates(ns)
+                text = ("%d of the rig's zero pose groups hold a pose: %s." % (len(rows), ", ".join(
+                    r["control"] + (" (keyed)" if r["keyed"] else "") for r in rows[:6]) + (" and %d more" % (len(rows) - 6) if len(rows) > 6 else ""))
+                        if rows else "No zero pose group holds a pose: every control reads its rest frame.")
+                if near:
+                    text += (" Zeroing would take these off gimbal lock (rotate channels fight each other): %s. Go to that frame, "
+                             "select them and press Zero here, or press Zero the whole scene." % ", ".join(
+                                 "%s %d frame(s), %d %s" % (n[0], n[1], n[2], "in its rest frame (Put back)" if n[3] is None
+                                                            else "zeroed on frame %g" % n[3]) for n in near[:5]))
+            self.zp_note.setText(text)
+            return text
+        except Exception as e:
+            self.zp_note.setText("Zero pose: %s" % e)
+            return ""
+
+    def _zero_pose_selection(self, zp):
+        sel = cmds.ls(selection=True, long=True, type="transform") or []
+        have = [c for c in sel if zp.holder_of(c)]
+        rest = [c.split("|")[-1] for c in sel if c not in have]
+        return have, rest
+
+    def _zero_pose_span(self):
+        if self.zp_range.isChecked():
+            return float(cmds.playbackOptions(query=True, minTime=True)), float(cmds.playbackOptions(query=True, maxTime=True))
+        return None, None
+
+    def _zero_pose_run(self, fn):
+        zp = common.maya_fo4("zero_pose")
+        have, rest = self._zero_pose_selection(zp)
+        if not have:
+            self.log.say("Select weapon controls, anim object controls or IK hand controls first%s."
+                         % ((": %s have no zero pose group" % ", ".join(rest[:5])) if rest else ""))
+            return
+        start, end = self._zero_pose_span()
+        rep = common.guarded(self.log, lambda: fn(zp, have, start, end))
+        if rep:
+            self.log.say(rep["line"])
+            for name, why in rep.get("failed", []):
+                self.log.say("Not done: %s" % why)
+        if rest:
+            self.log.say("No zero pose group, left alone: %s." % ", ".join(rest[:8]))
+        self.refresh_zero_pose(self.namespace())
+
+    def zero_pose_here(self):
+        self._zero_pose_run(lambda zp, have, s, e: zp.zero_here(have, s, e, frame=cmds.currentTime(query=True),
+                                                                every_frame=self.zp_every.isChecked()))
+        self._warn_worse_reference()
+
+    def _warn_worse_reference(self):
+        """After Zero here: name the controls where the current frame leaves clearly more frames near gimbal lock than the
+        best keyed frame of their animation (the frame an import picks), with that frame, so the choice is not undone
+        without the animator knowing."""
+        try:
+            zp = common.maya_fo4("zero_pose")
+            sel = set(zp._bare(n) for n in (cmds.ls(selection=True) or []))
+            start, end = self._zero_pose_span()
+            for c, _h in sorted(zp.holders(self.namespace()).items()):
+                if zp._bare(c) not in sel:
+                    continue
+                times = zp._key_times(c, start, end) if start is not None else zp._key_times(c)
+                if not times:
+                    continue
+                now = zp.near_frames(c, [zp._local(c, t) for t in times])
+                ch = zp.reference_choice(c, start, end) if start is not None else zp.reference_choice(c)
+                best_n, best_f = ch["best"][1], ch["best"][0]
+                if now >= best_n + ch["margin"]:
+                    self.log.say("Note: %s zeroed on this frame has %d frame(s) near gimbal lock; zeroed on frame %g it has %d. "
+                                 "Use Put back, go to frame %g and press Zero here, if you want that."
+                                 % (zp._bare(c), now, best_f, best_n, best_f))
+        except Exception as e:
+            self.log.say("Note: the gimbal lock comparison after Zero here was not made (%s)." % e)
+
+    def zero_pose_back(self):
+        self._zero_pose_run(lambda zp, have, s, e: zp.clear(have, s, e, every_frame=self.zp_every.isChecked()))
+
+    def zero_pose_scene(self):
+        ns = self.namespace()
+        rep = common.guarded(self.log, lambda: common.maya_fo4("zero_pose").convert_scene(ns, every_frame=self.zp_every.isChecked()))
+        if rep:
+            self.log.say(rep["line"])
+        self.refresh_zero_pose(ns)
+
+    def zero_pose_select(self):
+        zp = common.maya_fo4("zero_pose")
+        have, _rest = self._zero_pose_selection(zp)
+        groups = [zp.holder_of(c) for c in have] or sorted(zp.holders(self.namespace()).values())
+        if groups:
+            cmds.select(groups, replace=True)
+            self.log.say("Selected %d zero pose group(s). Editing one moves its control; Put back empties it." % len(groups))
+
+    def mark_old_ik_checked(self):
+        ns = self.namespace()
+        if ns == self.NO_RIG:
+            return
+        if common.guarded(self.log, lambda: common.maya_fo4("bone_offsets").mark_old_rig_ik_checked(ns)):
+            self.log.say("Marked as checked: the warning about limbs imported in IK with bone lengths on an older rig is off for "
+                         "this character. No animation was changed.")
+        self.refresh_old_ik(ns)
 
     @staticmethod
     def _clear(layout):
@@ -269,6 +448,13 @@ class RigPanel(QtWidgets.QWidget):
         self.fp_camera = self.ru.camera(ns, True)
         self._enable(self.fp_button, self.fp_camera, "This rig has no first person camera. It comes with rig revision 4.")
         common.depends(self.persp_button, cmds.objExists("persp"), "This scene has no perspective camera (persp).")
+        camera_steer = common.maya_fo4("camera_steer")
+        steer_ok = bool(self.fp_camera) and cmds.objExists(self._ns_name(ns, camera_steer.CONTROL))
+        self._enable(self.steer_button, steer_ok, "This rig has no first person camera control (Camera_M).")
+        self._enable(self.steer_key, steer_ok, "This rig has no first person camera control (Camera_M).")
+        self.steer_button.blockSignals(True)
+        self.steer_button.setChecked(camera_steer.auto_enabled())
+        self.steer_button.blockSignals(False)
         self.mode_plug = self.ru.view_plug(ns, self.ru.MESH_MODE_ATTR)
         self.mesh_mode.blockSignals(True)
         self.mesh_mode.clear()
@@ -394,6 +580,8 @@ class RigPanel(QtWidgets.QWidget):
                      "Needs fo4_rig_tools.convert_scene_axes from the rig's tools folder." if not has_fn else
                      "Nothing to convert: this scene's animation is on rig %s, which the rig says needs no conversion." % (known or "?")
                      if known else "Nothing to convert: the rig has no keys.")
+        self.refresh_old_ik(ns)
+        self.refresh_zero_pose(ns)
         if need:
             self.axes_note.setText("This scene's animation was made on rig %s; the rig is now %s. Convert it (%s) so the game "
                                    "joints keep their pose." % (need[0], need[1], " and ".join(ax.STEP_LABELS[k] for k in conv[2])))
@@ -488,14 +676,65 @@ class RigPanel(QtWidgets.QWidget):
         n = common.guarded(self.log, lambda: self.ru.reset_pose(self.namespace()))
         self.log.say("Reset pose: %s channels changed. FK/IK modes, spaces, view settings and Master_M kept." % n)
         self._say_skipped()
+        # Bone lengths belong to the imported clip, like its keys on other frames: a pose reset on one frame keeps them
+        # and says so, because an export writes them. Reset to rig defaults clears them.
+        try:
+            bo = common.maya_fo4("bone_offsets")
+            rows = bo.list_offsets(self.namespace())
+            if rows:
+                self.log.say("Bone lengths kept: %s An export writes them. To clear them use Reset to rig defaults, or HKX "
+                             "importer, Bone lengths, Reset to the rig's lengths." % bo.summary(self.namespace(), rows))
+        except Exception:
+            pass
 
-    def reset_rig_defaults(self):
+    def _groups_holding(self):
+        """Zero pose groups of the working rig that hold a pose (keys, or a value other than zero)."""
+        try:
+            zp = common.maya_fo4("zero_pose")
+            out = []
+            for c, h in sorted(zp.holders(self.namespace()).items()):
+                if zp._key_times(h) or not zp.is_identity(zp._local(h)):
+                    out.append(zp._bare(c))
+            return out
+        except Exception:
+            return []
+
+    def reset_rig_defaults(self, ask=True):
+        held = self._groups_holding()
+        if ask and held:
+            answer = QtWidgets.QMessageBox.question(
+                self, "Reset to rig defaults",
+                "%d control(s) hold a pose in their zero pose group: %s%s.\n\nReset to rig defaults sets those groups back to "
+                "zero. An imported clip's grip and hand placement and a weapon's seated pose go with them, so the weapon and "
+                "the hands move off the clip (Undo brings them back). A group with keys, like a keyed control, takes its "
+                "keys again on the next frame change.\n\nReset pose keeps the groups and only zeroes the controls."
+                "\n\nSet the groups to zero and reset?"
+                % (len(held), ", ".join(held[:6]), " and %d more" % (len(held) - 6) if len(held) > 6 else ""))
+            if answer != QtWidgets.QMessageBox.Yes:
+                self.log.say("Reset to rig defaults: not done.")
+                return None
         n = common.guarded(self.log, lambda: self.ru.reset_to_rig_defaults(self.namespace()))
         if n is None:
             self.log.say("The rig's manifest was not found, so the rig defaults are unknown. Nothing changed.")
         else:
             self.log.say("Reset to rig defaults: %s channels changed (pose, FK/IK, spaces, view settings, Master_M)." % n)
             self._say_skipped()
+            groups = list(getattr(self.ru, "LAST_ZERO_POSE", []))
+            if groups:
+                self.log.say("Zero pose groups back at zero on %d control(s) (%s%s): those controls rest where the rig file has "
+                             "them again. A weapon's seated pose is gone with it; import the weapon again or use Set the seated "
+                             "pose." % (len(groups), ", ".join(g[4:] if g.startswith("Zero") else g for g in groups[:6]),
+                                        " ..." if len(groups) > 6 else ""))
+            lengths = list(getattr(self.ru, "LAST_BONE_LENGTHS", []))
+            if lengths:
+                self.log.say("Bone lengths reset to the rig's own on %d bone(s): %s%s." % (len(lengths), ", ".join(lengths[:8]),
+                                                                                          " ..." if len(lengths) > 8 else ""))
+            try:
+                left = list(common.maya_fo4("bone_offsets").LAST_SKIPPED)
+            except Exception:
+                left = []
+            if left:
+                self.log.say("Bone Offset channels that are locked or driven were left as they are: %s." % ", ".join(b for b, _w in left[:8]))
         self.rebuild()
 
     def _say_skipped(self):
@@ -715,6 +954,22 @@ class RigPanel(QtWidgets.QWidget):
     def toggle_mesh(self):
         self.log.say("Body mesh: %s" % common.guarded(self.log, lambda: self.ru.cycle_enum(self.mesh_plug)))
         self.rebuild()
+
+    @staticmethod
+    def _ns_name(ns, name):
+        return ("%s:%s" % (ns.rstrip(":"), name)) if ns else name
+
+    def toggle_steer(self, on):
+        camera_steer = common.maya_fo4("camera_steer")
+        common.guarded(self.log, lambda: camera_steer.set_auto(on))
+        self.log.say("Alt navigation %s the first person camera in any viewport looking through it." %
+                     ("now steers" if on else "no longer steers"))
+
+    def key_camera(self):
+        camera_steer = common.maya_fo4("camera_steer")
+        ctrl = common.guarded(self.log, lambda: camera_steer.key(self.namespace()))
+        if ctrl:
+            self.log.say("Keyed %s translate and rotate at frame %g." % (ctrl, cmds.currentTime(query=True)))
 
     def look(self, first_person):
         camera = self.fp_camera if first_person else None

@@ -52,7 +52,7 @@ Do not move, rotate or unlock the top node `Group`. It is locked. AdvancedSkelet
 | Twist controls | `ElbowPart1_LCtrl`, `ElbowPart2_LCtrl`, `ShoulderPart1_LCtrl` plus separate ring gizmos | `TwistForeArm2_L`, `TwistForeArm3_L`, `TwistUpperArm1_L`, `TwistUpperArm2_L`. Each one is a ring you rotate directly. |
 | Twist toggle | `FKIKArm_L.autoForearmTwist` switched all three | `autoForearmTwist` switches the two forearm rings, `autoUpperArmTwist` the two upper arm rings |
 | Twist offset | The gizmo's rotation fed `twistOffset`, so you keyed the gizmo | `twistOffset` is a free keyable attribute and the ring's own rotateX adds on top of it |
-| Bone lengths | Game joints followed the AS joints in position too | Only 37 bones can translate. All limb, spine and finger bones are rotation only and keep their vanilla length. |
+| Bone lengths | Game joints followed the AS joints in position too | Only 37 bones can translate. All limb, spine and finger bones are rotation only and keep their vanilla length, plus a Bone Offset when an imported clip holds another one (see Bone lengths a clip holds). |
 | Skirt, jaw, eye, camera FK chains | Present | Not built. FO4 has no such bones in this skeleton. The camera bones have their own controls. |
 | Leg twist joints | One per thigh and calf | None. The FO4 animation skeleton has no leg twist bones. |
 | Fit skeleton | Joints kept under `Group|FitSkeleton` | Joints removed from the scene, see "Rebuilding" |
@@ -210,7 +210,7 @@ Imported clips: in IK the left knee joint sits about 0.44 units from where a sou
 
 ## FO4 controls
 
-All of them live under `MotionSystem|FO4Extras`. Each sits in an offset group, has zero channels at rest, and drives exactly one bone. Scale is locked on all of them.
+All of them live under `MotionSystem|FO4Extras`. Each sits in an offset group, has zero channels at rest, and drives exactly one bone. Scale is locked on all of them. The weapon and anim object controls also have a zero pose group (rig 2.2.8, see "Zero pose groups"): after an import or a weapon import they read zero in the pose they hold, not only at rest.
 
 | Control | Bone | Follows | Shape, colour | Main switch |
 |---|---|---|---|---|
@@ -442,6 +442,157 @@ The vanilla skeletons are not symmetric. At rest the human left foot bone sits 0
 
 Tests: `tools\test_fo4_rig_tools.py` (`mirror_cases`, both rigs and a namespaced reference) and, in GUI Maya, the AS entry points with the Skyrim stock rig as the bit identical control. Numbers in `docs\research\06_rig_build_report.md`, "Mirror and the IK spaces".
 
+## Bone lengths a clip holds (Bone Offset)
+
+Fallout 4 applies a clip's translation on every bone, whatever the skeleton's lock flags say (verified in game, 2026-12-14). Some vanilla clips hold a bone at another offset from its parent than the rest pose, and a few move such bones: 414 of 9,479 vanilla pose clips (`tools\scan_clip_bone_lengths.py`). The rig drives these bones in rotation only, at its own lengths, so it could not show or export that.
+
+Since 2026-12-14 a game joint can carry a Bone Offset, the attribute `fo4BoneOffset` (X, Y, Z, keyable, zero by default, game units, in the frame of the bone's HKX parent):
+
+    game joint local translation = rest translation + fo4BoneOffset
+
+* The HKX importer sets it. A bone the clip holds more than 0.05 units off the rest pose gets a constant value; a bone the clip moves by more than 0.05 units gets a key on every frame. The import log, the result list and the Notes name the bones and the amounts.
+* The viewport shows it: the joint, its children and the skinned mesh stand where the game puts them. The value reaches the joint through its `offsetParentMatrix`, so the joint's own translate channels stay locked at rest as the rig built them.
+* The export writes the rest pose plus the offset, for full and partial clips, with "Write a constant translation" on or off.
+* From rig 2.2.7 the attribute is built into the rig: each of the 58 game joints the rig drives in rotation only has it, at zero, with one `composeMatrix` node (`<joint>_fo4Offset_needsNewerF4Toolkit`, see "Rig and tools go together" below for the name). The importer uses the rig's attribute as it is. That is 58 more keyable channel triples in the scene, on game joints only. They stay keyable and visible in the Channel Box on purpose: the importer keys them when a clip moves a bone, a batch import keys them per clip, and an animator who wants another bone length has to be able to see, set and key the value. No control gets a new channel, and the game joints sit on a hidden layer, so nothing shows up where animation is done. On 2.2.6 and older the importer added the attribute and the node to the joints of the rig in your scene, the first time a clip needed them.
+* From rig 2.2.7 the controls follow, see "Controls follow the offsets" below. On 2.2.6 and older they kept the rig's own lengths: a control sat off the mesh by the offset, and an IK control was baked where the rig's own chain ended.
+* To see them: F4 Toolkit, HKX importer, Bone lengths. "Select these joints" selects the game joints with an offset, and the Channel Box shows Bone Offset X, Y, Z. "Reset to the rig's lengths" zeroes them and removes their keys (one undo step). From a script: `maya_fo4.bone_offsets.list_offsets(ns)`, `reset(ns)`, `select(ns)`.
+* To author one yourself, import any clip that has one on that bone, or run `maya_fo4.bone_offsets.ensure(joint)` and key the attribute.
+* An offset stays on the rig until something clears it, and an export writes it. So that it cannot go out unnoticed: every export that writes one has a warning that names the bones and amounts (log, warnings, summary dialog); an import clears every offset of the rig first, also on bones the new clip does not have, and names what it cleared; "Reset to rig defaults", the mocap retarget and the power armor retarget reset them and say so. "Reset pose" keeps them, because it resets the controls on one frame and the offsets belong to the whole clip; its log line names them.
+* A Bone Offset channel you locked, or drive with a layer or a connection, is never changed by an import or a reset. The import goes through and its warning names the bone.
+* The exporter checks that each offset in use still reaches its joint (the node can be lost by deleting it or by swapping the reference). It reconnects it, or, when something else sits on the joint's `offsetParentMatrix`, leaves the offset out of the file and names the bone, so the file always matches the viewport. "Read from the rig" in the panel reconnects too.
+* An import that fails or is cancelled puts the offsets back as they were.
+
+### Controls follow the offsets (rig 2.2.7)
+
+What Maya shows is what the game shows, controls included.
+
+* FK. Every FK control sits on its bone at the clip's lengths. The `FKOffset<Name>` group above each control takes the offset, so the control, the AdvancedSkeleton joint below it and everything further down the chain move with the bone. The Pelvis offset moves `FKRoot_M` and the legs with it; the spine stays, as in game, because SPINE1 hangs off COM.
+* IK arms and legs. The IK chains have the clip's lengths, so the IK hand or foot control sits on the hand or foot, and the importer bakes IK controls on the clip's own hands and feet and poles in the plane of the limb. The foot lock (the solve of the game leg in IK) uses the clip's lengths too: hip point, both bone lengths, knee direction.
+* Twist rings sit on their twist bones.
+* AdvancedSkeleton's own tools work on a rig with offsets. The part of an offset that runs along an IK chain is added to AS's own rest length of that joint (`IKX<Name>_IKLenght.input2X`), which AS's FK/IK switch with align reads to work out `Lenght1` and `Lenght2`, so the switch keeps the pose. Go to Build Pose and Mirror do not touch the offsets: they are not controls.
+* FK/IK switching and matching work as before. With the offsets of the power armor idle the match leaves what it leaves at zero offset.
+* With every offset at zero the rig is the 2.2.6 rig. The build measures that: the world matrices of all 438 game joints, controls and deformation joints in five FK, IK and blended poses are equal to the last bit before and after the change, and five scenes made on 2.2.6 export the same bytes on 2.2.7.
+* The build step is `tools\fo4rig_boneoffsets.py`, run after the control axes step. It measures each control's dependence on each offset (one constant 3x3 matrix per control and bone) and checks the result in posed rigs. `fo4RigInfo.boneOffsets` records the joints, the followers and the check.
+
+Limits, all at zero when the offsets are zero:
+
+* IK `stretchy` uses the clip's lengths along the bones: the rest length it compares with grows and shrinks with the offsets. An offset across a bone (a kink) is not part of that length, so with `stretchy` on and such an offset the stretch ratio is a little off.
+* IK `antiPop` with offsets moves the hand or foot off its control near full reach. Measured by the review with `antiPop` at 10 and offsets along the bones: the distance from the IK hand control to the hand joint changes by 0.64 to 0.87 units against the same pose at zero offset; with `antiPop` off (the default, and what the importer sets) it changes by 0.0004. Leave `antiPop` off on a limb that carries offsets.
+* An offset across the bone on a limb's middle or end bone (calf, foot, forearm, hand) kinks the chain. FK shows it exactly. In IK the hand or foot is exact, and the two limb bones can roll about their own axes by a few degrees against the FK pose, because Maya's IK bends a chain in the plane of its joints. An FK/IK match on such a limb leaves that roll. Offsets along the bone (a longer or shorter bone, the common case) have none of this.
+* An offset on a bone below a twist bone (ForeArm3, the hand, UpperTwist2) is carried in the untwisted frame. Along the bone it is exact. Across the bone the control sits off by the offset times the sine of the twist.
+* The IK toe chain and the foot roll pivots keep the rig's own lengths, and the IK spine chain is not changed. The importer brings the spine in as FK.
+
+### Scenes made before rig 2.2.7
+
+* A scene with no offsets opens and exports as before, byte for byte.
+* A scene with offsets from an import on 2.2.6 keeps every value and key. Its controls now follow. Limbs imported in FK export the same bytes as before.
+* Such a scene holds its own `composeMatrix` per joint and four `addAttr` edits per joint, which fail against a rig that already has the attribute. Maya says nothing about them; `referenceQuery -failedEdits` lists them. The first import, the first export, or "Read from the rig" in the HKX importer cleans up (`maya_fo4.bone_offsets.adopt(namespace)`): the joint goes back to the rig's own node, the scene's node is deleted and the failed edits are removed. Values and keys do not change. Save the scene afterwards to keep it clean.
+* One case changes, and the tools say so: a limb imported in IK on 2.2.6 with a bone length offset on it, or on a bone above it (a pelvis or spine offset moves the hips and shoulders of a rig that follows). Its IK control was keyed where the rig's own chain ended, so on 2.2.7 the limb reaches for a point that is off by the offset. Measured: 3.9 units and 12 degrees on `1hm\attacksprinting.hkx` with every limb in IK, 1.27 units on the power armor idle. A scene with those limbs in FK is the same on both rigs.
+  * The warning ("Bone lengths, pose changed by the rig update: ...") names the limbs, the bones, both rig versions and the clip. It is in every export's warnings and summary, in the HKX importer's Bone lengths note and log when the working rig is picked, and in Rig utilities. `maya_fo4.bone_offsets.old_rig_ik(namespace)` returns the rows.
+  * It is found from three things together: the import record of the clip (or, in a scene without records, the "animated on" stamp) names a rig version below 2.2.7 (2.2.5-pa for power armor); offsets are in use; and the limb's FK/IK blend is in IK inside the record's frames.
+  * What to do: import the clip again, which keys the IK controls on the clip's own hands and feet and writes a record of this rig. If the animation was edited, fix the IK controls by hand, or switch the limb to FK with keys on the old rig first (the backup folder of the promote holds it). Then press "I have checked this scene" in Rig utilities (`bone_offsets.mark_old_rig_ik_checked(namespace)`); the warning stops for that character.
+  * No automatic repair is offered. An exact one needs the old pose on every frame, and the import record keeps the game pose on five frames. The pose can be rebuilt from the scene (with the offsets at zero the rig is the old rig), but that is a bake of the limb on every frame, which is what importing again does.
+  * An export also warns when the import record names a rig that differs from the scene's rig in whether the controls follow ("This clip was imported on rig 2.2.6 and the scene now has rig 2.2.7 ..."). Between two rigs that behave alike it stays a log line.
+
+### Rig and tools go together
+
+Update the rig and the F4 Toolkit in one step. The pairings:
+
+| Rig | Tools | Result |
+|---|---|---|
+| 2.2.7 | this version | everything above |
+| 2.2.6 or older | this version | as before: the importer adds the offsets to the scene, the controls keep the rig's lengths. 57 of 57 test clips export the same bytes as with the older tools. |
+| 2.2.7 | older (import-time offsets, or none) | an import of a clip with bone lengths refuses the offsets and says so; see below |
+
+The third row is why the rig's offset node is called `<joint>_fo4Offset_needsNewerF4Toolkit`. Tools that do not know a rig can follow would key IK controls where a chain of the rig's own lengths ends, on a rig whose chains have the clip's lengths: 3.9 units off on `1hm\attacksprinting.hkx`, with nothing said. Those tools look for a node of their own (`..._fo4BoneOffset...`) on the joint's `offsetParentMatrix`; finding this one, they leave the offset unwritten and their import warning reads "Not written, these keep what they had: LLeg_Calf (its offsetParentMatrix is driven by LLeg_Calf_fo4Offset_needsNewerF4Toolkit)". The clip then plays at the rig's own lengths, FK and IK alike, as it did before bone offsets existed, and the message names the fix. Older tools that export a scene made with the newer ones leave the offsets out of the file and warn that they are not connected.
+
+## Zero pose groups (rig 2.2.8)
+
+A control whose natural pose is far from where it reads zero sits near gimbal lock. With a rifle in first person `Weapon_R` read (-98.0, 81.3, -20.1) degrees; its rotate order is xyz, so with the middle angle at 81 degrees rotate X and rotate Z turn about almost the same axis and no channel does one thing. The same held for the IK hands on a weapon, for `WeaponLeft_L`, the bolt, the magazine and a prop in a hand. Measured on 44 vanilla clips (3,939 frames) on rig 2.2.7, counting a frame when the middle angle is within 20 degrees of 90: `Weapon_R` 1,827 frames in 19 clips, `IKArm_L` 645, `IKArm_R` 539, `WeaponBolt_R` 451, `WeaponLeft_L` 346.
+
+Rig 2.2.8 gives each of these controls a group that holds its natural pose, so the control reads zero in that pose and its rotate channels are the object's own axes there.
+
+| Which controls | Count |
+|---|---|
+| `Weapon_R`, `WeaponLeft_L`, the 13 weapon part controls, the four `WeaponIKTarget` controls | 19 |
+| The eight `AnimObject` controls | 8 |
+| `IKArm_L`, `IKArm_R` | 2 |
+
+Not the IK feet (no frame near lock in the 44 clips, largest middle angle 63 degrees) and no body FK control: AdvancedSkeleton's Mirror copies FK channel values between the sides, which is only right while both sides read their rest frames. One body control did come near lock in the 44 clips, `FKThumbFinger1_L` (44 frames of the power armor hunting rifle reload); it is left out for the same reason.
+
+### How it is built
+
+* `Zero<Control>` (for example `ZeroWeapon_R`) is a plain transform under `MotionSystem|FO4Extras|fo4ZeroPose`. Translate and rotate are keyable, scale and visibility are locked. Nothing drives it. It has no shape, so nothing shows in the viewport; find it in the outliner or with "Select the groups" in Rig utilities.
+* Its matrix feeds the control's own `offsetParentMatrix`. Maya treats that as a parent directly above the control: world matrix, constraints and `xform -ws` all see it. The control keeps its place in the hierarchy, so the reference edits and animation curves of existing scenes find it under the same path.
+* The groups are not in `ControlSet`. Select all controls, key all, AS Mirror and the rig's interface manifest do not include them.
+* The groups are not in AdvancedSkeleton's build pose. Go to Build Pose (also the Reset of the picker, the Selector and the AS panel) puts the controls at zero and leaves the groups, so a seated weapon stays seated and an imported clip is back on the next frame change. Reset to rig defaults in Rig utilities empties the groups. (A first build of 2.2.8 had the groups in the build pose; a Reset then emptied for good the groups a single import had set, and the hunting rifle reload's weapon moved 65 units on every frame.)
+* `fo4RigInfo.zeroPose` lists them for the tools.
+
+With every group at zero the rig is rig 2.2.7, value for value. The build step (`tools\fo4rig_zeropose.py`) measures that on 438 nodes in five poses and stops on any difference.
+
+### What the channels mean now
+
+World pose of a control = the control's own channels, on top of what its group holds, on top of its space.
+
+* After an import, a weapon import or "Zero here", the control reads (0, 0, 0, 0, 0, 0) in its natural pose. Rotate X, Y and Z turn the object about its own axes as it stands there. Translate moves it along those axes.
+* The channels no longer equal the clip's local track. On rig 2.2.7 `Weapon_R` in RightHand space read the WEAPON bone's own values. Now it reads the change from the clip's first frame. The game bone is the same.
+* A control can still come near lock when the object turns far from the frame it reads zero on. On the same 44 clips (weapon controller bake off, so `Weapon_R` carries the weapon) the controls with a group went from 4,784 frames near lock to 54: `Weapon_R` 1,827 to 0, `IKArm_L` 645 to 6, `IKArm_R` 539 to 4, `WeaponBolt_R` 451 to 16, `WeaponLeft_L` 346 to 2, `PelvisArmor_M` and `AnimObjectR3_R` 201 to 0. What is left are parts that spin or swing through 155 to 180 degrees (the minigun's barrel parts and bolt, the Fat Man's parts) and single frames of hands in attacks and blocks.
+* The reference frame. A control reads zero on the clip's first frame unless another keyed frame of the clip leaves clearly fewer frames near lock: at least 3 frames and 5 percent of the clip's keyed frames fewer (a frame at the 20 degree edge flips in or out of the count with a tiny change, so smaller differences mean nothing, and the choice must not flip between two imports of a slightly edited clip). The rest frame wins over that by the same margin. On the 44 clips 30 controls were zeroed on another frame (`WeaponLeft_L` on frame 13 of the hunting rifle reload: 0 frames near lock against 40 from the first frame; `WeaponBolt_R` on frame 64: 0 against 27); none stayed in its rest frame. The import log names them, and the group records the frame per clip (`fo4ZeroReference`, readable in the Attribute Editor), so a second import, "Zero the whole scene" and Rig utilities give the same answer. Below the margin a control can sit near lock on 1 to 3 more frames than in its rest frame (7 control/clip pairs of the 44 clips).
+
+### What sets a group
+
+| Action | What happens |
+|---|---|
+| HKX import (option "Weapon controls and IK hands read zero on the first frame", on by default) | Each weapon control, anim object control and IK hand the clip is baked onto gives the pose of its reference frame (the clip's first frame unless another keyed frame is clearly better, see above) to its group and is keyed from zero there. The log names every control zeroed on another frame. |
+| Several clips on one timeline (batch import) | Each clip has its own zero: the group is keyed with stepped keys, one at each clip's first frame. |
+| Weapon import, "Set the seated pose", the weapon pose presets, the grip | The seated pose goes into the groups and the 13 part controls read zero. A control that already has keys is keyed instead and its group is left alone. |
+| "Zero here" in Rig utilities | The selected controls give their pose to their groups. See below. |
+| "Put back" in Rig utilities | The group goes to zero and the pose is on the control again. |
+| Reset pose | Controls to zero. The groups keep what they hold, so the weapon stays seated and in the grip. |
+| Reset to rig defaults (Rig utilities) | Groups to zero too: the rig as the file opens. A group with keys gets its value back from its curve on the next frame change, like any keyed channel. |
+| AS Go to Build Pose, the picker's and the Selector's Reset | Controls to zero, groups left as they are (like Reset pose). |
+| Mocap retarget (F4 Toolkit) | The IK hands' groups go back to zero first and their poses onto the controls, because the MoCap Matcher measures its constraint offsets with the groups at zero. |
+
+None of these moves a game bone, except the two resets.
+
+### Zero here, by hand
+
+Rig utilities, section "Zero pose". Select controls, press "Zero here".
+
+* It works on the current frame: the control reads zero there.
+* A control without keys: its pose now goes into the group, the control reads zero.
+* A control with keys: its pose on the current frame goes into the group (that frame gets a key) and every key is rewritten on top of it. The frames between far apart keys are measured too, and a frame whose pose would change gets keys on the channels that need them; the log says how many. The control's world pose on every frame is what it was.
+* The frame is recorded on the group (`fo4ZeroReference`, in the Attribute Editor).
+* "Only the playback range": the same on those frames only. The group is then keyed with stepped keys, so the frames outside keep their meaning.
+* "Key every frame": keys every frame of the range first. Without it only the frames that need keys get them. The motion is the same on every frame either way.
+* After a space switch a control reads its pose in the new space. Press "Zero here" again if the values are far from zero.
+* "Put back" is the opposite. "Select the groups" selects them, to look at or edit what they hold. Editing a group moves its control.
+* In code: `maya_fo4.zero_pose.zero_here(controls, start, end)`, `clear(controls)`, `status(namespace)`.
+
+### Scenes made before rig 2.2.8
+
+* They open and play as before. Every group rests at zero, so every key means what it meant. Measured on ten scenes made with the 2.2.7 tools on rig 2.2.7 and power armor 2.2.5-pa (reloads in both views, a melee clip, a walk in IK, a chair clip with a prop, two clips on one timeline with and without the weapon controller bake, a seated weapon only, a power armor reload and the power armor idle with bone offsets), opened with these tools on 2.2.8 and 2.2.6-pa: all twelve exports are the same bytes, the game joints are the same to the last bit on every frame, no reference edit fails, the keys are unchanged and no group holds a pose.
+* Nothing has to be redone. To get the new behaviour in such a scene press "Zero the whole scene" in Rig utilities (`zero_pose.convert_scene(namespace)`): every weapon control, anim object control and IK hand is zeroed on the first frame of each imported clip, on each clip's reference frame, chosen as the import chooses it. The game bones keep their pose on every key (on the ten scenes: within 2e-6 units on every frame; their exports within 1.2e-7 units and 3e-6 degrees of the old ones). Rig utilities names the controls that sit near lock, so you can see whether a scene needs it.
+* A scene with the weapon's animation on the weapon controller (the green sphere) keeps working. On rig 2.2.7 `Weapon_R` held the grip as plain values; it still does in such a scene. A new import puts the grip into `ZeroWeapon_R` and `Weapon_R` reads zero.
+
+### Rig and tools
+
+| Rig | Tools | Result |
+|---|---|---|
+| 2.2.8 | this version | everything above |
+| 2.2.7 or older | this version | as before. The import says once that the rig has no zero pose groups; "Zero here" and the other buttons are off and say which rig versions have them. |
+| 2.2.8 | older | The older tools do not know the groups and never set one, so with every group at zero they work as on 2.2.7. In a scene the newer tools have touched, measured with the 2.2.7 tools: the scene plays the same and exports the same bytes; their import into a scene with a seated weapon lands within 0.0005 units of the newer tools' import; their seat and space switch keep the pose exactly. Their Reset to rig defaults leaves the groups holding their poses, so the rig is then not at the file's rest. Install the tools with the rig. |
+
+Promote the rig and install the tools in one step, then reload the F4 Toolkit (or restart Maya) before working: a Maya that was open during the install still runs the older tools until then.
+
+Scenes with two or more clips on one timeline made with the weapon controller bake of the tools before 2.2.8: the second import set `Weapon_R`'s grip for the whole timeline, so the first clip's weapon moved by the difference between the two grips (6.4 units for two reloads, measured in the review). These tools keep each clip's grip (`weapon_control.bake_to_offset`, stepped keys per clip). Such a scene opens unchanged; to correct the first clip, import it again (or import all clips again with the batch import).
+
+### Limits
+
+* A group is one pose per range. A control whose object turns 90 degrees during a clip comes near lock on those frames whatever the group holds.
+* Animation copied to another scene by channel values (a pose library, ATOM, copied keys) carries the control's values, not the group's. Copy the group's values with it, or use "Put back" first.
+* Animation layers: "Zero here" refuses a control whose channels are driven by a layer, a constraint or a driver, and says so. Bake it first.
+
 ## Twist system
 
 The rig has one twist system. I removed the AS `twistAmount` and `twistAddition` network from the arms and wired the AS arm joints to the same frames the game bones use, so `ElbowPart1`, `ElbowPart2` and `ShoulderPart1` match the game twist bones exactly.
@@ -505,7 +656,7 @@ The AS visibility switches (`fkVis`, `ikVis`, `fingerVis` and so on) work as bef
 
 * The export joints are in the set `FO4_ExportJoints`: exactly the 95 bones of the vanilla third person `skeleton.hkx`.
 * First person clips use the same rig. `fo4RigInfo.exportJointsFirstPerson` and `exportBoneNamesFirstPerson` list the 94 first person bones in order (the same joints without `CamTarget`). The exporter picks the skeleton. `frt.export_joints(first_person=True)` returns the list.
-* `fo4AllowTranslate` on each game joint, and `fo4RigInfo.translateBones`, say which 37 bones may carry translation. An exporter can write the rest value for every other bone.
+* `fo4AllowTranslate` on each game joint, and `fo4RigInfo.translateBones`, say which 37 bones may carry translation. The exporter writes the rest value for every other bone, plus the joint's `fo4BoneOffset` when it has one (see Bone lengths a clip holds).
 * A set has no order. The HKX bone order is on the node `fo4RigInfo`: `exportJoints[i]` is the Maya joint for HKX bone `i`, and `exportBoneNames[i]` is its exact HKX spelling (`Spine1`, `Head`, `Weapon`, `Camera Control`). `frt.export_joints()` returns the list and `frt.select_export_joints()` selects it.
 * The skeleton layer `fo4_skeleton_lyr` is hidden. Selecting through the set or the helper works on hidden joints.
 * A joint's local matrix under `fo4_game_space` is the game local transform in game units and game axes. Bake the 95 joints and read translate and rotate, there is nothing to convert.
@@ -517,7 +668,7 @@ The AS visibility switches (`fkVis`, `ikVis`, `fingerVis` and so on) work as bef
 The full matrix, with every AS feature in each scene form and the reasons, is `docs\rig\AdvancedSkeleton_Compatibility.md`. In short:
 
 * The Selector, the Picker, Select All, Key, Reset (Go to Build Pose), T-pose, Copy and Paste pose and animation, Clean, FK/IK switch and align, the IK/FK bake over a range, Controls to and from ExtraControls, QuickIK, SwitchPivot, PivotControl, Add parent constraint, Controller dynamics, GimbalLock, the controls visibility hotkey, WalkDesigner, HumanIK and Publish work as on any AS rig, with or without a namespace.
-* AS Mirror works; the twist rings' `twistOffset` needs its sign turned (AS copies custom attributes unchanged), and in Swap mode the FO4 centre controls (`RootMotion_M`, `AnimObjectA_M`, `CamTarget_M` ...) need a mirror in their own axes. `frt.mirror_pose("R2L" | "L2R" | "swap")` runs AS's Mirror and does both. IK hands, feet, poles and the weapon follow the rules in "Mirror and the IK spaces", from every entry point.
+* AS Mirror works; the twist rings' `twistOffset` needs its sign turned (AS copies custom attributes unchanged), and in Swap mode the FO4 centre controls (`RootMotion_M`, `AnimObjectA_M`, `CamTarget_M` ...) need a mirror in their own axes. `frt.mirror_pose("R2L" | "L2R" | "swap")` runs AS's Mirror and does both. IK hands, feet, poles and the weapon follow the rules in "Mirror and the IK spaces", from every entry point. Zero pose groups (2.2.8) change none of the results: R2L and L2R move the IK hands in world space and leave the weapon controls, and `mirror_pose("swap")` reflects a centre control with a group (`AnimObjectA_M`, `AnimObjectB_M`) in its rest frame with the group at zero, as on 2.2.7. Measured: the same world pose on every control with a group, whether its pose sat in the group or on the control (largest difference 1.1e-13 units).
 * The left leg FK/IK switch moves the left foot by about 0.15 units (foot lock residual, see "Foot lock"). `frt.switch_limb_exact("leg_L", "ik")` is exact.
 * JointChain dynamics: AS needs fit joints the rig scene cannot hold. `frt.as_dyn_add([...FK controls])` puts temporary stand-ins in place for the call.
 * AS's Control Panel (rig 1.4.0; the "panel" button on the AS5 shelf): its biped layout and menus work as on any AS rig. For the FO4 controls, Load Layout, "[ Scene ] |Panel3D" (`<ns>:Panel3D` for a rig with a namespace): tabs Body, FO4, Spaces (matched space switch per button), View (the `View_M` switches, `Main.weaponRest`, foot lock, auto twist, root motion, master and sub) and FKIK (exact FK and IK per limb, and Dynamics for the selected FK controls). The buttons run `tools\fo4_panel.py`. AS's own Dynamics menu stops on this rig (no fit joints); use the layout's Dynamics button. Details and the per-function results: `docs\rig\AdvancedSkeleton_Compatibility.md`, "Control Panel".
@@ -551,7 +702,11 @@ python "<toolkit folder>\tools\build_fo4_rig.py" --output-dir work\stage
 python "<toolkit folder>\tools\build_fo4_rig.py" --promote work\stage --backup-dir work\backup
 ```
 
-Any Python 3 works, `mayapy` included. The script starts a minimized Maya for the AdvancedSkeleton build (AS cannot build without the GUI), then runs the rest under `mayapy`, then the verifier and a GUI open check. It takes under a minute.
+Any Python 3 works, `mayapy` included. The script starts a minimized Maya for the AdvancedSkeleton build (AS cannot build without the GUI), then runs stage 2 under `mayapy`, the control axes step in a second minimized Maya, the bone length offsets step (`tools\fo4rig_boneoffsets.py`, rig 2.2.7) and the zero pose step (`tools\fo4rig_zeropose.py`, rig 2.2.8) under `mayapy`, then the final scene, the verifier and a GUI open check. It takes about 12 minutes.
+
+Building from the finished rig, `--from-rig <rig folder>` (rig 2.2.7): for a change that does not touch the AdvancedSkeleton build. Stage 1, stage 2 and the control axes step do not run. The rig scene, manifest, textures, selector page and build records of that folder are copied into the output folder, the steps the scene lacks run on the copy (for 2.2.8 the zero pose step, which also sets the version stamps; the copied 2.2.7 rig already has the bone length offsets), then the final scene, the verifier and the GUI open check as in a full build. The reason to have it: a full rebuild runs AdvancedSkeleton again, and its numbers come out a little different each time (measured for 2.2.7: world matrices at rest differ from the 2.2.6 rig by up to 1.5e-7 units on this rig and 1e-6 on the power armor rig, and exports of the same scene differ in a few bytes). Built from the finished rig, the new rig is the old rig plus the change, value for value. Example: `python tools\build_fo4_rig.py --from-rig "<toolkit folder>" --output-dir work\stage`. `--promote` takes such a staged build like any other. `--from-rig` refuses a source rig whose version is not in the config's `from_rig_versions` (2.2.7 for this version), so the new version is never stamped on another rig.
+
+`--promote` checks more than the logs since 2.2.7 (`tools\test_promote_safety.py` runs every case on throwaway copies): it refuses when the live rig changed since a `--from-rig` build was staged from it (sha256 in `rig_from_rig.log`), and when a staged scene is newer than the log of the step that checked or made it. It replaces all or nothing: when one file cannot be replaced, every file already replaced is put back from the backup it just made, and no `.promote_tmp` is left; if the way back fails too, it lists each file that is still the new one and where its old copy is. The shared `FO4_Environment.ma` is kept when the staged one differs only in timestamp and ids, which is the case for 2.2.7.
 
 The build needs two measurement files in `work`: `vanilla_translation_stats.json` (which bones translate, from `python tools\measure_vanilla_translation.py`, about four minutes) and `vanilla_twist_stats.json`. `--no-verify` skips the checks.
 

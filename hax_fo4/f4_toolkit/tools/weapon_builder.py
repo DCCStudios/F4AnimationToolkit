@@ -514,8 +514,15 @@ class BuilderPanel(QtWidgets.QWidget):
         if self.current is not None:
             self.current["control_offset"] = [s.value() for s in self.control_offset]
             self.current["control_scale"] = self.control_scale.value()
-            if getattr(self, "live", None) is not None and self.live.isChecked() and self._preview_shown():
-                self.preview()
+            # Only the controller's pivot and sphere change: set them on the preview in place. Rebuilding the weapon
+            # for this took as long as importing it.
+            wc = common.maya_fo4("weapon_control")
+            for g in cmds.ls("fo4Weapon*", type="transform", long=True) or []:
+                if cmds.attributeQuery("fo4BuilderPreview", node=g, exists=True):
+                    try:
+                        wc.retune_weapon_control(g, self.current["control_offset"], self.current["control_scale"])
+                    except Exception as e:
+                        self.log.say("The weapon offset control was not updated: %s" % e)
 
     def _category_changed(self):
         if self.current is not None:

@@ -137,6 +137,44 @@ Rig 2.2.2-pa adds what the human rig 2.2.2 adds (see the human guide): `Camera_M
 
 Rig 2.2.3-pa: the IK hand boxes stay on the hand joint's axes but are centred on the wrist pivot, at their 1.4.0-pa size (a cube of edge 12.2903 units). The 2.2.2-pa box wrapped the armored hand (21.88 x 15.19 x 18.0 units, centre 8.1 units toward the fingers). A pivot-centred cube of edge 10 is 60 % inside the armor; the 1.4.0-pa size is at most 31 % inside in every mesh mode, so it did not have to grow. The power armor collarbone arcs did not change.
 
+## Bone lengths a clip holds (Bone Offset)
+
+As on the human rig (`docs\rig\FO4_Rig_Guide.md`, same heading): a game joint can carry `fo4BoneOffset`, the importer sets it from the clip, the viewport shows it and the export writes the rest pose plus the offset. What is particular to power armor:
+
+* The standing idle `animations\mt\idle.hkx` and the `h2h\hit*.hkx` clips hold both thighs, both calves and the two thigh armor bones 7.5 units off the rest pose. Without the offsets the torso stood higher on the legs in game and a gap opened at the hip (in-game check of 2026-12-14).
+* Pelvis translates on this rig but its control (`FKRoot_M`) only rotates, so the importer treats it like a rotation only bone: 0.19 units in many weapon clips. Pelvis_Armor then follows it.
+* First person clips play on this rig with the armor's third person lengths (the game's first person armor skeleton has the human ones). The offset is what the clip holds off its own skeleton's rest pose, 5.08 units on both collarbones in the sprint clips, added to the rig's lengths in the viewport and to the first person rest pose in the export. The hands hang below ForeArm1 on the rig and below ForeArm3 in that skeleton; an offset on a hand is turned from ForeArm3's frame into ForeArm1's.
+* `L_RibHelper` and `R_RibHelper` have no joint here, so they get no offset; a first person export still writes their rest pose.
+
+### Controls follow the offsets (rig 2.2.5-pa)
+
+From 2.2.5-pa the attribute is built into the rig, on the 74 game joints it drives in rotation only and on Pelvis (75 in all), and the controls follow it, as on the human rig from 2.2.7 (`docs\rig\FO4_Rig_Guide.md`, "Controls follow the offsets" and "Scenes made before rig 2.2.7"; the limits listed there apply here too). On the standing idle the FK knee and ankle controls used to sit up to 15 units off the legs; now they sit on them, and an IK foot control sits on the foot.
+
+* FK controls, the IK arm and leg chains, the foot lock's leg solve and the twist rings take the offsets, as on the human rig.
+* The armor controls (thigh, calf, upper arm, forearm, back, tank, helmet, pauldron armor and the Pip-Boy bone) sit on their armor bones: the `Offset<control>` group of each takes its bone's offset.
+* Pelvis follows `Root_M` in position and carries its offset on top, so `FKRoot_M` does not move with it (0.19 units in many weapon clips). The hips, which hang below Pelvis, take the Pelvis offset themselves, and the legs stand where the game puts them.
+* With every offset at zero the rig is the 2.2.4-pa rig: 468 game joints, controls and deformation joints in five poses, equal to the last bit.
+* The offsets add 75 keyable channel triples on game joints, kept keyable and visible for the reasons given in the human guide. No control gets a new channel.
+* Rig and tools go together, as on the human rig (its guide, "Rig and tools go together"): the rig's offset node is `<joint>_fo4Offset_needsNewerF4Toolkit`, which makes tools that do not know a following rig refuse the offsets with that name in their warning.
+* Scenes made on 2.2.4-pa with a limb in IK and an offset on it change pose on 2.2.5-pa (1.27 units on the standing idle with the legs in IK) and the tools warn: in the export's warnings, the HKX importer's Bone lengths note and Rig utilities. See the human guide, "Scenes made before rig 2.2.7".
+* Leave IK `antiPop` off on a limb with offsets (0.64 to 0.87 units between hand control and hand with it at 10, 0.0004 with it off).
+* First person clips: the hand hangs below ForeArm3 in that skeleton and below ForeArm1 on the rig. The importer turns a hand offset between the two frames for the joint, with a node of its own in the scene; the hand's FK and IK controls take the offset in ForeArm1's frame. No vanilla first person clip holds an offset on a hand.
+
+## Zero pose groups (rig 2.2.6-pa)
+
+As on the human rig from 2.2.8 (`docs\rig\FO4_Rig_Guide.md`, "Zero pose groups"): each weapon control, anim object control and IK hand has a group, `Zero<Control>` under `MotionSystem|FO4Extras|fo4ZeroPose`, that holds its natural pose, so the control reads zero in that pose and stays away from gimbal lock. The import, the weapon import and "Zero here" in Rig utilities set the groups; the rules, the buttons and the limits are the human rig's.
+
+What is particular to power armor:
+
+* `PelvisArmor_M` has a group too. The standing idle `animations\mt\idle.hkx` holds `Pelvis_Armor` 93 degrees off its rest, so the control sat within 20 degrees of gimbal lock on all 201 frames; after an import on 2.2.6-pa it reads zero there. 30 groups in all (29 on the human rig).
+* The other armor controls have none. On five third person clips they stayed below 39 degrees, and the paired ones (`_L`, `_R`) must read their rest frames for AdvancedSkeleton's Mirror, like the FK controls.
+* With every group at zero the rig is the 2.2.5-pa rig: 468 game joints, controls and deformation joints in five poses, equal to the last bit.
+* Scenes made on 2.2.5-pa open and play as before; "Zero the whole scene" in Rig utilities converts one when you want the new behaviour. Measured on a power armor reload scene and the power armor idle with bone offsets: the same export bytes on 2.2.6-pa, game joints identical, no failed reference edit.
+* The panel's Swap mirror reflects `PelvisArmor_M` in its rest frame with its group at zero, as on 2.2.5-pa.
+* AdvancedSkeleton's Reset (picker, Selector, AS panel) puts the controls at zero and leaves the groups as they are; Reset to rig defaults in Rig utilities empties them.
+* On the power armor hunting rifle reload `WeaponLeft_L` is zeroed on frame 15 of the clip, not the first: from there it sits near lock on no frame, from the first frame on 43 (the human rig guide, "The reference frame"). The import log says so.
+* AdvancedSkeleton's own tools with every group holding a pose (the build pose, the switch with align on all four limbs, the Mirrors, Select all, the picker, the Selector and the Control Panel, also on a namespaced reference): 81 checks, 0 failed.
+
 ## Exporting
 
 * `FO4_ExportJoints` holds the 110 bones of the vanilla PA third person `skeleton.hkx`; `fo4RigInfo.exportJoints[i]` is HKX bone `i`, `exportBoneNames[i]` its spelling. `fo4RigInfo.skeleton` is `PowerArmor`; `skeletonHkxGamePath` names the skeleton file.
@@ -164,7 +202,11 @@ python "<toolkit folder>\pa\tools\build_fo4_pa_rig.py" --output-dir work\stage_p
 python "<toolkit folder>\pa\tools\build_fo4_pa_rig.py" --promote work\stage_pa --backup-dir work\backup_pa
 ```
 
-The first command runs AdvancedSkeleton in a minimized Maya, then stage 2 under mayapy, the verifier and the final scene, all below the staging folder. The second replaces the live files when the staged logs show success. Neither touches a Maya you have open.
+`--promote` refuses a stage whose live rig changed since it was staged or whose scenes are newer than their logs, and replaces all or nothing (human guide, "Rebuilding"). It does not touch the shared `FO4_Environment.ma`. `--from-rig` stamps 2.2.6-pa only on a 2.2.5-pa rig (`from_rig_versions` in the config) and runs the zero pose step on the copy; the copied rig already has the bone length offsets.
+
+`--from-rig <rig folder>` builds from the finished rig scene of that folder with no AdvancedSkeleton rebuild, as on the human rig (see its guide, "Rebuilding"): `python pa\tools\build_fo4_pa_rig.py --from-rig "<toolkit folder>" --output-dir work\stage_pa`.
+
+The first command runs AdvancedSkeleton in a minimized Maya, then stage 2 under mayapy, the control axes step, the bone length offsets step (`tools\fo4rig_boneoffsets.py`, rig 2.2.5-pa), the zero pose step (`tools\fo4rig_zeropose.py`, rig 2.2.6-pa), the verifier and the final scene, all below the staging folder. The second replaces the live files when the staged logs show success. Neither touches a Maya you have open.
 
 Since 2026-11-16 the script takes the same strict options as `tools\build_fo4_rig.py` (see the human guide, "Rebuilding"). An unknown option is an error. A build needs `--output-dir`. Checks run as `--verify-only --live` or `--as-tools-check --live` (or `--output-dir <staged build>`); the AS tools check runs the human script's check with the PA config. `--rebuild-base` is refused: run `pa\tools\build_fo4_pa_base_scene.py` and `verify_fo4_pa_base_scene.py` yourself to rebuild the base scene. `--config` and `--reference-test` exist only on the human script and fail here with a message.
 

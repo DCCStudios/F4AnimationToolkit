@@ -31,6 +31,7 @@ The panel runs the matcher's own steps in the order its window lists them, and a
 
 | Step | Matcher | What happens |
 |---|---|---|
+| Zero pose groups | no | Added, on the human rig 2.2.8 and the power armor rig 2.2.6-pa: the IK hands' zero pose groups go back to zero and their poses go back onto `IKArm_L` and `IKArm_R` (Rig utilities "Put back"; the world pose on every key stays). The matcher measures its constraint offsets in the IK control's parent frame with the groups at zero, and a group keyed per clip by a batch import put the hands 8 units off without this. The retarget keys the IK hands in their rest frames; select them and press "Zero here" afterwards if you want them to read zero. |
 | 1 Import the MoCap skeleton | yes | The FBX lands in namespace `MOCAP` under the group `MOCAP:AnimImport`. The scene keeps its 30 fps; Maya's importer converts key times. Rotation curves of the source switch to quaternion interpolation, so samples between keys do not wrap. |
 | Mapping | yes | The preset is typed into the matcher's Side and Joints fields. |
 | 2 Scan | yes | The matcher's namespace field gets `MOCAP`. |

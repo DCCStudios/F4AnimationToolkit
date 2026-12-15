@@ -50,6 +50,7 @@ glow file nodes get the texture's mean color as defaultColor, so a weapon keeps 
 textures off (texture_average; shipped textures carry the mean in index.json).
 """
 import hashlib
+import json
 import os
 import time
 
@@ -581,12 +582,60 @@ def texture_average(lib, path, role="diffuse", alpha_ref=None, palette=None, ext
     if mem not in _AVG:
         if len(_AVG) > 4096:
             _AVG.clear()
-        _w, _h, px = dr.decode(lib.read(path, max_size=AVERAGE_MIP), max_size=AVERAGE_MIP)
-        if pal:
-            pw, ph, ppx = dr.decode(lib.read(pal[0]))
-            px = apply_palette(px, pw, ph, ppx, pal[1])
-        _AVG[mem] = average_color(px, cut)
+        disk = _averages_on_disk()
+        dkey = "|".join(str(v) for v in mem)
+        got = disk.get(dkey)
+        if got is not None and (got is False or len(got) == 3):
+            _AVG[mem] = None if got is False else [float(v) for v in got]
+        else:
+            data = lib.read(path, max_size=AVERAGE_MIP)
+            px = None if pal else dr.sample_pixels(data, max_size=AVERAGE_MIP)      # a texture without small mips
+            if px is None:
+                _w, _h, px = dr.decode(data, max_size=AVERAGE_MIP)
+                if pal:
+                    pw, ph, ppx = dr.decode(lib.read(pal[0]))
+                    px = apply_palette(px, pw, ph, ppx, pal[1])
+            _AVG[mem] = average_color(px, cut)
+            disk[dkey] = False if _AVG[mem] is None else _AVG[mem]
+            _AVG_DISK["dirty"] = True
     return _AVG[mem]
+
+
+# The means are also kept in the texture cache folder (averages.json), keyed by the texture's source, size and time:
+# a weapon whose textures have no small mips costs seconds to average, and that is paid once per texture, not per import.
+_AVG_DISK = {"data": None, "dirty": False}
+
+
+def _averages_file():
+    from . import user_paths
+    return os.path.join(user_paths.texture_cache_folder(), "averages.json")
+
+
+def _averages_on_disk():
+    if _AVG_DISK["data"] is None:
+        try:
+            with open(_averages_file(), "r", encoding="utf-8") as fh:
+                data = json.load(fh)
+            _AVG_DISK["data"] = data if isinstance(data, dict) else {}
+        except Exception:
+            _AVG_DISK["data"] = {}
+    return _AVG_DISK["data"]
+
+
+def flush_averages():
+    """Write the means found since the last call (weapon_assembly calls it at the end of an import)."""
+    if not _AVG_DISK["dirty"] or _AVG_DISK["data"] is None:
+        return False
+    try:
+        path = _averages_file()
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(_AVG_DISK["data"], fh)
+        os.replace(tmp, path)
+        _AVG_DISK["dirty"] = False
+        return True
+    except Exception:
+        return False
 
 
 def set_default_color(cmds, file_node, color):

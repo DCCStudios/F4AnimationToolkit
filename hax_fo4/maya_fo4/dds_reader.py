@@ -107,6 +107,33 @@ def decode(data, max_size=0, use_numpy=True):
     return w, h, decode_level(info.format, w, h, data[off:off + n], use_numpy and _np is not None)
 
 
+def sample_pixels(data, max_size=0, max_blocks=4096):
+    """RGBA bytes of an even sample of one mip's pixels, in no particular order: for a mean color. The mip is the one
+    decode() would take; when it is block compressed and larger than max_blocks blocks (a texture saved without small
+    mips), every n-th block is decoded and the rest is skipped, which is what makes this cheap. Returns None when a
+    sample cannot be taken this way (no numpy, or an uncompressed format): decode() the level then."""
+    if _np is None:
+        return None
+    info = parse(data)
+    _level, w, h, off = pick_level(info, max_size)
+    fn = {71: "bc1", 72: "bc1", 74: "bc2", 75: "bc2", 77: "bc3", 78: "bc3", 80: "bc4", 81: "bc4",
+          83: "bc5", 84: "bc5", 98: "bc7", 99: "bc7"}.get(info.format)
+    if fn is None:
+        return None
+    n = level_size(info.format, w, h)
+    if off + n > len(data):
+        raise DdsError("DDS data is shorter than its header says")
+    count = max(1, (w + 3) // 4) * max(1, (h + 3) // 4)
+    blocks = _np.frombuffer(data[off:off + n], dtype=_np.uint8).reshape(count, BLOCK_BYTES[info.format])
+    if count > max_blocks:
+        step = -(-count // max_blocks)
+        if step % max(1, (w + 3) // 4) == 0:        # never one whole column of the picture
+            step += 1
+        blocks = blocks[::step]
+    px = globals()["_np_" + fn](blocks)                                # (blocks, 16, 4)
+    return px.reshape(-1, 4).astype(_np.uint8).tobytes()
+
+
 def decode_level(fmt, w, h, raw, use_numpy=True):
     fn = {71: "bc1", 72: "bc1", 74: "bc2", 75: "bc2", 77: "bc3", 78: "bc3", 80: "bc4", 81: "bc4",
           83: "bc5", 84: "bc5", 98: "bc7", 99: "bc7"}.get(fmt)

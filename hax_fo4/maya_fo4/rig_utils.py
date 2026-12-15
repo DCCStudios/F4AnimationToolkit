@@ -425,8 +425,41 @@ def reset_to_rig_defaults(namespace="", nodes=None):
     manifest default, the FK/IK blends (rig 1.4.0: arms and legs IK, spine FK), the space switches, the view
     and mesh settings and the master control included: the rig as the rig file opens. One undo step. nodes
     limits it to those controls. Returns the number of channels changed, or None when the rig has no manifest."""
-    return _reset_from_manifest(namespace, nodes, (), keyable_only=False, chunk="FO4 reset to rig defaults",
-                                keep_master=False)
+    del LAST_BONE_LENGTHS[:]
+    del LAST_ZERO_POSE[:]
+    cmds.undoInfo(openChunk=True, chunkName="FO4 reset to rig defaults")
+    try:
+        changed = _reset_from_manifest(namespace, nodes, (), keyable_only=False, chunk="FO4 reset to rig defaults",
+                                       keep_master=False)
+        # The rig as the rig file opens has no bone length offsets (bone_offsets): a full reset, not one limited to
+        # some controls, puts them back to zero too. They are on game joints, which the manifest does not list.
+        if changed is not None and nodes is None:
+            try:
+                from . import bone_offsets
+                LAST_BONE_LENGTHS.extend(bone_offsets.reset(namespace))
+                changed += 3 * len(LAST_BONE_LENGTHS)
+            except Exception:
+                pass
+            # Nor has it a pose in a zero pose group (zero_pose): those go back to zero too, so a control at zero is at
+            # the rig's own rest again. A group with keys gets its value back from its curve on the next frame change,
+            # like any keyed channel; it is named with the other animated channels.
+            try:
+                from . import zero_pose
+                groups, animated = zero_pose.reset(namespace)
+                LAST_ZERO_POSE.extend(groups)
+                changed += len(groups)
+                LAST_ANIMATED.extend((g + ".rotate", 0.0, 0.0) for g in animated)
+            except Exception:
+                pass
+        return changed
+    finally:
+        cmds.undoInfo(closeChunk=True)
+
+
+# Bones whose bone length offset the last reset_to_rig_defaults put back to zero.
+LAST_BONE_LENGTHS = []
+# Zero pose groups (zero_pose) the last reset_to_rig_defaults put back to zero.
+LAST_ZERO_POSE = []
 
 
 # Channels the last reset could not put back (locked, connected or otherwise not settable) although they were off their

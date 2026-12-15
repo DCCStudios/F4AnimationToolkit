@@ -1,6 +1,6 @@
 //Maya ASCII 2025ff03 scene
 //Name: FO4_PA_AdvancedSkeleton_Rig.ma
-//Last modified: Tue, Nov 17, 2026 05:29:06 AM
+//Last modified: Mon, Dec 14, 2026 06:28:37 PM
 //Codeset: 1252
 requires maya "2025ff03";
 requires -nodeType "inverseMatrix" "matrixNodes" "1.0";
@@ -11,7 +11,7 @@ fileInfo "product" "Maya 2025";
 fileInfo "version" "2025";
 fileInfo "cutIdentifier" "202607282326-cffc1a54f2";
 fileInfo "osv" "Windows 11 Pro v2009 (Build: 26200)";
-fileInfo "UUID" "D4DA2900-4C0D-A706-5106-EEA02BC6CD42";
+fileInfo "UUID" "930044A1-4263-9C15-1138-F4BD5CE2F7DE";
 createNode transform -s -n "persp";
 	rename -uid "31E276DB-4D4B-0923-D064-2A985194846A";
 	setAttr ".v" no;
@@ -142,6 +142,14 @@ createNode joint -n "Pelvis" -p "COM";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".ssc" no;
 	setAttr ".bps" -type "matrix" -1.6292068472090193e-07 0.9999999999999869 -1.9952029505834765e-23 0
 		 -5.9604637792427853e-08 -9.7108283912260803e-15 0.99999999999999822 0 0.99999999999998512 1.6292068472090193e-07 5.9604637792428647e-08 0
@@ -154,6 +162,7 @@ createNode joint -n "Pelvis" -p "COM";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 1 0 0 0 0 1 7.9104745094544168e-22 0
 		 0 -7.9104745094544168e-22 1 0 0 0 0 1;
 	setAttr ".fo4AllowTranslate" yes;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LLeg_Thigh" -p "Pelvis";
 	rename -uid "14347C69-499E-8E00-6B7C-2D963E50EB5D";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -163,6 +172,14 @@ createNode joint -n "LLeg_Thigh" -p "Pelvis";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 4.5487442016601562 -1.329979419708252 6.9083147048950195 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -179,6 +196,10 @@ createNode joint -n "LLeg_Thigh" -p "Pelvis";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" -0.98736250400543213 0.067664012312889099 0.1433069258928299 0
 		 0.1449112594127655 0.01940387487411499 0.98925435543060303 0 0.064156204462051392 0.99751949310302734 -0.028963923454284668 0
 		 4.5487442016601562 -1.329979419708252 6.9083147048950195 1;
+	setAttr -k on ".fo4BoneOffset";
+	setAttr -k on ".fo4BoneOffsetX";
+	setAttr -k on ".fo4BoneOffsetY";
+	setAttr -k on ".fo4BoneOffsetZ";
 createNode joint -n "LLeg_Calf" -p "LLeg_Thigh";
 	rename -uid "42B852DE-4102-2413-A130-DF939D0ED34F";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -188,6 +209,14 @@ createNode joint -n "LLeg_Calf" -p "LLeg_Thigh";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 34.297992706298828 2.9541552066802979e-05 8.1658363342285156e-06 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -204,6 +233,10 @@ createNode joint -n "LLeg_Calf" -p "LLeg_Thigh";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.99680769443511963 0.0017030108720064163 -0.079821974039077759 0
 		 -0.0014538695104420185 0.99999386072158813 0.0031792283989489079 0 0.079826906323432922 -0.0030530286021530628 0.99680405855178833 0
 		 34.297992706298828 2.9541552066802979e-05 8.1658363342285156e-06 1;
+	setAttr -k on ".fo4BoneOffset";
+	setAttr -k on ".fo4BoneOffsetX";
+	setAttr -k on ".fo4BoneOffsetY";
+	setAttr -k on ".fo4BoneOffsetZ";
 createNode joint -n "LLeg_Foot" -p "LLeg_Calf";
 	rename -uid "D871A033-4F39-9B85-4BEF-E8804A6F550B";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -213,6 +246,14 @@ createNode joint -n "LLeg_Foot" -p "LLeg_Calf";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 52.541229248046875 -6.67572021484375e-06 7.05718994140625e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -229,6 +270,10 @@ createNode joint -n "LLeg_Foot" -p "LLeg_Calf";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.63109421730041504 -0.077748209238052368 0.77180004119873047 0
 		 -0.76167988777160645 0.12624317407608032 0.63553625345230103 0 -0.14684626460075378 -0.98894780874252319 0.02045208215713501 0
 		 52.541229248046875 -6.67572021484375e-06 7.05718994140625e-05 1;
+	setAttr -k on ".fo4BoneOffset";
+	setAttr -k on ".fo4BoneOffsetX";
+	setAttr -k on ".fo4BoneOffsetY";
+	setAttr -k on ".fo4BoneOffsetZ";
 createNode joint -n "LLeg_Toe1" -p "LLeg_Foot";
 	rename -uid "6B6B211D-454E-D23A-417E-B0ACDE1B5BEE";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -238,6 +283,14 @@ createNode joint -n "LLeg_Toe1" -p "LLeg_Foot";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 12.992748260498047 0.36173343658447266 0.56968975067138672 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -254,6 +307,7 @@ createNode joint -n "LLeg_Toe1" -p "LLeg_Foot";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.76213687658309937 0.64741569757461548 0.00047912565059959888 0
 		 -0.64741092920303345 0.76212787628173828 0.0044882809743285179 0 0.0025406286586076021 -0.0037308754399418831 0.99998980760574341 0
 		 12.992748260498047 0.36173343658447266 0.56968975067138672 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "LLeg_Toe1_fo4Drive" -p "LLeg_Toe1";
 	rename -uid "5EB79A49-4F5E-326E-FD84-3BBC75594FD4";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "Toes_LW0" -dv 1 -min 0 -at "double";
@@ -269,7 +323,7 @@ createNode orientConstraint -n "LLeg_Toe1_fo4Drive" -p "LLeg_Toe1";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -7.9917511822486027 3.2167634447791724 -139.65298076314858 ;
+	setAttr ".lr" -type "double3" -7.9917511822486604 3.2167634447791547 -139.65298076314858 ;
 	setAttr ".o" -type "double3" -7.7468258605682188 3.1583094278394594 179.55616514399659 ;
 	setAttr ".rsrr" -type "double3" 0.25716045687717309 -0.027451879596503661 40.347045939259544 ;
 	setAttr ".int" 2;
@@ -289,7 +343,7 @@ createNode orientConstraint -n "LLeg_Foot_fo4Drive" -p "LLeg_Foot";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -92.044725789372961 0.87719416689605423 171.57195816908043 ;
+	setAttr ".lr" -type "double3" -92.044725789373061 0.87719416689604968 171.57195816908038 ;
 	setAttr ".o" -type "double3" -2.083854625227243 2.4510745630750228 229.60839606678829 ;
 	setAttr ".rsrr" -type "double3" -91.84319005454725 -129.48419266343382 532.97678416736926 ;
 	setAttr ".int" 2;
@@ -303,6 +357,14 @@ createNode joint -n "LLeg_Calf_Armor1" -p "LLeg_Calf";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 45.310577392578125 -0.66344356536865234 -8.4074497222900391 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -319,6 +381,7 @@ createNode joint -n "LLeg_Calf_Armor1" -p "LLeg_Calf";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" -0.0057339668273925781 -0.9991309642791748 0.041285246610641479 0
 		 0.011275619268417358 -0.041347980499267578 -0.99908125400543213 0 0.99992001056671143 -0.0052631199359893799 0.011502861976623535 0
 		 45.310577392578125 -0.66344356536865234 -8.4074497222900391 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LLeg_Calf_Armor2" -p "LLeg_Calf_Armor1";
 	rename -uid "3B4139BF-4D9F-29B5-8C12-04A1C5EBAC04";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -328,6 +391,14 @@ createNode joint -n "LLeg_Calf_Armor2" -p "LLeg_Calf_Armor1";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" -0.095225334167480469 -7.8766360282897949 -17.536575317382812 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -344,6 +415,7 @@ createNode joint -n "LLeg_Calf_Armor2" -p "LLeg_Calf_Armor1";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.99999940395355225 -3.8589485484408215e-05 -0.001109070610255003 0
 		 -3.8567723095184192e-05 -1.0000002384185791 1.9646138753159903e-05 0 -0.0011090713087469339 -1.9603352484409697e-05 -0.9999995231628418 0
 		 -0.095225334167480469 -7.8766360282897949 -17.536575317382812 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "LLeg_Calf_Armor2_fo4Drive" -p "LLeg_Calf_Armor2";
 	rename -uid "65C36908-4A59-5F8D-29F7-54AFB4B31F24";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "CalfArmor2_LW0" -dv 1 -min 0 -at "double";
@@ -450,6 +522,14 @@ createNode joint -n "LLeg_Thigh_Armor" -p "LLeg_Thigh";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 13.437690734863281 7.3395524024963379 5.1201333999633789 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -466,6 +546,7 @@ createNode joint -n "LLeg_Thigh_Armor" -p "LLeg_Thigh";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.99933552742004395 0.025804981589317322 0.025740668177604675 0
 		 -0.01015548687428236 -0.48112320899963379 0.87659406661987305 0 0.035004932433366776 -0.87627303600311279 -0.48054146766662598 0
 		 13.437690734863281 7.3395524024963379 5.1201333999633789 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "LLeg_Thigh_Armor_fo4Drive" -p "LLeg_Thigh_Armor";
 	rename -uid "83F70696-4D9D-9D3B-49E0-1385C8257C64";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "ThighArmor_LW0" -dv 1 -min 0 -at "double";
@@ -570,6 +651,14 @@ createNode joint -n "RLeg_Thigh" -p "Pelvis";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 4.5476303100585938 -1.3242754936218262 -6.8979921340942383 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -586,6 +675,10 @@ createNode joint -n "RLeg_Thigh" -p "Pelvis";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" -0.98732352256774902 0.067324161529541016 -0.14373502135276794 0
 		 0.14532880485057831 0.019380748271942139 -0.9891936182975769 0 -0.063810929656028748 -0.99754291772842407 -0.028919219970703125 0
 		 4.5476303100585938 -1.3242754936218262 -6.8979921340942383 1;
+	setAttr -k on ".fo4BoneOffset";
+	setAttr -k on ".fo4BoneOffsetX";
+	setAttr -k on ".fo4BoneOffsetY";
+	setAttr -k on ".fo4BoneOffsetZ";
 createNode joint -n "RLeg_Calf" -p "RLeg_Thigh";
 	rename -uid "BDB7362D-4493-FD8B-8A69-CD8D66BA21C2";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -595,6 +688,14 @@ createNode joint -n "RLeg_Calf" -p "RLeg_Thigh";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 34.297920227050781 1.9371509552001953e-06 -1.811981201171875e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -611,6 +712,10 @@ createNode joint -n "RLeg_Calf" -p "RLeg_Thigh";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.99684476852416992 0.0012026230106130242 0.07936655730009079 0
 		 -0.00095513724954798818 0.99999457597732544 -0.0031561523210257292 0 -0.079369924962520599 0.0030703882221132517 0.99684047698974609 0
 		 34.297920227050781 1.9371509552001953e-06 -1.811981201171875e-05 1;
+	setAttr -k on ".fo4BoneOffset";
+	setAttr -k on ".fo4BoneOffsetX";
+	setAttr -k on ".fo4BoneOffsetY";
+	setAttr -k on ".fo4BoneOffsetZ";
 createNode joint -n "RLeg_Foot" -p "RLeg_Calf";
 	rename -uid "EA1A27D0-4FC7-B0CC-E661-AC85173BDA7D";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -620,6 +725,14 @@ createNode joint -n "RLeg_Foot" -p "RLeg_Calf";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 52.540794372558594 -3.814697265625e-06 1.52587890625e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -636,6 +749,10 @@ createNode joint -n "RLeg_Foot" -p "RLeg_Calf";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.63118374347686768 -0.077707588672637939 -0.77173089981079102 0
 		 -0.76162105798721313 0.12617623805999756 -0.6356201171875 0 0.14676660299301147 0.98895955085754395 0.020456671714782715 0
 		 52.540794372558594 -3.814697265625e-06 1.52587890625e-05 1;
+	setAttr -k on ".fo4BoneOffset";
+	setAttr -k on ".fo4BoneOffsetX";
+	setAttr -k on ".fo4BoneOffsetY";
+	setAttr -k on ".fo4BoneOffsetZ";
 createNode joint -n "RLeg_Toe1" -p "RLeg_Foot";
 	rename -uid "CC4C80F6-4161-FDC0-2012-59A387E58127";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -645,6 +762,14 @@ createNode joint -n "RLeg_Toe1" -p "RLeg_Foot";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 12.992708206176758 0.36172962188720703 -0.56968235969543457 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -661,6 +786,7 @@ createNode joint -n "RLeg_Toe1" -p "RLeg_Foot";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.76213979721069336 0.64741230010986328 -0.00047671934589743614 0
 		 -0.64740753173828125 0.76213079690933228 -0.0044856807217001915 0 -0.0025407625362277031 0.0037273475900292397 0.99998980760574341 0
 		 12.992708206176758 0.36172962188720703 -0.56968235969543457 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "RLeg_Toe1_fo4Drive" -p "RLeg_Toe1";
 	rename -uid "0A1E1F5D-469A-8943-9876-2BB632106156";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "Toes_RW0" -dv 1 -min 0 -at "double";
@@ -710,6 +836,14 @@ createNode joint -n "RLeg_Calf_Armor1" -p "RLeg_Calf";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 45.310150146484375 -0.66344165802001953 8.4075231552124023 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -726,6 +860,7 @@ createNode joint -n "RLeg_Calf_Armor1" -p "RLeg_Calf";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.0057339072227478027 0.99913102388381958 0.041285395622253418 0
 		 0.011749565601348877 0.041215777397155762 -0.99908125400543213 0 -0.99991464614868164 0.0062137842178344727 -0.011503100395202637 0
 		 45.310150146484375 -0.66344165802001953 8.4075231552124023 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "RLeg_Calf_Armor2" -p "RLeg_Calf_Armor1";
 	rename -uid "E7B9E401-4256-3EF5-37BB-53A4C25CE33A";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -735,6 +870,14 @@ createNode joint -n "RLeg_Calf_Armor2" -p "RLeg_Calf_Armor1";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 0.095521926879882812 7.4706320762634277 17.713188171386719 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -751,6 +894,7 @@ createNode joint -n "RLeg_Calf_Armor2" -p "RLeg_Calf_Armor1";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.99999934434890747 -1.2146424523962196e-05 -0.0011248653754591942 0
 		 -3.8026904803700745e-05 -0.99973523616790771 -0.023010462522506714 0 -0.0011242879554629326 0.023010492324829102 -0.99973464012145996 0
 		 0.095521926879882812 7.4706320762634277 17.713188171386719 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "RLeg_Calf_Armor2_fo4Drive" -p "RLeg_Calf_Armor2";
 	rename -uid "B234CC59-4A3A-C971-B834-498ECD45C0A2";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "CalfArmor2_RW0" -dv 1 -min 0 -at "double";
@@ -858,6 +1002,14 @@ createNode joint -n "RLeg_Thigh_Armor" -p "RLeg_Thigh";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 13.363021850585938 6.7897357940673828 -5.136258602142334 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -874,6 +1026,7 @@ createNode joint -n "RLeg_Thigh_Armor" -p "RLeg_Thigh";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" -0.99933576583862305 -0.025808641687035561 0.025733465328812599 0
 		 -0.010147297754883766 -0.48112630844116211 -0.87659281492233276 0 0.035004708915948868 -0.87627154588699341 0.4805445671081543 0
 		 13.363021850585938 6.7897357940673828 -5.136258602142334 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "RLeg_Thigh_Armor_fo4Drive" -p "RLeg_Thigh_Armor";
 	rename -uid "1039980C-4615-143E-ED10-2683FA70448D";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "ThighArmor_RW0" -dv 1 -min 0 -at "double";
@@ -1070,6 +1223,14 @@ createNode joint -n "SPINE1" -p "COM";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 5.7505340576171875 -0.0029447078704833984 -7.6293963502394035e-06 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1086,6 +1247,7 @@ createNode joint -n "SPINE1" -p "COM";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 1 -1.0430815677864302e-07 -1.073189395128793e-07 0
 		 1.0430812835693359e-07 1 -1.9898490677405789e-07 0 1.0731895372373401e-07 1.9898490677405789e-07 1 0
 		 5.7505340576171875 -0.0029447078704833984 -7.6293963502394035e-06 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "SPINE2" -p "SPINE1";
 	rename -uid "E54B434D-4B08-05E6-AA5B-0BACD7C403A7";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -1095,6 +1257,14 @@ createNode joint -n "SPINE2" -p "SPINE1";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 5.6254653930664062 -2.384185791015625e-07 0 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1111,6 +1281,7 @@ createNode joint -n "SPINE2" -p "SPINE1";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 1 1.4901135436673485e-08 1.7322739154224109e-07 0
 		 -1.4901289091540093e-08 1 8.8714079993224004e-07 0 -1.7322739154224109e-07 -8.8714079993224004e-07 1 0
 		 5.6254653930664062 -2.384185791015625e-07 0 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "Chest" -p "SPINE2";
 	rename -uid "C489171A-4C99-E2C5-372C-B993761E913B";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -1120,6 +1291,14 @@ createNode joint -n "Chest" -p "SPINE2";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 5.5365829467773438 0 1.0913936421275139e-11 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1136,6 +1315,7 @@ createNode joint -n "Chest" -p "SPINE2";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 1 -7.6368763757272973e-08 -1.8194434403540072e-08 0
 		 7.6368735335563542e-08 1 -1.311219193667057e-06 0 1.8194533879523078e-08 1.311219193667057e-06 1 0
 		 5.5365829467773438 0 1.0913936421275139e-11 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LArm_Collarbone" -p "Chest";
 	rename -uid "EE0E48DE-46AB-CE49-E1BA-E3AF193B52A0";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -1144,6 +1324,14 @@ createNode joint -n "LArm_Collarbone" -p "Chest";
 	addAttr -ci true -sn "fo4HkxIndex" -ln "fo4HkxIndex" -dv -1 -at "long";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 22.192039489746094 0.34816670417785645 1.0041766166687012 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1160,6 +1348,7 @@ createNode joint -n "LArm_Collarbone" -p "Chest";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" -0.3481827974319458 -0.26919496059417725 0.89794373512268066 0
 		 -0.054351195693016052 0.96206724643707275 0.26734364032745361 0 -0.93584978580474854 0.044280126690864563 -0.34960627555847168 0
 		 22.192039489746094 0.34816670417785645 1.0041766166687012 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LArm_UpperArm" -p "LArm_Collarbone";
 	rename -uid "07CBB2EF-426A-C554-3FBF-DDB772C5F84B";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -1169,6 +1358,14 @@ createNode joint -n "LArm_UpperArm" -p "LArm_Collarbone";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 14.59836483001709 7.4982643127441406e-05 0.00014591217041015625 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1185,6 +1382,7 @@ createNode joint -n "LArm_UpperArm" -p "LArm_Collarbone";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.77213746309280396 0.08573991060256958 0.62964463233947754 0
 		 -0.19392687082290649 0.97538125514984131 0.10499430447816849 0 -0.60514140129089355 -0.20317506790161133 0.76975566148757935 0
 		 14.59836483001709 7.4982643127441406e-05 0.00014591217041015625 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LArm_ForeArm1" -p "LArm_UpperArm";
 	rename -uid "4F1A1776-4751-5DBB-1696-32807A935C72";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -1194,6 +1392,14 @@ createNode joint -n "LArm_ForeArm1" -p "LArm_UpperArm";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 19.536853790283203 0.41978025436401367 0.045785427093505859 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1210,6 +1416,7 @@ createNode joint -n "LArm_ForeArm1" -p "LArm_UpperArm";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.92233240604400635 0.38175559043884277 0.059712551534175873 0
 		 -0.38166248798370361 0.92420452833175659 -0.013407060876488686 0 -0.060304827988147736 -0.010424273088574409 0.99812555313110352 0
 		 19.536853790283203 0.41978025436401367 0.045785427093505859 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LArm_Hand" -p "LArm_ForeArm1";
 	rename -uid "75FA13DD-4A08-A0EC-98D0-1196CDFBB237";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -1219,6 +1426,14 @@ createNode joint -n "LArm_Hand" -p "LArm_ForeArm1";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 26.964424133300781 0.00018548965454101562 0.00039958953857421875 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1235,6 +1450,7 @@ createNode joint -n "LArm_Hand" -p "LArm_ForeArm1";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.98603832721710205 0.0069097578525543213 0.16637519001960754 0
 		 0.16503474116325378 -0.17363929748535156 -0.97088253498077393 0 0.022180706262588501 0.98478507995605469 -0.1723552942276001 0
 		 26.964424133300781 0.00018548965454101562 0.00039958953857421875 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LArm_Finger11" -p "LArm_Hand";
 	rename -uid "4D2AC3E3-4FBD-80F3-CAE7-3AA49DF137FC";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -1244,6 +1460,14 @@ createNode joint -n "LArm_Finger11" -p "LArm_Hand";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 3.9933230876922607 -4.1562681198120117 3.5856194496154785 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1260,6 +1484,7 @@ createNode joint -n "LArm_Finger11" -p "LArm_Hand";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.54116511344909668 -0.15313556790351868 0.82685542106628418 0
 		 -0.79810786247253418 0.21619653701782227 0.56239032745361328 0 -0.26488521695137024 -0.96426582336425781 -0.0052206516265869141 0
 		 3.9933230876922607 -4.1562681198120117 3.5856194496154785 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LArm_Finger12" -p "LArm_Finger11";
 	rename -uid "FB5AB953-4A90-31F2-4AED-538553FC1D57";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -1269,6 +1494,14 @@ createNode joint -n "LArm_Finger12" -p "LArm_Finger11";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 2.8938298225402832 5.1140785217285156e-05 -4.9114227294921875e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1285,6 +1518,7 @@ createNode joint -n "LArm_Finger12" -p "LArm_Finger11";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.62253868579864502 -0.78258520364761353 0.0024479199200868607 0
 		 0.7825741171836853 0.6225430965423584 0.004221589770168066 0 -0.0048276889137923717 -0.00071242416743189096 0.99998807907104492 0
 		 2.8938298225402832 5.1140785217285156e-05 -4.9114227294921875e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LArm_Finger13" -p "LArm_Finger12";
 	rename -uid "864D9C39-4E11-E005-2310-4E9F883F27CF";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -1294,6 +1528,14 @@ createNode joint -n "LArm_Finger13" -p "LArm_Finger12";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 4.6874094009399414 0.00014535337686538696 7.343292236328125e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1310,6 +1552,7 @@ createNode joint -n "LArm_Finger13" -p "LArm_Finger12";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.9868653416633606 -0.16153889894485474 0.0014163351152092218 0
 		 0.16153866052627563 0.98686635494232178 0.0002897644299082458 0 -0.0014445416163653135 -5.7165612815879285e-05 0.99999892711639404 0
 		 4.6874094009399414 0.00014535337686538696 7.343292236328125e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "LArm_Finger13_fo4Drive" -p "LArm_Finger13";
 	rename -uid "9203C255-4FD5-C34E-D228-05BBEABF3A45";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "ThumbFinger3_LW0" -dv 1 -min 0 -at "double";
@@ -1325,7 +1568,7 @@ createNode orientConstraint -n "LArm_Finger13_fo4Drive" -p "LArm_Finger13";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -88.007886547299407 -0.00061084642026945613 -179.99848352967035 ;
+	setAttr ".lr" -type "double3" -88.007886547299435 -0.00061084642028754583 -179.99848352967038 ;
 	setAttr ".o" -type "double3" -87.978056440215767 -9.2949575843684062 -180.24328260317554 ;
 	setAttr ".rsrr" -type "double3" 0.016602294633291118 -0.081150050616728114 -369.29624000190955 ;
 	setAttr ".int" 2;
@@ -1345,7 +1588,7 @@ createNode orientConstraint -n "LArm_Finger12_fo4Drive" -p "LArm_Finger12";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -77.819298856428148 0.13965118038893395 128.50341609615376 ;
+	setAttr ".lr" -type "double3" -77.819298856428148 0.13965118038887991 128.50341609615384 ;
 	setAttr ".o" -type "double3" 102.42257815455085 180.00161237148677 0.00027032165755973763 ;
 	setAttr ".rsrr" -type "double3" 180.24188072525851 180.14025561948029 128.50189705607457 ;
 	setAttr ".int" 2;
@@ -1365,7 +1608,7 @@ createNode orientConstraint -n "LArm_Finger11_fo4Drive" -p "LArm_Finger11";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 24.036374009901799 124.22226324067557 -15.798536443764217 ;
+	setAttr ".lr" -type "double3" 24.036374009901774 124.22226324067555 -15.798536443764268 ;
 	setAttr ".o" -type "double3" -65.433077387828192 -0.00098847035719454648 180.00053747654314 ;
 	setAttr ".rsrr" -type "double3" -89.468137788129511 235.7770529149733 164.19987488711129 ;
 	setAttr ".int" 2;
@@ -1379,6 +1622,14 @@ createNode joint -n "LArm_Finger21" -p "LArm_Hand";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 8.474635124206543 -2.161191463470459 3.7898058891296387 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1395,6 +1646,7 @@ createNode joint -n "LArm_Finger21" -p "LArm_Hand";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.94744521379470825 0.31927752494812012 0.020234379917383194 0
 		 -0.31919026374816895 0.94766104221343994 -0.0074915001168847084 0 -0.021567199379205704 0.00063916947692632675 0.99976718425750732 0
 		 8.474635124206543 -2.161191463470459 3.7898058891296387 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LArm_Finger22" -p "LArm_Finger21";
 	rename -uid "2CE3A7E9-4D69-C08F-D3F6-85BA57E7720D";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -1404,6 +1656,14 @@ createNode joint -n "LArm_Finger22" -p "LArm_Finger21";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 2.6132080554962158 -1.3634562492370605e-05 -8.6128711700439453e-06 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1420,6 +1680,7 @@ createNode joint -n "LArm_Finger22" -p "LArm_Finger21";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.53138870000839233 -0.84712815284729004 6.8239523898228072e-07 0
 		 0.84712815284729004 0.53138870000839233 -6.8920135163352825e-06 0 5.4758011174271815e-06 4.240414455125574e-06 1 0
 		 2.6132080554962158 -1.3634562492370605e-05 -8.6128711700439453e-06 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LArm_Finger23" -p "LArm_Finger22";
 	rename -uid "E465994D-47A3-3F45-4827-E08983ADC95A";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -1429,6 +1690,14 @@ createNode joint -n "LArm_Finger23" -p "LArm_Finger22";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 5.145683765411377 -7.5940042734146118e-05 -7.6651573181152344e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1445,6 +1714,7 @@ createNode joint -n "LArm_Finger23" -p "LArm_Finger22";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.95030033588409424 -0.31133469939231873 -3.882607018113049e-07 0
 		 0.31133469939231873 0.95030033588409424 3.4518291158747161e-06 0 -7.0571002197539201e-07 -3.4011534353339812e-06 1 0
 		 5.145683765411377 -7.5940042734146118e-05 -7.6651573181152344e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "LArm_Finger23_fo4Drive" -p "LArm_Finger23";
 	rename -uid "221C8D4B-4DF9-21B8-C2DB-B5BCF85A6A5F";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "IndexFinger3_LW0" -dv 1 -min 0 -at "double";
@@ -1460,7 +1730,7 @@ createNode orientConstraint -n "LArm_Finger23_fo4Drive" -p "LArm_Finger23";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 78.864945851954332 -179.99924389749836 -0.00057753614423667091 ;
+	setAttr ".lr" -type "double3" 78.864945851954332 -179.99924389749833 -0.00057753614433844866 ;
 	setAttr ".o" -type "double3" 78.298523455734227 197.78595982828656 3.6208815468591284 ;
 	setAttr ".rsrr" -type "double3" 0.00019777523763617712 2.224569932074907e-05 -18.139683870027504 ;
 	setAttr ".int" 2;
@@ -1480,7 +1750,7 @@ createNode orientConstraint -n "LArm_Finger22_fo4Drive" -p "LArm_Finger22";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -113.21073509984409 -0.00071700015523728947 122.09875321296457 ;
+	setAttr ".lr" -type "double3" -113.21073509984414 -0.00071700015528181743 122.0987532129645 ;
 	setAttr ".o" -type "double3" -113.21112998315644 0.00082878513103278278 180.00046728385112 ;
 	setAttr ".rsrr" -type "double3" -360.00039488327536 -3.9098365987505565e-05 302.09933075431979 ;
 	setAttr ".int" 2;
@@ -1500,7 +1770,7 @@ createNode orientConstraint -n "LArm_Finger21_fo4Drive" -p "LArm_Finger21";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -97.645783989709784 1.1608840850392301 -161.37474741668763 ;
+	setAttr ".lr" -type "double3" -97.645783989709756 1.1608840850392492 -161.37474741668763 ;
 	setAttr ".o" -type "double3" 81.924851045344553 180.00223686888793 -0.0011732068138959877 ;
 	setAttr ".rsrr" -type "double3" -180.42932325223623 181.15942369597457 -161.37680872750622 ;
 	setAttr ".int" 2;
@@ -1514,6 +1784,14 @@ createNode joint -n "LArm_Finger31" -p "LArm_Hand";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 8.1518917083740234 -2.5766613483428955 1.1001138687133789 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1530,6 +1808,7 @@ createNode joint -n "LArm_Finger31" -p "LArm_Hand";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.94121736288070679 0.33763933181762695 0.010467566549777985 0
 		 -0.33750754594802856 0.9412391185760498 -0.012553133070468903 0 -0.014090914279222488 0.008282344788312912 0.99986642599105835 0
 		 8.1518917083740234 -2.5766613483428955 1.1001138687133789 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LArm_Finger32" -p "LArm_Finger31";
 	rename -uid "935ED0B3-41D0-2CD8-B1FB-4284A795B518";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -1539,6 +1818,14 @@ createNode joint -n "LArm_Finger32" -p "LArm_Finger31";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 3.7227144241333008 -8.0019235610961914e-06 -1.2010335922241211e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1555,6 +1842,7 @@ createNode joint -n "LArm_Finger32" -p "LArm_Finger31";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.51288807392120361 -0.85845547914505005 9.9864928415627219e-07 0
 		 0.85845547914505005 0.51288807392120361 -5.7480451687297318e-06 0 4.4222456381248776e-06 3.8053999560361262e-06 1 0
 		 3.7227144241333008 -8.0019235610961914e-06 -1.2010335922241211e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LArm_Finger33" -p "LArm_Finger32";
 	rename -uid "094735E7-468B-D48F-10AE-32BE253453FC";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -1564,6 +1852,14 @@ createNode joint -n "LArm_Finger33" -p "LArm_Finger32";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 4.9843754768371582 -6.3657760620117188e-05 -6.6995620727539062e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1580,6 +1876,7 @@ createNode joint -n "LArm_Finger33" -p "LArm_Finger32";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.91152995824813843 -0.41123366355895996 -5.7623435623099795e-07 0
 		 0.41123366355895996 0.91152995824813843 3.124542899968219e-06 0 -7.5966227086610161e-07 -3.0850812891003443e-06 1 0
 		 4.9843754768371582 -6.3657760620117188e-05 -6.6995620727539062e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "LArm_Finger33_fo4Drive" -p "LArm_Finger33";
 	rename -uid "3E1D3EFC-47F2-F395-60B8-43AB4D61BB30";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "MiddleFinger3_LW0" -dv 1 -min 0 -at "double";
@@ -1595,7 +1892,7 @@ createNode orientConstraint -n "LArm_Finger33_fo4Drive" -p "LArm_Finger33";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 86.467843002086369 -179.99904980018457 -0.0010773441234562229 ;
+	setAttr ".lr" -type "double3" 86.467843002086326 -179.99904980018457 -0.0010773441234562229 ;
 	setAttr ".o" -type "double3" 86.126249997818888 204.2321306924367 1.5929333657249829 ;
 	setAttr ".rsrr" -type "double3" 0.00017902312186799096 3.3015796769839378e-05 -24.282355323884126 ;
 	setAttr ".int" 2;
@@ -1615,7 +1912,7 @@ createNode orientConstraint -n "LArm_Finger32_fo4Drive" -p "LArm_Finger32";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -104.7366804229047 -0.0008929752333213418 120.85531799082 ;
+	setAttr ".lr" -type "double3" -104.73668042290466 -0.00089297523327681405 120.85531799082 ;
 	setAttr ".o" -type "double3" -104.73700976226924 0.0012836178068955809 180.0006448840015 ;
 	setAttr ".rsrr" -type "double3" -360.00032933873092 -5.7218389555413223e-05 300.85639534040519 ;
 	setAttr ".int" 2;
@@ -1635,7 +1932,7 @@ createNode orientConstraint -n "LArm_Finger31_fo4Drive" -p "LArm_Finger31";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -91.6180212635944 0.60176249916800351 -160.26340872097944 ;
+	setAttr ".lr" -type "double3" -91.6180212635944 0.60176249916801317 -160.26340872097941 ;
 	setAttr ".o" -type "double3" -92.337345706698926 -0.0024063705912782747 179.99806300965463 ;
 	setAttr ".rsrr" -type "double3" -360.71929983502014 -0.59975833423944835 19.73424043204135 ;
 	setAttr ".int" 2;
@@ -1649,6 +1946,14 @@ createNode joint -n "LArm_Finger41" -p "LArm_Hand";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 7.9678435325622559 -2.2588334083557129 -1.3373867273330688 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1665,6 +1970,7 @@ createNode joint -n "LArm_Finger41" -p "LArm_Hand";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.97255456447601318 0.22586405277252197 -0.055884122848510742 0
 		 -0.23006311058998108 0.96937471628189087 -0.085928067564964294 0 0.034764595329761505 0.096426606178283691 0.99473279714584351 0
 		 7.9678435325622559 -2.2588334083557129 -1.3373867273330688 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LArm_Finger42" -p "LArm_Finger41";
 	rename -uid "7BF6F62D-45FA-2B08-5E35-EFAB16558303";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -1674,6 +1980,14 @@ createNode joint -n "LArm_Finger42" -p "LArm_Finger41";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 2.9339385032653809 -3.5375356674194336e-05 -1.7821788787841797e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1690,6 +2004,7 @@ createNode joint -n "LArm_Finger42" -p "LArm_Finger41";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.6710515022277832 -0.74141067266464233 7.4389947712916182e-07 0
 		 0.74141067266464233 0.6710515022277832 -5.6221751947305165e-06 0 3.6691462810267694e-06 4.3243044274277054e-06 1 0
 		 2.9339385032653809 -3.5375356674194336e-05 -1.7821788787841797e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LArm_Finger43" -p "LArm_Finger42";
 	rename -uid "0D20A615-410C-D764-ECB3-CD878C304282";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -1699,6 +2014,14 @@ createNode joint -n "LArm_Finger43" -p "LArm_Finger42";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 5.1025586128234863 -0.00013820827007293701 -3.9726495742797852e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1715,6 +2038,7 @@ createNode joint -n "LArm_Finger43" -p "LArm_Finger42";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.91566312313079834 -0.40194657444953918 8.4798773514194181e-07 0
 		 0.40194657444953918 0.91566312313079834 2.2699143755744444e-06 0 -1.6888553773242165e-06 -1.7376312371197855e-06 1 0
 		 5.1025586128234863 -0.00013820827007293701 -3.9726495742797852e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "LArm_Finger43_fo4Drive" -p "LArm_Finger43";
 	rename -uid "00D9F50A-437F-E469-93FD-1097D205D749";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "RingFinger3_LW0" -dv 1 -min 0 -at "double";
@@ -1730,7 +2054,7 @@ createNode orientConstraint -n "LArm_Finger43_fo4Drive" -p "LArm_Finger43";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 89.14056916229876 -179.99920024615568 -0.0012190309012115501 ;
+	setAttr ".lr" -type "double3" 89.140569162298775 -179.99920024615568 -0.0012190309013133279 ;
 	setAttr ".o" -type "double3" 89.061542690762309 203.6958637030271 0.37807369140944974 ;
 	setAttr ".rsrr" -type "double3" 0.00013005651334665672 -4.8586118188383903e-05 -23.69992472687575 ;
 	setAttr ".int" 2;
@@ -1750,7 +2074,7 @@ createNode orientConstraint -n "LArm_Finger42_fo4Drive" -p "LArm_Finger42";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -104.93198437379974 -0.00075712468825847655 132.14705565592351 ;
+	setAttr ".lr" -type "double3" -104.93198437379978 -0.00075712468830618513 132.14705565592359 ;
 	setAttr ".o" -type "double3" -104.93230650278754 0.0013839440634349656 180.0004586298933 ;
 	setAttr ".rsrr" -type "double3" -360.00032212692577 -4.2622302415801263e-05 312.14827469132109 ;
 	setAttr ".int" 2;
@@ -1770,7 +2094,7 @@ createNode orientConstraint -n "LArm_Finger41_fo4Drive" -p "LArm_Finger41";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -91.311281229684369 -3.201460903054846 -166.92296885570465 ;
+	setAttr ".lr" -type "double3" -91.311281229684383 -3.2014609030548669 -166.92296885570465 ;
 	setAttr ".o" -type "double3" -96.248268066087306 -0.0025891250813087734 -180.00207376297564 ;
 	setAttr ".rsrr" -type "double3" -364.93712905926708 3.2035933698026664 -346.925513823514 ;
 	setAttr ".int" 2;
@@ -1784,6 +2108,14 @@ createNode joint -n "LArm_Finger51" -p "LArm_Hand";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 8.3652210235595703 -2.6033496856689453 -3.7064576148986816 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1800,6 +2132,7 @@ createNode joint -n "LArm_Finger51" -p "LArm_Hand";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.91918039321899414 0.34184098243713379 -0.19558161497116089 0
 		 -0.37141066789627075 0.91758245229721069 -0.141762375831604 0 0.13100206851959229 0.20294627547264099 0.97038716077804565 0
 		 8.3652210235595703 -2.6033496856689453 -3.7064576148986816 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LArm_Finger52" -p "LArm_Finger51";
 	rename -uid "7597DC59-4B94-F38F-2A99-0E87B692041F";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -1809,6 +2142,14 @@ createNode joint -n "LArm_Finger52" -p "LArm_Finger51";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 2.1283037662506104 -2.3156404495239258e-05 -2.9146671295166016e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1825,6 +2166,7 @@ createNode joint -n "LArm_Finger52" -p "LArm_Finger51";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.49930477142333984 -0.86642646789550781 -1.962842361535877e-06 0
 		 0.86642646789550781 0.49930477142333984 -9.5460654847556725e-06 0 9.251019946532324e-06 3.0657374736620113e-06 1 0
 		 2.1283037662506104 -2.3156404495239258e-05 -2.9146671295166016e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LArm_Finger53" -p "LArm_Finger52";
 	rename -uid "DB34CC3C-49BA-1AEB-7B7E-EF8E4836A090";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -1834,6 +2176,14 @@ createNode joint -n "LArm_Finger53" -p "LArm_Finger52";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 4.594294548034668 -8.6724758148193359e-06 -9.3221664428710938e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -1850,6 +2200,7 @@ createNode joint -n "LArm_Finger53" -p "LArm_Finger52";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.95689857006072998 -0.29042237997055054 8.5126430349191651e-09 0
 		 0.29042237997055054 0.95689857006072998 4.0613699638925027e-06 0 -1.1876584267156431e-06 -3.8838466025481466e-06 1 0
 		 4.594294548034668 -8.6724758148193359e-06 -9.3221664428710938e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "LArm_Finger53_fo4Drive" -p "LArm_Finger53";
 	rename -uid "D7BC6EFD-4712-1236-B72E-018ECC3A37CD";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "PinkyFinger3_LW0" -dv 1 -min 0 -at "double";
@@ -1865,7 +2216,7 @@ createNode orientConstraint -n "LArm_Finger53_fo4Drive" -p "LArm_Finger53";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 86.554669573412568 -179.99925662199104 -0.0028135941687361006 ;
+	setAttr ".lr" -type "double3" 86.554669573412639 -179.99925662199107 -0.0028135941686852116 ;
 	setAttr ".o" -type "double3" 86.400168487690678 196.8489647495324 1.0454822436795035 ;
 	setAttr ".rsrr" -type "double3" 0.00023269935420094188 -1.6113824389541311e-15 -16.883244703161129 ;
 	setAttr ".int" 2;
@@ -1885,7 +2236,7 @@ createNode orientConstraint -n "LArm_Finger52_fo4Drive" -p "LArm_Finger52";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -111.16857112268399 -0.00085581372874507294 119.95119979088444 ;
+	setAttr ".lr" -type "double3" -111.16857112268396 -0.00085581372875779529 119.95119979088449 ;
 	setAttr ".o" -type "double3" -111.16911810384815 0.0028921789895673868 179.99967716304067 ;
 	setAttr ".rsrr" -type "double3" -360.00054694924165 0.00011246257872612127 299.95401339214948 ;
 	setAttr ".int" 2;
@@ -1905,7 +2256,7 @@ createNode orientConstraint -n "LArm_Finger51_fo4Drive" -p "LArm_Finger51";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -87.612774186050316 -11.276155218372528 -159.59737489683712 ;
+	setAttr ".lr" -type "double3" -87.612774186050316 -11.276155218372567 -159.59737489683715 ;
 	setAttr ".o" -type "double3" -95.923728145780416 -0.0024200392010304758 -180.00264969165278 ;
 	setAttr ".rsrr" -type "double3" -8.3114581876648366 11.278701797700201 -339.59995299278103 ;
 	setAttr ".int" 2;
@@ -1997,7 +2348,7 @@ createNode orientConstraint -n "LArm_Hand_fo4Drive" -p "LArm_Hand";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -10.435683697451408 25.187190252450911 -168.26048116011273 ;
+	setAttr ".lr" -type "double3" -10.435683697451379 25.187190252450911 -168.2604811601127 ;
 	setAttr ".o" -type "double3" -115.52249727937635 12.795394645871442 165.8792869375512 ;
 	setAttr ".rsrr" -type "double3" -100.066525240348 -9.5771312198370051 0.40149908098419895 ;
 	setAttr ".int" 2;
@@ -2011,6 +2362,14 @@ createNode joint -n "LArm_ForeArm_Armor" -p "LArm_ForeArm1";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 7.4305391311645508 -2.3630204200744629 -9.0454006195068359 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -2027,6 +2386,7 @@ createNode joint -n "LArm_ForeArm_Armor" -p "LArm_ForeArm1";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.9908452033996582 0.0095498524606227875 0.13466469943523407 0
 		 0.0030298209749162197 -0.99881660938262939 0.048538841307163239 0 0.13496889173984528 -0.047686465084552765 -0.98970162868499756 0
 		 7.4305391311645508 -2.3630204200744629 -9.0454006195068359 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "LArm_ForeArm_Armor_fo4Drive" -p "LArm_ForeArm_Armor";
 	rename -uid "1A07DB27-4C83-84C1-70E0-C5AEFB5A4D13";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "ForeArmArmor_LW0" -dv 1 -min 0 -at "double";
@@ -2042,7 +2402,7 @@ createNode orientConstraint -n "LArm_ForeArm_Armor_fo4Drive" -p "LArm_ForeArm_Ar
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 177.19224033620745 -7.73923154264227 0.55220462030354678 ;
+	setAttr ".lr" -type "double3" 177.19224033620745 -7.7392315426422655 0.55220462030354667 ;
 	setAttr ".rsrr" -type "double3" 177.19224033620745 -7.7392315426422655 0.55220462030354667 ;
 	setAttr ".int" 2;
 	setAttr -k on ".w0";
@@ -2054,6 +2414,14 @@ createNode joint -n "LArm_ForeArm2" -p "LArm_ForeArm1";
 	addAttr -ci true -sn "fo4HkxIndex" -ln "fo4HkxIndex" -dv -1 -at "long";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 0.00016784689796622843 0.00014972615463193506 0.00015258800704032183 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -2067,6 +2435,7 @@ createNode joint -n "LArm_ForeArm2" -p "LArm_ForeArm1";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 1 -1.0928757898653885e-16 1.4900933820172213e-08 0
 		 -1.1275702593849246e-16 1 1.4901388567523099e-08 0 -1.4900933820172213e-08 -1.4901388567523099e-08 1 0
 		 0.00016784689796622843 0.00014972615463193506 0.00015258800704032183 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LArm_ForeArm3" -p "LArm_ForeArm2";
 	rename -uid "9FB26FF1-4B27-2DFB-7507-AC9E7CD858DB";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -2075,6 +2444,14 @@ createNode joint -n "LArm_ForeArm3" -p "LArm_ForeArm2";
 	addAttr -ci true -sn "fo4HkxIndex" -ln "fo4HkxIndex" -dv -1 -at "long";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 10.000494003295898 0.0001621246337890625 -4.0531158447265625e-06 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -2088,6 +2465,7 @@ createNode joint -n "LArm_ForeArm3" -p "LArm_ForeArm2";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 1 1.6940331788691394e-21 -1.4900873424039673e-08 0
 		 1.6940331788691394e-21 1 2.2737367544323206e-13 0 1.4900873424039673e-08 -2.2737367544323206e-13 1 0
 		 10.000494003295898 0.0001621246337890625 -4.0531158447265625e-06 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LArm_ForeArm3_skin" -p "LArm_ForeArm3";
 	rename -uid "96B7E9E4-447F-C7C1-5FEF-8A8CC73B900B";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -2120,7 +2498,7 @@ createNode orientConstraint -n "LArm_ForeArm3_fo4Drive" -p "LArm_ForeArm3";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -9.1270143787894433 -0.0026094871415873033 -179.99987732793269 ;
+	setAttr ".lr" -type "double3" -9.1270143787894451 -0.002609487141594354 -179.99987732793264 ;
 	setAttr ".o" -type "double3" -9.1270143826290777 -0.0025959074420496362 -179.99970719267344 ;
 	setAttr ".rsrr" -type "double3" 1.5902773407317588e-15 1.6228904502584843e-16 -360 ;
 	setAttr ".int" 2;
@@ -2170,6 +2548,14 @@ createNode joint -n "PipboyBone" -p "LArm_ForeArm1";
 	addAttr -ci true -sn "fo4HkxIndex" -ln "fo4HkxIndex" -dv -1 -at "long";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 0.00052642921218648553 0.00044536354835145175 0.00045776390470564365 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -2183,6 +2569,7 @@ createNode joint -n "PipboyBone" -p "LArm_ForeArm1";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 1 -1.0928757898653885e-16 1.4900933820172213e-08 0
 		 -1.1275702593849246e-16 1 1.4901388567523099e-08 0 -1.4900933820172213e-08 -1.4901388567523099e-08 1 0
 		 0.00052642921218648553 0.00044536354835145175 0.00045776390470564365 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "PipboyBone_fo4Drive" -p "PipboyBone";
 	rename -uid "31EF5599-4EE9-88A9-575C-8FAF20F3D4E5";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "PipboyBone_LW0" -dv 1 -min 0 -at "double";
@@ -2243,6 +2630,14 @@ createNode joint -n "LArm_UpperTwist1" -p "LArm_UpperArm";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 5.9539670944213867 2.8848648071289062e-05 2.002716064453125e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -2259,6 +2654,7 @@ createNode joint -n "LArm_UpperTwist1" -p "LArm_UpperArm";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 1 4.1170648046318092e-07 -4.6605228476437333e-07 0
 		 -4.7070255959624774e-07 0.99089604616165161 -0.13462917506694794 0 4.063816447796853e-07 0.13462917506694794 0.99089604616165161 0
 		 5.9539670944213867 2.8848648071289062e-05 2.002716064453125e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LArm_UpperTwist2" -p "LArm_UpperTwist1";
 	rename -uid "A086A75E-4E4F-AC3C-DE1A-80B985F06413";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -2267,6 +2663,14 @@ createNode joint -n "LArm_UpperTwist2" -p "LArm_UpperTwist1";
 	addAttr -ci true -sn "fo4HkxIndex" -ln "fo4HkxIndex" -dv -1 -at "long";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 7.1699957847595215 4.5299530029296875e-06 -5.2928924560546875e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -2280,6 +2684,7 @@ createNode joint -n "LArm_UpperTwist2" -p "LArm_UpperTwist1";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 1 -1.7406968311206583e-07 2.644101755322481e-07 0
 		 1.5583374590733001e-07 0.99772143363952637 0.067468345165252686 0 -2.755518835328985e-07 -0.067468345165252686 0.99772143363952637 0
 		 7.1699957847595215 4.5299530029296875e-06 -5.2928924560546875e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "LArm_UpperTwist2_skin" -p "LArm_UpperTwist2";
 	rename -uid "52AC4018-49EE-A7F4-6CE1-1B87BE94C540";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -2382,6 +2787,14 @@ createNode joint -n "LArm_UpperArm_Armor" -p "LArm_UpperArm";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 6.1689653396606445 3.5574438571929932 -7.0997276306152344 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -2398,6 +2811,7 @@ createNode joint -n "LArm_UpperArm_Armor" -p "LArm_UpperArm";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.98363536596298218 -0.0027917234692722559 -0.18014916777610779 0
 		 -0.0020542137790471315 -0.99998879432678223 0.0042803133837878704 0 -0.18015909194946289 -0.0038402026984840631 -0.98363006114959717 0
 		 6.1689653396606445 3.5574438571929932 -7.0997276306152344 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "LArm_UpperArm_Armor_fo4Drive" -p "LArm_UpperArm_Armor";
 	rename -uid "4C3BB923-41A0-D5DD-5686-BDBA9E74E2E9";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "UpperArmArmor_LW0" -dv 1 -min 0 -at "double";
@@ -2413,7 +2827,7 @@ createNode orientConstraint -n "LArm_UpperArm_Armor_fo4Drive" -p "LArm_UpperArm_
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 179.75067623960499 10.378448264396647 -0.1626146724758453 ;
+	setAttr ".lr" -type "double3" 179.75067623960499 10.378448264396644 -0.1626146724758453 ;
 	setAttr ".rsrr" -type "double3" 179.75067623960499 10.378448264396647 -0.16261467247584699 ;
 	setAttr ".int" 2;
 	setAttr -k on ".w0";
@@ -2522,6 +2936,14 @@ createNode joint -n "Neck" -p "Chest";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 24.293525695800781 -2.8415632247924805 1.8911734514404088e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -2538,6 +2960,7 @@ createNode joint -n "Neck" -p "Chest";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.92611849308013916 0.37723270058631897 1.5361798432422802e-05 0
 		 -0.37723270058631897 0.92611849308013916 -2.1389580069808289e-05 0 -2.2295695089269429e-05 1.4014312910148874e-05 1 0
 		 24.293525695800781 -2.8415632247924805 1.8911734514404088e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "HEAD" -p "Neck";
 	rename -uid "64E049A7-4715-73A2-C593-C6934E78D235";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -2547,6 +2970,14 @@ createNode joint -n "HEAD" -p "Neck";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 8.2239913940429688 1.1455267667770386e-07 -2.384185791015625e-06 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -2563,6 +2994,7 @@ createNode joint -n "HEAD" -p "Neck";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.94890934228897095 -0.31554889678955078 -2.2957421606406569e-05 0
 		 0.31554889678955078 0.94890934228897095 -8.3164177340222523e-06 0 2.4408749595750123e-05 6.4733785620774142e-07 1 0
 		 8.2239913940429688 1.1455267667770386e-07 -2.384185791015625e-06 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "Helmet_Armor" -p "HEAD";
 	rename -uid "A453A445-4B67-14D3-D0AA-F391A8178F7B";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -2572,6 +3004,14 @@ createNode joint -n "Helmet_Armor" -p "HEAD";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 14.411819458007812 -6.8639326095581055 -0.0001583099365234375 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -2588,6 +3028,7 @@ createNode joint -n "Helmet_Armor" -p "HEAD";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.93969261646270752 -0.34202015399932861 -1.078834156942321e-05 0
 		 0.34202015399932861 0.93969261646270752 -5.332444743544329e-07 0 1.032010459312005e-05 -3.18874413096637e-06 1 0
 		 14.411819458007812 -6.8639326095581055 -0.0001583099365234375 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "Helmet_Armor_fo4Drive" -p "Helmet_Armor";
 	rename -uid "E8FB8701-4FC3-FC62-71BA-0E91A2915437";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "HelmetArmor_MW0" -dv 1 -min 0 -at "double";
@@ -2736,6 +3177,14 @@ createNode joint -n "RArm_Collarbone" -p "Chest";
 	addAttr -ci true -sn "fo4HkxIndex" -ln "fo4HkxIndex" -dv -1 -at "long";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 22.191886901855469 0.34814667701721191 -1.0039986371994019 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -2752,6 +3201,7 @@ createNode joint -n "RArm_Collarbone" -p "Chest";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" -0.34818005561828613 -0.26918107271194458 -0.89794886112213135 0
 		 -0.064817629754543304 0.96250653266906738 -0.26340067386627197 0 0.93518412113189697 -0.033507928252220154 -0.35257327556610107 0
 		 22.191886901855469 0.34814667701721191 -1.0039986371994019 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "RArm_UpperArm" -p "RArm_Collarbone";
 	rename -uid "3D8282D3-4D0A-1E6C-F60A-CBAE796C64CC";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -2761,6 +3211,14 @@ createNode joint -n "RArm_UpperArm" -p "RArm_Collarbone";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 14.598806381225586 4.3988227844238281e-05 4.4345855712890625e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -2777,6 +3235,7 @@ createNode joint -n "RArm_UpperArm" -p "RArm_Collarbone";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.77212834358215332 0.092766597867012024 -0.62865906953811646 0
 		 -0.19338594377040863 0.97666692733764648 -0.093399897217750549 0 0.60532611608505249 0.19369052350521088 0.77205199003219604 0
 		 14.598806381225586 4.3988227844238281e-05 4.4345855712890625e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "RArm_ForeArm1" -p "RArm_UpperArm";
 	rename -uid "FFEFAD67-4AFD-07DC-6726-598171E6E10F";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -2786,6 +3245,14 @@ createNode joint -n "RArm_ForeArm1" -p "RArm_UpperArm";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 19.53656005859375 0.41985273361206055 -0.046183109283447266 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -2802,6 +3269,7 @@ createNode joint -n "RArm_ForeArm1" -p "RArm_UpperArm";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.92233240604400635 0.38170543313026428 -0.060032319277524948 0
 		 -0.38166454434394836 0.92421501874923706 0.012599053792655468 0 0.060291897505521774 0.011291691102087498 0.99811691045761108 0
 		 19.53656005859375 0.41985273361206055 -0.046183109283447266 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "RArm_Hand" -p "RArm_ForeArm1";
 	rename -uid "AFE6A924-4113-68B6-7511-AB9033D89FE6";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -2811,6 +3279,14 @@ createNode joint -n "RArm_Hand" -p "RArm_ForeArm1";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 26.964559555053711 6.389617919921875e-05 0.001247406005859375 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -2827,6 +3303,7 @@ createNode joint -n "RArm_Hand" -p "RArm_ForeArm1";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.98603832721710205 0.0069097578525543213 -0.16637519001960754 0
 		 0.16503474116325378 -0.17363929748535156 0.97088253498077393 0 -0.022180706262588501 -0.98478507995605469 -0.1723552942276001 0
 		 26.964559555053711 6.389617919921875e-05 0.001247406005859375 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "RArm_Finger11" -p "RArm_Hand";
 	rename -uid "DF1D247B-4FF9-41E3-9B96-5399F7D0A40A";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -2836,6 +3313,14 @@ createNode joint -n "RArm_Finger11" -p "RArm_Hand";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 3.9930903911590576 -4.1563401222229004 -3.5855534076690674 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -2852,6 +3337,7 @@ createNode joint -n "RArm_Finger11" -p "RArm_Hand";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.54116511344909668 -0.15313556790351868 -0.82685542106628418 0
 		 -0.79810786247253418 0.21619653701782227 -0.56239032745361328 0 0.26488521695137024 0.96426582336425781 -0.0052206516265869141 0
 		 3.9930903911590576 -4.1563401222229004 -3.5855534076690674 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "RArm_Finger12" -p "RArm_Finger11";
 	rename -uid "D40F19F3-4676-BCE6-E729-3AA87497F1B4";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -2861,6 +3347,14 @@ createNode joint -n "RArm_Finger12" -p "RArm_Finger11";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 2.8937826156616211 3.3229589462280273e-05 4.3213367462158203e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -2877,6 +3371,7 @@ createNode joint -n "RArm_Finger12" -p "RArm_Finger11";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.62254321575164795 -0.782581627368927 -0.0024479166604578495 0
 		 0.78257054090499878 0.62254762649536133 -0.0042215581052005291 0 0.0048276586458086967 0.00071243476122617722 0.99998807907104492 0
 		 2.8937826156616211 3.3229589462280273e-05 4.3213367462158203e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "RArm_Finger13" -p "RArm_Finger12";
 	rename -uid "5AE54F5E-46AB-C6F5-CAC4-F6954EE4E775";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -2886,6 +3381,14 @@ createNode joint -n "RArm_Finger13" -p "RArm_Finger12";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 4.6869544982910156 9.5546245574951172e-05 5.2630901336669922e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -2902,6 +3405,7 @@ createNode joint -n "RArm_Finger13" -p "RArm_Finger12";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.9868653416633606 -0.16153894364833832 -0.0014163192827254534 0
 		 0.16153870522975922 0.98686635494232178 -0.00028977918555028737 0 0.0014445283450186253 5.7182660384569317e-05 0.99999892711639404 0
 		 4.6869544982910156 9.5546245574951172e-05 5.2630901336669922e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "RArm_Finger13_fo4Drive" -p "RArm_Finger13";
 	rename -uid "76D5E858-4FEC-05BA-C42B-1A90189FA761";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "ThumbFinger3_RW0" -dv 1 -min 0 -at "double";
@@ -2917,7 +3421,7 @@ createNode orientConstraint -n "RArm_Finger13_fo4Drive" -p "RArm_Finger13";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -88.007971886549626 -0.000642637513890445 0.0011690086655735826 ;
+	setAttr ".lr" -type "double3" -88.00797188654964 -0.00064263751390654616 0.0011690086655735817 ;
 	setAttr ".o" -type "double3" 87.97814340237565 9.2946142976102024 -0.24322555409471946 ;
 	setAttr ".rsrr" -type "double3" -0.016603139948495729 0.081149142897115889 -9.2962425295933606 ;
 	setAttr ".int" 2;
@@ -2937,7 +3441,7 @@ createNode orientConstraint -n "RArm_Finger12_fo4Drive" -p "RArm_Finger12";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -77.819383226523044 0.13961773296006633 -51.496600547787629 ;
+	setAttr ".lr" -type "double3" -77.819383226523016 0.13961773296006633 -51.496600547787622 ;
 	setAttr ".o" -type "double3" 77.577507186624516 0.0012798830855504934 0.00037611636721769301 ;
 	setAttr ".rsrr" -type "double3" -0.24187890583857971 0.1402554297241359 -51.497772262454767 ;
 	setAttr ".int" 2;
@@ -2971,6 +3475,14 @@ createNode joint -n "RArm_Finger21" -p "RArm_Hand";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 8.4742288589477539 -2.1611692905426025 -3.7897124290466309 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -2987,6 +3499,7 @@ createNode joint -n "RArm_Finger21" -p "RArm_Hand";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.94744521379470825 0.31927746534347534 -0.020234368741512299 0
 		 -0.31919020414352417 0.94766104221343994 0.0074915625154972076 0 0.021567210555076599 -0.00063923350535333157 0.99976718425750732 0
 		 8.4742288589477539 -2.1611692905426025 -3.7897124290466309 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "RArm_Finger22" -p "RArm_Finger21";
 	rename -uid "709B5CD0-4B47-7B5A-C748-64B97EA345C4";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -2996,6 +3509,14 @@ createNode joint -n "RArm_Finger22" -p "RArm_Finger21";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 2.6131653785705566 9.5389783382415771e-05 -6.885826587677002e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -3012,6 +3533,7 @@ createNode joint -n "RArm_Finger22" -p "RArm_Finger21";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.53138875961303711 -0.84712809324264526 -6.7822224991687108e-07 0
 		 0.84712809324264526 0.53138875961303711 6.8535550781234633e-06 0 -5.4454394557978958e-06 -4.2164433580182958e-06 1 0
 		 2.6131653785705566 9.5389783382415771e-05 -6.885826587677002e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "RArm_Finger23" -p "RArm_Finger22";
 	rename -uid "687F6AF5-437E-C02B-927E-E98CF5652CF5";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -3021,6 +3543,14 @@ createNode joint -n "RArm_Finger23" -p "RArm_Finger22";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 5.145270824432373 -4.8562884330749512e-05 7.2479248046875e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -3037,6 +3567,7 @@ createNode joint -n "RArm_Finger23" -p "RArm_Finger22";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.95030033588409424 -0.31133466958999634 4.8221761517197592e-07 0
 		 0.31133466958999634 0.95030033588409424 -3.4136974136345088e-06 0 6.0455079164967174e-07 3.3941687433980405e-06 1 0
 		 5.145270824432373 -4.8562884330749512e-05 7.2479248046875e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "RArm_Finger23_fo4Drive" -p "RArm_Finger23";
 	rename -uid "7C909A62-4947-CD3F-C491-5E82AB6632A8";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "IndexFinger3_RW0" -dv 1 -min 0 -at "double";
@@ -3052,7 +3583,7 @@ createNode orientConstraint -n "RArm_Finger23_fo4Drive" -p "RArm_Finger23";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -101.13512313419272 -0.00080706344290792291 -0.00054107640295764645 ;
+	setAttr ".lr" -type "double3" -101.13512313419275 -0.00080706344289520077 -0.00054107640291550395 ;
 	setAttr ".o" -type "double3" 101.7015509560858 17.785980854257421 3.6209553194000437 ;
 	setAttr ".rsrr" -type "double3" -0.00019559045385147435 -2.7629034094539321e-05 
 		-18.139682247344769 ;
@@ -3073,7 +3604,7 @@ createNode orientConstraint -n "RArm_Finger22_fo4Drive" -p "RArm_Finger22";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -113.2108062894627 -0.00076820046236883563 -57.901205619849108 ;
+	setAttr ".lr" -type "double3" -113.21080628946267 -0.00076820046234975237 -57.901205619849094 ;
 	setAttr ".o" -type "double3" 113.2111989689228 -0.00081536187036920392 0.00052848850036627253 ;
 	setAttr ".rsrr" -type "double3" 0.00039267977665139613 3.8859272107215099e-05 -57.900664537914963 ;
 	setAttr ".int" 2;
@@ -3093,7 +3624,7 @@ createNode orientConstraint -n "RArm_Finger21_fo4Drive" -p "RArm_Finger21";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -97.645860770195583 1.1609162605599084 18.625290766027039 ;
+	setAttr ".lr" -type "double3" -97.645860770195583 1.1609162605599066 18.625290766027035 ;
 	setAttr ".o" -type "double3" 98.075230155847564 0.0022822766465733393 -0.0012001961361708265 ;
 	setAttr ".rsrr" -type "double3" 0.42932683473736349 1.159423077842755 18.623188035553376 ;
 	setAttr ".int" 2;
@@ -3107,6 +3638,14 @@ createNode joint -n "RArm_Finger31" -p "RArm_Hand";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 8.1515293121337891 -2.5766887664794922 -1.1000080108642578 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -3123,6 +3662,7 @@ createNode joint -n "RArm_Finger31" -p "RArm_Hand";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.94121736288070679 0.33763939142227173 -0.010467492043972015 0
 		 -0.33750760555267334 0.9412391185760498 0.012553147971630096 0 0.014090849086642265 -0.0082823820412158966 0.99986642599105835 0
 		 8.1515293121337891 -2.5766887664794922 -1.1000080108642578 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "RArm_Finger32" -p "RArm_Finger31";
 	rename -uid "48BD6CE8-4E95-FA78-EB69-47802D0B4A7D";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -3132,6 +3672,14 @@ createNode joint -n "RArm_Finger32" -p "RArm_Finger31";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 3.7226772308349609 0.00015343725681304932 -0.00013464689254760742 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -3148,6 +3696,7 @@ createNode joint -n "RArm_Finger32" -p "RArm_Finger31";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.51288807392120361 -0.85845547914505005 -1.0086655493068974e-06 0
 		 0.85845547914505005 0.51288807392120361 5.777903879788937e-06 0 -4.4427406464819796e-06 -3.8293123907351401e-06 1 0
 		 3.7226772308349609 0.00015343725681304932 -0.00013464689254760742 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "RArm_Finger33" -p "RArm_Finger32";
 	rename -uid "0B128D09-46CD-EA26-036F-13AA2EAF1B1C";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -3157,6 +3706,14 @@ createNode joint -n "RArm_Finger33" -p "RArm_Finger32";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 4.9739742279052734 -9.0390443801879883e-05 8.6545944213867188e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -3173,6 +3730,7 @@ createNode joint -n "RArm_Finger33" -p "RArm_Finger32";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.91152989864349365 -0.41123378276824951 5.517848649105872e-07 0
 		 0.41123378276824951 0.91152989864349365 -3.1337226573668886e-06 0 7.8572418260591803e-07 3.083394403802231e-06 1 0
 		 4.9739742279052734 -9.0390443801879883e-05 8.6545944213867188e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "RArm_Finger33_fo4Drive" -p "RArm_Finger33";
 	rename -uid "B8FAB843-4B96-7D31-CF69-339508D833C1";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "MiddleFinger3_RW0" -dv 1 -min 0 -at "double";
@@ -3188,7 +3746,7 @@ createNode orientConstraint -n "RArm_Finger33_fo4Drive" -p "RArm_Finger33";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -93.53223132587469 -0.00099748671588830514 -0.0010420969856276983 ;
+	setAttr ".lr" -type "double3" -93.532231325874662 -0.00099748671589466637 -0.0010420969856316741 ;
 	setAttr ".o" -type "double3" 93.873832798613122 24.232168398841701 1.5930186773625297 ;
 	setAttr ".rsrr" -type "double3" -0.00017954908419505521 -3.1614944271050091e-05 
 		-24.282362954208146 ;
@@ -3229,7 +3787,7 @@ createNode orientConstraint -n "RArm_Finger31_fo4Drive" -p "RArm_Finger31";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -91.618097394025455 0.60179615751188209 19.736630217733431 ;
+	setAttr ".lr" -type "double3" -91.618097394025455 0.60179615751188043 19.736630217733435 ;
 	setAttr ".o" -type "double3" 92.337423050089058 0.0024431522783499959 -0.001973902355719767 ;
 	setAttr ".rsrr" -type "double3" 0.71930067420806942 0.59975405353471101 19.734243646739806 ;
 	setAttr ".int" 2;
@@ -3243,6 +3801,14 @@ createNode joint -n "RArm_Finger41" -p "RArm_Hand";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 7.9675049781799316 -2.2588732242584229 1.3374981880187988 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -3259,6 +3825,7 @@ createNode joint -n "RArm_Finger41" -p "RArm_Hand";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.97255456447601318 0.22586406767368317 0.055884107947349548 0
 		 -0.23006312549114227 0.96937471628189087 0.085928119719028473 0 -0.034764565527439117 -0.09642665833234787 0.99473279714584351 0
 		 7.9675049781799316 -2.2588732242584229 1.3374981880187988 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "RArm_Finger42" -p "RArm_Finger41";
 	rename -uid "B1439E0D-4BF2-D99A-2035-B9AD80130DDA";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -3268,6 +3835,14 @@ createNode joint -n "RArm_Finger42" -p "RArm_Finger41";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 2.9338412284851074 0.00012242048978805542 -0.00012136995792388916 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -3284,6 +3859,7 @@ createNode joint -n "RArm_Finger42" -p "RArm_Finger41";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.6710515022277832 -0.74141067266464233 -7.1600607043365017e-07 0
 		 0.74141067266464233 0.6710515022277832 5.5955288189579733e-06 0 -3.6681080928246956e-06 -4.285742761567235e-06 1 0
 		 2.9338412284851074 0.00012242048978805542 -0.00012136995792388916 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "RArm_Finger43" -p "RArm_Finger42";
 	rename -uid "16B7F6CD-4763-5DF9-D9C7-D7B147FF354D";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -3293,6 +3869,14 @@ createNode joint -n "RArm_Finger43" -p "RArm_Finger42";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 5.1020169258117676 -0.00010472536087036133 7.4863433837890625e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -3309,6 +3893,7 @@ createNode joint -n "RArm_Finger43" -p "RArm_Finger42";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.91566312313079834 -0.40194657444953918 -8.4078669715381693e-07 0
 		 0.40194657444953918 0.91566312313079834 -2.2793406060372945e-06 0 1.6860506093507865e-06 1.7491569224148407e-06 1 0
 		 5.1020169258117676 -0.00010472536087036133 7.4863433837890625e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "RArm_Finger43_fo4Drive" -p "RArm_Finger43";
 	rename -uid "5798B915-4FCF-0627-EB9C-039DA5145EEB";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "RingFinger3_RW0" -dv 1 -min 0 -at "double";
@@ -3324,7 +3909,7 @@ createNode orientConstraint -n "RArm_Finger43_fo4Drive" -p "RArm_Finger43";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -90.859503406213705 -0.00083922987333793304 -0.001177944802376738 ;
+	setAttr ".lr" -type "double3" -90.859503406213648 -0.00083922987333793239 -0.0011779448023844401 ;
 	setAttr ".o" -type "double3" 90.93853612749183 23.695903719350689 0.37814529422047199 ;
 	setAttr ".rsrr" -type "double3" -0.00013059659651016171 4.8173529133242363e-05 -23.69992472687575 ;
 	setAttr ".int" 2;
@@ -3344,7 +3929,7 @@ createNode orientConstraint -n "RArm_Finger42_fo4Drive" -p "RArm_Finger42";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -104.93205846897386 -0.00079819915415000719 -47.852903258177136 ;
+	setAttr ".lr" -type "double3" -104.93205846897385 -0.00079819915413728484 -47.852903258177122 ;
 	setAttr ".o" -type "double3" 104.93237907096137 -0.0013544181363366299 0.0005073581078477937 ;
 	setAttr ".rsrr" -type "double3" 0.00032060020083488603 4.1024127908714164e-05 -47.851725308678887 ;
 	setAttr ".int" 2;
@@ -3364,7 +3949,7 @@ createNode orientConstraint -n "RArm_Finger41_fo4Drive" -p "RArm_Finger41";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -91.311360869911383 -3.2014363001463351 13.077075330241531 ;
+	setAttr ".lr" -type "double3" -91.311360869911397 -3.201436300146336 13.077075330241531 ;
 	setAttr ".o" -type "double3" 96.248348239207616 0.0026329451815325111 -0.0020965023356663329 ;
 	setAttr ".rsrr" -type "double3" 4.9371320148406621 -3.2035925065698954 13.074487009428768 ;
 	setAttr ".int" 2;
@@ -3378,6 +3963,14 @@ createNode joint -n "RArm_Finger51" -p "RArm_Hand";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 8.364893913269043 -2.603419303894043 3.7065815925598145 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -3394,6 +3987,7 @@ createNode joint -n "RArm_Finger51" -p "RArm_Hand";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.91918039321899414 0.34184098243713379 0.19558164477348328 0
 		 -0.37141066789627075 0.91758245229721069 0.14176243543624878 0 -0.13100206851959229 -0.20294636487960815 0.97038716077804565 0
 		 8.364893913269043 -2.603419303894043 3.7065815925598145 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "RArm_Finger52" -p "RArm_Finger51";
 	rename -uid "9F7225EB-4EA6-EF7F-01DF-B7966CAEBD42";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -3403,6 +3997,14 @@ createNode joint -n "RArm_Finger52" -p "RArm_Finger51";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 2.1282749176025391 8.1025063991546631e-05 -0.00010881572961807251 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -3419,6 +4021,7 @@ createNode joint -n "RArm_Finger52" -p "RArm_Finger51";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.49930477142333984 -0.86642646789550781 1.9880835679941811e-06 0
 		 0.86642646789550781 0.49930477142333984 9.5083669293671846e-06 0 -9.2309601313900203e-06 -3.025044861715287e-06 1 0
 		 2.1282749176025391 8.1025063991546631e-05 -0.00010881572961807251 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "RArm_Finger53" -p "RArm_Finger52";
 	rename -uid "C2F2248E-4FA2-7602-75B2-45BE0D393974";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -3428,6 +4031,14 @@ createNode joint -n "RArm_Finger53" -p "RArm_Finger52";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 4.593989372253418 -0.00022178888320922852 6.2584877014160156e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -3444,6 +4055,7 @@ createNode joint -n "RArm_Finger53" -p "RArm_Finger52";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.95689857006072998 -0.29042226076126099 7.8185280472098384e-09 0
 		 0.29042226076126099 0.95689857006072998 -4.0497511690773536e-06 0 1.1686565812851768e-06 3.8774719541834202e-06 1 0
 		 4.593989372253418 -0.00022178888320922852 6.2584877014160156e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "RArm_Finger53_fo4Drive" -p "RArm_Finger53";
 	rename -uid "C02ECE1C-40F2-7282-C275-CEAFD85B1512";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "PinkyFinger3_RW0" -dv 1 -min 0 -at "double";
@@ -3459,7 +4071,7 @@ createNode orientConstraint -n "RArm_Finger53_fo4Drive" -p "RArm_Finger53";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -93.445400903148908 -0.00078064780639332428 -0.0027656097060150733 ;
+	setAttr ".lr" -type "double3" -93.445400903148936 -0.0007806478064219496 -0.0027656097060238219 ;
 	setAttr ".o" -type "double3" 93.599906548941135 16.849002591022522 1.0455434934678312 ;
 	setAttr ".rsrr" -type "double3" -0.00023203365433568384 4.6678544302651838e-15 -16.883238167362908 ;
 	setAttr ".int" 2;
@@ -3479,7 +4091,7 @@ createNode orientConstraint -n "RArm_Finger52_fo4Drive" -p "RArm_Finger52";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -111.16864375923812 -0.00089453030297788328 -60.048752224979175 ;
+	setAttr ".lr" -type "double3" -111.16864375923811 -0.00089453030300332744 -60.048752224979175 ;
 	setAttr ".o" -type "double3" 111.16918857960962 -0.0028608911975244356 -0.00027075745450274257 ;
 	setAttr ".rsrr" -type "double3" 0.00054478927359757499 -0.00011390879326543395 -60.045986607850523 ;
 	setAttr ".int" 2;
@@ -3499,7 +4111,7 @@ createNode orientConstraint -n "RArm_Finger51_fo4Drive" -p "RArm_Finger51";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -87.612851406532528 -11.276120677384041 20.402679940978963 ;
+	setAttr ".lr" -type "double3" -87.612851406532513 -11.276120677384039 20.402679940978963 ;
 	setAttr ".o" -type "double3" 95.923797954857065 0.002472266390524057 -0.0026881129677687487 ;
 	setAttr ".rsrr" -type "double3" 8.3114615016287274 -11.278703472270367 20.40004700721893 ;
 	setAttr ".int" 2;
@@ -3911,6 +4523,14 @@ createNode joint -n "RArm_ForeArm_Armor" -p "RArm_ForeArm1";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 7.4311375617980957 -2.3628568649291992 9.0458469390869141 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -3927,6 +4547,7 @@ createNode joint -n "RArm_ForeArm_Armor" -p "RArm_ForeArm1";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.9908452033996582 0.0095498859882354736 -0.13466469943523407 0
 		 0.0030298449564725161 -0.99881660938262939 -0.048538908362388611 0 -0.13496889173984528 0.047686532139778137 -0.98970162868499756 0
 		 7.4311375617980957 -2.3628568649291992 9.0458469390869141 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "RArm_ForeArm_Armor_fo4Drive" -p "RArm_ForeArm_Armor";
 	rename -uid "F65172FC-4F32-0FD8-D061-108A531DCE2D";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "ForeArmArmor_RW0" -dv 1 -min 0 -at "double";
@@ -3942,7 +4563,7 @@ createNode orientConstraint -n "RArm_ForeArm_Armor_fo4Drive" -p "RArm_ForeArm_Ar
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -177.19223645818911 7.7392315401490999 0.55220655886293879 ;
+	setAttr ".lr" -type "double3" -177.19223645818911 7.7392315401490981 0.55220655886294212 ;
 	setAttr ".rsrr" -type "double3" -177.19223645818911 7.7392315401490999 0.55220655886294534 ;
 	setAttr ".int" 2;
 	setAttr -k on ".w0";
@@ -3954,6 +4575,14 @@ createNode joint -n "RArm_ForeArm2" -p "RArm_ForeArm1";
 	addAttr -ci true -sn "fo4HkxIndex" -ln "fo4HkxIndex" -dv -1 -at "long";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" -5.3405059588840231e-05 -6.771212792955339e-05 -0.00013732862134929746 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -3967,6 +4596,7 @@ createNode joint -n "RArm_ForeArm2" -p "RArm_ForeArm1";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 1 2.9801981327182148e-08 4.4703483581542969e-08 0
 		 -2.9801981327182148e-08 1 6.8145489251492108e-13 0 -4.4703483581542969e-08 -6.8278716014447127e-13 1 0
 		 -5.3405059588840231e-05 -6.771212792955339e-05 -0.00013732862134929746 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "RArm_ForeArm3" -p "RArm_ForeArm2";
 	rename -uid "4AA949BB-46B8-ADDD-AC24-D59A01F3BAE7";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -3975,6 +4605,14 @@ createNode joint -n "RArm_ForeArm3" -p "RArm_ForeArm2";
 	addAttr -ci true -sn "fo4HkxIndex" -ln "fo4HkxIndex" -dv -1 -at "long";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 10.00050163269043 -0.00010371208190917969 0.0001201629638671875 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -3988,6 +4626,7 @@ createNode joint -n "RArm_ForeArm3" -p "RArm_ForeArm2";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 1 -1.4901161193847656e-08 -1.4900933820172213e-08 0
 		 1.4901161193847656e-08 1 1.4901388567523099e-08 0 1.4900933820172213e-08 -1.4901388567523099e-08 1 0
 		 10.00050163269043 -0.00010371208190917969 0.0001201629638671875 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "RArm_ForeArm3_skin" -p "RArm_ForeArm3";
 	rename -uid "ACE1846B-40EE-C3A2-DC3B-39A1372FCEC3";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -4110,6 +4749,14 @@ createNode joint -n "RArm_UpperTwist1" -p "RArm_UpperArm";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 5.9536895751953125 8.96453857421875e-05 6.5326690673828125e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -4126,6 +4773,7 @@ createNode joint -n "RArm_UpperTwist1" -p "RArm_UpperArm";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 1 4.5408040392005966e-13 1.4900592759659048e-08 0
 		 -4.5541261733950122e-13 1 8.9406768211119925e-08 0 -1.4900592759659048e-08 -8.9406768211119925e-08 1 0
 		 5.9536895751953125 8.96453857421875e-05 6.5326690673828125e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "RArm_UpperTwist2" -p "RArm_UpperTwist1";
 	rename -uid "50A91C7B-4DDD-714B-E342-269FFDF21D9D";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -4134,6 +4782,14 @@ createNode joint -n "RArm_UpperTwist2" -p "RArm_UpperTwist1";
 	addAttr -ci true -sn "fo4HkxIndex" -ln "fo4HkxIndex" -dv -1 -at "long";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 7.1699509620666504 -0.00010716915130615234 1.811981201171875e-05 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -4147,6 +4803,7 @@ createNode joint -n "RArm_UpperTwist2" -p "RArm_UpperTwist1";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 1 6.3329707700177096e-08 -2.2925929275656454e-13 0
 		 -6.3329707700177096e-08 1 -5.960430371487746e-08 0 2.2548457513042047e-13 5.960430371487746e-08 1 0
 		 7.1699509620666504 -0.00010716915130615234 1.811981201171875e-05 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "RArm_UpperTwist2_skin" -p "RArm_UpperTwist2";
 	rename -uid "F1DC4B16-44AC-E380-DC2F-42A7B3BDDD31";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -4250,6 +4907,14 @@ createNode joint -n "RArm_UpperArm_Armor" -p "RArm_UpperArm";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 6.1688394546508789 3.5575063228607178 7.0998077392578125 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -4266,6 +4931,7 @@ createNode joint -n "RArm_UpperArm_Armor" -p "RArm_UpperArm";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0.9836353063583374 -0.0027917069382965565 0.18014922738075256 0
 		 -0.0020542028360068798 -0.99998879432678223 -0.0042802798561751842 0 0.18015915155410767 0.0038401712663471699 -0.98363006114959717 0
 		 6.1688394546508789 3.5575063228607178 7.0998077392578125 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "RArm_UpperArm_Armor_fo4Drive" -p "RArm_UpperArm_Armor";
 	rename -uid "92386031-4D28-2B30-8BB1-3E9A19E76896";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "UpperArmArmor_RW0" -dv 1 -min 0 -at "double";
@@ -4281,7 +4947,7 @@ createNode orientConstraint -n "RArm_UpperArm_Armor_fo4Drive" -p "RArm_UpperArm_
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -179.75067818819826 -10.37845223932618 -0.16261371942447242 ;
+	setAttr ".lr" -type "double3" -179.75067818819826 -10.37845223932618 -0.1626137194244717 ;
 	setAttr ".rsrr" -type "double3" -179.75067818819826 -10.378452239326181 -0.16261371942447247 ;
 	setAttr ".int" 2;
 	setAttr -k on ".w0";
@@ -4389,6 +5055,14 @@ createNode joint -n "Pauldron_Armor" -p "Chest";
 	addAttr -ci true -sn "fo4HkxIndex" -ln "fo4HkxIndex" -dv -1 -at "long";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 9.667816162109375 6.3313465118408203 0.19935506582260132 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -4404,6 +5078,7 @@ createNode joint -n "Pauldron_Armor" -p "Chest";
 	setAttr ".fo4HkxIndex" 94;
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0 -7.9075374515014119e-07 1 0 -8.7422790784330573e-08 -1 -7.9075374515014119e-07 0
 		 1 -8.7422790784330573e-08 0 0 9.667816162109375 6.3313465118408203 0.19935506582260132 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "L_Pauldron" -p "Pauldron_Armor";
 	rename -uid "71399D4B-4177-65B4-9DA8-10AD85136C2C";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -4473,6 +5148,14 @@ createNode joint -n "Back_Armor" -p "Chest";
 	addAttr -ci true -sn "fo4HkxIndex" -ln "fo4HkxIndex" -dv -1 -at "long";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 25.413536071777344 0.0045557022094726562 0.1993589848279953 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -4488,6 +5171,7 @@ createNode joint -n "Back_Armor" -p "Chest";
 	setAttr ".fo4HkxIndex" 92;
 	setAttr ".fo4RestLocalMatrix" -type "matrix" 0 -7.9075374515014119e-07 1 0 -8.7422790784330573e-08 -1 -7.9075374515014119e-07 0
 		 1 -8.7422790784330573e-08 0 0 25.413536071777344 0.0045557022094726562 0.1993589848279953 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode joint -n "Tank_Armor" -p "Back_Armor";
 	rename -uid "C3C998BE-46CB-4EC6-6C41-1D9754CFD6E3";
 	addAttr -ci true -sn "fo4BoneName" -ln "fo4BoneName" -dt "string";
@@ -4497,6 +5181,14 @@ createNode joint -n "Tank_Armor" -p "Back_Armor";
 	addAttr -ci true -sn "fo4RestLocalMatrix" -ln "fo4RestLocalMatrix" -dt "matrix";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	addAttr -ci true -sn "fo4AllowTranslate" -ln "fo4AllowTranslate" -min 0 -max 1 -at "bool";
+	addAttr -ci true -k true -sn "fo4BoneOffset" -ln "fo4BoneOffset" -nn "Bone Offset" 
+		-at "double3" -nc 3;
+	addAttr -ci true -k true -sn "fo4BoneOffsetX" -ln "fo4BoneOffsetX" -nn "Bone Offset X" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetY" -ln "fo4BoneOffsetY" -nn "Bone Offset Y" 
+		-at "doubleLinear" -p "fo4BoneOffset";
+	addAttr -ci true -k true -sn "fo4BoneOffsetZ" -ln "fo4BoneOffsetZ" -nn "Bone Offset Z" 
+		-at "doubleLinear" -p "fo4BoneOffset";
 	setAttr ".t" -type "double3" 0.0068797469139099121 14.45412540435791 -27.358917236328125 ;
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
@@ -4513,6 +5205,7 @@ createNode joint -n "Tank_Armor" -p "Back_Armor";
 	setAttr ".fo4RestLocalMatrix" -type "matrix" -1 -1.1046701047234819e-06 -1.4384462510008689e-09 0
 		 1.1046701047234819e-06 -1 -4.76837158203125e-07 0 -1.4379195611979867e-09 -4.76837158203125e-07 1 0
 		 0.0068797469139099121 14.45412540435791 -27.358917236328125 1;
+	setAttr -k on ".fo4BoneOffset";
 createNode orientConstraint -n "Tank_Armor_fo4Drive" -p "Tank_Armor";
 	rename -uid "70E152A3-446D-7A1B-1F89-30B8636022AE";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "TankArmor_MW0" -dv 1 -min 0 -at "double";
@@ -5094,7 +5787,6 @@ createNode transform -n "FKParentConstraintToChest_M" -p "FKSystem";
 	rename -uid "44171793-4C2B-CF04-7D74-308352095310";
 createNode transform -n "FKOffsetNeck_M" -p "FKParentConstraintToChest_M";
 	rename -uid "9B9F81D1-4EC7-A119-73CE-09B064D653C8";
-	setAttr ".t" -type "double3" 24.459147006652515 -5.3290705182007514e-15 -7.7008006502737922e-15 ;
 	setAttr ".r" -type "double3" 0 0 28.833829205631119 ;
 	setAttr ".ro" 5;
 createNode transform -n "FKExtraNeck_M" -p "FKOffsetNeck_M";
@@ -5280,14 +5972,13 @@ createNode joint -n "FKXHead_M" -p "FKSubHead_M";
 	setAttr ".ds" 2;
 createNode transform -n "FKOffsetScapula_R" -p "FKParentConstraintToChest_M";
 	rename -uid "D0BBB997-4F59-C806-BA7C-3C9441AF69AC";
-	setAttr ".t" -type "double3" 22.001171722356887 2.9239508232172202 -1.003981133602063 ;
 	setAttr ".r" -type "double3" -4.9862626014810552 110.92253328252873 -17.997489888806591 ;
 	setAttr ".ro" 2;
 	setAttr ".s" -type "double3" 1.0000000000000002 1.0000000000000002 1.0000000000000002 ;
 createNode transform -n "CustomOrientFKScapula_R" -p "FKOffsetScapula_R";
 	rename -uid "2350CE99-4320-BED9-DB38-64B74B9F99E3";
 	setAttr ".t" -type "double3" 1.4210854715202004e-14 1.7763568394002505e-15 -7.1054273576010019e-14 ;
-	setAttr ".r" -type "double3" 0.69816741019870232 0.00017621472886661905 -0.00016986173820181393 ;
+	setAttr ".r" -type "double3" 0.69816741019870243 0.00017621472886661905 -0.00016986173820181393 ;
 	setAttr ".s" -type "double3" 0.99999999999999989 1 0.99999999999999967 ;
 createNode transform -n "FKExtraScapula_R" -p "CustomOrientFKScapula_R";
 	rename -uid "37587A22-4D6D-7F6E-F68B-ACB7968F3F49";
@@ -5600,7 +6291,7 @@ createNode transform -n "FKOffsetWrist_R" -p "CustomOrientReverseFKElbow_R";
 createNode transform -n "CustomOrientFKWrist_R" -p "FKOffsetWrist_R";
 	rename -uid "B3FE0F6C-45E7-DF8D-7EF3-99994F212486";
 	setAttr ".t" -type "double3" 4.2632564145606011e-14 -2.1316282072803006e-14 -1.4210854715202004e-14 ;
-	setAttr ".r" -type "double3" 115.52257763559261 -12.79535621162149 -14.120701032405702 ;
+	setAttr ".r" -type "double3" 115.52257763559261 -12.79535621162149 -14.120701032405703 ;
 	setAttr ".s" -type "double3" 1.0000000000000004 1.0000000000000002 1.0000000000000002 ;
 createNode transform -n "FKExtraWrist_R" -p "CustomOrientFKWrist_R";
 	rename -uid "618CFFCE-4F9E-8B66-9B48-0D9BECF7582B";
@@ -5698,7 +6389,6 @@ createNode transform -n "AlignIKToWrist_R" -p "FKXWrist_R";
 	setAttr ".s" -type "double3" 1.0000000000000002 1.0000000000000002 1.0000000000000004 ;
 createNode transform -n "FKOffsetScapula_L" -p "FKParentConstraintToChest_M";
 	rename -uid "C6BDED63-4BE6-05BA-3F7E-2CA2430C4DF2";
-	setAttr ".t" -type "double3" 22.001171722356858 2.9239508232172273 1.0039811336020672 ;
 	setAttr ".r" -type "double3" 4.986262450858967 -110.92253331818345 162.00251075294173 ;
 	setAttr ".ro" 2;
 createNode transform -n "CustomOrientFKScapula_L" -p "FKOffsetScapula_L";
@@ -5870,7 +6560,7 @@ createNode nurbsCurve -n "FKShoulder_LShape" -p "FKShoulder_L";
 createNode transform -n "CustomOrientReverseFKShoulder_L" -p "FKShoulder_L";
 	rename -uid "660FA21A-4E6D-11FD-281C-01A1C980C949";
 	setAttr ".t" -type "double3" 4.2632564145606011e-14 7.1054273576010019e-15 0 ;
-	setAttr ".r" -type "double3" -9.0247923620339456 0.13515123721202066 -178.76888172852838 ;
+	setAttr ".r" -type "double3" -9.0247923620339456 0.13515123721202069 -178.76888172852838 ;
 	setAttr ".s" -type "double3" 0.99999999999999989 0.99999999999999989 1.0000000000000007 ;
 createNode transform -n "FKSubShoulder_L" -p "CustomOrientReverseFKShoulder_L";
 	rename -uid "62E74E18-4C99-4592-39A0-45888584DF77";
@@ -6018,7 +6708,7 @@ createNode transform -n "FKOffsetWrist_L" -p "CustomOrientReverseFKElbow_L";
 createNode transform -n "CustomOrientFKWrist_L" -p "FKOffsetWrist_L";
 	rename -uid "609E47C0-4EB8-BEE1-ED10-F0961D35B804";
 	setAttr ".t" -type "double3" -4.2632564145606011e-14 1.0658141036401503e-14 -4.2632564145606011e-14 ;
-	setAttr ".r" -type "double3" -115.5224972831308 12.795394145275612 165.87928699621247 ;
+	setAttr ".r" -type "double3" -115.5224972831308 12.795394145275612 165.8792869962125 ;
 	setAttr ".s" -type "double3" 1.0000000000000009 1.0000000000000007 1.0000000000000002 ;
 createNode transform -n "FKExtraWrist_L" -p "CustomOrientFKWrist_L";
 	rename -uid "6AAB6FB1-4F8B-144A-8BE5-07A5F5FD2401";
@@ -6118,7 +6808,6 @@ createNode transform -n "FKParentConstraintToWrist_R" -p "FKSystem";
 	rename -uid "79C1DDD7-46D2-4709-ED6B-7C8509DF874A";
 createNode transform -n "FKOffsetMiddleFinger1_R" -p "FKParentConstraintToWrist_R";
 	rename -uid "3D41C012-40F6-5CEE-F7FA-93A9F80A761E";
-	setAttr ".t" -type "double3" 8.6195575727437301 1.0658141036401503e-14 -4.9737991503207013e-14 ;
 	setAttr ".r" -type "double3" 27.21586546496712 -30.665155392053137 -23.218985611742823 ;
 	setAttr ".s" -type "double3" 1 1 0.99999999999999989 ;
 createNode transform -n "SDKFKMiddleFinger1_R" -p "FKOffsetMiddleFinger1_R";
@@ -6401,7 +7090,6 @@ createNode joint -n "FKXMiddleFinger3_R" -p "FKSubMiddleFinger3_R";
 	setAttr ".ds" 2;
 createNode transform -n "FKOffsetThumbFinger1_R" -p "FKParentConstraintToWrist_R";
 	rename -uid "4CABF84E-4725-F271-B146-5BA493B2DC70";
-	setAttr ".t" -type "double3" 5.4763281462629152 3.8054386929839197 -1.2667255863852915 ;
 	setAttr ".r" -type "double3" -50.074275145141186 -19.422117603078579 45.325384634109305 ;
 	setAttr ".s" -type "double3" 1 0.99999999999999967 0.99999999999999978 ;
 createNode transform -n "CustomOrientFKThumbFinger1_R" -p "FKOffsetThumbFinger1_R";
@@ -6500,7 +7188,7 @@ createNode transform -n "SDKFKThumbFinger2_R" -p "FKOffsetThumbFinger2_R";
 createNode transform -n "CustomOrientFKThumbFinger2_R" -p "SDKFKThumbFinger2_R";
 	rename -uid "CDA7DDFC-481C-BA64-A394-1B8F66BBB8D6";
 	setAttr ".t" -type "double3" 7.4751980605469726e-08 9.5015767698214404e-08 1.9260194505932304e-07 ;
-	setAttr ".r" -type "double3" 77.577507186624445 0.0012798830855888779 0.00037611636730411661 ;
+	setAttr ".r" -type "double3" 77.577507186624445 0.0012798830855888781 0.00037611636730411661 ;
 	setAttr ".s" -type "double3" 1.0000000000000013 1.0000000000000018 0.99999999999999611 ;
 createNode transform -n "FKExtraThumbFinger2_R" -p "CustomOrientFKThumbFinger2_R";
 	rename -uid "AD11195E-4C7E-6C5A-054A-F697AB4C1E12";
@@ -6644,7 +7332,7 @@ createNode nurbsCurve -n "FKThumbFinger3_RShape" -p "FKThumbFinger3_R";
 createNode transform -n "CustomOrientReverseFKThumbFinger3_R" -p "FKThumbFinger3_R";
 	rename -uid "F6B2E366-4FB6-263D-8A7C-CF84FAD90639";
 	setAttr ".t" -type "double3" -4.0152954738914559e-08 -2.178847502420922e-07 5.1238178144785707e-08 ;
-	setAttr ".r" -type "double3" -88.004697247262698 -0.083408114676482542 9.2973973786928603 ;
+	setAttr ".r" -type "double3" -88.004697247262698 -0.083408114676482542 9.2973973786928621 ;
 	setAttr ".s" -type "double3" 0.99999999999999045 1.0000000000000091 1.0000000000000011 ;
 createNode transform -n "FKSubThumbFinger3_R" -p "CustomOrientReverseFKThumbFinger3_R";
 	rename -uid "88184E68-4DE6-E115-23AF-9993161FB565";
@@ -6682,7 +7370,6 @@ createNode joint -n "FKXThumbFinger3_R" -p "FKSubThumbFinger3_R";
 	setAttr ".ds" 2;
 createNode transform -n "FKOffsetIndexFinger1_R" -p "FKParentConstraintToWrist_R";
 	rename -uid "BD6A2A8D-4369-124B-C2BF-AEB704C06C59";
-	setAttr ".t" -type "double3" 9.1437755291400862 2.1863700718024184 1.5672532446624103 ;
 	setAttr ".r" -type "double3" 20.607640624583819 -29.956135131121069 -22.03502747547121 ;
 	setAttr ".s" -type "double3" 1 1 0.99999999999999978 ;
 createNode transform -n "SDKFKIndexFinger1_R" -p "FKOffsetIndexFinger1_R";
@@ -6739,7 +7426,7 @@ createNode nurbsCurve -n "FKIndexFinger1_RShape" -p "FKIndexFinger1_R";
 createNode transform -n "CustomOrientReverseFKIndexFinger1_R" -p "FKIndexFinger1_R";
 	rename -uid "D83ACB8D-42DC-44BF-72B0-6E95A844C686";
 	setAttr ".t" -type "double3" -2.3193500453544402e-08 7.888318975801667e-08 2.1201620370447927e-07 ;
-	setAttr ".r" -type "double3" -98.075230152217443 0.0015088943072920718 0.0020910512730649903 ;
+	setAttr ".r" -type "double3" -98.075230152217443 0.0015088943072920718 0.0020910512730649908 ;
 	setAttr ".s" -type "double3" 0.99999999999999689 1.0000000000000053 0.99999999999999856 ;
 createNode transform -n "FKSubIndexFinger1_R" -p "CustomOrientReverseFKIndexFinger1_R";
 	rename -uid "7D3A34A4-4E74-1A3D-05C5-EA9F80286BDC";
@@ -6783,7 +7470,7 @@ createNode transform -n "SDKFKIndexFinger2_R" -p "FKOffsetIndexFinger2_R";
 createNode transform -n "CustomOrientFKIndexFinger2_R" -p "SDKFKIndexFinger2_R";
 	rename -uid "D2207028-4A7F-F7D2-9731-F39120EC005C";
 	setAttr ".t" -type "double3" 7.9146275311359204e-08 2.0363337327466979e-07 6.3092638669104417e-08 ;
-	setAttr ".r" -type "double3" 113.21119896892287 -0.00081536187033412325 0.00052848850027263552 ;
+	setAttr ".r" -type "double3" 113.21119896892287 -0.00081536187033412336 0.00052848850027263552 ;
 	setAttr ".s" -type "double3" 1.0000000000000022 1.0000000000000013 0.999999999999997 ;
 createNode transform -n "FKExtraIndexFinger2_R" -p "CustomOrientFKIndexFinger2_R";
 	rename -uid "7049893E-44F1-39EC-0B48-238234AD53D2";
@@ -6927,7 +7614,7 @@ createNode nurbsCurve -n "FKIndexFinger3_RShape" -p "FKIndexFinger3_R";
 createNode transform -n "CustomOrientReverseFKIndexFinger3_R" -p "FKIndexFinger3_R";
 	rename -uid "B1C1F2CB-4348-031F-0941-248EF5EF630D";
 	setAttr ".t" -type "double3" -8.2149057334390818e-08 -3.478238141951806e-09 2.1201601541065429e-07 ;
-	setAttr ".r" -type "double3" -101.13492866231591 -0.00084169981511373162 18.13914116819095 ;
+	setAttr ".r" -type "double3" -101.13492866231593 -0.00084169981511373162 18.139141168190953 ;
 	setAttr ".s" -type "double3" 1.0000000000000027 1.0000000000000036 0.99999999999999445 ;
 createNode transform -n "FKSubIndexFinger3_R" -p "CustomOrientReverseFKIndexFinger3_R";
 	rename -uid "864C21F3-4F3F-58AB-65EF-0ABE63F09558";
@@ -6965,7 +7652,6 @@ createNode joint -n "FKXIndexFinger3_R" -p "FKSubIndexFinger3_R";
 	setAttr ".ds" 2;
 createNode transform -n "FKOffsetRingFinger1_R" -p "FKParentConstraintToWrist_R";
 	rename -uid "572D1D17-4E88-5163-BC5D-EBB37C20AC09";
-	setAttr ".t" -type "double3" 8.0394503232790413 -2.2634460157896292 -0.78523617891836039 ;
 	setAttr ".r" -type "double3" 27.433313074930936 -22.999637501642479 -23.356103366878166 ;
 	setAttr ".s" -type "double3" 1.0000000000000002 1.0000000000000002 1 ;
 createNode transform -n "SDKFKRingFinger1_R" -p "FKOffsetRingFinger1_R";
@@ -7022,7 +7708,7 @@ createNode nurbsCurve -n "FKRingFinger1_RShape" -p "FKRingFinger1_R";
 createNode transform -n "CustomOrientReverseFKRingFinger1_R" -p "FKRingFinger1_R";
 	rename -uid "9156974C-41CB-8CAD-244B-268065624EC3";
 	setAttr ".t" -type "double3" -1.4326026587241358e-08 9.3256623756587942e-08 2.0690414359592069e-07 ;
-	setAttr ".r" -type "double3" -96.248348237953635 0.0023706130741183032 0.0023891245312367419 ;
+	setAttr ".r" -type "double3" -96.24834823795365 0.0023706130741183032 0.0023891245312367419 ;
 	setAttr ".s" -type "double3" 0.99999999999999534 1.000000000000004 0.99999999999999778 ;
 createNode transform -n "FKSubRingFinger1_R" -p "CustomOrientReverseFKRingFinger1_R";
 	rename -uid "714D86F0-4DFC-42A8-75CC-CDB81183E8DA";
@@ -7248,7 +7934,6 @@ createNode joint -n "FKXRingFinger3_R" -p "FKSubRingFinger3_R";
 	setAttr ".ds" 2;
 createNode transform -n "FKOffsetPinkyFinger1_R" -p "FKParentConstraintToWrist_R";
 	rename -uid "14240381-4E85-D440-F005-64BA54E71F6C";
-	setAttr ".t" -type "double3" 8.2159216594688758 -4.3592707919190552 -1.9958403750372113 ;
 	setAttr ".r" -type "double3" 36.826063322322248 -24.97813498342542 -35.047193027669095 ;
 	setAttr ".s" -type "double3" 1 0.99999999999999989 1 ;
 createNode transform -n "SDKFKPinkyFinger1_R" -p "FKOffsetPinkyFinger1_R";
@@ -7349,7 +8034,7 @@ createNode transform -n "SDKFKPinkyFinger2_R" -p "FKOffsetPinkyFinger2_R";
 createNode transform -n "CustomOrientFKPinkyFinger2_R" -p "SDKFKPinkyFinger2_R";
 	rename -uid "4A24C343-4BDC-72E2-7FB2-C3B2345BF9F3";
 	setAttr ".t" -type "double3" 8.0571680882712826e-08 2.1264659721964563e-07 9.9653085783302231e-10 ;
-	setAttr ".r" -type "double3" 111.16918857960985 -0.002860891197499037 -0.00027075745451100402 ;
+	setAttr ".r" -type "double3" 111.16918857960987 -0.002860891197499037 -0.00027075745451100402 ;
 	setAttr ".s" -type "double3" 1.0000000000000022 1.0000000000000009 0.99999999999999656 ;
 createNode transform -n "FKExtraPinkyFinger2_R" -p "CustomOrientFKPinkyFinger2_R";
 	rename -uid "4F2262CE-4473-C3B6-1272-579CBAD6741C";
@@ -7533,7 +8218,6 @@ createNode transform -n "FKParentConstraintToRoot_M" -p "FKSystem";
 	rename -uid "78D69264-448D-5BB9-AADF-499B7DDBAAA4";
 createNode transform -n "FKOffsetHip_R" -p "FKParentConstraintToRoot_M";
 	rename -uid "DF28BA5C-42FC-F415-6A75-6785FD91EE7A";
-	setAttr ".t" -type "double3" 4.5483067192193971 -1.3219470017158388 -6.8979622784824519 ;
 	setAttr ".r" -type "double3" -1.9808459990834635 171.58462502258399 3.8336005016145376 ;
 	setAttr ".ro" 2;
 	setAttr ".s" -type "double3" 0.99999999999999989 0.99999999999999989 1 ;
@@ -7694,7 +8378,7 @@ createNode nurbsCurve -n "FKKnee_RShape" -p "FKKnee_R";
 createNode transform -n "CustomOrientReverseFKKnee_R" -p "FKKnee_R";
 	rename -uid "7C8FB79A-41F4-83AD-27F2-8B8EAD22FD40";
 	setAttr ".t" -type "double3" -7.1054273576010019e-14 0 -7.1054273576010019e-15 ;
-	setAttr ".r" -type "double3" -90.68936255072343 -1.6822299258642382e-05 -4.4789058836447842e-06 ;
+	setAttr ".r" -type "double3" -90.68936255072343 -1.6822299258642385e-05 -4.4789058836447842e-06 ;
 	setAttr ".s" -type "double3" 1.0000000000000002 1 1 ;
 createNode transform -n "FKSubKnee_R" -p "CustomOrientReverseFKKnee_R";
 	rename -uid "CA951A07-43B9-F08D-A60D-85B3D5E025C3";
@@ -7936,7 +8620,6 @@ createNode transform -n "AlignIKToToes_R" -p "FKXToes_R";
 	setAttr ".ro" 5;
 createNode transform -n "FKOffsetHip_L" -p "FKParentConstraintToRoot_M";
 	rename -uid "65549870-4016-E5CF-EF91-58946A334D83";
-	setAttr ".t" -type "double3" 4.5483067192193829 -1.3219470017158423 6.8979622784824475 ;
 	setAttr ".r" -type "double3" 178.01915402251979 8.4153752990392299 3.8336005131745865 ;
 	setAttr ".ro" 2;
 	setAttr ".s" -type "double3" 0.99999999999999978 0.99999999999999989 0.99999999999999989 ;
@@ -8233,7 +8916,7 @@ createNode joint -n "FKXAnkle_L" -p "FKSubAnkle_L";
 	setAttr ".ds" 2;
 createNode transform -n "AlignIKToAnkle_L" -p "FKXAnkle_L";
 	rename -uid "30C0A523-4695-AFFF-AA84-F5A06A484539";
-	setAttr ".r" -type "double3" 175.03858774593505 176.22070655162361 -49.546823706672605 ;
+	setAttr ".r" -type "double3" 175.03858774593505 176.22070655162361 -49.546823706672612 ;
 	setAttr ".ro" 3;
 createNode transform -n "FKOffsetToes_L" -p "CustomOrientReverseFKAnkle_L";
 	rename -uid "34E9A143-4972-6A17-75BF-A7B4888AFAC0";
@@ -8745,7 +9428,6 @@ createNode transform -n "FKParentConstraintToWrist_L" -p "FKSystem";
 	rename -uid "1D94A835-4079-E206-023F-168C66725D98";
 createNode transform -n "FKOffsetMiddleFinger1_L" -p "FKParentConstraintToWrist_L";
 	rename -uid "BF6756AA-4D78-BDC6-5538-9B93BC882C05";
-	setAttr ".t" -type "double3" -8.619557572743787 3.5527136788005009e-15 4.2632564145606011e-14 ;
 	setAttr ".r" -type "double3" 27.215865464967116 -30.665155392053194 -23.218985611742795 ;
 	setAttr ".s" -type "double3" 0.99999999999999978 0.99999999999999956 1 ;
 createNode transform -n "SDKFKMiddleFinger1_L" -p "FKOffsetMiddleFinger1_L";
@@ -8802,7 +9484,7 @@ createNode nurbsCurve -n "FKMiddleFinger1_LShape" -p "FKMiddleFinger1_L";
 createNode transform -n "CustomOrientReverseFKMiddleFinger1_L" -p "FKMiddleFinger1_L";
 	rename -uid "96C31581-4DA7-C393-1C56-70A48A780FC7";
 	setAttr ".t" -type "double3" -4.187608482197902e-08 1.7146480502105987e-07 -4.5229372602761941e-07 ;
-	setAttr ".r" -type "double3" 87.662654293890796 179.9979664820159 0.0023253721484923408 ;
+	setAttr ".r" -type "double3" 87.662654293890796 179.9979664820159 0.0023253721484923413 ;
 	setAttr ".s" -type "double3" 1.0000000000000007 0.99999999999999756 1.0000000000000013 ;
 createNode transform -n "FKSubMiddleFinger1_L" -p "CustomOrientReverseFKMiddleFinger1_L";
 	rename -uid "D7E25AD3-4D1B-46CE-B544-23BB4CBBE700";
@@ -8940,7 +9622,7 @@ createNode transform -n "SDKFKMiddleFinger3_L" -p "FKOffsetMiddleFinger3_L";
 createNode transform -n "CustomOrientFKMiddleFinger3_L" -p "SDKFKMiddleFinger3_L";
 	rename -uid "2D828601-4F7A-152C-246C-898D6BDB051C";
 	setAttr ".t" -type "double3" -7.1054273576010019e-14 -2.4868995751603507e-14 6.2172489379008766e-15 ;
-	setAttr ".r" -type "double3" 86.126249997818888 204.23213069243661 1.5929333657250084 ;
+	setAttr ".r" -type "double3" 86.126249997818888 204.23213069243661 1.5929333657250087 ;
 	setAttr ".s" -type "double3" 0.999999999999999 0.99999999999999811 1.0000000000000022 ;
 createNode transform -n "FKExtraMiddleFinger3_L" -p "CustomOrientFKMiddleFinger3_L";
 	rename -uid "D5D8AE4E-4FEF-ADD8-FEB2-1595A5DA935E";
@@ -9028,7 +9710,6 @@ createNode joint -n "FKXMiddleFinger3_L" -p "FKSubMiddleFinger3_L";
 	setAttr ".ds" 2;
 createNode transform -n "FKOffsetThumbFinger1_L" -p "FKParentConstraintToWrist_L";
 	rename -uid "320480BC-4778-6258-C857-2D83B1018BBA";
-	setAttr ".t" -type "double3" -5.4763281462629578 -3.8054386929839055 1.2667255863852915 ;
 	setAttr ".r" -type "double3" -50.074275145141236 -19.422117603078593 45.325384634109348 ;
 	setAttr ".s" -type "double3" 0.99999999999999956 0.99999999999999956 0.99999999999999956 ;
 createNode transform -n "CustomOrientFKThumbFinger1_L" -p "FKOffsetThumbFinger1_L";
@@ -9177,7 +9858,7 @@ createNode nurbsCurve -n "FKThumbFinger2_LShape" -p "FKThumbFinger2_L";
 createNode transform -n "CustomOrientReverseFKThumbFinger2_L" -p "FKThumbFinger2_L";
 	rename -uid "7E012735-43DC-843C-1405-10B9942E6BBC";
 	setAttr ".t" -type "double3" -7.474704943888355e-08 -2.085344732449812e-07 -5.1357869068624495e-08 ;
-	setAttr ".r" -type "double3" -77.577421849729276 -0.00061084642025444882 -179.99848352967035 ;
+	setAttr ".r" -type "double3" -77.577421849729276 -0.00061084642025444893 -179.99848352967035 ;
 	setAttr ".s" -type "double3" 1.0000000000000007 0.99999999999999822 1 ;
 createNode transform -n "FKSubThumbFinger2_L" -p "CustomOrientReverseFKThumbFinger2_L";
 	rename -uid "6C55C280-4654-9F8B-AF50-CB9BD83CA1EC";
@@ -9271,7 +9952,7 @@ createNode nurbsCurve -n "FKThumbFinger3_LShape" -p "FKThumbFinger3_L";
 createNode transform -n "CustomOrientReverseFKThumbFinger3_L" -p "FKThumbFinger3_L";
 	rename -uid "8ED82114-444D-B951-DAE9-8196FD1930E9";
 	setAttr ".t" -type "double3" -4.0151604707716615e-08 -2.1788506998632329e-07 -5.1237936560255548e-08 ;
-	setAttr ".r" -type "double3" -88.00461338714905 -0.083377102516134685 -170.702257683981 ;
+	setAttr ".r" -type "double3" -88.00461338714905 -0.083377102516134685 -170.70225768398103 ;
 	setAttr ".s" -type "double3" 1.0000000000000022 0.99999999999999778 1.0000000000000002 ;
 createNode transform -n "FKSubThumbFinger3_L" -p "CustomOrientReverseFKThumbFinger3_L";
 	rename -uid "517A78AE-4611-C8BC-3793-E5873F18A96E";
@@ -9309,7 +9990,6 @@ createNode joint -n "FKXThumbFinger3_L" -p "FKSubThumbFinger3_L";
 	setAttr ".ds" 2;
 createNode transform -n "FKOffsetIndexFinger1_L" -p "FKParentConstraintToWrist_L";
 	rename -uid "F063FF75-4DC5-2A4A-3EF8-F58D05A41C0B";
-	setAttr ".t" -type "double3" -9.1437755291401004 -2.1863700718024042 -1.5672532446624174 ;
 	setAttr ".r" -type "double3" 20.607640624583762 -29.956135131121098 -22.035027475471171 ;
 	setAttr ".s" -type "double3" 0.99999999999999989 0.99999999999999967 0.99999999999999978 ;
 createNode transform -n "SDKFKIndexFinger1_L" -p "FKOffsetIndexFinger1_L";
@@ -9317,7 +9997,7 @@ createNode transform -n "SDKFKIndexFinger1_L" -p "FKOffsetIndexFinger1_L";
 createNode transform -n "CustomOrientFKIndexFinger1_L" -p "SDKFKIndexFinger1_L";
 	rename -uid "B59381DA-420B-864A-1551-BE95EB2D0BCD";
 	setAttr ".t" -type "double3" -2.3196193410512933e-08 -2.2099447249956938e-07 4.8319350298697827e-08 ;
-	setAttr ".r" -type "double3" -98.075148954655432 -0.0022368688879383946 179.99882679318608 ;
+	setAttr ".r" -type "double3" -98.075148954655447 -0.0022368688879383946 179.99882679318608 ;
 	setAttr ".s" -type "double3" 1.0000000000000007 1.0000000000000011 1.0000000000000022 ;
 createNode transform -n "FKExtraIndexFinger1_L" -p "CustomOrientFKIndexFinger1_L";
 	rename -uid "9EAF1268-47F8-4472-23A0-C1A798D58E2D";
@@ -9554,7 +10234,7 @@ createNode nurbsCurve -n "FKIndexFinger3_LShape" -p "FKIndexFinger3_L";
 createNode transform -n "CustomOrientReverseFKIndexFinger3_L" -p "FKIndexFinger3_L";
 	rename -uid "3A4AD624-44B1-5829-0700-54A5AEA24489";
 	setAttr ".t" -type "double3" -8.2148915225843666e-08 -3.478380250498958e-09 -2.1201613265020569e-07 ;
-	setAttr ".r" -type "double3" -101.13485927590752 -0.00079653473550324013 -161.86089366871875 ;
+	setAttr ".r" -type "double3" -101.13485927590752 -0.00079653473550324024 -161.86089366871875 ;
 	setAttr ".s" -type "double3" 0.99999999999999878 0.99999999999999967 1.0000000000000018 ;
 createNode transform -n "FKSubIndexFinger3_L" -p "CustomOrientReverseFKIndexFinger3_L";
 	rename -uid "769D7A3D-4055-2B4F-4572-9CB547202A99";
@@ -9592,7 +10272,6 @@ createNode joint -n "FKXIndexFinger3_L" -p "FKSubIndexFinger3_L";
 	setAttr ".ds" 2;
 createNode transform -n "FKOffsetRingFinger1_L" -p "FKParentConstraintToWrist_L";
 	rename -uid "355820E6-4BC0-59D0-E81C-03A7F91DAD72";
-	setAttr ".t" -type "double3" -8.0394503232790839 2.2634460157896399 0.78523617891835329 ;
 	setAttr ".r" -type "double3" 27.433313074930943 -22.999637501642468 -23.356103366878113 ;
 	setAttr ".s" -type "double3" 0.99999999999999944 0.99999999999999967 0.99999999999999978 ;
 createNode transform -n "SDKFKRingFinger1_L" -p "FKOffsetRingFinger1_L";
@@ -9875,7 +10554,6 @@ createNode joint -n "FKXRingFinger3_L" -p "FKSubRingFinger3_L";
 	setAttr ".ds" 2;
 createNode transform -n "FKOffsetPinkyFinger1_L" -p "FKParentConstraintToWrist_L";
 	rename -uid "4C452C87-4025-93ED-E9B7-5791DC0CB037";
-	setAttr ".t" -type "double3" -8.2159216594689042 4.3592707919190552 1.9958403750372113 ;
 	setAttr ".r" -type "double3" 36.826063322322462 -24.978134983425466 -35.047193027669081 ;
 	setAttr ".s" -type "double3" 0.99999999999999933 0.99999999999999956 0.99999999999999967 ;
 createNode transform -n "SDKFKPinkyFinger1_L" -p "FKOffsetPinkyFinger1_L";
@@ -9932,7 +10610,7 @@ createNode nurbsCurve -n "FKPinkyFinger1_LShape" -p "FKPinkyFinger1_L";
 createNode transform -n "CustomOrientReverseFKPinkyFinger1_L" -p "FKPinkyFinger1_L";
 	rename -uid "8CCE02BF-46EC-5E3C-1CED-2E99B3D076B6";
 	setAttr ".t" -type "double3" 5.100249467204776e-08 2.1537620398248691e-07 -3.9731265033537966e-07 ;
-	setAttr ".r" -type "double3" 84.0762718519846 179.99711469841228 0.0021336565648407851 ;
+	setAttr ".r" -type "double3" 84.0762718519846 179.9971146984123 0.0021336565648407851 ;
 	setAttr ".s" -type "double3" 1.0000000000000004 0.999999999999999 1.0000000000000004 ;
 createNode transform -n "FKSubPinkyFinger1_L" -p "CustomOrientReverseFKPinkyFinger1_L";
 	rename -uid "B25224D3-46DD-3E0D-160E-22BDED22BA70";
@@ -10167,7 +10845,6 @@ createNode transform -n "IKParentConstraintShoulder_R" -p "IKJoints";
 	setAttr ".s" -type "double3" 1.0000000000000049 1.0000000000000004 0.99999999999999334 ;
 createNode transform -n "IKXOffsetShoulder_R" -p "IKParentConstraintShoulder_R";
 	rename -uid "B4B7B876-4A0D-F6C8-B0D9-61A6C2CFE982";
-	setAttr ".t" -type "double3" 14.598806381359214 3.5527136788005009e-15 1.2789769243681803e-13 ;
 	setAttr ".r" -type "double3" -24.067114463203765 34.501838934649754 21.576480345015035 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999978 0.99999999999999989 0.99999999999999978 ;
@@ -10185,7 +10862,6 @@ createNode transform -n "IKX2Shoulder_R" -p "IKXShoulder_R";
 	setAttr ".sp" -type "double3" -1.4210854715202004e-14 0 0 ;
 createNode joint -n "IKXElbow_R" -p "IKXShoulder_R";
 	rename -uid "3EF03B8D-4EC9-6F8E-8B0E-178F56B8D4D4";
-	setAttr ".t" -type "double3" 19.541126251220703 3.5527136788005009e-15 -4.2632564145606011e-14 ;
 	setAttr ".r" -type "double3" -2.3504808505267076e-35 -2.7445837228913602e-20 4.6092147699887902e-06 ;
 	setAttr ".ro" 5;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
@@ -10200,7 +10876,6 @@ createNode transform -n "IKX2Elbow_R" -p "IKXElbow_R";
 	setAttr ".sp" -type "double3" 1.4210854715202004e-14 1.7763568394002505e-15 2.8421709430404007e-14 ;
 createNode joint -n "IKXWrist_R" -p "IKXElbow_R";
 	rename -uid "AACDEF40-4F98-3E44-D756-338A0A110131";
-	setAttr ".t" -type "double3" 26.964559555053711 -2.2204460492503131e-14 0 ;
 	setAttr ".ro" 5;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
@@ -10236,7 +10911,6 @@ createNode transform -n "IKParentConstraintHip_R" -p "IKJoints";
 	setAttr ".s" -type "double3" 1.0000000000000002 1 1 ;
 createNode transform -n "IKXOffsetHip_R" -p "IKParentConstraintHip_R";
 	rename -uid "05D064D4-423B-B214-42A4-C393C00ECDD1";
-	setAttr ".t" -type "double3" 4.5483067192193971 -1.3219470017158388 -6.8979622784824519 ;
 	setAttr ".r" -type "double3" -1.9808459990834613 171.58462502258399 3.8336005016145629 ;
 	setAttr ".ro" 2;
 	setAttr ".s" -type "double3" 0.99999999999999978 0.99999999999999989 1 ;
@@ -10253,7 +10927,6 @@ createNode transform -n "IKX2Hip_R" -p "IKXHip_R";
 	setAttr ".sp" -type "double3" 0 -9.9920072216264089e-16 0 ;
 createNode joint -n "IKXKnee_R" -p "IKXHip_R";
 	rename -uid "2159007A-474E-542A-721A-7AB19201EAFF";
-	setAttr ".t" -type "double3" 34.297920227050781 -2.4980018054066022e-14 0 ;
 	setAttr ".r" -type "double3" -6.2644879422051029e-25 7.8025699810544097e-24 1.165893783216659e-09 ;
 	setAttr ".ro" 2;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
@@ -10268,7 +10941,6 @@ createNode transform -n "IKX2Knee_R" -p "IKXKnee_R";
 	setAttr ".sp" -type "double3" 1.4210854715202004e-14 -8.8817841970012523e-16 -3.5527136788005009e-15 ;
 createNode joint -n "IKXAnkle_R" -p "IKXKnee_R";
 	rename -uid "520CA56B-475B-4276-4932-9B91BE9A5965";
-	setAttr ".t" -type "double3" 52.540794372558594 -3.0198066269804258e-14 2.8421709430404007e-14 ;
 	setAttr ".ro" 3;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
@@ -10424,7 +11096,6 @@ createNode transform -n "IKParentConstraintShoulder_L" -p "IKJoints";
 	setAttr ".s" -type "double3" 0.99999999999999634 1 1.0000000000000009 ;
 createNode transform -n "IKXOffsetShoulder_L" -p "IKParentConstraintShoulder_L";
 	rename -uid "AE67D9CF-419D-895A-54F1-87A0E385EE7D";
-	setAttr ".t" -type "double3" -14.598806381359228 -7.1054273576010019e-15 -1.4210854715202004e-13 ;
 	setAttr ".r" -type "double3" -24.067114463203907 34.501838934649783 21.57648034501511 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999956 0.99999999999999956 1 ;
@@ -10442,7 +11113,6 @@ createNode transform -n "IKX2Shoulder_L" -p "IKXShoulder_L";
 	setAttr ".sp" -type "double3" 0 3.5527136788005009e-15 0 ;
 createNode joint -n "IKXElbow_L" -p "IKXShoulder_L";
 	rename -uid "84DA5FA2-40AC-AB5D-B6F2-2C94274C1ECD";
-	setAttr ".t" -type "double3" -19.541126251220703 -1.4210854715202004e-14 7.1054273576010019e-14 ;
 	setAttr ".r" -type "double3" 7.8025991347373801e-29 1.029922541695958e-13 4.6092144532300919e-06 ;
 	setAttr ".ro" 5;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
@@ -10457,7 +11127,6 @@ createNode transform -n "IKX2Elbow_L" -p "IKXElbow_L";
 	setAttr ".sp" -type "double3" 0 5.3290705182007514e-15 0 ;
 createNode joint -n "IKXWrist_L" -p "IKXElbow_L";
 	rename -uid "07554E57-43C0-AFF0-2197-C7910320CD28";
-	setAttr ".t" -type "double3" -26.964559555053711 2.042810365310288e-14 0 ;
 	setAttr ".ro" 5;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
@@ -10493,7 +11162,6 @@ createNode transform -n "IKParentConstraintHip_L" -p "IKJoints";
 	setAttr ".s" -type "double3" 1.0000000000000002 1 1 ;
 createNode transform -n "IKXOffsetHip_L" -p "IKParentConstraintHip_L";
 	rename -uid "FB2691FA-4ABC-7952-1A3D-8EA633DD1086";
-	setAttr ".t" -type "double3" 4.5483067192193829 -1.3219470017158423 6.8979622784824475 ;
 	setAttr ".r" -type "double3" 178.01915402251979 8.4153752990392299 3.8336005131746118 ;
 	setAttr ".ro" 2;
 	setAttr ".s" -type "double3" 0.99999999999999967 0.99999999999999967 0.99999999999999967 ;
@@ -10508,7 +11176,6 @@ createNode transform -n "IKX2Hip_L" -p "IKXHip_L";
 	rename -uid "85D3C32A-4FF9-C647-4158-CA9DC5E8ECAC";
 createNode joint -n "IKXKnee_L" -p "IKXHip_L";
 	rename -uid "6B0FA702-40D6-7589-3091-488F2A793FE5";
-	setAttr ".t" -type "double3" -34.297920227050781 2.6478819137309983e-14 3.5527136788005009e-15 ;
 	setAttr ".r" -type "double3" -8.6727036295579868e-25 1.2313016400678511e-23 1.1658867951208369e-09 ;
 	setAttr ".ro" 2;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
@@ -10523,7 +11190,6 @@ createNode transform -n "IKX2Knee_L" -p "IKXKnee_L";
 	setAttr ".sp" -type "double3" 7.1054273576010019e-15 3.5527136788005009e-15 -7.1054273576010019e-15 ;
 createNode joint -n "IKXAnkle_L" -p "IKXKnee_L";
 	rename -uid "4CE8D0B3-4980-56EC-BBEE-DF91B38759E8";
-	setAttr ".t" -type "double3" -52.540794372558594 1.2967404927621828e-13 -3.907985046680551e-14 ;
 	setAttr ".ro" 3;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
@@ -10537,7 +11203,7 @@ createNode transform -n "IKX2Ankle_L" -p "IKXAnkle_L";
 createNode joint -n "IKXToes_L" -p "IKXAnkle_L";
 	rename -uid "AA467C56-466E-9829-AB3C-8EB3B7EEE88D";
 	setAttr ".t" -type "double3" -8.1359917154672043 -10.152413094777071 1.2551844008612534e-09 ;
-	setAttr ".r" -type "double3" -1.1234679407998571e-06 9.4002181238269669e-16 -6.6955815221229315e-15 ;
+	setAttr ".r" -type "double3" -1.1234680171331695e-06 9.400218762518835e-16 -6.695581977049946e-15 ;
 	setAttr ".ro" 5;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
@@ -10859,9 +11525,6 @@ createNode joint -n "IKArm_R" -p "IKExtraArm_R";
 		-at "bool";
 	setAttr -k off -cb on ".v";
 	setAttr ".sech" no;
-	setAttr ".opm" -type "matrix" -0.26904228004981373 -0.96252108385189339 0.03419670577955701 0
-		 -0.91774075091799023 0.24543076829890104 -0.31227496229556145 0 0.29217831139576489 -0.11539887829951975 -0.94937607576614835 0
-		 1.4210854715202004e-14 -7.1054273576010019e-15 7.1054273576010019e-15 1;
 	setAttr ".jo" -type "double3" 6.9304368729719528 196.98841344361875 73.661122709294261 ;
 	setAttr ".ssc" no;
 	setAttr ".ds" 2;
@@ -11872,7 +12535,7 @@ createNode transform -n "IKmessureConstrainToLeg_R" -p "RollToes_R";
 createNode transform -n "IKOffsetToes_R" -p "RollToesEnd_R";
 	rename -uid "A7A5506E-425D-1631-469A-5FBEE869F5CD";
 	setAttr ".t" -type "double3" -4.6942361109358899e-10 -1.5034173350661522e-08 -11.011675324030367 ;
-	setAttr ".r" -type "double3" -89.999999442541835 -82.008251460991318 -89.999999437074777 ;
+	setAttr ".r" -type "double3" -89.999999442541835 -82.008251460991318 -89.999999437074791 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999978 0.99999999999999978 1.0000000000000002 ;
 createNode transform -n "IKExtraToes_R" -p "IKOffsetToes_R";
@@ -12002,10 +12665,6 @@ createNode joint -n "IKArm_L" -p "IKExtraArm_L";
 		-at "bool";
 	setAttr -k off -cb on ".v";
 	setAttr ".sech" no;
-	setAttr ".opm" -type "matrix" 0.26904294758410607 0.96252094740990757 0.034195294301837903 -8.6736173798840355e-19
-		 -0.91774054535686522 0.24543184874764867 0.31227471724171629 1.7347234759768071e-18
-		 0.29217834239268786 -0.11539771842391186 0.94937620721145988 -8.6736173798840355e-19
-		 0 -1.4210854715202004e-14 3.5527136788005009e-15 1;
 	setAttr ".jo" -type "double3" -6.930366942304647 -16.988415300645066 -73.661080867913327 ;
 	setAttr ".ssc" no;
 	setAttr ".ds" 2;
@@ -13771,7 +14430,7 @@ createNode nurbsCurve -n "TwistUpperArm2_RShape" -p "TwistUpperArm2_R";
 		6.477279259088326e-16 7.9395495007130723 3.0353836208503644
 		8.5496440914264949e-16 6.8834008215709037 4.986862052392941
 		1.0039364807888847e-15 5.3581597517963795 6.5984940762441333
-		1.084491940352836e-15 3.46776894971459 7.7604496333263331
+		1.0844919403528358e-15 3.46776894971459 7.7604496333263331
 		1.0911410663894117e-15 1.3410554244689017 8.3935433726467341
 		1.0234307319474189e-15 -0.87704881175546778 8.4546310021075275
 		8.8597528442246183e-16 -3.0353836208503928 7.9395495007130377
@@ -13783,7 +14442,7 @@ createNode nurbsCurve -n "TwistUpperArm2_RShape" -p "TwistUpperArm2_R";
 		-6.477279259088324e-16 -7.9395495007130696 -3.035383620850391
 		-8.5496440914264909e-16 -6.8834008215709019 -4.986862052392965
 		-1.0039364807888845e-15 -5.3581597517963786 -6.59849407624416
-		-1.084491940352836e-15 -3.4677689497145856 -7.7604496333263615
+		-1.0844919403528358e-15 -3.4677689497145856 -7.7604496333263615
 		-1.0911410663894117e-15 -1.3410554244688992 -8.3935433726467625
 		-1.0234307319474195e-15 0.87704881175546778 -8.4546310021075577
 		-8.8597528442246183e-16 3.035383620850399 -7.9395495007130652
@@ -16394,6 +17053,36 @@ createNode nurbsCurve -n "Camera_MShape5" -p "Camera_M";
 		-1.1999999999999995 19.99999821185969 7.2000059604645656
 		-2.9999999999999991 24.799998211859702 9.0000059604645664
 		;
+createNode nurbsCurve -n "Camera_MViewHandleOrig" -p "Camera_M";
+	rename -uid "4E6EF286-4147-91A5-745B-7EA3AEB6FB8C";
+	addAttr -ci true -sn "fo4ViewAid" -ln "fo4ViewAid" -dt "string";
+	setAttr -k off ".v";
+	setAttr ".io" yes;
+	setAttr ".cc" -type "nurbsCurve" 
+		1 8 0 no 3
+		9 0 1 2 3 4 5 6 7 8
+		9
+		-0.90500000000000003 0.44199999999999995 -1
+		-0.83499999999999996 0.44199999999999995 -1
+		-0.83499999999999996 0.45999999999999996 -1
+		-0.80999999999999994 0.44599999999999995 -1
+		-0.80999999999999994 0.49399999999999999 -1
+		-0.83499999999999996 0.47999999999999998 -1
+		-0.83499999999999996 0.498 -1
+		-0.90500000000000003 0.498 -1
+		-0.90500000000000003 0.44199999999999995 -1
+		;
+	setAttr ".fo4ViewAid" -type "string" "handle";
+createNode nurbsCurve -n "Camera_MViewHandleShape" -p "Camera_M";
+	rename -uid "82C0F11A-4DF0-3833-F1DC-FE9895723D37";
+	addAttr -ci true -sn "fo4ViewAid" -ln "fo4ViewAid" -dt "string";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovrgbf" yes;
+	setAttr ".ovrgb" -type "float3" 0.75 0.40000001 1 ;
+	setAttr ".tw" yes;
+	setAttr ".ls" 1.5;
+	setAttr ".fo4ViewAid" -type "string" "handle";
 createNode transform -n "OffsetCameraControl_M" -p "FO4Extras";
 	rename -uid "00B2EDAD-41D8-A0AF-B814-E2A36E905E11";
 createNode transform -n "CameraControl_M" -p "OffsetCameraControl_M";
@@ -17596,6 +18285,12 @@ createNode transform -n "View_M" -p "OffsetView_M";
 		-min 0 -max 1 -en "Hidden:Shown" -at "enum";
 	addAttr -ci true -sn "camTargetControl" -ln "camTargetControl" -nn "Cam Target Control" 
 		-min 0 -max 1 -en "Hidden:Shown" -at "enum";
+	addAttr -ci true -sn "crosshair" -ln "crosshair" -nn "Crosshair (first person)" 
+		-dv 1 -min 0 -max 1 -at "bool";
+	addAttr -ci true -sn "cameraHandle" -ln "cameraHandle" -nn "Camera handle (first person)" 
+		-dv 1 -min 0 -max 1 -at "bool";
+	addAttr -ci true -sn "crosshairFollowsCamera" -ln "crosshairFollowsCamera" -nn "Crosshair follows camera" 
+		-min 0 -max 1 -at "bool";
 	setAttr -k off ".v";
 	setAttr -l on -k off ".tx";
 	setAttr -l on -k off ".ty";
@@ -17621,6 +18316,9 @@ createNode transform -n "View_M" -p "OffsetView_M";
 	setAttr -l on ".fo4Camera" -type "string" "FirstPersonCam";
 	setAttr -cb on ".animObjectControls";
 	setAttr -cb on ".camTargetControl";
+	setAttr -cb on ".crosshair";
+	setAttr -cb on ".cameraHandle";
+	setAttr -cb on ".crosshairFollowsCamera";
 createNode nurbsCurve -n "View_MShape" -p "View_M";
 	rename -uid "1478D9A9-43F4-7290-8168-6CAEF9773C02";
 	setAttr -k off ".v";
@@ -17729,8 +18427,9 @@ createNode nurbsCurve -n "View_MShape1" -p "View_M";
 		;
 createNode transform -n "OffsetFirstPersonCam" -p "FO4Extras";
 	rename -uid "040417AA-4ED6-A56F-D6D9-63A472644E0D";
-createNode transform -n "FirstPersonCam" -p "OffsetFirstPersonCam";
-	rename -uid "0B2B1384-493E-C921-25C6-C7B70B47EA53";
+createNode transform -n "FirstPersonCamSighted" -p "OffsetFirstPersonCam";
+	rename -uid "EE2DCDC0-4CB3-C603-2CC6-71BBCB6E4158";
+	setAttr -k off ".v";
 	setAttr -k off ".tx";
 	setAttr -k off ".ty";
 	setAttr -k off ".tz";
@@ -17740,13 +18439,90 @@ createNode transform -n "FirstPersonCam" -p "OffsetFirstPersonCam";
 	setAttr -l on -k off ".sx";
 	setAttr -l on -k off ".sy";
 	setAttr -l on -k off ".sz";
+createNode transform -n "FirstPersonCam" -p "FirstPersonCamSighted";
+	rename -uid "0B2B1384-493E-C921-25C6-C7B70B47EA53";
+	addAttr -ci true -sn "fo4Navigable" -ln "fo4Navigable" -dv 1 -min 0 -max 1 -at "bool";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+	setAttr ".mntl" -type "double3" 0 0 0 ;
+	setAttr ".mxtl" -type "double3" 0 0 0 ;
+	setAttr ".mtxe" yes;
+	setAttr ".mtye" yes;
+	setAttr ".mtze" yes;
+	setAttr ".xtxe" yes;
+	setAttr ".xtye" yes;
+	setAttr ".xtze" yes;
+	setAttr ".mnrl" -type "double3" 0 0 0 ;
+	setAttr ".mxrl" -type "double3" 0 0 0 ;
+	setAttr ".mrxe" yes;
+	setAttr ".mrye" yes;
+	setAttr ".mrze" yes;
+	setAttr ".xrxe" yes;
+	setAttr ".xrye" yes;
+	setAttr ".xrze" yes;
 createNode camera -n "FirstPersonCamShape" -p "FirstPersonCam";
 	rename -uid "D322B75A-4C49-9DFA-E633-C68F4701662B";
 	setAttr -k off ".v";
 	setAttr ".cap" -type "double2" 1.41732 0.79724 ;
+	setAttr ".ncp" 1;
 	setAttr ".fcp" 100000;
+	setAttr ".coi" 20;
+	setAttr ".uls" yes;
 	setAttr ".lls" 2;
+	setAttr ".dgo" 1;
 	setAttr ".dr" yes;
+	setAttr ".dgc" -type "float3" 0 0 0 ;
+createNode transform -n "FirstPersonCamCrosshair" -p "FirstPersonCam";
+	rename -uid "ADA62238-4EA7-065A-7BB9-29B70A963009";
+	addAttr -ci true -sn "fo4ViewAid" -ln "fo4ViewAid" -dt "string";
+	setAttr -k off ".v";
+	setAttr ".ovdt" 2;
+	setAttr ".ove" yes;
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".fo4ViewAid" -type "string" "crosshair";
+createNode mesh -n "FirstPersonCamCrosshairShape" -p "FirstPersonCamCrosshair";
+	rename -uid "7DBED3D5-4B76-6F97-8516-2FB40F860C23";
+	setAttr -k off ".v";
+	setAttr ".csh" no;
+	setAttr ".rcsh" no;
+	setAttr ".vis" no;
+	setAttr ".uvst[0].uvsn" -type "string" "map1";
+	setAttr ".cuvs" -type "string" "map1";
+	setAttr ".dcc" -type "string" "Diffuse";
+	setAttr ".covm[0]"  0 1 1;
+	setAttr ".cdvm[0]"  0 1 1;
+	setAttr -s 16 ".vt[0:15]"  0.0060000001 -0.00125 -1 0.021 -0.00125 -1
+		 0.021 0.00125 -1 0.0060000001 0.00125 -1 -0.021 -0.00125 -1 -0.0060000001 -0.00125 -1
+		 -0.0060000001 0.00125 -1 -0.021 0.00125 -1 -0.00125 0.0060000001 -1 0.00125 0.0060000001 -1
+		 0.00125 0.021 -1 -0.00125 0.021 -1 -0.00125 -0.021 -1 0.00125 -0.021 -1 0.00125 -0.0060000001 -1
+		 -0.00125 -0.0060000001 -1;
+	setAttr -s 16 ".ed[0:15]"  0 1 1 1 2 1 2 3 1 3 0 1 4 5 1 5 6 1 6 7 1
+		 7 4 1 8 9 1 9 10 1 10 11 1 11 8 1 12 13 1 13 14 1 14 15 1 15 12 1;
+	setAttr -s 4 -ch 16 ".fc[0:3]" -type "polyFaces" 
+		f 4 0 1 2 3
+		f 4 4 5 6 7
+		f 4 8 9 10 11
+		f 4 12 13 14 15;
+	setAttr ".cd" -type "dataPolyComponent" Index_Data Edge 0 ;
+	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
+	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
+	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
+	setAttr ".ndt" 0;
 createNode transform -n "OffsetThirdPersonCam" -p "FO4Extras";
 	rename -uid "903E6524-4977-0641-D1C0-A5A115B77639";
 	setAttr ".ro" 2;
@@ -18382,6 +19158,198 @@ createNode transform -n "Weapon3_R" -p "fo4ASNameGuards";
 	setAttr -l on -k off ".rx";
 	setAttr -l on -k off ".ry";
 	setAttr -l on -k off ".rz";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "fo4ZeroPose" -p "FO4Extras";
+	rename -uid "B7735B12-465A-5ED6-0FAB-59917A459A02";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".tx";
+	setAttr -l on -k off ".ty";
+	setAttr -l on -k off ".tz";
+	setAttr -l on -k off ".rx";
+	setAttr -l on -k off ".ry";
+	setAttr -l on -k off ".rz";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroAnimObjectA_M" -p "fo4ZeroPose";
+	rename -uid "D4C9F5CA-4767-CEA8-770A-519EE664840B";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroAnimObjectB_M" -p "fo4ZeroPose";
+	rename -uid "FD65395E-453D-8E6B-ABE3-FB8EBFD09CD7";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroAnimObjectL1_L" -p "fo4ZeroPose";
+	rename -uid "B8454586-4084-885B-E441-11B8ADBFA911";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroAnimObjectL2_L" -p "fo4ZeroPose";
+	rename -uid "14259C91-4C73-B27C-8B24-108A45D26FE8";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroAnimObjectL3_L" -p "fo4ZeroPose";
+	rename -uid "6AE5EAD5-4DA7-3BD0-A446-F582D45266E7";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroAnimObjectR1_R" -p "fo4ZeroPose";
+	rename -uid "D35129AE-4DB2-0272-2F8C-2AA0F73EECAF";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroAnimObjectR2_R" -p "fo4ZeroPose";
+	rename -uid "03D98D99-46E9-522D-AB92-EB8A6340FC00";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroAnimObjectR3_R" -p "fo4ZeroPose";
+	rename -uid "1B52E290-4178-D16D-671D-B3A9DC8F6A4E";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroIKArm_L" -p "fo4ZeroPose";
+	rename -uid "3BEF7A5B-44B8-46F0-BB86-B0A0165AE406";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroIKArm_R" -p "fo4ZeroPose";
+	rename -uid "2748914B-4DB2-DDB8-1C69-6C88A5E16F9D";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroPelvisArmor_M" -p "fo4ZeroPose";
+	rename -uid "41DABEE8-4575-83EF-1EA9-F5A6A14AB748";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroWeaponBolt_R" -p "fo4ZeroPose";
+	rename -uid "B49EB96C-4B36-F44E-2AE5-7590313D6F70";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroWeaponExtra1_R" -p "fo4ZeroPose";
+	rename -uid "24EF8EF1-47F1-3BEC-8F94-7F86577C10BA";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroWeaponExtra2_R" -p "fo4ZeroPose";
+	rename -uid "DBAFA07D-4DB9-D4F1-57B7-87B2D4A2DDA2";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroWeaponExtra3_R" -p "fo4ZeroPose";
+	rename -uid "C1967FD8-460B-58DB-D828-678607D94B02";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroWeaponIKTargetLMirror_R" -p "fo4ZeroPose";
+	rename -uid "183C14A2-4BBC-DA2B-FA66-D8AAC28DBCB0";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroWeaponIKTargetL_R" -p "fo4ZeroPose";
+	rename -uid "A51ECE75-40C3-8638-222A-6684051DB460";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroWeaponIKTargetRMirror_R" -p "fo4ZeroPose";
+	rename -uid "C3A36921-4239-F237-7CCD-56A963D638CB";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroWeaponIKTargetR_R" -p "fo4ZeroPose";
+	rename -uid "7EFAB277-4DC1-BFA1-FF96-16BAE69EDE3B";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroWeaponLeft_L" -p "fo4ZeroPose";
+	rename -uid "7E3E1999-41A5-874F-DB6E-2EBB4C94DE51";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroWeaponMagazineChild1_R" -p "fo4ZeroPose";
+	rename -uid "01245685-41B3-763E-9283-DB957986B3BD";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroWeaponMagazineChild2_R" -p "fo4ZeroPose";
+	rename -uid "7F14E449-44E8-D12C-2075-A7A790D0EC5C";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroWeaponMagazineChild3_R" -p "fo4ZeroPose";
+	rename -uid "E5B0C49D-4334-A010-7AD2-A49B3544757C";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroWeaponMagazineChild4_R" -p "fo4ZeroPose";
+	rename -uid "94914C2E-4FBE-0D42-9FFC-69A997E9DEA3";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroWeaponMagazineChild5_R" -p "fo4ZeroPose";
+	rename -uid "309F2CFA-48ED-B1A0-C38D-E7832313F38D";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroWeaponMagazine_R" -p "fo4ZeroPose";
+	rename -uid "84C76E6E-4712-1190-BDE4-A39D9179AB00";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroWeaponOptics1_R" -p "fo4ZeroPose";
+	rename -uid "B7DC05F5-4021-9331-7AA3-578C01B42C70";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroWeaponOptics2_R" -p "fo4ZeroPose";
+	rename -uid "567D8D34-4857-9910-0DDC-149B7FBEFA2E";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroWeaponTrigger_R" -p "fo4ZeroPose";
+	rename -uid "6757684F-4CE5-D3B7-D8C9-B6A1743DF387";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+createNode transform -n "ZeroWeapon_R" -p "fo4ZeroPose";
+	rename -uid "7DD58DD2-47FE-2B3F-31C3-2CA7E39CB821";
+	setAttr -l on -k off ".v";
 	setAttr -l on -k off ".sx";
 	setAttr -l on -k off ".sy";
 	setAttr -l on -k off ".sz";
@@ -246878,7 +247846,7 @@ createNode transform -n "Panel3D";
 	addAttr -ci true -sn "fo4PanelVersion" -ln "fo4PanelVersion" -dt "string";
 	setAttr ".v" no;
 	setAttr ".fo4Bootstrap" -type "string" "import os, sys, maya.cmds as _c\n_r = os.environ.get('FO4RIG_ROOT', '')\n_t = os.path.join(_r, 'tools') if _r else ''\nif not (_t and os.path.isfile(os.path.join(_t, 'fo4_panel.py'))):\n    _n = (_c.ls('|Panel3D', '*:Panel3D') or [''])[0]\n    _f = _c.referenceQuery(_n, filename=True, withoutCopyNumber=True) if _n and _c.referenceQuery(_n, isNodeReferenced=True) else _c.file(q=True, sceneName=True)\n    _t = os.path.join(os.path.dirname(_f), 'tools')\nif _t not in sys.path:\n    sys.path.insert(0, _t)\nimport fo4_panel\n";
-	setAttr ".fo4PanelVersion" -type "string" "2.2.4-pa";
+	setAttr ".fo4PanelVersion" -type "string" "2.2.11-pa";
 createNode transform -n "Tab_Body" -p "Panel3D";
 	rename -uid "26325BEF-4706-29F3-52F3-BEAEEDBDBC66";
 	addAttr -ci true -sn "isPanelTab" -ln "isPanelTab" -dv 1 -min 0 -max 1 -at "bool";
@@ -248756,15 +249724,18 @@ createNode mesh -n "ui_All_ControlSetShape" -p "ui_All_ControlSet";
 createNode transform -n "Tab_FO4" -p "Panel3D";
 	rename -uid "BA88BDA2-4AA7-50D2-5AD6-199352E10C3A";
 	addAttr -ci true -sn "isPanelTab" -ln "isPanelTab" -dv 1 -min 0 -max 1 -at "bool";
+	addAttr -ci true -sn "fo4Groups" -ln "fo4Groups" -dt "string";
 	setAttr ".hpb" yes;
+	setAttr ".fo4Groups" -type "string" (
+		"[[\"fo4p_001_VIEW_AND_CAMERA\", [\"fo4p_002_CAM_TGT\", \"fo4p_003_CAM_CTRL\", \"fo4p_004_CAMERA\", \"fo4p_005_VIEW\"]], [\"fo4p_006_BODY\", [\"fo4p_007_SPINE2\"]], [\"fo4p_008_RIGHT_HAND\", [\"fo4p_009_AO_R1\", \"fo4p_010_AO_R2\", \"fo4p_011_AO_R3\", \"fo4p_012_WEAPON\"]], [\"fo4p_013_WEAPON_PARTS\", [\"fo4p_014_BOLT\", \"fo4p_015_EXTRA1\", \"fo4p_016_EXTRA2\", \"fo4p_017_EXTRA3\", \"fo4p_018_IK_L_MIR\", \"fo4p_019_IK_L\", \"fo4p_020_IK_R_MIR\", \"fo4p_021_IK_R\", \"fo4p_022_MAG_C1\", \"fo4p_023_MAG_C2\", \"fo4p_024_MAG_C3\", \"fo4p_025_MAG_C4\", \"fo4p_026_MAG_C5\", \"fo4p_027_MAG\", \"fo4p_028_OPTICS1\", \"fo4p_029_OPTICS2\", \"fo4p_030_TRIGGER\"]], [\"fo4p_031_RIGHT_ARM_TWIST\", [\"fo4p_032_FORE_2_R\", \"fo4p_033_FORE_3_R\", \"fo4p_034_UPPER_1_R\", \"fo4p_035_UPPER_2_R\"]], [\"fo4p_036_LEFT_HAND\", [\"fo4p_037_AO_L1\", \"fo4p_038_AO_L2\", \"fo4p_039_AO_L3\", \"fo4p_040_PIPBOY\", \"fo4p_041_WEAPON_L\"]], [\"fo4p_042_LEFT_ARM_TWIST\", [\"fo4p_043_FORE_2\", \"fo4p_044_FORE_3\", \"fo4p_045_UPPER_1\", \"fo4p_046_UPPER_2\"]], [\"fo4p_047_FEET\", [\"fo4p_048_TOES_L\", \"fo4p_049_TOES_R\"]], [\"fo4p_050_ROOT_AND_ANIM_OBJECTS\", [\"fo4p_051_AO_A\", \"fo4p_052_AO_B\", \"fo4p_053_ROOT_MOTION\"]], [\"fo4p_054_OTHER\", [\"fo4p_055_MASTER_M\"]]]");
 createNode transform -n "fo4p_001_VIEW_AND_CAMERA" -p "Tab_FO4";
 	rename -uid "494552AA-45D2-5D21-4EFA-C0B04D10C281";
 	addAttr -ci true -sn "panelSelect" -ln "panelSelect" -dt "string";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -5.2163963568918833e-16 7.3238057948316362 0 ;
-	setAttr ".s" -type "double3" 12.920908379013305 0.35238841033672647 1 ;
+	setAttr ".t" -type "double3" -7.5402298850574727 6.9000000000000012 0 ;
+	setAttr ".s" -type "double3" 6.9195402298850581 0.64137931034482776 1 ;
 	setAttr ".panelSelect" -type "string" "";
 	setAttr ".panelLabel" -type "string" "VIEW AND CAMERA";
 	setAttr ".panelCommand" -type "string" "";
@@ -248806,8 +249777,8 @@ createNode transform -n "fo4p_002_CAM_TGT" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 6.8539545810493339 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" -9.308908045977013 6.0206896551724149 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "CamTarget_M";
 	setAttr ".panelLabel" -type "string" "CAM TGT";
 	setAttr ".panelCommand" -type "string" "";
@@ -248849,8 +249820,8 @@ createNode transform -n "fo4p_003_CAM_CTRL" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -2.6081981784459416e-16 6.8539545810493339 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" -7.5402298850574727 4.9862068965517237 0 ;
+	setAttr ".s" -type "double3" 6.9195402298850581 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "CameraControl_M";
 	setAttr ".panelLabel" -type "string" "CAM CTRL";
 	setAttr ".panelCommand" -type "string" "";
@@ -248892,8 +249863,8 @@ createNode transform -n "fo4p_004_CAMERA" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" 4.3363351605324958 6.8539545810493339 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" -9.308908045977013 3.9517241379310346 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "Camera_M";
 	setAttr ".panelLabel" -type "string" "CAMERA";
 	setAttr ".panelCommand" -type "string" "";
@@ -248935,8 +249906,8 @@ createNode transform -n "fo4p_005_VIEW" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 6.3841033672670324 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" -5.7715517241379315 3.9517241379310346 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "View_M";
 	setAttr ".panelLabel" -type "string" "VIEW";
 	setAttr ".panelCommand" -type "string" "";
@@ -248978,8 +249949,8 @@ createNode transform -n "fo4p_006_BODY" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -5.2163963568918833e-16 5.8555207517619428 0 ;
-	setAttr ".s" -type "double3" 12.920908379013305 0.35238841033672647 1 ;
+	setAttr ".t" -type "double3" -7.5402298850574727 2.6586206896551725 0 ;
+	setAttr ".s" -type "double3" 6.9195402298850581 0.64137931034482776 1 ;
 	setAttr ".panelSelect" -type "string" "";
 	setAttr ".panelLabel" -type "string" "BODY";
 	setAttr ".panelCommand" -type "string" "";
@@ -249021,8 +249992,8 @@ createNode transform -n "fo4p_007_SPINE2" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 5.3856695379796404 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" -9.308908045977013 1.7793103448275864 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "FKSpine2_M";
 	setAttr ".panelLabel" -type "string" "SPINE2";
 	setAttr ".panelCommand" -type "string" "";
@@ -249064,8 +250035,8 @@ createNode transform -n "fo4p_008_RIGHT_HAND" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -5.2163963568918833e-16 4.8570869224745508 0 ;
-	setAttr ".s" -type "double3" 12.920908379013305 0.35238841033672647 1 ;
+	setAttr ".t" -type "double3" -7.5402298850574727 0.486206896551724 0 ;
+	setAttr ".s" -type "double3" 6.9195402298850581 0.64137931034482776 1 ;
 	setAttr ".panelSelect" -type "string" "";
 	setAttr ".panelLabel" -type "string" "RIGHT HAND";
 	setAttr ".panelCommand" -type "string" "";
@@ -249107,8 +250078,8 @@ createNode transform -n "fo4p_009_AO_R1" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 4.3872357086922493 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" -9.308908045977013 -0.39310344827586208 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "AnimObjectR1_R";
 	setAttr ".panelLabel" -type "string" "AO R1";
 	setAttr ".panelCommand" -type "string" "";
@@ -249150,8 +250121,8 @@ createNode transform -n "fo4p_010_AO_R2" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -2.6081981784459416e-16 4.3872357086922493 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" -5.7715517241379315 -0.39310344827586208 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "AnimObjectR2_R";
 	setAttr ".panelLabel" -type "string" "AO R2";
 	setAttr ".panelCommand" -type "string" "";
@@ -249193,8 +250164,8 @@ createNode transform -n "fo4p_011_AO_R3" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" 4.3363351605324958 4.3872357086922493 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" -9.308908045977013 -1.4275862068965519 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "AnimObjectR3_R";
 	setAttr ".panelLabel" -type "string" "AO R3";
 	setAttr ".panelCommand" -type "string" "";
@@ -249236,8 +250207,8 @@ createNode transform -n "fo4p_012_WEAPON" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 3.9173844949099474 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" -5.7715517241379315 -1.4275862068965519 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "Weapon_R";
 	setAttr ".panelLabel" -type "string" "WEAPON";
 	setAttr ".panelCommand" -type "string" "";
@@ -249279,8 +250250,8 @@ createNode transform -n "fo4p_013_WEAPON_PARTS" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -5.2163963568918833e-16 3.3888018794048578 0 ;
-	setAttr ".s" -type "double3" 12.920908379013305 0.35238841033672647 1 ;
+	setAttr ".t" -type "double3" 0 6.9000000000000012 0 ;
+	setAttr ".s" -type "double3" 6.9195402298850581 0.64137931034482776 1 ;
 	setAttr ".panelSelect" -type "string" "";
 	setAttr ".panelLabel" -type "string" "WEAPON PARTS";
 	setAttr ".panelCommand" -type "string" "";
@@ -249322,8 +250293,8 @@ createNode transform -n "fo4p_014_BOLT" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 2.9189506656225559 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" -1.7686781609195406 6.0206896551724149 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "WeaponBolt_R";
 	setAttr ".panelLabel" -type "string" "BOLT";
 	setAttr ".panelCommand" -type "string" "";
@@ -249365,8 +250336,8 @@ createNode transform -n "fo4p_015_EXTRA1" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -2.6081981784459416e-16 2.9189506656225559 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 1.7686781609195388 6.0206896551724149 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "WeaponExtra1_R";
 	setAttr ".panelLabel" -type "string" "EXTRA1";
 	setAttr ".panelCommand" -type "string" "";
@@ -249408,8 +250379,8 @@ createNode transform -n "fo4p_016_EXTRA2" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" 4.3363351605324958 2.9189506656225559 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" -1.7686781609195406 4.9862068965517237 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "WeaponExtra2_R";
 	setAttr ".panelLabel" -type "string" "EXTRA2";
 	setAttr ".panelCommand" -type "string" "";
@@ -249451,8 +250422,8 @@ createNode transform -n "fo4p_017_EXTRA3" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 2.449099451840254 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 1.7686781609195388 4.9862068965517237 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "WeaponExtra3_R";
 	setAttr ".panelLabel" -type "string" "EXTRA3";
 	setAttr ".panelCommand" -type "string" "";
@@ -249494,8 +250465,8 @@ createNode transform -n "fo4p_018_IK_L_MIR" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -2.6081981784459416e-16 2.449099451840254 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" -1.7686781609195406 3.9517241379310346 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "WeaponIKTargetLMirror_R";
 	setAttr ".panelLabel" -type "string" "IK L MIR";
 	setAttr ".panelCommand" -type "string" "";
@@ -249537,8 +250508,8 @@ createNode transform -n "fo4p_019_IK_L" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" 4.3363351605324958 2.449099451840254 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 1.7686781609195388 3.9517241379310346 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "WeaponIKTargetL_R";
 	setAttr ".panelLabel" -type "string" "IK L";
 	setAttr ".panelCommand" -type "string" "";
@@ -249580,8 +250551,8 @@ createNode transform -n "fo4p_020_IK_R_MIR" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 1.9792482380579517 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" -1.7686781609195406 2.9172413793103447 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "WeaponIKTargetRMirror_R";
 	setAttr ".panelLabel" -type "string" "IK R MIR";
 	setAttr ".panelCommand" -type "string" "";
@@ -249623,8 +250594,8 @@ createNode transform -n "fo4p_021_IK_R" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -2.6081981784459416e-16 1.9792482380579517 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 1.7686781609195388 2.9172413793103447 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "WeaponIKTargetR_R";
 	setAttr ".panelLabel" -type "string" "IK R";
 	setAttr ".panelCommand" -type "string" "";
@@ -249666,8 +250637,8 @@ createNode transform -n "fo4p_022_MAG_C1" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" 4.3363351605324958 1.9792482380579517 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" -1.7686781609195406 1.8827586206896552 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "WeaponMagazineChild1_R";
 	setAttr ".panelLabel" -type "string" "MAG C1";
 	setAttr ".panelCommand" -type "string" "";
@@ -249709,8 +250680,8 @@ createNode transform -n "fo4p_023_MAG_C2" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 1.5093970242756494 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 1.7686781609195388 1.8827586206896552 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "WeaponMagazineChild2_R";
 	setAttr ".panelLabel" -type "string" "MAG C2";
 	setAttr ".panelCommand" -type "string" "";
@@ -249752,8 +250723,8 @@ createNode transform -n "fo4p_024_MAG_C3" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -2.6081981784459416e-16 1.5093970242756494 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" -1.7686781609195406 0.8482758620689651 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "WeaponMagazineChild3_R";
 	setAttr ".panelLabel" -type "string" "MAG C3";
 	setAttr ".panelCommand" -type "string" "";
@@ -249795,8 +250766,8 @@ createNode transform -n "fo4p_025_MAG_C4" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" 4.3363351605324958 1.5093970242756494 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 1.7686781609195388 0.8482758620689651 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "WeaponMagazineChild4_R";
 	setAttr ".panelLabel" -type "string" "MAG C4";
 	setAttr ".panelCommand" -type "string" "";
@@ -249838,8 +250809,8 @@ createNode transform -n "fo4p_026_MAG_C5" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 1.039545810493347 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" -1.7686781609195406 -0.18620689655172482 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "WeaponMagazineChild5_R";
 	setAttr ".panelLabel" -type "string" "MAG C5";
 	setAttr ".panelCommand" -type "string" "";
@@ -249881,8 +250852,8 @@ createNode transform -n "fo4p_027_MAG" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -2.6081981784459416e-16 1.039545810493347 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 1.7686781609195388 -0.18620689655172482 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "WeaponMagazine_R";
 	setAttr ".panelLabel" -type "string" "MAG";
 	setAttr ".panelCommand" -type "string" "";
@@ -249924,8 +250895,8 @@ createNode transform -n "fo4p_028_OPTICS1" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" 4.3363351605324958 1.039545810493347 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" -1.7686781609195406 -1.2206896551724147 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "WeaponOptics1_R";
 	setAttr ".panelLabel" -type "string" "OPTICS1";
 	setAttr ".panelCommand" -type "string" "";
@@ -249967,8 +250938,8 @@ createNode transform -n "fo4p_029_OPTICS2" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 0.56969459671104461 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 1.7686781609195388 -1.2206896551724147 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "WeaponOptics2_R";
 	setAttr ".panelLabel" -type "string" "OPTICS2";
 	setAttr ".panelCommand" -type "string" "";
@@ -250010,8 +250981,8 @@ createNode transform -n "fo4p_030_TRIGGER" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -2.6081981784459416e-16 0.56969459671104461 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" -1.7686781609195406 -2.2551724137931046 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "WeaponTrigger_R";
 	setAttr ".panelLabel" -type "string" "TRIGGER";
 	setAttr ".panelCommand" -type "string" "";
@@ -250053,8 +251024,8 @@ createNode transform -n "fo4p_031_RIGHT_ARM_TWIST" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -5.2163963568918833e-16 0.041111981205954717 0 ;
-	setAttr ".s" -type "double3" 12.920908379013305 0.35238841033672647 1 ;
+	setAttr ".t" -type "double3" 0 -3.5482758620689672 0 ;
+	setAttr ".s" -type "double3" 6.9195402298850581 0.64137931034482776 1 ;
 	setAttr ".panelSelect" -type "string" "";
 	setAttr ".panelLabel" -type "string" "RIGHT ARM TWIST";
 	setAttr ".panelCommand" -type "string" "";
@@ -250096,8 +251067,8 @@ createNode transform -n "fo4p_032_FORE_2_R" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 -0.42873923257634766 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" -1.7686781609195406 -4.427586206896553 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "TwistForeArm2_R";
 	setAttr ".panelLabel" -type "string" "FORE 2 R";
 	setAttr ".panelCommand" -type "string" "";
@@ -250139,8 +251110,8 @@ createNode transform -n "fo4p_033_FORE_3_R" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -2.6081981784459416e-16 -0.42873923257634766 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 1.7686781609195388 -4.427586206896553 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "TwistForeArm3_R";
 	setAttr ".panelLabel" -type "string" "FORE 3 R";
 	setAttr ".panelCommand" -type "string" "";
@@ -250182,8 +251153,8 @@ createNode transform -n "fo4p_034_UPPER_1_R" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" 4.3363351605324958 -0.42873923257634766 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 0 -5.4620689655172434 0 ;
+	setAttr ".s" -type "double3" 6.9195402298850581 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "TwistUpperArm1_R";
 	setAttr ".panelLabel" -type "string" "UPPER 1 R";
 	setAttr ".panelCommand" -type "string" "";
@@ -250225,8 +251196,8 @@ createNode transform -n "fo4p_035_UPPER_2_R" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 -0.89859044635865004 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 0 -6.4965517241379329 0 ;
+	setAttr ".s" -type "double3" 6.9195402298850581 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "TwistUpperArm2_R";
 	setAttr ".panelLabel" -type "string" "UPPER 2 R";
 	setAttr ".panelCommand" -type "string" "";
@@ -250268,8 +251239,8 @@ createNode transform -n "fo4p_036_LEFT_HAND" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -5.2163963568918833e-16 -1.4271730618637399 0 ;
-	setAttr ".s" -type "double3" 12.920908379013305 0.35238841033672647 1 ;
+	setAttr ".t" -type "double3" 7.54022988505747 6.9000000000000012 0 ;
+	setAttr ".s" -type "double3" 6.9195402298850581 0.64137931034482776 1 ;
 	setAttr ".panelSelect" -type "string" "";
 	setAttr ".panelLabel" -type "string" "LEFT HAND";
 	setAttr ".panelCommand" -type "string" "";
@@ -250311,8 +251282,8 @@ createNode transform -n "fo4p_037_AO_L1" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 -1.8970242756460423 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 5.7715517241379297 6.0206896551724149 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "AnimObjectL1_L";
 	setAttr ".panelLabel" -type "string" "AO L1";
 	setAttr ".panelCommand" -type "string" "";
@@ -250354,8 +251325,8 @@ createNode transform -n "fo4p_038_AO_L2" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -2.6081981784459416e-16 -1.8970242756460423 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 9.3089080459770113 6.0206896551724149 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "AnimObjectL2_L";
 	setAttr ".panelLabel" -type "string" "AO L2";
 	setAttr ".panelCommand" -type "string" "";
@@ -250397,8 +251368,8 @@ createNode transform -n "fo4p_039_AO_L3" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" 4.3363351605324958 -1.8970242756460423 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 5.7715517241379297 4.9862068965517237 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "AnimObjectL3_L";
 	setAttr ".panelLabel" -type "string" "AO L3";
 	setAttr ".panelCommand" -type "string" "";
@@ -250440,8 +251411,8 @@ createNode transform -n "fo4p_040_PIPBOY" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 -2.3668754894283439 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 9.3089080459770113 4.9862068965517237 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "PipboyBone_L";
 	setAttr ".panelLabel" -type "string" "PIPBOY";
 	setAttr ".panelCommand" -type "string" "";
@@ -250483,8 +251454,8 @@ createNode transform -n "fo4p_041_WEAPON_L" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -2.6081981784459416e-16 -2.3668754894283439 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 7.54022988505747 3.9517241379310346 0 ;
+	setAttr ".s" -type "double3" 6.9195402298850581 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "WeaponLeft_L";
 	setAttr ".panelLabel" -type "string" "WEAPON L";
 	setAttr ".panelCommand" -type "string" "";
@@ -250526,8 +251497,8 @@ createNode transform -n "fo4p_042_LEFT_ARM_TWIST" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -5.2163963568918833e-16 -2.8954581049334345 0 ;
-	setAttr ".s" -type "double3" 12.920908379013305 0.35238841033672647 1 ;
+	setAttr ".t" -type "double3" 7.54022988505747 2.6586206896551725 0 ;
+	setAttr ".s" -type "double3" 6.9195402298850581 0.64137931034482776 1 ;
 	setAttr ".panelSelect" -type "string" "";
 	setAttr ".panelLabel" -type "string" "LEFT ARM TWIST";
 	setAttr ".panelCommand" -type "string" "";
@@ -250569,8 +251540,8 @@ createNode transform -n "fo4p_043_FORE_2" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 -3.3653093187157372 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 5.7715517241379297 1.7793103448275864 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "TwistForeArm2_L";
 	setAttr ".panelLabel" -type "string" "FORE 2";
 	setAttr ".panelCommand" -type "string" "";
@@ -250612,8 +251583,8 @@ createNode transform -n "fo4p_044_FORE_3" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -2.6081981784459416e-16 -3.3653093187157372 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 9.3089080459770113 1.7793103448275864 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "TwistForeArm3_L";
 	setAttr ".panelLabel" -type "string" "FORE 3";
 	setAttr ".panelCommand" -type "string" "";
@@ -250655,8 +251626,8 @@ createNode transform -n "fo4p_045_UPPER_1" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" 4.3363351605324958 -3.3653093187157372 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 5.7715517241379297 0.74482758620689649 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "TwistUpperArm1_L";
 	setAttr ".panelLabel" -type "string" "UPPER 1";
 	setAttr ".panelCommand" -type "string" "";
@@ -250698,8 +251669,8 @@ createNode transform -n "fo4p_046_UPPER_2" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 -3.8351605324980396 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 9.3089080459770113 0.74482758620689649 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "TwistUpperArm2_L";
 	setAttr ".panelLabel" -type "string" "UPPER 2";
 	setAttr ".panelCommand" -type "string" "";
@@ -250741,8 +251712,8 @@ createNode transform -n "fo4p_047_FEET" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -5.2163963568918833e-16 -4.3637431480031301 0 ;
-	setAttr ".s" -type "double3" 12.920908379013305 0.35238841033672647 1 ;
+	setAttr ".t" -type "double3" 7.54022988505747 -0.54827586206896595 0 ;
+	setAttr ".s" -type "double3" 6.9195402298850581 0.64137931034482776 1 ;
 	setAttr ".panelSelect" -type "string" "";
 	setAttr ".panelLabel" -type "string" "FEET";
 	setAttr ".panelCommand" -type "string" "";
@@ -250784,8 +251755,8 @@ createNode transform -n "fo4p_048_TOES_L" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 -4.8335943617854324 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 5.7715517241379297 -1.4275862068965519 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "IKToes_L";
 	setAttr ".panelLabel" -type "string" "TOES L";
 	setAttr ".panelCommand" -type "string" "";
@@ -250827,8 +251798,8 @@ createNode transform -n "fo4p_049_TOES_R" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -2.6081981784459416e-16 -4.8335943617854324 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 9.3089080459770113 -1.4275862068965519 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "IKToes_R";
 	setAttr ".panelLabel" -type "string" "TOES R";
 	setAttr ".panelCommand" -type "string" "";
@@ -250870,8 +251841,8 @@ createNode transform -n "fo4p_050_ROOT_AND_ANIM_OBJECTS" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -5.2163963568918833e-16 -5.3621769772905239 0 ;
-	setAttr ".s" -type "double3" 12.920908379013305 0.35238841033672647 1 ;
+	setAttr ".t" -type "double3" 7.54022988505747 -2.7206896551724142 0 ;
+	setAttr ".s" -type "double3" 6.9195402298850581 0.64137931034482776 1 ;
 	setAttr ".panelSelect" -type "string" "";
 	setAttr ".panelLabel" -type "string" "ROOT AND ANIM OBJECTS";
 	setAttr ".panelCommand" -type "string" "";
@@ -250913,8 +251884,8 @@ createNode transform -n "fo4p_051_AO_A" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 -5.8320281910728262 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 5.7715517241379297 -3.6000000000000005 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "AnimObjectA_M";
 	setAttr ".panelLabel" -type "string" "AO A";
 	setAttr ".panelCommand" -type "string" "";
@@ -250956,8 +251927,8 @@ createNode transform -n "fo4p_052_AO_B" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -2.6081981784459416e-16 -5.8320281910728262 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 9.3089080459770113 -3.6000000000000005 0 ;
+	setAttr ".s" -type "double3" 3.382183908045977 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "AnimObjectB_M";
 	setAttr ".panelLabel" -type "string" "AO B";
 	setAttr ".panelCommand" -type "string" "";
@@ -250999,8 +251970,8 @@ createNode transform -n "fo4p_053_ROOT_MOTION" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -2.1681675802662479 -6.3018794048551285 0 ;
-	setAttr ".s" -type "double3" 8.5845732184808092 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 7.54022988505747 -4.6344827586206909 0 ;
+	setAttr ".s" -type "double3" 6.9195402298850581 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "RootMotion_M";
 	setAttr ".panelLabel" -type "string" "ROOT MOTION";
 	setAttr ".panelCommand" -type "string" "";
@@ -251042,8 +252013,8 @@ createNode transform -n "fo4p_054_OTHER" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -5.2163963568918833e-16 -6.8304620203602191 0 ;
-	setAttr ".s" -type "double3" 12.920908379013305 0.35238841033672647 1 ;
+	setAttr ".t" -type "double3" 7.54022988505747 -5.927586206896553 0 ;
+	setAttr ".s" -type "double3" 6.9195402298850581 0.64137931034482776 1 ;
 	setAttr ".panelSelect" -type "string" "";
 	setAttr ".panelLabel" -type "string" "OTHER";
 	setAttr ".panelCommand" -type "string" "";
@@ -251085,8 +252056,8 @@ createNode transform -n "fo4p_055_MASTER_M" -p "Tab_FO4";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.3363351605324958 -7.3003132341425223 0 ;
-	setAttr ".s" -type "double3" 4.2482380579483134 0.39937353171495671 1 ;
+	setAttr ".t" -type "double3" 7.54022988505747 -6.8068965517241393 0 ;
+	setAttr ".s" -type "double3" 6.9195402298850581 0.82758620689655205 1 ;
 	setAttr ".panelSelect" -type "string" "Master_M";
 	setAttr ".panelLabel" -type "string" "MASTER M";
 	setAttr ".panelCommand" -type "string" "";
@@ -251125,15 +252096,17 @@ createNode mesh -n "fo4p_055_MASTER_MShape" -p "fo4p_055_MASTER_M";
 createNode transform -n "Tab_Armor" -p "Panel3D";
 	rename -uid "F54807C7-4641-4B18-5CEC-D3AB946DD490";
 	addAttr -ci true -sn "isPanelTab" -ln "isPanelTab" -dv 1 -min 0 -max 1 -at "bool";
+	addAttr -ci true -sn "fo4Groups" -ln "fo4Groups" -dt "string";
 	setAttr ".hpb" yes;
+	setAttr ".fo4Groups" -type "string" "[[\"fo4p_056_POWER_ARMOR\", [\"fo4p_057_BACK_M\", \"fo4p_058_CALF1_L\", \"fo4p_059_CALF1_R\", \"fo4p_060_CALF2_L\", \"fo4p_061_CALF2_R\", \"fo4p_062_FOREARM_L\", \"fo4p_063_FOREARM_R\", \"fo4p_064_HELMET_M\", \"fo4p_065_PAULDRON_M\", \"fo4p_066_PAULDRON_L\", \"fo4p_067_PAULDRON_R\", \"fo4p_068_PELVIS_M\", \"fo4p_069_TANK_M\", \"fo4p_070_THIGH_L\", \"fo4p_071_THIGH_R\", \"fo4p_072_UPPERARM_L\", \"fo4p_073_UPPERARM_R\"]]]";
 createNode transform -n "fo4p_056_POWER_ARMOR" -p "Tab_Armor";
 	rename -uid "D74DD5FA-4449-358D-B0B1-DC979974E543";
 	addAttr -ci true -sn "panelSelect" -ln "panelSelect" -dt "string";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -8.8817841970012523e-16 2.42 0 ;
-	setAttr ".s" -type "double3" 22 0.6 1 ;
+	setAttr ".t" -type "double3" 0 6.2746478873239449 0 ;
+	setAttr ".s" -type "double3" 22 1.3098591549295777 1 ;
 	setAttr ".panelSelect" -type "string" "";
 	setAttr ".panelLabel" -type "string" "POWER ARMOR";
 	setAttr ".panelCommand" -type "string" "";
@@ -251175,8 +252148,8 @@ createNode transform -n "fo4p_057_BACK_M" -p "Tab_Armor";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -7.3833333333333337 1.6199999999999999 0 ;
-	setAttr ".s" -type "double3" 7.2333333333333334 0.68 1 ;
+	setAttr ".t" -type "double3" -7.438967136150235 4.4788732394366209 0 ;
+	setAttr ".s" -type "double3" 7.1220657276995301 1.6901408450704229 1 ;
 	setAttr ".panelSelect" -type "string" "BackArmor_M";
 	setAttr ".panelLabel" -type "string" "BACK M";
 	setAttr ".panelCommand" -type "string" "";
@@ -251218,8 +252191,8 @@ createNode transform -n "fo4p_058_CALF1_L" -p "Tab_Armor";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.4408920985006262e-16 1.6199999999999999 0 ;
-	setAttr ".s" -type "double3" 7.2333333333333334 0.68 1 ;
+	setAttr ".t" -type "double3" -1.8764332810566029e-15 4.4788732394366209 0 ;
+	setAttr ".s" -type "double3" 7.1220657276995301 1.6901408450704229 1 ;
 	setAttr ".panelSelect" -type "string" "CalfArmor1_L";
 	setAttr ".panelLabel" -type "string" "CALF1 L";
 	setAttr ".panelCommand" -type "string" "";
@@ -251261,8 +252234,8 @@ createNode transform -n "fo4p_059_CALF1_R" -p "Tab_Armor";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" 7.3833333333333337 1.6199999999999999 0 ;
-	setAttr ".s" -type "double3" 7.2333333333333334 0.68 1 ;
+	setAttr ".t" -type "double3" 7.4389671361502332 4.4788732394366209 0 ;
+	setAttr ".s" -type "double3" 7.1220657276995301 1.6901408450704229 1 ;
 	setAttr ".panelSelect" -type "string" "CalfArmor1_R";
 	setAttr ".panelLabel" -type "string" "CALF1 R";
 	setAttr ".panelCommand" -type "string" "";
@@ -251304,8 +252277,8 @@ createNode transform -n "fo4p_060_CALF2_L" -p "Tab_Armor";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -7.3833333333333337 0.81999999999999984 0 ;
-	setAttr ".s" -type "double3" 7.2333333333333334 0.68 1 ;
+	setAttr ".t" -type "double3" -7.438967136150235 2.3661971830985919 0 ;
+	setAttr ".s" -type "double3" 7.1220657276995301 1.6901408450704229 1 ;
 	setAttr ".panelSelect" -type "string" "CalfArmor2_L";
 	setAttr ".panelLabel" -type "string" "CALF2 L";
 	setAttr ".panelCommand" -type "string" "";
@@ -251347,8 +252320,8 @@ createNode transform -n "fo4p_061_CALF2_R" -p "Tab_Armor";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.4408920985006262e-16 0.81999999999999984 0 ;
-	setAttr ".s" -type "double3" 7.2333333333333334 0.68 1 ;
+	setAttr ".t" -type "double3" -1.8764332810566029e-15 2.3661971830985919 0 ;
+	setAttr ".s" -type "double3" 7.1220657276995301 1.6901408450704229 1 ;
 	setAttr ".panelSelect" -type "string" "CalfArmor2_R";
 	setAttr ".panelLabel" -type "string" "CALF2 R";
 	setAttr ".panelCommand" -type "string" "";
@@ -251390,8 +252363,8 @@ createNode transform -n "fo4p_062_FOREARM_L" -p "Tab_Armor";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" 7.3833333333333337 0.81999999999999984 0 ;
-	setAttr ".s" -type "double3" 7.2333333333333334 0.68 1 ;
+	setAttr ".t" -type "double3" 7.4389671361502332 2.3661971830985919 0 ;
+	setAttr ".s" -type "double3" 7.1220657276995301 1.6901408450704229 1 ;
 	setAttr ".panelSelect" -type "string" "ForeArmArmor_L";
 	setAttr ".panelLabel" -type "string" "FOREARM L";
 	setAttr ".panelCommand" -type "string" "";
@@ -251433,8 +252406,8 @@ createNode transform -n "fo4p_063_FOREARM_R" -p "Tab_Armor";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -7.3833333333333337 0.019999999999999574 0 ;
-	setAttr ".s" -type "double3" 7.2333333333333334 0.68 1 ;
+	setAttr ".t" -type "double3" -7.438967136150235 0.25352112676056365 0 ;
+	setAttr ".s" -type "double3" 7.1220657276995301 1.6901408450704229 1 ;
 	setAttr ".panelSelect" -type "string" "ForeArmArmor_R";
 	setAttr ".panelLabel" -type "string" "FOREARM R";
 	setAttr ".panelCommand" -type "string" "";
@@ -251476,8 +252449,8 @@ createNode transform -n "fo4p_064_HELMET_M" -p "Tab_Armor";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.4408920985006262e-16 0.019999999999999574 0 ;
-	setAttr ".s" -type "double3" 7.2333333333333334 0.68 1 ;
+	setAttr ".t" -type "double3" -1.8764332810566029e-15 0.25352112676056365 0 ;
+	setAttr ".s" -type "double3" 7.1220657276995301 1.6901408450704229 1 ;
 	setAttr ".panelSelect" -type "string" "HelmetArmor_M";
 	setAttr ".panelLabel" -type "string" "HELMET M";
 	setAttr ".panelCommand" -type "string" "";
@@ -251519,8 +252492,8 @@ createNode transform -n "fo4p_065_PAULDRON_M" -p "Tab_Armor";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" 7.3833333333333337 0.019999999999999574 0 ;
-	setAttr ".s" -type "double3" 7.2333333333333334 0.68 1 ;
+	setAttr ".t" -type "double3" 7.4389671361502332 0.25352112676056365 0 ;
+	setAttr ".s" -type "double3" 7.1220657276995301 1.6901408450704229 1 ;
 	setAttr ".panelSelect" -type "string" "PauldronArmor_M";
 	setAttr ".panelLabel" -type "string" "PAULDRON M";
 	setAttr ".panelCommand" -type "string" "";
@@ -251562,8 +252535,8 @@ createNode transform -n "fo4p_066_PAULDRON_L" -p "Tab_Armor";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -7.3833333333333337 -0.78000000000000025 0 ;
-	setAttr ".s" -type "double3" 7.2333333333333334 0.68 1 ;
+	setAttr ".t" -type "double3" -7.438967136150235 -1.8591549295774648 0 ;
+	setAttr ".s" -type "double3" 7.1220657276995301 1.6901408450704229 1 ;
 	setAttr ".panelSelect" -type "string" "Pauldron_L";
 	setAttr ".panelLabel" -type "string" "PAULDRON L";
 	setAttr ".panelCommand" -type "string" "";
@@ -251605,8 +252578,8 @@ createNode transform -n "fo4p_067_PAULDRON_R" -p "Tab_Armor";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.4408920985006262e-16 -0.78000000000000025 0 ;
-	setAttr ".s" -type "double3" 7.2333333333333334 0.68 1 ;
+	setAttr ".t" -type "double3" -1.8764332810566029e-15 -1.8591549295774648 0 ;
+	setAttr ".s" -type "double3" 7.1220657276995301 1.6901408450704229 1 ;
 	setAttr ".panelSelect" -type "string" "Pauldron_R";
 	setAttr ".panelLabel" -type "string" "PAULDRON R";
 	setAttr ".panelCommand" -type "string" "";
@@ -251648,8 +252621,8 @@ createNode transform -n "fo4p_068_PELVIS_M" -p "Tab_Armor";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" 7.3833333333333337 -0.78000000000000025 0 ;
-	setAttr ".s" -type "double3" 7.2333333333333334 0.68 1 ;
+	setAttr ".t" -type "double3" 7.4389671361502332 -1.8591549295774648 0 ;
+	setAttr ".s" -type "double3" 7.1220657276995301 1.6901408450704229 1 ;
 	setAttr ".panelSelect" -type "string" "PelvisArmor_M";
 	setAttr ".panelLabel" -type "string" "PELVIS M";
 	setAttr ".panelCommand" -type "string" "";
@@ -251691,8 +252664,8 @@ createNode transform -n "fo4p_069_TANK_M" -p "Tab_Armor";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -7.3833333333333337 -1.58 0 ;
-	setAttr ".s" -type "double3" 7.2333333333333334 0.68 1 ;
+	setAttr ".t" -type "double3" -7.438967136150235 -3.9718309859154926 0 ;
+	setAttr ".s" -type "double3" 7.1220657276995301 1.6901408450704229 1 ;
 	setAttr ".panelSelect" -type "string" "TankArmor_M";
 	setAttr ".panelLabel" -type "string" "TANK M";
 	setAttr ".panelCommand" -type "string" "";
@@ -251734,8 +252707,8 @@ createNode transform -n "fo4p_070_THIGH_L" -p "Tab_Armor";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.4408920985006262e-16 -1.58 0 ;
-	setAttr ".s" -type "double3" 7.2333333333333334 0.68 1 ;
+	setAttr ".t" -type "double3" -1.8764332810566029e-15 -3.9718309859154926 0 ;
+	setAttr ".s" -type "double3" 7.1220657276995301 1.6901408450704229 1 ;
 	setAttr ".panelSelect" -type "string" "ThighArmor_L";
 	setAttr ".panelLabel" -type "string" "THIGH L";
 	setAttr ".panelCommand" -type "string" "";
@@ -251777,8 +252750,8 @@ createNode transform -n "fo4p_071_THIGH_R" -p "Tab_Armor";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" 7.3833333333333337 -1.58 0 ;
-	setAttr ".s" -type "double3" 7.2333333333333334 0.68 1 ;
+	setAttr ".t" -type "double3" 7.4389671361502332 -3.9718309859154926 0 ;
+	setAttr ".s" -type "double3" 7.1220657276995301 1.6901408450704229 1 ;
 	setAttr ".panelSelect" -type "string" "ThighArmor_R";
 	setAttr ".panelLabel" -type "string" "THIGH R";
 	setAttr ".panelCommand" -type "string" "";
@@ -251820,8 +252793,8 @@ createNode transform -n "fo4p_072_UPPERARM_L" -p "Tab_Armor";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -7.3833333333333337 -2.38 0 ;
-	setAttr ".s" -type "double3" 7.2333333333333334 0.68 1 ;
+	setAttr ".t" -type "double3" -7.438967136150235 -6.084507042253521 0 ;
+	setAttr ".s" -type "double3" 7.1220657276995301 1.6901408450704229 1 ;
 	setAttr ".panelSelect" -type "string" "UpperArmArmor_L";
 	setAttr ".panelLabel" -type "string" "UPPERARM L";
 	setAttr ".panelCommand" -type "string" "";
@@ -251863,8 +252836,8 @@ createNode transform -n "fo4p_073_UPPERARM_R" -p "Tab_Armor";
 	addAttr -ci true -sn "panelLabel" -ln "panelLabel" -dt "string";
 	addAttr -ci true -sn "panelCommand" -ln "panelCommand" -dt "string";
 	setAttr ".hpb" yes;
-	setAttr ".t" -type "double3" -4.4408920985006262e-16 -2.38 0 ;
-	setAttr ".s" -type "double3" 7.2333333333333334 0.68 1 ;
+	setAttr ".t" -type "double3" -1.8764332810566029e-15 -6.084507042253521 0 ;
+	setAttr ".s" -type "double3" 7.1220657276995301 1.6901408450704229 1 ;
 	setAttr ".panelSelect" -type "string" "UpperArmArmor_R";
 	setAttr ".panelLabel" -type "string" "UPPERARM R";
 	setAttr ".panelCommand" -type "string" "";
@@ -259203,18 +260176,18 @@ createNode mesh -n "fo4p_241_MIRROR_SWAPShape" -p "fo4p_241_MIRROR_SWAP";
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
 	setAttr ".ndt" 0;
 createNode lightLinker -s -n "lightLinker1";
-	rename -uid "58BCCF19-4268-DFA8-0F36-A194C86E6EE1";
-	setAttr -s 54 ".lnk";
-	setAttr -s 54 ".slnk";
+	rename -uid "D5D3BF36-4E73-2F2C-DB9C-3F9C1F3C4E49";
+	setAttr -s 55 ".lnk";
+	setAttr -s 55 ".slnk";
 createNode displayLayerManager -n "layerManager";
-	rename -uid "5C7A2FD6-406F-AAB7-920F-809AC871E3B7";
+	rename -uid "B82C448E-4A2F-A649-91E3-B28635D6C7C3";
 	setAttr -s 5 ".dli[1:4]"  1 2 3 4;
 	setAttr -s 5 ".dli";
 createNode displayLayer -n "defaultLayer";
 	rename -uid "EF1675A9-4AA9-A3F3-BC3C-EF9C06114F88";
 	setAttr ".ufem" -type "stringArray" 0  ;
 createNode renderLayerManager -n "renderLayerManager";
-	rename -uid "5BA404A1-4C15-1AD4-1083-949F27DA9816";
+	rename -uid "A81978AB-4516-B30B-6F2A-82975BB39A50";
 createNode renderLayer -n "defaultRenderLayer";
 	rename -uid "00961F3A-41B5-BC5D-A827-B2AF2D7D9FD9";
 	setAttr ".g" yes;
@@ -306812,55 +307785,16 @@ createNode displayLayer -n "fo4_geo_firstperson_lyr";
 	setAttr ".do" 4;
 createNode script -n "uiConfigurationScriptNode";
 	rename -uid "F31AD99C-49A0-2E4E-E3CC-FA9439739779";
-	setAttr ".b" -type "string" (
-		"// Maya Mel UI Configuration File.\n//\n//  This script is machine generated.  Edit at your own risk.\n//\n//\n\nglobal string $gMainPane;\nif (`paneLayout -exists $gMainPane`) {\n\n\tglobal int $gUseScenePanelConfig;\n\tint    $useSceneConfig = $gUseScenePanelConfig;\n\tint    $nodeEditorPanelVisible = stringArrayContains(\"nodeEditorPanel1\", `getPanel -vis`);\n\tint    $nodeEditorWorkspaceControlOpen = (`workspaceControl -exists nodeEditorPanel1Window` && `workspaceControl -q -visible nodeEditorPanel1Window`);\n\tint    $menusOkayInPanels = `optionVar -q allowMenusInPanels`;\n\tint    $nVisPanes = `paneLayout -q -nvp $gMainPane`;\n\tint    $nPanes = 0;\n\tstring $editorName;\n\tstring $panelName;\n\tstring $itemFilterName;\n\tstring $panelConfig;\n\n\t//\n\t//  get current state of the UI\n\t//\n\tsceneUIReplacement -update $gMainPane;\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Top View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Top View\")) -mbv $menusOkayInPanels  $panelName;\n"
-		+ "\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|top\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n"
-		+ "            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n"
-		+ "            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Side View\")) `;\n"
-		+ "\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Side View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|side\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n"
-		+ "            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n"
-		+ "            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n"
-		+ "            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Front View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Front View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|front\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n"
-		+ "            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n"
-		+ "            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n"
-		+ "            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Persp View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Persp View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|persp\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n"
-		+ "            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n"
-		+ "            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n"
-		+ "            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 2942\n            -height 1676\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"ToggledOutliner\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"ToggledOutliner\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        outlinerEditor -e \n            -showShapes 0\n            -showAssignedMaterials 0\n            -showTimeEditor 1\n            -showReferenceNodes 1\n"
-		+ "            -showReferenceMembers 1\n            -showAttributes 0\n            -showConnected 0\n            -showAnimCurvesOnly 0\n            -showMuteInfo 0\n            -organizeByLayer 1\n            -organizeByClip 1\n            -showAnimLayerWeight 1\n            -autoExpandLayers 1\n            -autoExpand 0\n            -showDagOnly 1\n            -showAssets 1\n            -showContainedOnly 1\n            -showPublishedAsConnected 0\n            -showParentContainers 0\n            -showContainerContents 1\n            -ignoreDagHierarchy 0\n            -expandConnections 0\n            -showUpstreamCurves 1\n            -showUnitlessCurves 1\n            -showCompounds 1\n            -showLeafs 1\n            -showNumericAttrsOnly 0\n            -highlightActive 1\n            -autoSelectNewObjects 0\n            -doNotSelectNewObjects 0\n            -dropIsParent 1\n            -transmitFilters 0\n            -setFilter \"defaultSetFilter\" \n            -showSetMembers 1\n            -allowMultiSelection 1\n            -alwaysToggleSelect 0\n"
-		+ "            -directSelect 0\n            -isSet 0\n            -isSetMember 0\n            -showUfeItems 1\n            -displayMode \"DAG\" \n            -expandObjects 0\n            -setsIgnoreFilters 1\n            -containersIgnoreFilters 0\n            -editAttrName 0\n            -showAttrValues 0\n            -highlightSecondary 0\n            -showUVAttrsOnly 0\n            -showTextureNodesOnly 0\n            -attrAlphaOrder \"default\" \n            -animLayerFilterOptions \"allAffecting\" \n            -sortOrder \"none\" \n            -longNames 0\n            -niceNames 1\n            -showNamespace 1\n            -showPinIcons 0\n            -mapMotionTrails 0\n            -ignoreHiddenAttribute 0\n            -ignoreOutlinerColor 0\n            -renderFilterVisible 0\n            -renderFilterIndex 0\n            -selectionOrder \"chronological\" \n            -expandAttribute 0\n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"Outliner\")) `;\n"
-		+ "\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"Outliner\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        outlinerEditor -e \n            -showShapes 0\n            -showAssignedMaterials 0\n            -showTimeEditor 1\n            -showReferenceNodes 0\n            -showReferenceMembers 0\n            -showAttributes 0\n            -showConnected 0\n            -showAnimCurvesOnly 0\n            -showMuteInfo 0\n            -organizeByLayer 1\n            -organizeByClip 1\n            -showAnimLayerWeight 1\n            -autoExpandLayers 1\n            -autoExpand 0\n            -showDagOnly 1\n            -showAssets 1\n            -showContainedOnly 1\n            -showPublishedAsConnected 0\n            -showParentContainers 0\n            -showContainerContents 1\n            -ignoreDagHierarchy 0\n            -expandConnections 0\n            -showUpstreamCurves 1\n            -showUnitlessCurves 1\n            -showCompounds 1\n            -showLeafs 1\n"
-		+ "            -showNumericAttrsOnly 0\n            -highlightActive 1\n            -autoSelectNewObjects 0\n            -doNotSelectNewObjects 0\n            -dropIsParent 1\n            -transmitFilters 0\n            -setFilter \"defaultSetFilter\" \n            -showSetMembers 1\n            -allowMultiSelection 1\n            -alwaysToggleSelect 0\n            -directSelect 0\n            -showUfeItems 1\n            -displayMode \"DAG\" \n            -expandObjects 0\n            -setsIgnoreFilters 1\n            -containersIgnoreFilters 0\n            -editAttrName 0\n            -showAttrValues 0\n            -highlightSecondary 0\n            -showUVAttrsOnly 0\n            -showTextureNodesOnly 0\n            -attrAlphaOrder \"default\" \n            -animLayerFilterOptions \"allAffecting\" \n            -sortOrder \"none\" \n            -longNames 0\n            -niceNames 1\n            -showNamespace 1\n            -showPinIcons 0\n            -mapMotionTrails 0\n            -ignoreHiddenAttribute 0\n            -ignoreOutlinerColor 0\n            -renderFilterVisible 0\n"
-		+ "            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"graphEditor\" (localizedPanelLabel(\"Graph Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Graph Editor\")) -mbv $menusOkayInPanels  $panelName;\n\n\t\t\t$editorName = ($panelName+\"OutlineEd\");\n            outlinerEditor -e \n                -showShapes 1\n                -showAssignedMaterials 0\n                -showTimeEditor 1\n                -showReferenceNodes 0\n                -showReferenceMembers 0\n                -showAttributes 1\n                -showConnected 1\n                -showAnimCurvesOnly 1\n                -showMuteInfo 0\n                -organizeByLayer 1\n                -organizeByClip 1\n                -showAnimLayerWeight 1\n                -autoExpandLayers 1\n                -autoExpand 1\n                -showDagOnly 0\n                -showAssets 1\n                -showContainedOnly 0\n"
-		+ "                -showPublishedAsConnected 0\n                -showParentContainers 0\n                -showContainerContents 0\n                -ignoreDagHierarchy 0\n                -expandConnections 1\n                -showUpstreamCurves 1\n                -showUnitlessCurves 1\n                -showCompounds 0\n                -showLeafs 1\n                -showNumericAttrsOnly 1\n                -highlightActive 0\n                -autoSelectNewObjects 1\n                -doNotSelectNewObjects 0\n                -dropIsParent 1\n                -transmitFilters 1\n                -setFilter \"0\" \n                -showSetMembers 0\n                -allowMultiSelection 1\n                -alwaysToggleSelect 0\n                -directSelect 0\n                -showUfeItems 1\n                -displayMode \"DAG\" \n                -expandObjects 0\n                -setsIgnoreFilters 1\n                -containersIgnoreFilters 0\n                -editAttrName 0\n                -showAttrValues 0\n                -highlightSecondary 0\n                -showUVAttrsOnly 0\n"
-		+ "                -showTextureNodesOnly 0\n                -attrAlphaOrder \"default\" \n                -animLayerFilterOptions \"allAffecting\" \n                -sortOrder \"none\" \n                -longNames 0\n                -niceNames 1\n                -showNamespace 1\n                -showPinIcons 1\n                -mapMotionTrails 1\n                -ignoreHiddenAttribute 0\n                -ignoreOutlinerColor 0\n                -renderFilterVisible 0\n                $editorName;\n\n\t\t\t$editorName = ($panelName+\"GraphEd\");\n            animCurveEditor -e \n                -displayValues 0\n                -snapTime \"integer\" \n                -snapValue \"none\" \n                -showPlayRangeShades \"on\" \n                -lockPlayRangeShades \"off\" \n                -smoothness \"fine\" \n                -resultSamples 1.25\n                -resultScreenSamples 0\n                -resultUpdate \"delayed\" \n                -showUpstreamCurves 1\n                -tangentScale 1\n                -tangentLineThickness 1\n                -keyMinScale 1\n"
-		+ "                -stackedCurvesMin -1\n                -stackedCurvesMax 1\n                -stackedCurvesSpace 0.2\n                -preSelectionHighlight 0\n                -limitToSelectedCurves 0\n                -constrainDrag 0\n                -valueLinesToggle 0\n                -highlightAffectedCurves 0\n                $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"dopeSheetPanel\" (localizedPanelLabel(\"Dope Sheet\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Dope Sheet\")) -mbv $menusOkayInPanels  $panelName;\n\n\t\t\t$editorName = ($panelName+\"OutlineEd\");\n            outlinerEditor -e \n                -showShapes 1\n                -showAssignedMaterials 0\n                -showTimeEditor 1\n                -showReferenceNodes 0\n                -showReferenceMembers 0\n                -showAttributes 1\n                -showConnected 1\n                -showAnimCurvesOnly 1\n"
-		+ "                -showMuteInfo 0\n                -organizeByLayer 1\n                -organizeByClip 1\n                -showAnimLayerWeight 1\n                -autoExpandLayers 1\n                -autoExpand 1\n                -showDagOnly 0\n                -showAssets 1\n                -showContainedOnly 0\n                -showPublishedAsConnected 0\n                -showParentContainers 0\n                -showContainerContents 0\n                -ignoreDagHierarchy 0\n                -expandConnections 1\n                -showUpstreamCurves 1\n                -showUnitlessCurves 0\n                -showCompounds 0\n                -showLeafs 1\n                -showNumericAttrsOnly 1\n                -highlightActive 0\n                -autoSelectNewObjects 0\n                -doNotSelectNewObjects 1\n                -dropIsParent 1\n                -transmitFilters 0\n                -setFilter \"0\" \n                -showSetMembers 1\n                -allowMultiSelection 1\n                -alwaysToggleSelect 0\n                -directSelect 0\n"
-		+ "                -showUfeItems 1\n                -displayMode \"DAG\" \n                -expandObjects 0\n                -setsIgnoreFilters 1\n                -containersIgnoreFilters 0\n                -editAttrName 0\n                -showAttrValues 0\n                -highlightSecondary 0\n                -showUVAttrsOnly 0\n                -showTextureNodesOnly 0\n                -attrAlphaOrder \"default\" \n                -animLayerFilterOptions \"allAffecting\" \n                -sortOrder \"none\" \n                -longNames 0\n                -niceNames 1\n                -showNamespace 1\n                -showPinIcons 0\n                -mapMotionTrails 1\n                -ignoreHiddenAttribute 0\n                -ignoreOutlinerColor 0\n                -renderFilterVisible 0\n                $editorName;\n\n\t\t\t$editorName = ($panelName+\"DopeSheetEd\");\n            dopeSheetEditor -e \n                -displayValues 0\n                -snapTime \"none\" \n                -snapValue \"none\" \n                -outliner \"dopeSheetPanel1OutlineEd\" \n"
-		+ "                -hierarchyBelow 0\n                -selectionWindow 0 0 0 0 \n                $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"timeEditorPanel\" (localizedPanelLabel(\"Time Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Time Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"clipEditorPanel\" (localizedPanelLabel(\"Trax Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Trax Editor\")) -mbv $menusOkayInPanels  $panelName;\n\n\t\t\t$editorName = clipEditorNameFromPanel($panelName);\n            clipEditor -e \n                -displayValues 0\n                -snapTime \"none\" \n                -snapValue \"none\" \n                -initialized 0\n                -manageSequencer 0 \n"
-		+ "                $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"sequenceEditorPanel\" (localizedPanelLabel(\"Camera Sequencer\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Camera Sequencer\")) -mbv $menusOkayInPanels  $panelName;\n\n\t\t\t$editorName = sequenceEditorNameFromPanel($panelName);\n            clipEditor -e \n                -displayValues 0\n                -snapTime \"none\" \n                -snapValue \"none\" \n                -initialized 0\n                -manageSequencer 1 \n                $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"hyperGraphPanel\" (localizedPanelLabel(\"Hypergraph Hierarchy\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Hypergraph Hierarchy\")) -mbv $menusOkayInPanels  $panelName;\n"
-		+ "\n\t\t\t$editorName = ($panelName+\"HyperGraphEd\");\n            hyperGraph -e \n                -graphLayoutStyle \"hierarchicalLayout\" \n                -orientation \"horiz\" \n                -mergeConnections 0\n                -zoom 1\n                -animateTransition 0\n                -showRelationships 1\n                -showShapes 0\n                -showDeformers 0\n                -showExpressions 0\n                -showConstraints 0\n                -showConnectionFromSelected 0\n                -showConnectionToSelected 0\n                -showConstraintLabels 0\n                -showUnderworld 0\n                -showInvisible 0\n                -transitionFrames 1\n                -opaqueContainers 0\n                -freeform 0\n                -imagePosition 0 0 \n                -imageScale 1\n                -imageEnabled 0\n                -graphType \"DAG\" \n                -heatMapDisplay 0\n                -updateSelection 1\n                -updateNodeAdded 1\n                -useDrawOverrideColor 0\n                -limitGraphTraversal -1\n"
-		+ "                -range 0 0 \n                -iconSize \"smallIcons\" \n                -showCachedConnections 0\n                $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"hyperShadePanel\" (localizedPanelLabel(\"Hypershade\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Hypershade\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"visorPanel\" (localizedPanelLabel(\"Visor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Visor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"nodeEditorPanel\" (localizedPanelLabel(\"Node Editor\")) `;\n\tif ($nodeEditorPanelVisible || $nodeEditorWorkspaceControlOpen) {\n"
-		+ "\t\tif (\"\" == $panelName) {\n\t\t\tif ($useSceneConfig) {\n\t\t\t\t$panelName = `scriptedPanel -unParent  -type \"nodeEditorPanel\" -l (localizedPanelLabel(\"Node Editor\")) -mbv $menusOkayInPanels `;\n\n\t\t\t$editorName = ($panelName+\"NodeEditorEd\");\n            nodeEditor -e \n                -allAttributes 0\n                -allNodes 0\n                -autoSizeNodes 1\n                -consistentNameSize 1\n                -createNodeCommand \"nodeEdCreateNodeCommand\" \n                -connectNodeOnCreation 0\n                -connectOnDrop 0\n                -copyConnectionsOnPaste 0\n                -connectionStyle \"bezier\" \n                -defaultPinnedState 0\n                -additiveGraphingMode 0\n                -connectedGraphingMode 1\n                -settingsChangedCallback \"nodeEdSyncControls\" \n                -traversalDepthLimit -1\n                -keyPressCommand \"nodeEdKeyPressCommand\" \n                -nodeTitleMode \"name\" \n                -gridSnap 0\n                -gridVisibility 1\n                -crosshairOnEdgeDragging 0\n"
-		+ "                -popupMenuScript \"nodeEdBuildPanelMenus\" \n                -showNamespace 1\n                -showShapes 1\n                -showSGShapes 0\n                -showTransforms 1\n                -useAssets 1\n                -syncedSelection 1\n                -extendToShapes 1\n                -showUnitConversions 0\n                -editorMode \"default\" \n                -hasWatchpoint 0\n                $editorName;\n\t\t\t}\n\t\t} else {\n\t\t\t$label = `panel -q -label $panelName`;\n\t\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Node Editor\")) -mbv $menusOkayInPanels  $panelName;\n\n\t\t\t$editorName = ($panelName+\"NodeEditorEd\");\n            nodeEditor -e \n                -allAttributes 0\n                -allNodes 0\n                -autoSizeNodes 1\n                -consistentNameSize 1\n                -createNodeCommand \"nodeEdCreateNodeCommand\" \n                -connectNodeOnCreation 0\n                -connectOnDrop 0\n                -copyConnectionsOnPaste 0\n                -connectionStyle \"bezier\" \n                -defaultPinnedState 0\n"
-		+ "                -additiveGraphingMode 0\n                -connectedGraphingMode 1\n                -settingsChangedCallback \"nodeEdSyncControls\" \n                -traversalDepthLimit -1\n                -keyPressCommand \"nodeEdKeyPressCommand\" \n                -nodeTitleMode \"name\" \n                -gridSnap 0\n                -gridVisibility 1\n                -crosshairOnEdgeDragging 0\n                -popupMenuScript \"nodeEdBuildPanelMenus\" \n                -showNamespace 1\n                -showShapes 1\n                -showSGShapes 0\n                -showTransforms 1\n                -useAssets 1\n                -syncedSelection 1\n                -extendToShapes 1\n                -showUnitConversions 0\n                -editorMode \"default\" \n                -hasWatchpoint 0\n                $editorName;\n\t\t\tif (!$useSceneConfig) {\n\t\t\t\tpanel -e -l $label $panelName;\n\t\t\t}\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"createNodePanel\" (localizedPanelLabel(\"Create Node\")) `;\n\tif (\"\" != $panelName) {\n"
-		+ "\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Create Node\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"polyTexturePlacementPanel\" (localizedPanelLabel(\"UV Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"UV Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"renderWindowPanel\" (localizedPanelLabel(\"Render View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Render View\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"shapePanel\" (localizedPanelLabel(\"Shape Editor\")) `;\n\tif (\"\" != $panelName) {\n"
-		+ "\t\t$label = `panel -q -label $panelName`;\n\t\tshapePanel -edit -l (localizedPanelLabel(\"Shape Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"posePanel\" (localizedPanelLabel(\"Pose Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tposePanel -edit -l (localizedPanelLabel(\"Pose Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"dynRelEdPanel\" (localizedPanelLabel(\"Dynamic Relationships\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Dynamic Relationships\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"relationshipPanel\" (localizedPanelLabel(\"Relationship Editor\")) `;\n"
-		+ "\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Relationship Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"referenceEditorPanel\" (localizedPanelLabel(\"Reference Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Reference Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"dynPaintScriptedPanelType\" (localizedPanelLabel(\"Paint Effects\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Paint Effects\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"scriptEditorPanel\" (localizedPanelLabel(\"Script Editor\")) `;\n"
-		+ "\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Script Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"profilerPanel\" (localizedPanelLabel(\"Profiler Tool\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Profiler Tool\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"contentBrowserPanel\" (localizedPanelLabel(\"Content Browser\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Content Browser\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\tif ($useSceneConfig) {\n        string $configName = `getPanel -cwl (localizedPanelLabel(\"Current Layout\"))`;\n"
-		+ "        if (\"\" != $configName) {\n\t\t\tpanelConfiguration -edit -label (localizedPanelLabel(\"Current Layout\")) \n\t\t\t\t-userCreated false\n\t\t\t\t-defaultImage \"\"\n\t\t\t\t-image \"\"\n\t\t\t\t-sc false\n\t\t\t\t-configString \"global string $gMainPane; paneLayout -e -cn \\\"single\\\" -ps 1 100 100 $gMainPane;\"\n\t\t\t\t-removeAllPanels\n\t\t\t\t-ap false\n\t\t\t\t\t(localizedPanelLabel(\"Persp View\")) \n\t\t\t\t\t\"modelPanel\"\n"
-		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 2942\\n    -height 1676\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName\"\n"
-		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 2942\\n    -height 1676\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName\"\n"
-		+ "\t\t\t\t$configName;\n\n            setNamedPanelLayout (localizedPanelLabel(\"Current Layout\"));\n        }\n\n        panelHistory -e -clear mainPanelHistory;\n        sceneUIReplacement -clear;\n\t}\n\n\ngrid -spacing 5 -size 12 -divisions 5 -displayAxes yes -displayGridLines yes -displayDivisionLines yes -displayPerspectiveLabels no -displayOrthographicLabels no -displayAxesBold yes -perspectiveLabelPosition axis -orthographicLabelPosition edge;\nviewManip -drawCompass 0 -compassAngle 0 -frontParameters \"\" -homeParameters \"\" -selectionLockParameters \"\";\n}\n");
+	setAttr ".b" -type "string" "// Maya Mel UI Configuration File.\n// No UI generated in batch mode.\n";
 	setAttr ".st" 3;
 createNode script -n "sceneConfigurationScriptNode";
 	rename -uid "F568EAF5-4DC9-C6D6-E364-EEB4F1109F78";
 	setAttr ".b" -type "string" "playbackOptions -min 0 -max 30 -ast 0 -aet 30 ";
 	setAttr ".st" 6;
 createNode shapeEditorManager -n "shapeEditorManager";
-	rename -uid "58A0A044-45B0-57D8-AAD8-E8AF3B9AA359";
+	rename -uid "69232062-40AB-E76B-3D39-11B5D03AA138";
 createNode poseInterpolatorManager -n "poseInterpolatorManager";
-	rename -uid "D45389A7-44A4-54DD-7624-53A332D7F393";
+	rename -uid "35468B55-4421-2CAD-CD6F-99B11DD5447F";
 createNode animCurveUA -n "SDKFKIndexFinger1_L_rotateY";
 	rename -uid "611B98E5-4BAF-34CA-A209-A4A987D57D2B";
 	addAttr -s false -ci true -sn "drivingSystemOut" -ln "drivingSystemOut" -at "message";
@@ -309577,7 +310511,6 @@ createNode multiplyDivide -n "IKmessureDivArm_R";
 	rename -uid "674FDAEB-4DD2-C03B-B143-98A74725BF00";
 	setAttr ".ihi" 0;
 	setAttr ".op" 2;
-	setAttr ".i2" -type "float3" 46.505684 1 1 ;
 createNode blendTwoAttr -n "IKmessureBlendAntiPopArm_R";
 	rename -uid "40068A0F-41CF-BC29-218C-34BA9394CB2C";
 	setAttr ".ihi" 0;
@@ -309604,7 +310537,6 @@ createNode animCurveUU -n "IKdistanceArm_RShape_normal";
 createNode clamp -n "IKdistanceClampArm_R";
 	rename -uid "9ACB96AF-401F-B21A-EB60-9A8A54C44A51";
 	setAttr ".ihi" 0;
-	setAttr ".mx" -type "float3" 46.505684 0 0 ;
 createNode blendTwoAttr -n "IKmessureBlendStretchArm_R";
 	rename -uid "E078928F-49EF-6194-A34A-9BBECF342982";
 	setAttr ".ihi" 0;
@@ -309619,14 +310551,12 @@ createNode multiplyDivide -n "IKXElbow_R_IKmessureDiv_R";
 createNode multiplyDivide -n "IKXElbow_R_IKLenght_R";
 	rename -uid "09F6246A-4ADC-ECC6-3F3B-1D8EC5CA2094";
 	setAttr ".ihi" 0;
-	setAttr ".i2" -type "float3" 19.541126 1 1 ;
 createNode multiplyDivide -n "IKXWrist_R_IKmessureDiv_R";
 	rename -uid "95231243-4A55-0E42-5B1C-C88E748E40BF";
 	setAttr ".ihi" 0;
 createNode multiplyDivide -n "IKXWrist_R_IKLenght_R";
 	rename -uid "387DCC37-49AD-D810-0209-E38DB31AF010";
 	setAttr ".ihi" 0;
-	setAttr ".i2" -type "float3" 26.96456 1 1 ;
 createNode blendTwoAttr -n "PoleLockBlenderIKXElbow_R";
 	rename -uid "99A7828A-4C14-242E-B30D-5EBB68D76582";
 	setAttr ".ihi" 0;
@@ -309681,7 +310611,6 @@ createNode multiplyDivide -n "IKmessureDivLeg_R";
 	rename -uid "1F2054C4-4986-E96C-82F1-1CB06EA283D6";
 	setAttr ".ihi" 0;
 	setAttr ".op" 2;
-	setAttr ".i2" -type "float3" 86.838715 1 1 ;
 createNode blendTwoAttr -n "IKmessureBlendAntiPopLeg_R";
 	rename -uid "FBF45137-46CE-1B42-CBAA-D89061BFF877";
 	setAttr ".ihi" 0;
@@ -309708,7 +310637,6 @@ createNode animCurveUU -n "IKdistanceLeg_RShape_normal";
 createNode clamp -n "IKdistanceClampLeg_R";
 	rename -uid "4F249897-41F1-ABBC-918E-25954B92F27C";
 	setAttr ".ihi" 0;
-	setAttr ".mx" -type "float3" 86.838715 0 0 ;
 createNode blendTwoAttr -n "IKmessureBlendStretchLeg_R";
 	rename -uid "65353C72-4F5A-0E27-C4B5-A6B478D8F602";
 	setAttr ".ihi" 0;
@@ -309723,14 +310651,12 @@ createNode multiplyDivide -n "IKXKnee_R_IKmessureDiv_R";
 createNode multiplyDivide -n "IKXKnee_R_IKLenght_R";
 	rename -uid "4597772E-4047-EFA8-21F0-6D9E34E3656B";
 	setAttr ".ihi" 0;
-	setAttr ".i2" -type "float3" 34.29792 1 1 ;
 createNode multiplyDivide -n "IKXAnkle_R_IKmessureDiv_R";
 	rename -uid "DAA3C72F-42BA-19F5-9A3A-BC888539C51C";
 	setAttr ".ihi" 0;
 createNode multiplyDivide -n "IKXAnkle_R_IKLenght_R";
 	rename -uid "8E0B16BA-4C3C-3C78-A91A-F8A25BE6B544";
 	setAttr ".ihi" 0;
-	setAttr ".i2" -type "float3" 52.540794 1 1 ;
 createNode plusMinusAverage -n "fatnessIKXHip_R";
 	rename -uid "193C8A3C-46D0-26D2-7CA8-BD82CFC6ACE4";
 	setAttr ".ihi" 0;
@@ -309795,7 +310721,6 @@ createNode multiplyDivide -n "IKmessureDivArm_L";
 	rename -uid "DBFAC987-4C89-C4BB-76E1-A0948130B051";
 	setAttr ".ihi" 0;
 	setAttr ".op" 2;
-	setAttr ".i2" -type "float3" 46.505684 1 1 ;
 createNode blendTwoAttr -n "IKmessureBlendAntiPopArm_L";
 	rename -uid "B731832A-4620-7DED-9D3C-37988E04A8A6";
 	setAttr ".ihi" 0;
@@ -309822,7 +310747,6 @@ createNode animCurveUU -n "IKdistanceArm_LShape_normal";
 createNode clamp -n "IKdistanceClampArm_L";
 	rename -uid "27313CBE-445E-4434-1CF4-309BEF56957B";
 	setAttr ".ihi" 0;
-	setAttr ".mx" -type "float3" 46.505684 0 0 ;
 createNode blendTwoAttr -n "IKmessureBlendStretchArm_L";
 	rename -uid "0AEF9AD4-49BE-F31D-7597-098DD89A6F0C";
 	setAttr ".ihi" 0;
@@ -309837,14 +310761,12 @@ createNode multiplyDivide -n "IKXElbow_L_IKmessureDiv_L";
 createNode multiplyDivide -n "IKXElbow_L_IKLenght_L";
 	rename -uid "66705027-44E1-D542-3530-4D8AC831194D";
 	setAttr ".ihi" 0;
-	setAttr ".i2" -type "float3" -19.541126 1 1 ;
 createNode multiplyDivide -n "IKXWrist_L_IKmessureDiv_L";
 	rename -uid "2514F6A3-4314-B18E-6A55-F2A222F553FA";
 	setAttr ".ihi" 0;
 createNode multiplyDivide -n "IKXWrist_L_IKLenght_L";
 	rename -uid "71AC6C2B-4296-D20E-AE68-9BB8DF00B0AC";
 	setAttr ".ihi" 0;
-	setAttr ".i2" -type "float3" -26.96456 1 1 ;
 createNode blendTwoAttr -n "PoleLockBlenderIKXElbow_L";
 	rename -uid "2E9E1114-43C8-39C0-07F5-F7B3145558E4";
 	setAttr ".ihi" 0;
@@ -309901,7 +310823,6 @@ createNode multiplyDivide -n "IKmessureDivLeg_L";
 	rename -uid "E988D7F1-48FF-B248-0AFB-C5BFE4E2C42A";
 	setAttr ".ihi" 0;
 	setAttr ".op" 2;
-	setAttr ".i2" -type "float3" 86.838715 1 1 ;
 createNode blendTwoAttr -n "IKmessureBlendAntiPopLeg_L";
 	rename -uid "86E11C5A-4897-DCB6-DB64-4990CF77A3BE";
 	setAttr ".ihi" 0;
@@ -309928,7 +310849,6 @@ createNode animCurveUU -n "IKdistanceLeg_LShape_normal";
 createNode clamp -n "IKdistanceClampLeg_L";
 	rename -uid "E3AEFB78-417F-9548-00C6-DE8D20FB2C25";
 	setAttr ".ihi" 0;
-	setAttr ".mx" -type "float3" 86.838715 0 0 ;
 createNode blendTwoAttr -n "IKmessureBlendStretchLeg_L";
 	rename -uid "27210BD3-41BD-139B-05F9-BE9E95F0B70D";
 	setAttr ".ihi" 0;
@@ -309943,14 +310863,12 @@ createNode multiplyDivide -n "IKXKnee_L_IKmessureDiv_L";
 createNode multiplyDivide -n "IKXKnee_L_IKLenght_L";
 	rename -uid "7FA4C088-47A5-0940-57BB-9DA04904675F";
 	setAttr ".ihi" 0;
-	setAttr ".i2" -type "float3" -34.29792 1 1 ;
 createNode multiplyDivide -n "IKXAnkle_L_IKmessureDiv_L";
 	rename -uid "53C77295-4D13-1F75-BAD6-6F8868FCF9E6";
 	setAttr ".ihi" 0;
 createNode multiplyDivide -n "IKXAnkle_L_IKLenght_L";
 	rename -uid "EC9A4836-4361-104A-E86F-F6A33E677649";
 	setAttr ".ihi" 0;
-	setAttr ".i2" -type "float3" -52.540794 1 1 ;
 createNode plusMinusAverage -n "fatnessIKXHip_L";
 	rename -uid "F8FB69A3-4424-E0A7-2E61-90B4627D1057";
 	setAttr ".ihi" 0;
@@ -311899,7 +312817,6 @@ createNode multMatrix -n "HandTarget_R_followMM";
 		 1.0546420980972471e-07 3.8098878363257427e-07 4.7209033482431551e-07 1;
 createNode pointMatrixMult -n "LegSolve_R_hip";
 	rename -uid "AF1BF915-4489-FE33-715B-B381E9047BBE";
-	setAttr ".ip" -type "double3" 4.5476303100585938 -1.3242754936218271 -6.8979921340942374 ;
 createNode pointMatrixMult -n "LegSolve_R_target";
 	rename -uid "A1ABEDC4-4E2E-1A8D-D55C-EC82EF9E9176";
 createNode pointMatrixMult -n "LegSolve_R_hipCarry0";
@@ -311907,7 +312824,6 @@ createNode pointMatrixMult -n "LegSolve_R_hipCarry0";
 	setAttr ".ip" -type "double3" 1.5546675058430992e-11 -7.2177708254628214e-11 -5.4569682106375694e-12 ;
 createNode pointMatrixMult -n "LegSolve_R_hipCarryKnee";
 	rename -uid "1695B0F4-48B9-A36E-4851-EEBD03A26426";
-	setAttr ".ip" -type "double3" 34.297920227071167 4.5809323001577695e-10 1.9285276309233268e-07 ;
 createNode plusMinusAverage -n "LegSolve_R_kneeVec";
 	rename -uid "E1235007-46B8-10C0-8E9C-49A2707F851F";
 	setAttr ".op" 2;
@@ -311936,14 +312852,11 @@ createNode distanceBetween -n "LegSolve_R_reach";
 	rename -uid "C7353F3F-4547-64F6-A494-09B0A674FE9A";
 createNode clamp -n "LegSolve_R_reachClamp";
 	rename -uid "C8765E30-437D-15E0-9D22-16882141C35E";
-	setAttr ".mn" -type "float3" 18.243874 0 0 ;
-	setAttr ".mx" -type "float3" 86.838715 0 0 ;
 createNode multDoubleLinear -n "LegSolve_R_dd";
 	rename -uid "6A6B6446-40C8-FA25-77A9-39BA9BDA3A61";
 createNode addDoubleLinear -n "LegSolve_R_num";
 	rename -uid "DF73E42B-4A72-CD6F-B3AC-19BD9F1196C2";
 	setAttr ".ihi" 2;
-	setAttr ".i2" -1584.1877413982616;
 createNode multDoubleLinear -n "LegSolve_R_den";
 	rename -uid "3A0DFC94-4F09-67A8-B5A8-7597B72C376C";
 	setAttr ".i2" 2;
@@ -311955,10 +312868,10 @@ createNode multDoubleLinear -n "LegSolve_R_aa";
 createNode plusMinusAverage -n "LegSolve_R_hh";
 	rename -uid "ED96082D-4D98-FDD6-8C37-3DBF6EBDE8A9";
 	setAttr ".op" 2;
-	setAttr -s 2 ".i1[0:1]"  1176.34729004 1173.63012695;
+	setAttr -s 2 ".i1";
+	setAttr -s 2 ".i1";
 createNode clamp -n "LegSolve_R_hhClamp";
 	rename -uid "A6B0CC6C-4D0E-6DCF-3C1F-F6BCBFA83A57";
-	setAttr ".mx" -type "float3" 1176.3473 0 0 ;
 createNode multiplyDivide -n "LegSolve_R_h";
 	rename -uid "1F929DF5-4969-3849-22D3-578E023D1395";
 	setAttr ".op" 3;
@@ -312060,7 +312973,6 @@ createNode multMatrix -n "HandTarget_L_followMM";
 		 -0.00055225913722267705 -0.00030105747558195617 0.0014123581692260245 1;
 createNode pointMatrixMult -n "LegSolve_L_hip";
 	rename -uid "F6005800-4AA9-60BB-9949-8693901FEBC6";
-	setAttr ".ip" -type "double3" 4.548744201660142 -1.329979419708252 6.9083147048950195 ;
 createNode pointMatrixMult -n "LegSolve_L_target";
 	rename -uid "54FA35C3-4B80-D4CC-31DA-FF84475EF341";
 createNode pointMatrixMult -n "LegSolve_L_hipCarry0";
@@ -312068,7 +312980,6 @@ createNode pointMatrixMult -n "LegSolve_L_hipCarry0";
 	setAttr ".ip" -type "double3" -6.3445794324934468e-06 0.0060738027651083271 -0.010230924695058263 ;
 createNode pointMatrixMult -n "LegSolve_L_hipCarryKnee";
 	rename -uid "8F067A26-4455-0947-1996-D09ABA88B294";
-	setAttr ".ip" -type "double3" -34.297993920908702 -0.0061010752709030336 0.0040403252346727925 ;
 createNode plusMinusAverage -n "LegSolve_L_kneeVec";
 	rename -uid "8BCFB3EC-47CC-17B6-261C-6A950D845FA2";
 	setAttr ".op" 2;
@@ -312097,14 +313008,11 @@ createNode distanceBetween -n "LegSolve_L_reach";
 	rename -uid "6CB525F6-40F0-BF61-F5F4-E0A9E137506A";
 createNode clamp -n "LegSolve_L_reachClamp";
 	rename -uid "B8C27089-4683-0339-BB15-88AEB1A942F6";
-	setAttr ".mn" -type "float3" 18.244236 0 0 ;
-	setAttr ".mx" -type "float3" 86.839226 0 0 ;
 createNode multDoubleLinear -n "LegSolve_L_dd";
 	rename -uid "EBFBA529-4D8B-009B-68CB-A7A37B60824B";
 createNode addDoubleLinear -n "LegSolve_L_num";
 	rename -uid "CF18C0F7-4C0C-8E88-E0AE-E691BB0AFF5F";
 	setAttr ".ihi" 2;
-	setAttr ".i2" -1584.2284672185745;
 createNode multDoubleLinear -n "LegSolve_L_den";
 	rename -uid "A40DDCBC-4C29-04B2-DD2A-CB925A404C96";
 	setAttr ".i2" 2;
@@ -312116,10 +313024,10 @@ createNode multDoubleLinear -n "LegSolve_L_aa";
 createNode plusMinusAverage -n "LegSolve_L_hh";
 	rename -uid "E80B7C30-446A-88F8-DF07-F786BAD424A7";
 	setAttr ".op" 2;
-	setAttr -s 2 ".i1[0:1]"  1176.35229492 1173.60290527;
+	setAttr -s 2 ".i1";
+	setAttr -s 2 ".i1";
 createNode clamp -n "LegSolve_L_hhClamp";
 	rename -uid "E056FF0E-488F-AAAD-F0C5-158CE6DAFA5D";
-	setAttr ".mx" -type "float3" 1176.3523 0 0 ;
 createNode multiplyDivide -n "LegSolve_L_h";
 	rename -uid "D7342F03-4AE6-3346-341B-F78CAAEC3367";
 	setAttr ".op" 3;
@@ -315811,7 +316719,7 @@ createNode multMatrix -n "IKLeg_R_space1MM";
 	setAttr ".i[0]" -type "matrix" 1 0 0 0 0 1 0 0 0 0 1 0 -19.538978514776101 -81.283506814134626 0.35239726964487517 1;
 createNode multMatrix -n "IKSpaceWeaponTargetNoHand_MM";
 	rename -uid "B744B1DC-48FF-943E-862B-A3B7C1C96A6B";
-	setAttr -s 4 ".i";
+	setAttr -s 5 ".i";
 createNode choice -n "IKSpaceWeaponTargetNoHand_choice";
 	rename -uid "564CF6F7-46C3-DADB-D39D-429C26686263";
 	setAttr -s 2 ".i";
@@ -315900,7 +316808,7 @@ createNode multMatrix -n "IKSpaceWeaponRightHandMM";
 		 6.7436723709106445 -3.4845795631408691 0.17640185356139781 1;
 createNode multMatrix -n "IKSpaceWeaponTarget_L_MM";
 	rename -uid "66D5D2E7-453E-179D-F9CE-4EB12B34F656";
-	setAttr -s 4 ".i";
+	setAttr -s 5 ".i";
 createNode choice -n "IKSpaceWeaponTarget_L_choice";
 	rename -uid "CC23951B-4351-F537-DFCF-AE854D130176";
 	setAttr -s 3 ".i";
@@ -315913,7 +316821,7 @@ createNode multMatrix -n "IKSpaceWeaponTarget_L_outMM";
 	setAttr -s 2 ".i";
 createNode multMatrix -n "IKSpaceWeaponTarget_R_MM";
 	rename -uid "6BD5E876-4AA8-9B79-8542-75AB16D7DC18";
-	setAttr -s 4 ".i";
+	setAttr -s 5 ".i";
 createNode choice -n "IKSpaceWeaponTarget_R_choice";
 	rename -uid "099F86E0-42A7-E9E7-E7CB-97B7CCF9991F";
 	setAttr -s 3 ".i";
@@ -316007,7 +316915,9 @@ createNode network -n "fo4RigInfo";
 	addAttr -ci true -sn "controlAxes" -ln "controlAxes" -dt "string";
 	addAttr -ci true -sn "controlAxesLeft" -ln "controlAxesLeft" -dt "string";
 	addAttr -ci true -sn "untexturedTones" -ln "untexturedTones" -dt "string";
-	setAttr ".rigVersion" -type "string" "2.2.4-pa";
+	addAttr -ci true -sn "boneOffsets" -ln "boneOffsets" -dt "string";
+	addAttr -ci true -sn "zeroPose" -ln "zeroPose" -dt "string";
+	setAttr ".rigVersion" -type "string" "2.2.11-pa";
 	setAttr ".skeleton" -type "string" "PowerArmor";
 	setAttr ".asVersion" -type "string" "6.945";
 	setAttr ".baseScene" -type "string" "FO4_PA_BaseScene.ma";
@@ -316503,6 +317413,10 @@ createNode network -n "fo4RigInfo";
 		"{\"axesVersion\": \"2.1.0-pa\", \"controls\": {\"FKAnkle_L\": {\"axesToJointDeg\": 0.0, \"class\": \"FK limb\", \"joint\": \"LLeg_Foot\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.64741543907609, -0.7609364592893129, -0.04276627374646301], [0.7621372902869359, -0.6463953636578288, -0.03632883972479897], [1.7599642250509803e-08, -0.05611362371035427, 0.9984243893425744]], \"offsetDeg\": 130.3679, \"rotateOrderNew\": \"xzy\", \"rotateOrderOld\": \"xzy\", \"side\": \"_L\", \"translateOffset\": [[-0.64741543907609, -0.7609364592893129, -0.04276627374646301], [0.7621372902869359, -0.6463953636578288, -0.03632883972479897], [1.7599642250509803e-08, -0.05611362371035427, 0.9984243893425744]]}, \"FKAnkle_R\": {\"axesToJointDeg\": 0.0, \"class\": \"FK limb\", \"joint\": \"RLeg_Foot\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.6474154149019324, 0.7609365063862622, 0.04276580171151487], [-0.7621373108221258, 0.6463953324099605, 0.03632896491004553], [4.2102618604336617e-07, -0.05611334500176107, 0.9984244050064762]], \"offsetDeg\": 49.7505, \"rotateOrderNew\": \"xzy\", \"rotateOrderOld\": \"xzy\", \"side\": \"_R\", \"translateOffset\": [[0.6474154149019324, 0.7609365063862622, 0.04276580171151487], [-0.7621373108221258, 0.6463953324099605, 0.03632896491004553], [4.2102618604336617e-07, -0.05611334500176107, 0.9984244050064762]]}, \"FKChest_M\": {\"axesToJointDeg\": 0.0, \"class\": \"FK middle\", \"joint\": \"Chest\", \"method\": \"customOrient\", \"mirror\": \"as\", \"offset\": [[0.9932286557867636, 0.11617588959852763, -9.701227438132638e-08], [-0.11617588959856688, 0.9932286557865291, -6.826679623331144e-07], [1.704581305409504e-08, 6.893158698550391e-07, 0.9999999999997623]], \"offsetDeg\": 6.6715, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_M\", \"translateOffset\": [[0.9932286557867636, 0.11617588959852763, -9.701227438132638e-08], [-0.11617588959856688, 0.9932286557865291, -6.826679623331144e-07], [1.704581305409504e-08, 6.893158698550391e-07, 0.9999999999997623]]}, \"FKElbow_L\": {\"axesToJointDeg\": 0.0, \"class\": \"FK limb\", \"joint\": \"LArm_ForeArm1\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9999999989599786, -5.148751037218457e-06, 4.531593069026507e-05], [-2.1046129444909226e-06, -0.9873391270903553, -0.15862360515391782], [4.5558904902576915e-05, -0.15862360508431833, 0.987339126052665]], \"offsetDeg\": 179.9999, \"rotateOrderNew\": \"zyx\", \"rotateOrderOld\": \"zyx\", \"side\": \"_L\", \"translateOffset\": [[-0.9999999989599786, -5.148751037218457e-06, 4.531593069026507e-05], [-2.1046129444909226e-06, -0.9873391270903553, -0.15862360515391782], [4.5558904902576915e-05, -0.15862360508431833, 0.987339126052665]]}, \"FKElbow_R\": {\"axesToJointDeg\": 0.0, \"class\": \"FK limb\", \"joint\": \"RArm_ForeArm1\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9999999989272389, 5.0416167998723616e-06, -4.6044589843030614e-05], [2.326039322082113e-06, 0.9873389007459193, 0.15862501400608053], [4.626134125640761e-05, -0.1586250139430153, 0.9873388996750135]], \"offsetDeg\": 9.1271, \"rotateOrderNew\": \"zyx\", \"rotateOrderOld\": \"zyx\", \"side\": \"_R\", \"translateOffset\": [[0.9999999989272389, 5.0416167998723616e-06, -4.6044589843030614e-05], [2.326039322082113e-06, 0.9873389007459193, 0.15862501400608053], [4.626134125640761e-05, -0.1586250139430153, 0.9873388996750135]]}, \"FKHead_M\": {\"axesToJointDeg\": 0.0, \"class\": \"FK middle\", \"joint\": \"HEAD\", \"method\": \"customOrient\", \"mirror\": \"as\", \"offset\": [[0.9978378546886606, 0.0657237837249901, -1.7894426373698878e-06], [-0.06572378374910545, 0.9978378543894336, -2.443751831626516e-05], [1.7944743323244256e-07, 2.4502289791546805e-05, 0.9999999996998028]], \"offsetDeg\": 3.7684, \"rotateOrderNew\": \"zyx\", \"rotateOrderOld\": \"zyx\", \"side\": \"_M\", \"translateOffset\": [[0.9978378546886606, 0.0657237837249901, -1.7894426373698878e-06], [-0.06572378374910545, 0.9978378543894336, -2.443751831626516e-05], [1.7944743323244256e-07, 2.4502289791546805e-05, 0.9999999996998028]]}, \"FKHip_L\": {\"axesToJointDeg\": 0.0, \"class\": \"FK limb\", \"joint\": \"LLeg_Thigh\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9999998501486727, -0.000354748481290043, 0.0004169606063880906], [-0.0004222887686788797, 0.01515444958182488, -0.9998850755612205], [0.0003483889035328075, -0.9998851018048958, -0.01515459711720979]], \"offsetDeg\": 179.9972, \"rotateOrderNew\": \"zxy\", \"rotateOrderOld\": \"zxy\", \"side\": \"_L\", \"translateOffset\": [[-0.9999998501486727, -0.000354748481290043, 0.0004169606063880906], [-0.0004222887686788797, 0.01515444958182488, -0.9998850755612205], [0.0003483889035328075, -0.9998851018048958, -0.01515459711720979]]}, \"FKHip_R\": {\"axesToJointDeg\": 0.0, \"class\": \"FK limb\", \"joint\": \"RLeg_Thigh\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9999999999998592, -5.273747168549335e-07, -5.885406926262393e-08], [5.085797851232885e-08, -0.015149260289539557, 0.9998852433717967], [-5.282057927249857e-07, -0.9998852433716588, -0.015149260289510691]], \"offsetDeg\": 90.868, \"rotateOrderNew\": \"zxy\", \"rotateOrderOld\": \"zxy\", \"side\": \"_R\", \"translateOffset\": [[0.9999999999998592, -5.273747168549335e-07, -5.885406926262393e-08], [5.085797851232885e-08, -0.015149260289539557, 0.9998852433717967], [-5.282057927249857e-07, -0.9998852433716588, -0.015149260289510691]]}, \"FKIndexFinger1_L\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"LArm_Finger21\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9999999990286419, 2.0474647479644242e-05, 3.903210175566428e-05], [-3.576897502168796e-05, 0.14047181442460255, -0.9900846772235394], [-2.57545448955732e-05, -0.990084677657951, -0.14047181355579696]], \"offsetDeg\": 179.9975, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[-0.9999999990286419, 2.0474647479644242e-05, 3.903210175566428e-05], [-3.576897502168796e-05, 0.14047181442460255, -0.9900846772235394], [-2.57545448955732e-05, -0.990084677657951, -0.14047181355579696]]}, \"FKIndexFinger1_R\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"RArm_Finger21\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9999999989872602, -2.0947374225088744e-05, -3.9833241917808244e-05], [3.6495729526586326e-05, -0.14047321716934014, 0.9900844781765632], [-2.6335173721295305e-05, -0.9900844786276084, -0.14047321626258746]], \"offsetDeg\": 98.0752, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[0.9999999989872602, -2.0947374225088744e-05, -3.9833241917808244e-05], [3.6495729526586326e-05, -0.14047321716934014, 0.9900844781765632], [-2.6335173721295305e-05, -0.9900844786276084, -0.14047321626258746]]}, \"FKIndexFinger2_L\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"LArm_Finger22\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9999999998620153, -8.154135286485941e-06, -1.4473419241384406e-05], [1.0088211843873776e-05, 0.39412044674683777, -0.9190587975501355], [1.3198400228827598e-05, -0.9190587975693302, -0.39412044661019463]], \"offsetDeg\": 179.9991, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[-0.9999999998620153, -8.154135286485941e-06, -1.4473419241384406e-05], [1.0088211843873776e-05, 0.39412044674683777, -0.9190587975501355], [1.3198400228827598e-05, -0.9190587975693302, -0.39412044661019463]]}, \"FKIndexFinger2_R\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"RArm_Finger22\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.999999999856203, 9.223864386620482e-06, 1.4230749227850394e-05], [-9.443564731558842e-06, -0.39412155533303084, 0.9190583221606187], [1.4085914346239232e-05, -0.91905832216285, -0.3941215551892512]], \"offsetDeg\": 113.2112, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[0.999999999856203, 9.223864386620482e-06, 1.4230749227850394e-05], [-9.443564731558842e-06, -0.39412155533303084, 0.9190583221606187], [1.4085914346239232e-05, -0.91905832216285, -0.3941215551892512]]}, \"FKIndexFinger3_L\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"LArm_Finger23\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9503034654369811, -0.060135744402545904, 0.30546197115781226], [-0.31132510882539033, 0.1835173660790823, -0.932415171992742], [1.3904075805148963e-05, -0.9811753505834457, -0.19311895612323737]], \"offsetDeg\": 168.508, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[-0.9503034654369811, -0.060135744402545904, 0.30546197115781226], [-0.31132510882539033, 0.1835173660790823, -0.932415171992742], [1.3904075805148963e-05, -0.9811753505834457, -0.19311895612323737]]}, \"FKIndexFinger3_R\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"RArm_Finger23\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9503032735491788, 0.060136961306972825, -0.3054623285553858], [0.3113256945160582, -0.18351822001951335, 0.9324148083631895], [1.4690433085468024e-05, -0.9811751162792669, -0.19312014648544062]], \"offsetDeg\": 102.308, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[0.9503032735491788, 0.060136961306972825, -0.3054623285553858], [0.3113256945160582, -0.18351822001951335, 0.9324148083631895], [1.4690433085468024e-05, -0.9811751162792669, -0.19312014648544062]]}, \"FKKnee_L\": {\"axesToJointDeg\": 0.0, \"class\": \"FK limb\", \"joint\": \"LLeg_Calf\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9999999910723276, 0.00010884237204634458, -7.751569720992793e-05], [7.881840387056872e-05, 0.012020193099925969, -0.9999277517628461], [-0.00010790275472809783, -0.999927748945482, -0.012020201571395939]], \"offsetDeg\": 179.9988, \"rotateOrderNew\": \"zxy\", \"rotateOrderOld\": \"zxy\", \"side\": \"_L\", \"translateOffset\": [[-0.9999999910723276, 0.00010884237204634458, -7.751569720992793e-05], [7.881840387056872e-05, 0.012020193099925969, -0.9999277517628461], [-0.00010790275472809783, -0.999927748945482, -0.012020201571395939]]}, \"FKKnee_R\": {\"axesToJointDeg\": 0.0, \"class\": \"FK limb\", \"joint\": \"RLeg_Calf\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9999999999999538, 2.926427479336969e-07, 8.169845766917154e-08], [-7.817165531350795e-08, -0.01203135596765037, 0.9999276206173993], [2.9360450985850467e-07, -0.9999276206173595, -0.012031355967626833]], \"offsetDeg\": 90.6894, \"rotateOrderNew\": \"zxy\", \"rotateOrderOld\": \"zxy\", \"side\": \"_R\", \"translateOffset\": [[0.9999999999999538, 2.926427479336969e-07, 8.169845766917154e-08], [-7.817165531350795e-08, -0.01203135596765037, 0.9999276206173993], [2.9360450985850467e-07, -0.9999276206173595, -0.012031355967626833]]}, \"FKMiddleFinger1_L\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"LArm_Finger31\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9999999985470254, 3.38043011270582e-05, 4.1990692836398044e-05], [-4.0577114581944344e-05, 0.04078306640638052, -0.999168023831823], [-3.548868596853536e-05, -0.9991680240839185, -0.040783064975442596]], \"offsetDeg\": 179.9969, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[-0.9999999985470254, 3.38043011270582e-05, 4.1990692836398044e-05], [-4.0577114581944344e-05, 0.04078306640638052, -0.999168023831823], [-3.548868596853536e-05, -0.9991680240839185, -0.040783064975442596]]}, \"FKMiddleFinger1_R\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"RArm_Finger31\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9999999984974314, -3.445109517946633e-05, -4.264105137638531e-05], [4.120050500202297e-05, -0.04078441462438365, 0.9991679687751528], [-3.616152111190098e-05, -0.9991679690306673, -0.04078441314369985]], \"offsetDeg\": 92.3374, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[0.9999999984974314, -3.445109517946633e-05, -4.264105137638531e-05], [4.120050500202297e-05, -0.04078441462438365, 0.9991679687751528], [-3.616152111190098e-05, -0.9991679690306673, -0.04078441314369985]]}, \"FKMiddleFinger2_L\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"LArm_Finger32\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9999999996855142, -1.1255181054758866e-05, -2.2411880371576e-05], [1.8811487835762732e-05, 0.2543826887907641, -0.967103638339609], [1.6586120938006788e-05, -0.9671036384570695, -0.25438268849903745]], \"offsetDeg\": 179.9986, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[-0.9999999996855142, -1.1255181054758866e-05, -2.2411880371576e-05], [1.8811487835762732e-05, 0.2543826887907641, -0.967103638339609], [1.6586120938006788e-05, -0.9671036384570695, -0.25438268849903745]]}, \"FKMiddleFinger2_R\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"RArm_Finger32\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9999999996830539, 1.2209973678845019e-05, 2.2018376545904214e-05], [-1.8188023516691977e-05, -0.2543839454965131, 0.9671033077923074], [1.7409427432043033e-05, -0.9671033078862584, -0.2543839451938119]], \"offsetDeg\": 104.7371, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[0.9999999996830539, 1.2209973678845019e-05, 2.2018376545904214e-05], [-1.8188023516691977e-05, -0.2543839454965131, 0.9671033077923074], [1.7409427432043033e-05, -0.9671033078862584, -0.2543839451938119]]}, \"FKMiddleFinger3_L\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"LArm_Finger33\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9115376980682632, -0.0253490409601016, 0.41043446629494307], [-0.41121651802856546, 0.05614875048666068, -0.909806733938175], [1.7345725254525046e-05, -0.9981005680497281, -0.061605647126996566]], \"offsetDeg\": 163.4351, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[-0.9115376980682632, -0.0253490409601016, 0.41043446629494307], [-0.41121651802856546, 0.05614875048666068, -0.909806733938175], [1.7345725254525046e-05, -0.9981005680497281, -0.061605647126996566]]}, \"FKMiddleFinger3_R\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"RArm_Finger33\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9115373869130191, 0.02535039023690539, -0.4104350740063787], [0.41121720772448644, -0.05614956647305758, 0.9098063718485183], [1.8195095587564273e-05, -0.998100487876709, -0.061606945787096024]], \"offsetDeg\": 95.9183, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[0.9115373869130191, 0.02535039023690539, -0.4104350740063787], [0.41121720772448644, -0.05614956647305758, 0.9098063718485183], [1.8195095587564273e-05, -0.998100487876709, -0.061606945787096024]]}, \"FKNeck_M\": {\"axesToJointDeg\": 0.0015, \"class\": \"FK middle\", \"joint\": \"Neck\", \"method\": \"unchanged\", \"mirror\": \"as\", \"offset\": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], \"offsetDeg\": 0.0, \"rotateOrderNew\": \"zyx\", \"rotateOrderOld\": \"zyx\", \"side\": \"_M\", \"translateOffset\": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]}, \"FKPinkyFinger1_L\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"LArm_Finger51\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9999999980391288, 4.6242726257223836e-05, 4.22297626759688e-05], [-3.723180642907923e-05, 0.10320447264104149, -0.9946601607788849], [-5.035409792059392e-05, -0.9946601604007747, -0.10320447071697059]], \"offsetDeg\": 179.9964, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[-0.9999999980391288, 4.6242726257223836e-05, 4.22297626759688e-05], [-3.723180642907923e-05, 0.10320447264104149, -0.9946601607788849], [-5.035409792059392e-05, -0.9946601604007747, -0.10320447071697059]]}, \"FKPinkyFinger1_R\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"RArm_Finger51\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9999999979684985, -4.691642188877492e-05, -4.31491884909825e-05], [3.8076732091173835e-05, -0.10320568227705373, 0.9946600352361054], [-5.111913128695389e-05, -0.9946600348584321, -0.10320568028096733]], \"offsetDeg\": 95.9238, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[0.9999999979684985, -4.691642188877492e-05, -4.31491884909825e-05], [3.8076732091173835e-05, -0.10320568227705373, 0.9946600352361054], [-5.111913128695389e-05, -0.9946600348584321, -0.10320568028096733]]}, \"FKPinkyFinger2_L\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"LArm_Finger52\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9999999987096881, 5.633574974091669e-06, -5.048650052169591e-05], [4.911400759212234e-05, 0.36112200131154226, -0.9325185777004986], [1.2978372785401964e-05, -0.9325185789768532, -0.3611220011222698]], \"offsetDeg\": 179.9978, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[-0.9999999987096881, 5.633574974091669e-06, -5.048650052169591e-05], [4.911400759212234e-05, 0.36112200131154226, -0.9325185777004986], [1.2978372785401964e-05, -0.9325185789768532, -0.3611220011222698]]}, \"FKPinkyFinger2_R\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"RArm_Finger52\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9999999987422334, -4.725609051958738e-06, 4.993197091297809e-05], [-4.8268995168698444e-05, -0.3611231504629355, 0.9325181327297761], [1.3624874515774812e-05, -0.932518133967052, -0.3611231502368273]], \"offsetDeg\": 111.1692, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[0.9999999987422334, -4.725609051958738e-06, 4.993197091297809e-05], [-4.8268995168698444e-05, -0.3611231504629355, 0.9325181327297761], [1.3624874515774812e-05, -0.932518133967052, -0.3611231502368273]]}, \"FKPinkyFinger3_L\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"LArm_Finger53\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9569128172400938, -0.01746283182024999, 0.28984980542764627], [-0.29037537774609334, 0.05749893677105056, -0.9551837583779428], [1.4157694602806581e-05, -0.9981928279521028, -0.06009224596021734]], \"offsetDeg\": 168.4508, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[-0.9569128172400938, -0.01746283182024999, 0.28984980542764627], [-0.29037537774609334, 0.05749893677105056, -0.9551837583779428], [1.4157694602806581e-05, -0.9981928279521028, -0.06009224596021734]]}, \"FKPinkyFinger3_R\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"RArm_Finger53\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9569126049842753, 0.017463848554100023, -0.28985044491235074], [0.2903760771880903, -0.057499925262396, 0.9551834862431801], [1.4800825395844267e-05, -0.9981927532237942, -0.060093487104986965]], \"offsetDeg\": 94.6081, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[0.9569126049842753, 0.017463848554100023, -0.28985044491235074], [0.2903760771880903, -0.057499925262396, 0.9551834862431801], [1.4800825395844267e-05, -0.9981927532237942, -0.060093487104986965]]}, \"FKRingFinger1_L\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"LArm_Finger41\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9999999983244594, 3.619132662593742e-05, 4.5180412884066046e-05], [-4.097307524640373e-05, 0.10883682889425328, -0.9940596274859222], [-4.08936295304355e-05, -0.9940596276715151, -0.10883682722902299]], \"offsetDeg\": 179.9967, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[-0.9999999983244594, 3.619132662593742e-05, 4.5180412884066046e-05], [-4.097307524640373e-05, 0.10883682889425328, -0.9940596274859222], [-4.08936295304355e-05, -0.9940596276715151, -0.10883682722902299]]}, \"FKRingFinger1_R\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"RArm_Finger41\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9999999982746892, -3.659086848462057e-05, -4.5953562430089994e-05], [4.1698089266110304e-05, -0.10883821908890234, 0.9940594752462377], [-4.13750034203077e-05, -0.994059475447352, -0.10883821737535326]], \"offsetDeg\": 96.2483, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[0.9999999982746892, -3.659086848462057e-05, -4.5953562430089994e-05], [4.1698089266110304e-05, -0.10883821908890234, 0.9940594752462377], [-4.13750034203077e-05, -0.994059475447352, -0.10883821737535326]]}, \"FKRingFinger2_L\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"LArm_Finger42\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9999999996760338, -8.005438275635631e-06, -2.416288829686642e-05], [2.128410779649182e-05, 0.2576776462497665, -0.9662309403916679], [1.3961338336247435e-05, -0.9662309405929274, -0.25767764599589893]], \"offsetDeg\": 179.9986, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[-0.9999999996760338, -8.005438275635631e-06, -2.416288829686642e-05], [2.128410779649182e-05, 0.2576776462497665, -0.9662309403916679], [1.3961338336247435e-05, -0.9662309405929274, -0.25767764599589893]]}, \"FKRingFinger2_R\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"RArm_Finger42\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9999999996813914, 8.855069462576635e-06, 2.363905592282777e-05], [-2.055901520239878e-05, -0.257678872058519, 0.966230613503824], [1.4647324466166917e-05, -0.9662306136819704, -0.25767887179436877]], \"offsetDeg\": 104.9324, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[0.9999999996813914, 8.855069462576635e-06, 2.363905592282777e-05], [-2.055901520239878e-05, -0.257678872058519, 0.966230613503824], [1.4647324466166917e-05, -0.9662306136819704, -0.25767887179436877]]}, \"FKRingFinger3_L\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"LArm_Finger43\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9156716761686221, -0.006042268737898093, 0.40188166473608206], [-0.4019270844539072, 0.013726584149006738, -0.9155687847835255], [1.565015675009107e-05, -0.9998875296132556, -0.014997595773101002]], \"offsetDeg\": 163.4299, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[-0.9156716761686221, -0.006042268737898093, 0.40188166473608206], [-0.4019270844539072, 0.013726584149006738, -0.9155687847835255], [1.565015675009107e-05, -0.9998875296132556, -0.014997595773101002]]}, \"FKRingFinger3_R\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"RArm_Finger43\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9156713847245743, 0.0060434094043720615, -0.4018823116278593], [0.40192774839491074, -0.013727456186084952, 0.9155684802442994], [1.633333902106848e-05, -0.9998875107477991, -0.01499885274918622]], \"offsetDeg\": 93.2405, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[0.9156713847245743, 0.0060434094043720615, -0.4018823116278593], [0.40192774839491074, -0.013727456186084952, 0.9155684802442994], [1.633333902106848e-05, -0.9998875107477991, -0.01499885274918622]]}, \"FKRoot_M\": {\"axesToJointDeg\": 0.0, \"class\": \"FK middle\", \"joint\": \"Pelvis\", \"method\": \"customOrient\", \"mirror\": \"as\", \"offset\": [[0.9999998688893338, 0.0005120754716656451, -1.6292068483169678e-07], [-0.0005120754716753617, 0.9999998688893453, -5.960463717007872e-08], [1.628901413983668e-07, 5.96880570418059e-08, 0.9999999999999849]], \"offsetDeg\": 0.0293, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_M\", \"translateOffset\": [[0.9999998688893338, 0.0005120754716656451, -1.6292068483169678e-07], [-0.0005120754716753617, 0.9999998688893453, -5.960463717007872e-08], [1.628901413983668e-07, 5.96880570418059e-08, 0.9999999999999849]]}, \"FKScapula_L\": {\"axesToJointDeg\": 0.0, \"class\": \"FK limb\", \"joint\": \"LArm_Collarbone\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9999999998455054, 1.6188467061896505e-05, 6.850016431175085e-06], [-1.6344169129885788e-05, -0.9997267450014367, -0.023375950498336046], [6.4697238252621885e-06, -0.023375950606682412, 0.9997267451115713]], \"offsetDeg\": 179.9991, \"rotateOrderNew\": \"zxy\", \"rotateOrderOld\": \"zxy\", \"side\": \"_L\", \"translateOffset\": [[-0.9999999998455054, 1.6188467061896505e-05, 6.850016431175085e-06], [-1.6344169129885788e-05, -0.9997267450014367, -0.023375950498336046], [6.4697238252621885e-06, -0.023375950606682412, 0.9997267451115713]]}, \"FKScapula_R\": {\"axesToJointDeg\": 0.0, \"class\": \"FK limb\", \"joint\": \"RArm_Collarbone\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9999999999908306, -2.9631650475536718e-06, -3.091677607073087e-06], [3.000617194694104e-06, 0.9999257599658328, 0.01218501324365319], [3.055341875474332e-06, -0.0121850132528184, 0.9999257599655554]], \"offsetDeg\": 0.6982, \"rotateOrderNew\": \"zxy\", \"rotateOrderOld\": \"zxy\", \"side\": \"_R\", \"translateOffset\": [[0.9999999999908306, -2.9631650475536718e-06, -3.091677607073087e-06], [3.000617194694104e-06, 0.9999257599658328, 0.01218501324365319], [3.055341875474332e-06, -0.0121850132528184, 0.9999257599655554]]}, \"FKShoulder_L\": {\"axesToJointDeg\": 0.0, \"class\": \"FK limb\", \"joint\": \"LArm_UpperArm\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.999766380445001, 0.021589361782120252, 0.0010411482807661067], [-0.021485354174795294, -0.9873846272981686, -0.156875674759475], [-0.002358831890030166, -0.15686139497370827, 0.9876178100252226]], \"offsetDeg\": 178.7621, \"rotateOrderNew\": \"zyx\", \"rotateOrderOld\": \"zyx\", \"side\": \"_L\", \"translateOffset\": [[-0.999766380445001, 0.021589361782120252, 0.0010411482807661067], [-0.021485354174795294, -0.9873846272981686, -0.156875674759475], [-0.002358831890030166, -0.15686139497370827, 0.9876178100252226]]}, \"FKShoulder_R\": {\"axesToJointDeg\": 0.0, \"class\": \"FK limb\", \"joint\": \"RArm_UpperArm\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9997663638840936, -0.021589433267873433, -0.0010554701086710786], [0.02148562344876143, 0.9872477440484845, 0.15773477693963406], [-0.0023633939570649994, -0.15772060183232284, 0.9874809497537933]], \"offsetDeg\": 9.16, \"rotateOrderNew\": \"zyx\", \"rotateOrderOld\": \"zyx\", \"side\": \"_R\", \"translateOffset\": [[0.9997663638840936, -0.021589433267873433, -0.0010554701086710786], [0.02148562344876143, 0.9872477440484845, 0.15773477693963406], [-0.0023633939570649994, -0.15772060183232284, 0.9874809497537933]]}, \"FKSpine1_M\": {\"axesToJointDeg\": 0.0, \"class\": \"FK middle\", \"joint\": \"SPINE1\", \"method\": \"unchanged\", \"mirror\": \"as\", \"offset\": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], \"offsetDeg\": 0.0, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_M\", \"translateOffset\": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]}, \"FKSpine2_M\": {\"axesToJointDeg\": 0.0, \"class\": \"FK middle\", \"joint\": \"SPINE2\", \"method\": \"unchanged\", \"mirror\": \"as\", \"offset\": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], \"offsetDeg\": 0.0, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_M\", \"translateOffset\": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]}, \"FKThumbFinger1_L\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"LArm_Finger11\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9999999998072755, -9.378355492117813e-06, 1.724807121220029e-05], [-1.1787605722906738e-05, -0.4157558193585571, -0.9094762770575973], [1.570037781707705e-05, -0.9094762770856322, 0.4157558191678822]], \"offsetDeg\": 179.9999, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[-0.9999999998072755, -9.378355492117813e-06, 1.724807121220029e-05], [-1.1787605722906738e-05, -0.4157558193585571, -0.9094762770575973], [1.570037781707705e-05, -0.9094762770856322, 0.4157558191678822]]}, \"FKThumbFinger1_R\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"RArm_Finger11\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9999999998226039, 8.7825037589917e-06, -1.6663129287969314e-05], [1.1503364343518029e-05, 0.4157545633211279, 0.9094768512421472], [1.4915255905433272e-05, -0.9094768512724916, 0.4157545631463464]], \"offsetDeg\": 65.4332, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[0.9999999998226039, 8.7825037589917e-06, -1.6663129287969314e-05], [1.1503364343518029e-05, 0.4157545633211279, 0.9094768512421472], [1.4915255905433272e-05, -0.9094768512724916, 0.4157545631463464]]}, \"FKThumbFinger2_L\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"LArm_Finger12\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9999999995930635, -4.710516780209852e-06, 2.8136878266304954e-05], [-2.6464798704747694e-05, -0.2151201827789615, -0.9765875824833943], [1.0653042590109517e-05, -0.9765875828306221, 0.21512018256675847]], \"offsetDeg\": 179.9992, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[-0.9999999995930635, -4.710516780209852e-06, 2.8136878266304954e-05], [-2.6464798704747694e-05, -0.2151201827789615, -0.9765875824833943], [1.0653042590109517e-05, -0.9765875828306221, 0.21512018256675847]]}, \"FKThumbFinger2_R\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"RArm_Finger12\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9999999997289568, 6.564468978495493e-06, -2.233817388852532e-05], [2.0403050202007557e-05, 0.21511872655148867, 0.9765879034017272], [1.1216140517039869e-05, -0.9765879035927966, 0.215118726359247]], \"offsetDeg\": 77.5775, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[0.9999999997289568, 6.564468978495493e-06, -2.233817388852532e-05], [2.0403050202007557e-05, 0.21511872655148867, 0.9765879034017272], [1.1216140517039869e-05, -0.9765879035927966, 0.215118726359247]]}, \"FKThumbFinger3_L\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"LArm_Finger13\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9868610390127881, 0.004190326812940487, 0.16151696765293988], [-0.16156476126494415, -0.03459654515190569, -0.9862554978203942], [0.0014551962072770763, -0.9993925756301939, 0.03481899164601743]], \"offsetDeg\": 173.3734, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[-0.9868610390127881, 0.004190326812940487, 0.16151696765293988], [-0.16156476126494415, -0.03459654515190569, -0.9862554978203942], [0.0014551962072770763, -0.9993925756301939, 0.03481899164601743]]}, \"FKThumbFinger3_R\": {\"axesToJointDeg\": 0.0, \"class\": \"finger\", \"joint\": \"RArm_Finger13\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9868620104524447, -0.004189340003730529, -0.1615110576898436], [0.16155882250804873, 0.03459521392449716, 0.986256517364185], [0.0014557457098181845, -0.9993926258502467, 0.03481752720365028]], \"offsetDeg\": 88.3876, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[0.9868620104524447, -0.004189340003730529, -0.1615110576898436], [0.16155882250804873, 0.03459521392449716, 0.986256517364185], [0.0014557457098181845, -0.9993926258502467, 0.03481752720365028]]}, \"FKToes_L\": {\"axesToJointDeg\": 0.0, \"class\": \"FK limb\", \"joint\": \"LLeg_Toe1\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9984511602133657, 0.007734536349175602, -0.055094987213420946], [-0.00024923931006876586, -0.9909011610464171, -0.13459133299224252], [-0.055634688354928824, -0.13436914074416667, 0.9893683416540698]], \"offsetDeg\": 179.7707, \"rotateOrderNew\": \"zyx\", \"rotateOrderOld\": \"zyx\", \"side\": \"_L\", \"translateOffset\": [[-0.9984511602133657, 0.007734536349175602, -0.055094987213420946], [-0.00024923931006876586, -0.9909011610464171, -0.13459133299224252], [-0.055634688354928824, -0.13436914074416667, 0.9893683416540698]]}, \"FKToes_R\": {\"axesToJointDeg\": 0.0, \"class\": \"FK limb\", \"joint\": \"RLeg_Toe1\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.998451041857832, -0.007739236739868326, 0.05509647200768907], [0.0002535260413598366, 0.9909007300497915, 0.1345944980723079], [-0.055636793020052346, -0.1343720484381868, 0.9893678283939545]], \"offsetDeg\": 8.3656, \"rotateOrderNew\": \"zyx\", \"rotateOrderOld\": \"zyx\", \"side\": \"_R\", \"translateOffset\": [[0.998451041857832, -0.007739236739868326, 0.05509647200768907], [0.0002535260413598366, 0.9909007300497915, 0.1345944980723079], [-0.055636793020052346, -0.1343720484381868, 0.9893678283939545]]}, \"FKWrist_L\": {\"axesToJointDeg\": 0.0, \"class\": \"FK limb\", \"joint\": \"LArm_Hand\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[-0.9457013954495457, 0.23790725554096115, -0.22147010725095517], [0.2989356257256711, 0.36908785353441176, -0.8800066181827055], [-0.12761803288243895, -0.898428791910816, -0.4201658524307852]], \"offsetDeg\": 176.748, \"rotateOrderNew\": \"zyx\", \"rotateOrderOld\": \"zyx\", \"side\": \"_L\", \"translateOffset\": [[-0.9457013954495457, 0.23790725554096115, -0.22147010725095517], [0.2989356257256711, 0.36908785353441176, -0.8800066181827055], [-0.12761803288243895, -0.898428791910816, -0.4201658524307852]]}, \"FKWrist_R\": {\"axesToJointDeg\": 0.0, \"class\": \"FK limb\", \"joint\": \"RArm_Hand\", \"method\": \"customOrient\", \"mirror\": {\"rotate\": [-1, -1, 1], \"translate\": [-1, -1, -1]}, \"offset\": [[0.9457015873552275, -0.23790709371820773, 0.22146946162475523], [-0.2989351625627711, -0.369089318103623, 0.8800061612542109], [-0.12761769570624842, -0.8984282330939732, -0.42016714974194347]], \"offsetDeg\": 114.9469, \"rotateOrderNew\": \"zyx\", \"rotateOrderOld\": \"zyx\", \"side\": \"_R\", \"translateOffset\": [[0.9457015873552275, -0.23790709371820773, 0.22146946162475523], [-0.2989351625627711, -0.369089318103623, 0.8800061612542109], [-0.12761769570624842, -0.8984282330939732, -0.42016714974194347]]}, \"IKArm_L\": {\"axesToJointDeg\": 0.0, \"class\": \"IK\", \"frames\": {\"2.0.0\": {\"rotate\": [[0.26904294758410596, -0.9177405453568659, 0.2921783423926878], [0.9625209474099081, 0.245431848747649, -0.1153977184239119], [0.03419529430183796, 0.3122747172417163, 0.9493762072114599]], \"translate\": [[0.26904294758410596, -0.9177405453568659, 0.2921783423926878], [0.9625209474099081, 0.245431848747649, -0.1153977184239119], [0.03419529430183796, 0.3122747172417163, 0.9493762072114599]]}}, \"joint\": \"LArm_Hand\", \"method\": \"jointOrient\", \"mirror\": \"as\", \"nodeType\": \"joint\", \"offset\": [[0.26904294758410596, -0.9177405453568659, 0.2921783423926878], [0.9625209474099081, 0.245431848747649, -0.1153977184239119], [0.03419529430183796, 0.3122747172417163, 0.9493762072114599]], \"offsetDeg\": 76.5895, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]}, \"IKArm_R\": {\"axesToJointDeg\": 0.0, \"class\": \"IK\", \"frames\": {\"2.0.0\": {\"rotate\": [[-0.26904228004981423, -0.9177407509179905, 0.292178311395765], [-0.9625210838518936, 0.24543076829890087, -0.11539887829951977], [0.03419670577955691, -0.31227496229556156, -0.9493760757661489]], \"translate\": [[-0.26904228004981423, -0.9177407509179905, 0.292178311395765], [-0.9625210838518936, 0.24543076829890087, -0.11539887829951977], [0.03419670577955691, -0.31227496229556156, -0.9493760757661489]]}}, \"joint\": \"RArm_Hand\", \"method\": \"jointOrient\", \"mirror\": \"as\", \"nodeType\": \"joint\", \"offset\": [[-0.26904228004981423, -0.9177407509179905, 0.292178311395765], [-0.9625210838518936, 0.24543076829890087, -0.11539887829951977], [0.03419670577955691, -0.31227496229556156, -0.9493760757661489]], \"offsetDeg\": 170.5725, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]}, \"IKExtraArm_L\": {\"axesToJointDeg\": 0.0, \"class\": \"IK\", \"frames\": {\"2.0.0\": {\"rotate\": [[0.26904294758410596, -0.9177405453568659, 0.292178342392688], [0.9625209474099081, 0.245431848747649, -0.1153977184239119], [0.03419529430183793, 0.31227471724171646, 0.9493762072114599]], \"translate\": [[0.26904294758410596, -0.9177405453568659, 0.292178342392688], [0.9625209474099081, 0.245431848747649, -0.1153977184239119], [0.03419529430183793, 0.31227471724171646, 0.9493762072114599]]}}, \"joint\": \"LArm_Hand\", \"method\": \"jointOrient\", \"mirror\": \"as\", \"nodeType\": \"joint\", \"offset\": [[0.26904294758410596, -0.9177405453568659, 0.292178342392688], [0.9625209474099081, 0.245431848747649, -0.1153977184239119], [0.03419529430183793, 0.31227471724171646, 0.9493762072114599]], \"offsetDeg\": 76.5895, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]}, \"IKExtraArm_R\": {\"axesToJointDeg\": 0.0, \"class\": \"IK\", \"frames\": {\"2.0.0\": {\"rotate\": [[-0.26904228004981423, -0.9177407509179905, 0.292178311395765], [-0.9625210838518936, 0.24543076829890087, -0.11539887829951977], [0.03419670577955691, -0.31227496229556156, -0.9493760757661489]], \"translate\": [[-0.26904228004981423, -0.9177407509179905, 0.292178311395765], [-0.9625210838518936, 0.24543076829890087, -0.11539887829951977], [0.03419670577955691, -0.31227496229556156, -0.9493760757661489]]}}, \"joint\": \"RArm_Hand\", \"method\": \"jointOrient\", \"mirror\": \"as\", \"nodeType\": \"joint\", \"offset\": [[-0.26904228004981423, -0.9177407509179905, 0.292178311395765], [-0.9625210838518936, 0.24543076829890087, -0.11539887829951977], [0.03419670577955691, -0.31227496229556156, -0.9493760757661489]], \"offsetDeg\": 170.5725, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]}, \"IKExtraLeg_L\": {\"axesToJointDeg\": 0.0, \"class\": \"IK\", \"frames\": {\"2.0.0\": {\"rotate\": [[1.3123077935439653e-07, -0.6474154390760917, 0.7621372902869236], [1.3938155585258016e-07, 0.7621372902869346, 0.647415439076077], [-0.9999999999999817, 2.126704867766449e-08, 1.90253641729754e-07]], \"translate\": [[1.3123077935439653e-07, -0.6474154390760917, 0.7621372902869236], [1.3938155585258016e-07, 0.7621372902869346, 0.647415439076077], [-0.9999999999999817, 2.126704867766449e-08, 1.90253641729754e-07]]}}, \"joint\": \"LLeg_Foot\", \"method\": \"jointOrient\", \"mirror\": \"as\", \"nodeType\": \"joint\", \"offset\": [[1.3123077935439653e-07, -0.6474154390760917, 0.7621372902869236], [1.3938155585258016e-07, 0.7621372902869346, 0.647415439076077], [-0.9999999999999817, 2.126704867766449e-08, 1.90253641729754e-07]], \"offsetDeg\": 96.8304, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]}, \"IKExtraLeg_R\": {\"axesToJointDeg\": 0.0, \"class\": \"IK\", \"frames\": {\"2.0.0\": {\"rotate\": [[3.4659672232262295e-07, -0.6474154149019296, 0.7621373108221655], [-2.7017146964070093e-07, 0.762137310822123, 0.6474154149020162], [-0.9999999999999033, -4.3029981805497997e-07, 8.924111982722138e-08]], \"translate\": [[3.4659672232262295e-07, -0.6474154149019296, 0.7621373108221655], [-2.7017146964070093e-07, 0.762137310822123, 0.6474154149020162], [-0.9999999999999033, -4.3029981805497997e-07, 8.924111982722138e-08]]}}, \"joint\": \"RLeg_Foot\", \"method\": \"jointOrient\", \"mirror\": \"as\", \"nodeType\": \"joint\", \"offset\": [[3.4659672232262295e-07, -0.6474154149019296, 0.7621373108221655], [-2.7017146964070093e-07, 0.762137310822123, 0.6474154149020162], [-0.9999999999999033, -4.3029981805497997e-07, 8.924111982722138e-08]], \"offsetDeg\": 96.8304, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]}, \"IKLeg_L\": {\"axesToJointDeg\": 0.0, \"class\": \"IK\", \"frames\": {\"2.0.0\": {\"rotate\": [[1.3123077979848574e-07, -0.6474154390760914, 0.7621372902869237], [1.3938155590809134e-07, 0.7621372902869347, 0.6474154390760768], [-0.9999999999999816, 2.1267048400108738e-08, 1.9025364217384322e-07]], \"translate\": [[1.3123077979848574e-07, -0.6474154390760914, 0.7621372902869237], [1.3938155590809134e-07, 0.7621372902869347, 0.6474154390760768], [-0.9999999999999816, 2.1267048400108738e-08, 1.9025364217384322e-07]]}}, \"joint\": \"LLeg_Foot\", \"method\": \"jointOrient\", \"mirror\": \"as\", \"nodeType\": \"joint\", \"offset\": [[1.3123077979848574e-07, -0.6474154390760914, 0.7621372902869237], [1.3938155590809134e-07, 0.7621372902869347, 0.6474154390760768], [-0.9999999999999816, 2.1267048400108738e-08, 1.9025364217384322e-07]], \"offsetDeg\": 96.8304, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]}, \"IKLeg_R\": {\"axesToJointDeg\": 0.0, \"class\": \"IK\", \"frames\": {\"2.0.0\": {\"rotate\": [[3.4659672232262295e-07, -0.6474154149019296, 0.7621373108221655], [-2.7017146964070093e-07, 0.762137310822123, 0.6474154149020162], [-0.9999999999999033, -4.3029981805497997e-07, 8.924111982722138e-08]], \"translate\": [[3.4659672232262295e-07, -0.6474154149019296, 0.7621373108221655], [-2.7017146964070093e-07, 0.762137310822123, 0.6474154149020162], [-0.9999999999999033, -4.3029981805497997e-07, 8.924111982722138e-08]]}}, \"joint\": \"RLeg_Foot\", \"method\": \"jointOrient\", \"mirror\": \"as\", \"nodeType\": \"joint\", \"offset\": [[3.4659672232262295e-07, -0.6474154149019296, 0.7621373108221655], [-2.7017146964070093e-07, 0.762137310822123, 0.6474154149020162], [-0.9999999999999033, -4.3029981805497997e-07, 8.924111982722138e-08]], \"offsetDeg\": 96.8304, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]}, \"TwistForeArm2_L\": {\"axesToJointDeg\": 0.0026, \"class\": \"twist ring\", \"joint\": \"LArm_ForeArm2\", \"method\": \"roll\", \"mirror\": \"as\", \"offset\": [[0.9999999999999992, 3.82991209302297e-08, -4.135903062765139e-25], [3.78142206276645e-08, -0.9873391270925362, 0.15862360515430082], [6.0751446361935735e-09, -0.1586236051543007, -0.9873391270925369]], \"offsetDeg\": 170.873, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[0.9999999999999992, 3.82991209302297e-08, -4.135903062765139e-25], [3.78142206276645e-08, -0.9873391270925362, 0.15862360515430082], [6.0751446361935735e-09, -0.1586236051543007, -0.9873391270925369]]}, \"TwistForeArm2_R\": {\"axesToJointDeg\": 0.0027, \"class\": \"twist ring\", \"joint\": \"RArm_ForeArm2\", \"method\": \"roll\", \"mirror\": \"as\", \"offset\": [[0.9999999999999992, -3.8299124760499126e-08, 0.0], [3.781421574065585e-08, 0.9873389007483682, 0.1586250140078874], [-6.075199201624002e-09, -0.15862501400788728, 0.9873389007483689]], \"offsetDeg\": 9.1271, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[0.9999999999999992, -3.8299124760499126e-08, 0.0], [3.781421574065585e-08, 0.9873389007483682, 0.1586250140078874], [-6.075199201624002e-09, -0.15862501400788728, 0.9873389007483689]]}, \"TwistForeArm3_L\": {\"axesToJointDeg\": 0.0026, \"class\": \"twist ring\", \"joint\": \"LArm_ForeArm3\", \"method\": \"roll\", \"mirror\": \"as\", \"offset\": [[0.9999999999999992, 3.829912098574085e-08, -4.135903062765139e-25], [3.781422068247282e-08, -0.9873391270925362, 0.15862360515430038], [6.075144644998936e-09, -0.15862360515430027, -0.9873391270925369]], \"offsetDeg\": 170.873, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[0.9999999999999992, 3.829912098574085e-08, -4.135903062765139e-25], [3.781422068247282e-08, -0.9873391270925362, 0.15862360515430038], [6.075144644998936e-09, -0.15862360515430027, -0.9873391270925369]]}, \"TwistForeArm3_R\": {\"axesToJointDeg\": 0.0027, \"class\": \"twist ring\", \"joint\": \"RArm_ForeArm3\", \"method\": \"roll\", \"mirror\": \"as\", \"offset\": [[0.9999999999999992, -3.829912470498798e-08, -4.1359030627651384e-25], [3.781421568584753e-08, 0.9873389007483683, 0.15862501400788712], [-6.0751991928185325e-09, -0.158625014007887, 0.9873389007483689]], \"offsetDeg\": 9.1271, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[0.9999999999999992, -3.829912470498798e-08, -4.1359030627651384e-25], [3.781421568584753e-08, 0.9873389007483683, 0.15862501400788712], [-6.0751991928185325e-09, -0.158625014007887, 0.9873389007483689]]}, \"TwistUpperArm1_L\": {\"axesToJointDeg\": 1.2385, \"class\": \"twist ring\", \"joint\": \"LArm_UpperTwist1\", \"method\": \"roll\", \"mirror\": \"as\", \"offset\": [[0.9999999999999991, -4.214684837244853e-08, 0.0], [-4.0355101528614206e-08, -0.9574879993872654, 0.2884731027832065], [-1.2158232122533566e-08, -0.28847310278320626, -0.9574879993872663]], \"offsetDeg\": 163.2334, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[0.9999999999999991, -4.214684837244853e-08, 0.0], [-4.0355101528614206e-08, -0.9574879993872654, 0.2884731027832065], [-1.2158232122533566e-08, -0.28847310278320626, -0.9574879993872663]]}, \"TwistUpperArm1_R\": {\"axesToJointDeg\": 1.2386, \"class\": \"twist ring\", \"joint\": \"RArm_UpperTwist1\", \"method\": \"roll\", \"mirror\": \"as\", \"offset\": [[0.9999999999999991, 4.214685066228353e-08, 0.0], [-4.161899007955294e-08, 0.9874756814700035, 0.15777128542719815], [6.6495628056966295e-09, -0.15777128542719798, 0.9874756814700044]], \"offsetDeg\": 9.0776, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[0.9999999999999991, 4.214685066228353e-08, 0.0], [-4.161899007955294e-08, 0.9874756814700035, 0.15777128542719815], [6.6495628056966295e-09, -0.15777128542719798, 0.9874756814700044]]}, \"TwistUpperArm2_L\": {\"axesToJointDeg\": 1.2385, \"class\": \"twist ring\", \"joint\": \"LArm_UpperTwist2\", \"method\": \"roll\", \"mirror\": \"as\", \"offset\": [[0.9999999999999991, -4.2146848330815174e-08, 0.0], [-4.108358008925556e-08, -0.9747722953513882, 0.22320164026141215], [-9.407245679286906e-09, -0.22320164026141193, -0.9747722953513891]], \"offsetDeg\": 167.1028, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_L\", \"translateOffset\": [[0.9999999999999991, -4.2146848330815174e-08, 0.0], [-4.108358008925556e-08, -0.9747722953513882, 0.22320164026141215], [-9.407245679286906e-09, -0.22320164026141193, -0.9747722953513891]]}, \"TwistUpperArm2_R\": {\"axesToJointDeg\": 1.2386, \"class\": \"twist ring\", \"joint\": \"RArm_UpperTwist2\", \"method\": \"roll\", \"mirror\": \"as\", \"offset\": [[0.9999999999999991, 4.214685057901679e-08, 0.0], [-4.161899039475767e-08, 0.9874756908996193, 0.1577712264081057], [6.6495603050906585e-09, -0.15777122640810554, 0.9874756908996202]], \"offsetDeg\": 9.0776, \"rotateOrderNew\": \"xyz\", \"rotateOrderOld\": \"xyz\", \"side\": \"_R\", \"translateOffset\": [[0.9999999999999991, 4.214685057901679e-08, 0.0], [-4.161899039475767e-08, 0.9874756908996193, 0.1577712264081057], [6.6495603050906585e-09, -0.15777122640810554, 0.9874756908996202]]}}, \"convert\": \"old channel rotation L_old -> L_new = offset * L_old * inverse(offset) (same rotate order); translation t_new = t_old * inverse(offset) (row vectors); twist rings unchanged\", \"convertFrom\": [\"1.0.0-pa\", \"1.1.0-pa\", \"1.2.0-pa\", \"1.3.0-pa\", \"1.4.0-pa\", \"2.0.0-pa\"], \"frames\": \"per control frames[version]: the rotate and translate frames that rig version had, where they differ from this rig's; rigs before 2.0.0 had AS's frames (identity). From source S: L_new = M L_old M^-1 with M = offset * inverse(rotate_S); t_new = t_old * translate_S * inverse(translateOffset)\", \"ikControlJoints\": {\"align\": {\"AlignIKToAnkle_L\": {\"after_deg\": 0.0, \"before_deg\": 96.8304}, \"AlignIKToAnkle_R\": {\"after_deg\": 0.0, \"before_deg\": 96.8304}, \"AlignIKToWrist_L\": {\"after_deg\": 0.0, \"before_deg\": 76.5895}, \"AlignIKToWrist_R\": {\"after_deg\": 0.0, \"before_deg\": 170.5725}}, \"controls\": [\"IKArm_L\", \"IKArm_R\", \"IKExtraArm_L\", \"IKExtraArm_R\", \"IKExtraLeg_L\", \"IKExtraLeg_R\", \"IKLeg_L\", \"IKLeg_R\"], \"mechanism\": \"IK hand and foot controls and their IKExtra controls are joints (fo4ControlJoint): jointOrient = game joint orientation, translate in AS's frame; IK<limb> offsetParentMatrix and IKSub<limb> offsetParentMatrix carry inverse(jointOrient); AlignIKTo targets re-aimed (orientConstraint)\", \"multMatrixFixed\": {\"IKArm_L\": [\"PoleOffsetArmMMArm_L.matrixIn[2]\"], \"IKArm_R\": [\"PoleOffsetArmMMArm_R.matrixIn[2]\"], \"IKLeg_L\": [\"PoleOffsetLegMMLeg_L.matrixIn[2]\"], \"IKLeg_R\": [\"PoleOffsetLegMMLeg_R.matrixIn[2]\"]}}, \"left\": \"game\", \"mechanism\": \"AdvancedSkeleton Control Orient (asControlOrientDetach/Attach, CustomOrient nodes, customAxis); twist rings by offsetParentMatrix roll\", \"mirror\": \"FK limb and finger pairs: left = right * (-rx, -ry, +rz) through fo4_rig_tools.mirror_pose and the panel Mirror; IK, poles, roll and middle controls by AS's own rule (world space flip). AS's Mirror menu is wrong for FK limbs and fingers.\", \"multMatrixFixed\": {}, \"rotateOrder\": \"unchanged (AS rotate orders; AS IK to FK align depends on them)\", \"setErrors\": {}, \"shapesRestored\": {\"FKAnkle_L\": 11.64318, \"FKAnkle_R\": 5.395896, \"FKChest_M\": 2.229988, \"FKElbow_L\": 15.557913, \"FKElbow_R\": 1.241798, \"FKHead_M\": 0.729888, \"FKHip_L\": 30.173423, \"FKHip_R\": 21.497454, \"FKIndexFinger1_L\": 4.151642, \"FKIndexFinger1_R\": 3.142872, \"FKIndexFinger2_L\": 4.076883, \"FKIndexFinger2_R\": 3.474837, \"FKIndexFinger3_L\": 4.121819, \"FKIndexFinger3_R\": 3.240863, \"FKKnee_L\": 20.80948, \"FKKnee_R\": 14.803045, \"FKMiddleFinger1_L\": 4.161106, \"FKMiddleFinger1_R\": 3.002372, \"FKMiddleFinger2_L\": 4.127601, \"FKMiddleFinger2_R\": 3.296092, \"FKMiddleFinger3_L\": 4.116653, \"FKMiddleFinger3_R\": 3.090843, \"FKPinkyFinger1_L\": 4.156412, \"FKPinkyFinger1_R\": 3.091095, \"FKPinkyFinger2_L\": 4.091155, \"FKPinkyFinger2_R\": 3.433467, \"FKPinkyFinger3_L\": 4.139001, \"FKPinkyFinger3_R\": 3.058839, \"FKRingFinger1_L\": 4.155786, \"FKRingFinger1_R\": 3.098976, \"FKRingFinger2_L\": 4.126685, \"FKRingFinger2_R\": 3.300419, \"FKRingFinger3_L\": 4.118421, \"FKRingFinger3_R\": 3.024987, \"FKRoot_M\": 0.009813, \"FKScapula_L\": 20.503459, \"FKScapula_R\": 0.137623, \"FKShoulder_L\": 22.472797, \"FKShoulder_R\": 1.800154, \"FKThumbFinger1_L\": 4.066691, \"FKThumbFinger1_R\": 2.249478, \"FKThumbFinger2_L\": 4.137539, \"FKThumbFinger2_R\": 2.607271, \"FKThumbFinger3_L\": 4.154382, \"FKThumbFinger3_R\": 2.901258, \"FKToes_L\": 10.381233, \"FKToes_R\": 0.758639, \"FKWrist_L\": 13.326635, \"FKWrist_R\": 11.477134, \"IKArm_L\": 12.335147, \"IKArm_R\": 21.20666, \"IKLeg_L\": 34.866228, \"IKLeg_R\": 34.911482}, \"translate\": \"per control translateOffset: the frame of the translate channels against AS's (row vectors, W = offset * W_AS); equal to offset for Control Orient controls, identity for jointOrient controls (world X, Y, Z at rest)\", \"twistRolls\": {\"TwistForeArm2_L\": {\"fixed\": [], \"roll_deg\": 170.873}, \"TwistForeArm2_R\": {\"fixed\": [], \"roll_deg\": 9.1271}, \"TwistForeArm3_L\": {\"fixed\": [], \"roll_deg\": 170.873}, \"TwistForeArm3_R\": {\"fixed\": [], \"roll_deg\": 9.1271}, \"TwistUpperArm1_L\": {\"fixed\": [], \"roll_deg\": 163.2334}, \"TwistUpperArm1_R\": {\"fixed\": [], \"roll_deg\": 9.0776}, \"TwistUpperArm2_L\": {\"fixed\": [], \"roll_deg\": 167.1028}, \"TwistUpperArm2_R\": {\"fixed\": [], \"roll_deg\": 9.0776}}, \"userAttributesRestored\": 2, \"zeroPoseAfter\": 1.272361317082906e-06, \"zeroPoseBefore\": 1.272361317082906e-06}");
 	setAttr ".controlAxesLeft" -type "string" "game";
 	setAttr ".untexturedTones" -type "string" "{\"files\": {\"fo4tex_basehumanmaleskinhands_diffuse\": \"skin\", \"fo4tex_basehumanskin_diffuse\": \"skin\", \"fo4tex_basehumanskinhead_diffuse\": \"skin\", \"fo4tex_eyelashes_diffuse\": \"lash\", \"fo4tex_eyes_diffuse\": \"eyes\", \"fo4tex_mouth_diffuse\": \"mouth\", \"fo4tex_paframe01_diffuse\": \"paframe\", \"fo4tex_pahandhd01_diffuse\": \"paframe\", \"fo4tex_pajetpack1_diffuse\": \"jetpack\", \"fo4tex_t60arm01_diffuse\": \"paarmor\", \"fo4tex_t60body01_diffuse\": \"paarmor\", \"fo4tex_t60helmet01_diffuse\": \"paarmor\", \"fo4tex_t60leg01_diffuse\": \"paarmor\", \"fo4tex_vaultsuit111_diffuse\": \"paframe\"}, \"tones\": {\"eyes\": [0.55, 0.55, 0.53], \"floor\": [0.09, 0.09, 0.09], \"hair\": [0.02, 0.02, 0.02], \"jetpack\": [0.1, 0.1, 0.1], \"lash\": [0.015, 0.015, 0.015], \"mouth\": [0.32, 0.32, 0.32], \"paarmor\": [0.16, 0.16, 0.16], \"paframe\": [0.05, 0.05, 0.05], \"pipboy\": [0.09, 0.1, 0.055], \"pipscreen\": [0.03, 0.045, 0.03], \"skin\": [0.2, 0.2, 0.2], \"suit\": [0.07, 0.09, 0.13]}}";
+	setAttr ".boneOffsets" -type "string" (
+		"{\"approximate\": [\"LArm_UpperTwist2\", \"RArm_UpperTwist2\"], \"controlsFollow\": true, \"counts\": {\"extra\": 15, \"fk\": 51, \"ik\": 12, \"ring\": 8}, \"followers\": {\"FKOffsetAnkle_L\": [\"fk\", \"LLeg_Foot\"], \"FKOffsetAnkle_R\": [\"fk\", \"RLeg_Foot\"], \"FKOffsetChest_M\": [\"fk\", \"Chest\"], \"FKOffsetElbow_L\": [\"fk\", \"LArm_ForeArm1\"], \"FKOffsetElbow_R\": [\"fk\", \"RArm_ForeArm1\"], \"FKOffsetHead_M\": [\"fk\", \"HEAD\"], \"FKOffsetHip_L\": [\"fk\", \"LLeg_Thigh\"], \"FKOffsetHip_R\": [\"fk\", \"RLeg_Thigh\"], \"FKOffsetIndexFinger1_L\": [\"fk\", \"LArm_Finger21\"], \"FKOffsetIndexFinger1_R\": [\"fk\", \"RArm_Finger21\"], \"FKOffsetIndexFinger2_L\": [\"fk\", \"LArm_Finger22\"], \"FKOffsetIndexFinger2_R\": [\"fk\", \"RArm_Finger22\"], \"FKOffsetIndexFinger3_L\": [\"fk\", \"LArm_Finger23\"], \"FKOffsetIndexFinger3_R\": [\"fk\", \"RArm_Finger23\"], \"FKOffsetKnee_L\": [\"fk\", \"LLeg_Calf\"], \"FKOffsetKnee_R\": [\"fk\", \"RLeg_Calf\"], \"FKOffsetMiddleFinger1_L\": [\"fk\", \"LArm_Finger31\"], \"FKOffsetMiddleFinger1_R\": [\"fk\", \"RArm_Finger31\"], \"FKOffsetMiddleFinger2_L\": [\"fk\", \"LArm_Finger32\"], \"FKOffsetMiddleFinger2_R\": [\"fk\", \"RArm_Finger32\"], \"FKOffsetMiddleFinger3_L\": [\"fk\", \"LArm_Finger33\"], \"FKOffsetMiddleFinger3_R\": [\"fk\", \"RArm_Finger33\"], \"FKOffsetNeck_M\": [\"fk\", \"Neck\"], \"FKOffsetPinkyFinger1_L\": [\"fk\", \"LArm_Finger51\"], \"FKOffsetPinkyFinger1_R\": [\"fk\", \"RArm_Finger51\"], \"FKOffsetPinkyFinger2_L\": [\"fk\", \"LArm_Finger52\"], \"FKOffsetPinkyFinger2_R\": [\"fk\", \"RArm_Finger52\"], \"FKOffsetPinkyFinger3_L\": [\"fk\", \"LArm_Finger53\"], \"FKOffsetPinkyFinger3_R\": [\"fk\", \"RArm_Finger53\"], \"FKOffsetRingFinger1_L\": [\"fk\", \"LArm_Finger41\"], \"FKOffsetRingFinger1_R\": [\"fk\", \"RArm_Finger41\"], \"FKOffsetRingFinger2_L\": [\"fk\", \"LArm_Finger42\"], \"FKOffsetRingFinger2_R\": [\"fk\", \"RArm_Finger42\"], \"FKOffsetRingFinger3_L\": [\"fk\", \"LArm_Finger43\"], \"FKOffsetRingFinger3_R\": [\"fk\", \"RArm_Finger43\"], \"FKOffsetScapula_L\": [\"fk\", \"LArm_Collarbone\"], \"FKOffsetScapula_R\": [\"fk\", \"RArm_Collarbone\"], \"FKOffsetShoulder_L\": [\"fk\", \"LArm_UpperArm\"], \"FKOffsetShoulder_R\": [\"fk\", \"RArm_UpperArm\"], \"FKOffsetSpine1_M\": [\"fk\", \"SPINE1\"], \"FKOffsetSpine2_M\": [\"fk\", \"SPINE2\"], \"FKOffsetThumbFinger1_L\": [\"fk\", \"LArm_Finger11\"], \"FKOffsetThumbFinger1_R\": [\"fk\", \"RArm_Finger11\"], \"FKOffsetThumbFinger2_L\": [\"fk\", \"LArm_Finger12\"], \"FKOffsetThumbFinger2_R\": [\"fk\", \"RArm_Finger12\"], \"FKOffsetThumbFinger3_L\": [\"fk\", \"LArm_Finger13\"], \"FKOffsetThumbFinger3_R\": [\"fk\", \"RArm_Finger13\"], \"FKOffsetToes_L\": [\"fk\", \"LLeg_Toe1\"], \"FKOffsetToes_R\": [\"fk\", \"RLeg_Toe1\"], \"FKOffsetWrist_L\": [\"fk\", \"LArm_Hand\"], \"FKOffsetWrist_R\": [\"fk\", \"RArm_Hand\"], \"IKXAnkle_L\": [\"ik\", \"LLeg_Foot\"], \"IKXAnkle_R\": [\"ik\", \"RLeg_Foot\"], \"IKXElbow_L\": [\"ik\", \"LArm_ForeArm1\"], \"IKXElbow_R\": [\"ik\", \"RArm_ForeArm1\"], \"IKXKnee_L\": [\"ik\", \"LLeg_Calf\"], \"IKXKnee_R\": [\"ik\", \"RLeg_Calf\"], \"IKXOffsetHip_L\": [\"ik\", \"LLeg_Thigh\"], \"IKXOffsetHip_R\": [\"ik\", \"RLeg_Thigh\"], \"IKXOffsetShoulder_L\": [\"ik\", \"LArm_UpperArm\"], \"IKXOffsetShoulder_R\": [\"ik\", \"RArm_UpperArm\"], \"IKXWrist_L\": [\"ik\", \"LArm_Hand\"], \"IKXWrist_R\": [\"ik\", \"RArm_Hand\"], \"OffsetBackArmor_M\": [\"extra\", \"Back_Armor\"], \"OffsetCalfArmor1_L\": [\"extra\", \"LLeg_Calf_Armor1\"], \"OffsetCalfArmor1_R\": [\"extra\", \"RLeg_Calf_Armor1\"], \"OffsetCalfArmor2_L\": [\"extra\", \"LLeg_Calf_Armor2\"], \"OffsetCalfArmor2_R\": [\"extra\", \"RLeg_Calf_Armor2\"], \"OffsetForeArmArmor_L\": [\"extra\", \"LArm_ForeArm_Armor\"], \"OffsetForeArmArmor_R\": [\"extra\", \"RArm_ForeArm_Armor\"], \"OffsetHelmetArmor_M\": [\"extra\", \"Helmet_Armor\"], \"OffsetPauldronArmor_M\": [\"extra\", \"Pauldron_Armor\"], \"OffsetPipboyBone_L\": [\"extra\", \"PipboyBone\"], \"OffsetTankArmor_M\": [\"extra\", \"Tank_Armor\"], \"OffsetThighArmor_L\": [\"extra\", \"LLeg_Thigh_Armor\"], \"OffsetThighArmor_R\": [\"extra\", \"RLeg_Thigh_Armor\"], \"OffsetUpperArmArmor_L\": [\"extra\", \"LArm_UpperArm_Armor\"], \"OffsetUpperArmArmor_R\": [\"extra\", \"RArm_UpperArm_Armor\"], \"TwistForeArm2_L\": [\"ring\", \"LArm_ForeArm2\"], \"TwistForeArm2_R\": [\"ring\", \"RArm_ForeArm2\"], \"TwistForeArm3_L\": [\"ring\", \"LArm_ForeArm3\"], \"TwistForeArm3_R\": [\"ring\", \"RArm_ForeArm3\"], \"TwistUpperArm1_L\": [\"ring\", \"LArm_UpperTwist1\"], \"TwistUpperArm1_R\": [\"ring\", \"RArm_UpperTwist1\"], \"TwistUpperArm2_L\": [\"ring\", \"LArm_UpperTwist2\"], \"TwistUpperArm2_R\": [\"ring\", \"RArm_UpperTwist2\"]}, \"joints\": [\"Back_Armor\", \"Chest\", \"HEAD\", \"Helmet_Armor\", \"LArm_Collarbone\", \"LArm_Finger11\", \"LArm_Finger12\", \"LArm_Finger13\", \"LArm_Finger21\", \"LArm_Finger22\", \"LArm_Finger23\", \"LArm_Finger31\", \"LArm_Finger32\", \"LArm_Finger33\", \"LArm_Finger41\", \"LArm_Finger42\", \"LArm_Finger43\", \"LArm_Finger51\", \"LArm_Finger52\", \"LArm_Finger53\", \"LArm_ForeArm1\", \"LArm_ForeArm2\", \"LArm_ForeArm3\", \"LArm_ForeArm_Armor\", \"LArm_Hand\", \"LArm_UpperArm\", \"LArm_UpperArm_Armor\", \"LArm_UpperTwist1\", \"LArm_UpperTwist2\", \"LLeg_Calf\", \"LLeg_Calf_Armor1\", \"LLeg_Calf_Armor2\", \"LLeg_Foot\", \"LLeg_Thigh\", \"LLeg_Thigh_Armor\", \"LLeg_Toe1\", \"Neck\", \"Pauldron_Armor\", \"Pelvis\", \"PipboyBone\", \"RArm_Collarbone\", \"RArm_Finger11\", \"RArm_Finger12\", \"RArm_Finger13\", \"RArm_Finger21\", \"RArm_Finger22\", \"RArm_Finger23\", \"RArm_Finger31\", \"RArm_Finger32\", \"RArm_Finger33\", \"RArm_Finger41\", \"RArm_Finger42\", \"RArm_Finger43\", \"RArm_Finger51\", \"RArm_Finger52\", \"RArm_Finger53\", \"RArm_ForeArm1\", \"RArm_ForeArm2\", \"RArm_ForeArm3\", \"RArm_ForeArm_Armor\", \"RArm_Hand\", \"RArm_UpperArm\", \"RArm_UpperArm_Armor\", \"RArm_UpperTwist1\", \"RArm_UpperTwist2\", \"RLeg_Calf\", \"RLeg_Calf_Armor1\", \"RLeg_Calf_Armor2\", \"RLeg_Foot\", \"RLeg_Thigh\", \"RLeg_Thigh_Armor\", \"RLeg_Toe1\", \"SPINE1\", \"SPINE2\", \"Tank_Armor\"], \"leg_solve\": {\"_L\": {\"calf\": \"LLeg_Calf\", \"foot\": \"LLeg_Foot\", \"hip_parent\": \"Pelvis\", \"rest_lengths\": {\"Calf\": 52.541229248094695, \"Thigh\": 34.29799270631252}, \"thigh\": \"LLeg_Thigh\"}, \"_R\": {\"calf\": \"RLeg_Calf\", \"foot\": \"RLeg_Foot\", \"hip_parent\": \"Pelvis\", \"rest_lengths\": {\"Calf\": 52.540794372560946, \"Thigh\": 34.29792022705563}, \"thigh\": \"RLeg_Thigh\"}}, \"limits\": [\"ik stretch and anti pop count the change along the bones only\", \"ik toe chain and foot roll keep build lengths\", \"ik spine chain unchanged\", \"offset below a twist bone is carried in the untwisted frame\"], \"version\": 1, \"zero_offset\": {\"after_self_test\": {\"largest_with_ik\": 0.019085788136447235, \"no_ik_values_not_equal\": 0, \"where\": \"LLeg_Calf in pose ik2\"}, \"largest_difference\": 0.0, \"nodes\": 468, \"poses\": [\"rest\", \"fk\", \"ik\", \"blend\", \"ik2\"], \"values_not_equal\": 0, \"where\": null}}");
+	setAttr ".zeroPose" -type "string" (
+		"{\"controls\": {\"AnimObjectA_M\": {\"holder\": \"ZeroAnimObjectA_M\", \"node\": null}, \"AnimObjectB_M\": {\"holder\": \"ZeroAnimObjectB_M\", \"node\": null}, \"AnimObjectL1_L\": {\"holder\": \"ZeroAnimObjectL1_L\", \"node\": null}, \"AnimObjectL2_L\": {\"holder\": \"ZeroAnimObjectL2_L\", \"node\": null}, \"AnimObjectL3_L\": {\"holder\": \"ZeroAnimObjectL3_L\", \"node\": null}, \"AnimObjectR1_R\": {\"holder\": \"ZeroAnimObjectR1_R\", \"node\": null}, \"AnimObjectR2_R\": {\"holder\": \"ZeroAnimObjectR2_R\", \"node\": null}, \"AnimObjectR3_R\": {\"holder\": \"ZeroAnimObjectR3_R\", \"node\": null}, \"IKArm_L\": {\"holder\": \"ZeroIKArm_L\", \"node\": \"IKArm_L_zeroPoseMM\"}, \"IKArm_R\": {\"holder\": \"ZeroIKArm_R\", \"node\": \"IKArm_R_zeroPoseMM\"}, \"PelvisArmor_M\": {\"holder\": \"ZeroPelvisArmor_M\", \"node\": null}, \"WeaponBolt_R\": {\"holder\": \"ZeroWeaponBolt_R\", \"node\": null}, \"WeaponExtra1_R\": {\"holder\": \"ZeroWeaponExtra1_R\", \"node\": null}, \"WeaponExtra2_R\": {\"holder\": \"ZeroWeaponExtra2_R\", \"node\": null}, \"WeaponExtra3_R\": {\"holder\": \"ZeroWeaponExtra3_R\", \"node\": null}, \"WeaponIKTargetLMirror_R\": {\"holder\": \"ZeroWeaponIKTargetLMirror_R\", \"node\": null}, \"WeaponIKTargetL_R\": {\"holder\": \"ZeroWeaponIKTargetL_R\", \"node\": null}, \"WeaponIKTargetRMirror_R\": {\"holder\": \"ZeroWeaponIKTargetRMirror_R\", \"node\": null}, \"WeaponIKTargetR_R\": {\"holder\": \"ZeroWeaponIKTargetR_R\", \"node\": null}, \"WeaponLeft_L\": {\"holder\": \"ZeroWeaponLeft_L\", \"node\": null}, \"WeaponMagazineChild1_R\": {\"holder\": \"ZeroWeaponMagazineChild1_R\", \"node\": null}, \"WeaponMagazineChild2_R\": {\"holder\": \"ZeroWeaponMagazineChild2_R\", \"node\": null}, \"WeaponMagazineChild3_R\": {\"holder\": \"ZeroWeaponMagazineChild3_R\", \"node\": null}, \"WeaponMagazineChild4_R\": {\"holder\": \"ZeroWeaponMagazineChild4_R\", \"node\": null}, \"WeaponMagazineChild5_R\": {\"holder\": \"ZeroWeaponMagazineChild5_R\", \"node\": null}, \"WeaponMagazine_R\": {\"holder\": \"ZeroWeaponMagazine_R\", \"node\": null}, \"WeaponOptics1_R\": {\"holder\": \"ZeroWeaponOptics1_R\", \"node\": null}, \"WeaponOptics2_R\": {\"holder\": \"ZeroWeaponOptics2_R\", \"node\": null}, \"WeaponTrigger_R\": {\"holder\": \"ZeroWeaponTrigger_R\", \"node\": null}, \"Weapon_R\": {\"holder\": \"ZeroWeapon_R\", \"node\": null}}, \"group\": \"fo4ZeroPose\", \"version\": 1}");
 createNode network -n "fo4ASAttributeSink";
 	rename -uid "EC9CB7CB-4C15-40F3-581D-CAA3A5C2C33B";
 	addAttr -ci true -sn "notes" -ln "notes" -dt "string";
@@ -317668,6 +318582,2123 @@ createNode shadingEngine -n "fo4Panel_mat13SG";
 	setAttr ".ro" yes;
 createNode materialInfo -n "materialInfo68";
 	rename -uid "19108C8F-402D-F0B7-383D-F5AAB0CD708D";
+createNode composeMatrix -n "Back_Armor_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "582C614C-460D-10B7-ADBD-1E91DF404D37";
+createNode composeMatrix -n "Chest_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "7904DD0D-4327-B8AB-C0F8-FAA3C1A04B63";
+createNode composeMatrix -n "HEAD_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "4300ABE4-4309-1723-3388-7C8309159CDA";
+createNode composeMatrix -n "Helmet_Armor_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "C2A8BE93-4D24-F603-0374-AF86270713B2";
+createNode composeMatrix -n "LArm_Collarbone_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "63E473C7-4FEA-B21C-403E-2FA2C8590CC4";
+createNode composeMatrix -n "LArm_Finger11_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "CC4D0D0A-48B7-454A-B01E-339E29AD437F";
+createNode composeMatrix -n "LArm_Finger12_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "C8E3462C-4A99-5210-A97A-ABAED549512C";
+createNode composeMatrix -n "LArm_Finger13_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "75394346-440B-EE46-5F01-A2B5CDE07E3D";
+createNode composeMatrix -n "LArm_Finger21_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "311AF845-463D-3081-D8F7-D8AEE7FC9AFC";
+createNode composeMatrix -n "LArm_Finger22_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "137ED04A-468A-C3CE-13F7-308C4D9F24CC";
+createNode composeMatrix -n "LArm_Finger23_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "72E24E19-40CF-AE75-39AF-C2AFBCA30B01";
+createNode composeMatrix -n "LArm_Finger31_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "5C3E7D8B-4191-349C-DAE6-5CACF6D7F440";
+createNode composeMatrix -n "LArm_Finger32_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "1D564019-4843-F395-330A-3D843F08A075";
+createNode composeMatrix -n "LArm_Finger33_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "D619B048-4574-87B2-4E91-6AA507D5996D";
+createNode composeMatrix -n "LArm_Finger41_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "97180848-4258-2749-6464-419A5437C834";
+createNode composeMatrix -n "LArm_Finger42_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "124CD012-4D35-CA0F-93BD-ADBE34651009";
+createNode composeMatrix -n "LArm_Finger43_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "29F43F17-424E-34DC-EA72-D78B54B19D46";
+createNode composeMatrix -n "LArm_Finger51_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "52FEB6AE-44E1-6B8B-5BA9-839B58EFD7CB";
+createNode composeMatrix -n "LArm_Finger52_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "4E3C7870-48C7-06F0-BA63-D786572E40F9";
+createNode composeMatrix -n "LArm_Finger53_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "240AA645-4D49-AB78-4847-B39E33FA1683";
+createNode composeMatrix -n "LArm_ForeArm1_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "114AED10-4B1F-7A5C-AE88-F79EA1A0AA93";
+createNode composeMatrix -n "LArm_ForeArm2_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "5A5DC6D1-42BE-9525-206F-268F46FB93B4";
+createNode composeMatrix -n "LArm_ForeArm3_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "BCBED44B-4ACD-CDB6-2ACB-8FAAACC4C00A";
+createNode composeMatrix -n "LArm_ForeArm_Armor_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "E65CC9A5-473F-5759-9BB1-00B8A38B0A6B";
+createNode composeMatrix -n "LArm_Hand_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "6E7BD4A2-48DE-0EC6-174E-F8BB31493DCD";
+createNode composeMatrix -n "LArm_UpperArm_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "3E65F253-4B3F-221E-FAE1-E48B5065E97C";
+createNode composeMatrix -n "LArm_UpperArm_Armor_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "62024730-4E19-CB46-567E-D4B0497B3868";
+createNode composeMatrix -n "LArm_UpperTwist1_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "A975CE8E-4184-4E5F-AE02-41B274AF0179";
+createNode composeMatrix -n "LArm_UpperTwist2_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "DDB71012-49D6-40B1-4556-7483DF587FAB";
+createNode composeMatrix -n "LLeg_Calf_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "B09E9AAE-4A18-BECB-5C3B-0198BE7EF20A";
+createNode composeMatrix -n "LLeg_Calf_Armor1_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "14ADCAF0-4FAB-1868-4A5A-CBA6CC2FDAA9";
+createNode composeMatrix -n "LLeg_Calf_Armor2_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "2D2C70EE-439E-EC10-C5BE-69BD3CEC7E60";
+createNode composeMatrix -n "LLeg_Foot_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "21FAEDBE-4991-C966-D7D2-3B8B69A19FD7";
+createNode composeMatrix -n "LLeg_Thigh_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "3C24C3D4-4781-26EE-0058-97BA0231D308";
+createNode composeMatrix -n "LLeg_Thigh_Armor_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "8983F7F3-445C-C06C-807F-8F9FC8BDEE32";
+createNode composeMatrix -n "LLeg_Toe1_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "BE8B0DAA-4EB6-CC76-32BD-8AA61D39EFD9";
+createNode composeMatrix -n "Neck_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "D917DE45-4D0F-9E1F-BFCD-E7B91A443DBE";
+createNode composeMatrix -n "Pauldron_Armor_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "5ED52A10-4EA0-ED7A-3351-4A93B3F1E389";
+createNode composeMatrix -n "Pelvis_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "DF6CBAE0-4C71-931E-5AFD-C9AE5AEF18BD";
+createNode composeMatrix -n "PipboyBone_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "D4A7D74E-4BFD-A283-DE65-0CB46CA29381";
+createNode composeMatrix -n "RArm_Collarbone_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "A03A1098-47E7-CF72-F42B-7196187907F8";
+createNode composeMatrix -n "RArm_Finger11_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "B1F9292B-49BD-E938-F891-938E4396B2CD";
+createNode composeMatrix -n "RArm_Finger12_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "810685BB-4E00-A54E-5D4E-FB8B205D9367";
+createNode composeMatrix -n "RArm_Finger13_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "BECAFE5E-45E0-AB36-6254-DC9503D262A4";
+createNode composeMatrix -n "RArm_Finger21_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "CBD80CAD-4723-DFAA-201F-2CB1218C8006";
+createNode composeMatrix -n "RArm_Finger22_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "B6575392-4125-4BA3-16B3-FCAFE72816B3";
+createNode composeMatrix -n "RArm_Finger23_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "4812F987-4A14-50D8-62A6-71AE66672DA0";
+createNode composeMatrix -n "RArm_Finger31_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "CC6A465D-4F8C-AD80-BA90-3CABA7F86EA8";
+createNode composeMatrix -n "RArm_Finger32_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "B855A394-42C7-C597-8CCD-61A8D0C5F011";
+createNode composeMatrix -n "RArm_Finger33_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "E01F3A37-40E7-7BFE-4C50-5A9B71D3711B";
+createNode composeMatrix -n "RArm_Finger41_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "51BD991B-408E-FBE3-01CF-4B85A513A2A9";
+createNode composeMatrix -n "RArm_Finger42_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "8E573790-45CF-A4CD-C6D1-DA81A214409B";
+createNode composeMatrix -n "RArm_Finger43_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "482E3AF8-4299-86E0-8DE0-2F8D9379E5ED";
+createNode composeMatrix -n "RArm_Finger51_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "5CA16B1A-4BAF-5158-2E92-559F1AA163C3";
+createNode composeMatrix -n "RArm_Finger52_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "414FCD59-4CE1-269E-7B97-8493025E2C4B";
+createNode composeMatrix -n "RArm_Finger53_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "A60B4CEB-44BB-EC15-84AB-33AEBF6E52E5";
+createNode composeMatrix -n "RArm_ForeArm1_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "D9A03716-4AAF-73D4-C5E2-7AAEF593426A";
+createNode composeMatrix -n "RArm_ForeArm2_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "1F843885-4733-3853-AD84-E69540BE2555";
+createNode composeMatrix -n "RArm_ForeArm3_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "BD41AFB6-49C6-7B9F-8EFC-5F93698F991A";
+createNode composeMatrix -n "RArm_ForeArm_Armor_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "64BF3770-4231-1AB8-FA5A-5F83738CDC20";
+createNode composeMatrix -n "RArm_Hand_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "E6B88596-4168-CFE2-0442-83BBD4E91549";
+createNode composeMatrix -n "RArm_UpperArm_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "8FF45737-4D2A-CEAE-A3D6-6895DF40F624";
+createNode composeMatrix -n "RArm_UpperArm_Armor_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "D6B18BB4-4715-54A0-AB5E-59B6889345CF";
+createNode composeMatrix -n "RArm_UpperTwist1_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "2915849C-466B-861F-2FD6-A0A0057FEC5F";
+createNode composeMatrix -n "RArm_UpperTwist2_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "CBAB57FA-4F4B-E454-A4ED-79B6CF489CA5";
+createNode composeMatrix -n "RLeg_Calf_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "2D272FC4-41AC-162C-9BD2-D7A7C86DF8E6";
+createNode composeMatrix -n "RLeg_Calf_Armor1_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "508FBF9B-49F9-2B65-1A56-74975C9CD5CD";
+createNode composeMatrix -n "RLeg_Calf_Armor2_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "D14F0234-4A0C-A15A-277A-949E7DF3EDA4";
+createNode composeMatrix -n "RLeg_Foot_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "6E7ED065-4DBD-92BB-6B1D-9E8D5D3FCAB4";
+createNode composeMatrix -n "RLeg_Thigh_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "C557F1E4-4FCC-1DF3-E857-94A3866A0BE1";
+createNode composeMatrix -n "RLeg_Thigh_Armor_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "110FDDD8-403D-0C63-BF08-69A363B66339";
+createNode composeMatrix -n "RLeg_Toe1_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "CDC6C22E-45F3-9D40-2FB3-578E7C9B53A0";
+createNode composeMatrix -n "SPINE1_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "A2A9B307-46B9-5BC6-BFDA-AFA69F444836";
+createNode composeMatrix -n "SPINE2_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "99AF8FB2-4C63-DF46-8946-17B567C8C149";
+createNode composeMatrix -n "Tank_Armor_fo4Offset_needsNewerF4Toolkit";
+	rename -uid "B2AEB69D-41B1-2CB1-A0FA-D6B863DF6131";
+createNode pointMatrixMult -n "fo4BO_FKOffsetHip_L__LLeg_Thigh_PMM";
+	rename -uid "7CF53566-486C-B208-2027-E3B56CCD4E5D";
+	setAttr ".vm" yes;
+createNode multMatrix -n "fo4BO_FKOffsetHip_L__LLeg_Thigh_liveMM";
+	rename -uid "290D4923-48B6-D144-35B0-7FADB71234A9";
+	setAttr -s 2 ".i";
+createNode pointMatrixMult -n "fo4BO_FKOffsetHip_L__Pelvis_PMM";
+	rename -uid "39B4FB90-4D5F-5063-D837-448BBB5B0C50";
+	setAttr ".vm" yes;
+createNode multMatrix -n "fo4BO_FKOffsetHip_L__Pelvis_liveMM";
+	rename -uid "D0596E18-4D85-74BF-72E8-0A8CF574DFB5";
+	setAttr -s 2 ".i";
+createNode plusMinusAverage -n "fo4BO_FKOffsetHip_L_SUM";
+	rename -uid "0843C1D5-4E2A-63E2-CCFC-BF9F4E8A31A0";
+	setAttr -s 2 ".i3";
+	setAttr -s 2 ".i3";
+createNode addDoubleLinear -n "fo4BO_FKOffsetHip_L_addX";
+	rename -uid "2E3EEDAA-4DD6-786C-4FC4-1DA4866B0244";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 4.5483067192193829;
+createNode addDoubleLinear -n "fo4BO_FKOffsetHip_L_addY";
+	rename -uid "EC3962BF-47FD-8713-5F7A-60B3905A2419";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -1.3219470017158423;
+createNode addDoubleLinear -n "fo4BO_FKOffsetHip_L_addZ";
+	rename -uid "E91DC0B0-41FA-97BC-B3A6-7F80DE3A0CB1";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 6.8979622784824475;
+createNode pointMatrixMult -n "fo4BO_FKOffsetHip_R__Pelvis_PMM";
+	rename -uid "04729C5A-4FF2-4394-DCFC-D3BD2BD6C03B";
+	setAttr ".vm" yes;
+createNode multMatrix -n "fo4BO_FKOffsetHip_R__Pelvis_liveMM";
+	rename -uid "0023D411-4C4A-2A89-8BBD-7B9A1E566976";
+	setAttr -s 2 ".i";
+createNode pointMatrixMult -n "fo4BO_FKOffsetHip_R__RLeg_Thigh_PMM";
+	rename -uid "BDE38088-4EA7-A160-C1FF-9A87D06B9713";
+	setAttr ".vm" yes;
+createNode multMatrix -n "fo4BO_FKOffsetHip_R__RLeg_Thigh_liveMM";
+	rename -uid "EFAC0433-4E1C-560D-9D6E-2EBFAEC06D1A";
+	setAttr -s 2 ".i";
+createNode plusMinusAverage -n "fo4BO_FKOffsetHip_R_SUM";
+	rename -uid "52634447-466C-8931-08EF-F8B0B285F7B7";
+	setAttr -s 2 ".i3";
+	setAttr -s 2 ".i3";
+createNode addDoubleLinear -n "fo4BO_FKOffsetHip_R_addX";
+	rename -uid "DA0C4A6A-48C5-000A-4FF7-2BB1CA614053";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 4.5483067192193971;
+createNode addDoubleLinear -n "fo4BO_FKOffsetHip_R_addY";
+	rename -uid "594F1589-4EB3-7DC0-09F8-3F93E8F333B1";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -1.3219470017158388;
+createNode addDoubleLinear -n "fo4BO_FKOffsetHip_R_addZ";
+	rename -uid "3B0F3C15-4D2C-3863-F4EF-C4891ED17D98";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -6.8979622784824519;
+createNode pointMatrixMult -n "fo4BO_FKOffsetSpine1_M__SPINE1_PMM";
+	rename -uid "694AE838-461B-361C-0E90-2EB07E9A06CC";
+	setAttr ".vm" yes;
+createNode multMatrix -n "fo4BO_FKOffsetSpine1_M__SPINE1_liveMM";
+	rename -uid "97676CB6-4851-4A84-A43E-40AF18BF091F";
+	setAttr -s 2 ".i";
+createNode inverseMatrix -n "fo4BO_FKOffsetSpine1_M__SPINE1_liveOpmInv";
+	rename -uid "6360498E-402D-B9D4-23F4-3B8BEEBD917A";
+createNode addDoubleLinear -n "fo4BO_FKOffsetSpine1_M_addX";
+	rename -uid "26CFE4D9-450B-6944-FBBC-0A998AC25058";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetSpine1_M_addY";
+	rename -uid "0B3D222E-443D-9551-94A2-AEB14ECD6DB6";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetSpine1_M_addZ";
+	rename -uid "FA7F41CA-4F03-3383-31D7-16BD404476BC";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetKnee_L__LLeg_Calf_PMM";
+	rename -uid "7A2BFFCC-4F51-5868-3F28-DEB683F5C408";
+	setAttr ".im" -type "matrix" -0.99681640072414723 -0.079730103419046516 0.00041696060638762638 0
+		 -0.001623863282237268 0.015073113081673532 -0.9998850755612213 0 0.079714655587281066 -0.99670251924574527 -0.015154597117211621 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetKnee_L_addX";
+	rename -uid "B362CD53-437E-1CAF-7A72-35B8E2B529D9";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetKnee_L_addY";
+	rename -uid "F5B23843-48C2-80E5-B931-A89524FF40D1";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetKnee_L_addZ";
+	rename -uid "36C1D0FC-486B-496E-A840-D29F62B5E118";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetKnee_R__RLeg_Calf_PMM";
+	rename -uid "3BD23CC0-4A46-5BA6-5511-B7AA480CA58A";
+	setAttr ".im" -type "matrix" 0.99684475065158151 0.07937596045648472 -5.8854068756518385e-08 0
+		 0.0012025457473160584 -0.015101455924789561 0.99988524337179974 0 0.079366850650123791 -0.99673035617992634 -0.015149260289508856 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetKnee_R_addX";
+	rename -uid "C7DDED86-4CD7-4201-2BAF-58A596A2C584";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetKnee_R_addY";
+	rename -uid "034894AD-448F-D3CE-A99F-D0A4BB9B5E1E";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetKnee_R_addZ";
+	rename -uid "A493589C-40B4-DC13-7817-06811FE7E662";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetSpine2_M__SPINE2_PMM";
+	rename -uid "815B6CC1-4537-130B-A6F8-BD9C5D799F0C";
+	setAttr ".im" -type "matrix" 0.99999999999996181 4.2375144282397741e-08 -2.7023961823857012e-07 0
+		 -4.2375207343066029e-08 0.99999999999996536 -2.5858956111634007e-07 0 2.7023960117999889e-07 2.585895725373429e-07 0.99999999999993028 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetSpine2_M_addX";
+	rename -uid "D7284C13-4566-18A6-C377-8EB3C06FC360";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetSpine2_M_addY";
+	rename -uid "C4D15ADC-4C41-C8F8-1467-12BF00B9CF1D";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetSpine2_M_addZ";
+	rename -uid "E7D0C488-49EF-362B-E263-F4875DE973E7";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetAnkle_L__LLeg_Foot_PMM";
+	rename -uid "D93F96BD-4003-A960-9EFF-2EA2ECB94459";
+	setAttr ".im" -type "matrix" -0.98908478914542008 0.020363827156060065 -0.14593352741818305 0
+		 0.14655000534071966 0.033051892031950567 -0.98865093352899125 0 -0.015309337535996191 -0.99924615935047123 -0.035675442639758095 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetAnkle_L_addX";
+	rename -uid "99D31ABC-4131-963C-C85E-E6BFC7B1BF77";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetAnkle_L_addY";
+	rename -uid "7BDB343D-4597-4FBF-576F-7F95D70586F5";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetAnkle_L_addZ";
+	rename -uid "9FB84B4A-42BA-5E70-8152-EFAD606C8CA3";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetAnkle_R__RLeg_Foot_PMM";
+	rename -uid "81431485-401F-F2D5-F079-05A602A9A014";
+	setAttr ".im" -type "matrix" 0.9890979762494565 -0.020253100567277797 0.14585953961478521 0
+		 -0.1464722935239901 -0.033064642102024595 0.98866202348046783 0 -0.015200677914066978 -0.99924798791895375 -0.035670688679582452 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetAnkle_R_addX";
+	rename -uid "C84BCF9A-47A7-E655-0147-EC905A7728BE";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetAnkle_R_addY";
+	rename -uid "04A5EEF5-459B-96A1-D535-FBBDA6ACB52B";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetAnkle_R_addZ";
+	rename -uid "62DB594B-418F-F32F-2BAD-0790786B5001";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetChest_M__Chest_PMM";
+	rename -uid "8A1668A7-4915-9A84-040D-B6B790AEBCAE";
+	setAttr ".im" -type "matrix" 0.99322864691454782 0.11617596545017088 -9.7012226641739618e-08 0
+		 -0.11617596545008282 0.99322864691436819 6.2855123886421781e-07 0 1.6937787080968017e-07 -6.1302460710528757e-07 0.99999999999979794 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetChest_M_addX";
+	rename -uid "0986F549-410D-ED99-8F9D-82AF2282ACD9";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetChest_M_addY";
+	rename -uid "10950F5B-4672-44BD-C0D3-AF9DB3A3D520";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetChest_M_addZ";
+	rename -uid "EEC03CF0-4295-9444-EA7D-21A5CD792BC0";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetNeck_M__Neck_PMM";
+	rename -uid "895E77F0-41BA-5769-D091-F49C71CB73FB";
+	setAttr ".im" -type "matrix" 0.99322865578675901 0.11617588959851573 -8.0081884292563239e-08 0
+		 -0.11617588959854745 0.99322865578653075 -6.8266796215555874e-07 0 2.3005656801382329e-10 6.8734896543971484e-07 0.99999999999976408 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetNeck_M_addX";
+	rename -uid "F14B0E86-4E94-D7C3-7DC9-B29C03C825B0";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 24.459147006652515;
+createNode addDoubleLinear -n "fo4BO_FKOffsetNeck_M_addY";
+	rename -uid "BDF2B5AF-4204-0769-DE7A-9686BDC9F140";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -5.3290705182007514e-15;
+createNode addDoubleLinear -n "fo4BO_FKOffsetNeck_M_addZ";
+	rename -uid "01F81174-4D73-E7EA-98E1-3E98EE43579D";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -7.7008006502737922e-15;
+createNode pointMatrixMult -n "fo4BO_FKOffsetScapula_L__LArm_Collarbone_PMM";
+	rename -uid "D89ABC32-4098-7FA4-2A9C-AB8CB9B6EDA5";
+	setAttr ".im" -type "matrix" 0.99322865578675845 0.11617588959851623 -8.0081884258951026e-08 0
+		 -0.11617588959854723 0.99322865578653119 -6.8266796217961808e-07 0 2.3005659735296668e-10 6.8734896566670495e-07 0.99999999999976397 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetScapula_L_addX";
+	rename -uid "1020069E-439B-6091-9288-82A7608553BE";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 22.001171722356858;
+createNode addDoubleLinear -n "fo4BO_FKOffsetScapula_L_addY";
+	rename -uid "FD8EF123-442E-8E23-38BD-979E9A5D3262";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 2.9239508232172273;
+createNode addDoubleLinear -n "fo4BO_FKOffsetScapula_L_addZ";
+	rename -uid "73BAE6AD-4CB1-A1D3-E5A3-DA85E2D97F7D";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 1.0039811336020672;
+createNode pointMatrixMult -n "fo4BO_FKOffsetScapula_R__RArm_Collarbone_PMM";
+	rename -uid "F92E96C0-45DC-C5B9-A9C6-438E26E97B24";
+	setAttr ".im" -type "matrix" 0.99322865578678721 0.11617588959851897 -8.0081884246052475e-08 0
+		 -0.11617588959854724 0.99322865578653097 -6.8266796206934773e-07 0 2.300847421343453e-10 6.8734896873518843e-07 0.9999999999997643 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetScapula_R_addX";
+	rename -uid "E9BA1B6C-474E-D5C2-C1BE-AB837ED01DEB";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 22.001171722356887;
+createNode addDoubleLinear -n "fo4BO_FKOffsetScapula_R_addY";
+	rename -uid "1A4591A1-4F7E-D6F3-C811-26818C14FA64";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 2.9239508232172202;
+createNode addDoubleLinear -n "fo4BO_FKOffsetScapula_R_addZ";
+	rename -uid "5BFF2336-487D-829E-76CD-50802D2B5940";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -1.003981133602063;
+createNode pointMatrixMult -n "fo4BO_FKOffsetToes_L__LLeg_Toe1_PMM";
+	rename -uid "D6ABDC64-4530-E42B-BD70-93B5AC2E78C9";
+	setAttr ".im" -type "matrix" -0.76093645870403936 0.64707362215944075 0.047659556443787533 0
+		 -0.64639536433672329 -0.74968467227972069 -0.14193634176222875 0 -0.05611362382658789 -0.13881145361356628 0.98872778941766359 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetToes_L_addX";
+	rename -uid "574CE3E2-40C5-2BDE-B0D0-C587B306C3EE";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetToes_L_addY";
+	rename -uid "70E16910-4D71-C314-99EA-288ED7F2B4CF";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetToes_L_addZ";
+	rename -uid "C826AA9C-484A-C3EC-F05D-37A8C3178954";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetToes_R__RLeg_Toe1_PMM";
+	rename -uid "281DA544-49B5-4A6C-9CA9-DDB636F1815D";
+	setAttr ".im" -type "matrix" 0.76093650581703631 -0.6470735325531084 -0.047660020816202305 0
+		 0.64639533306996311 0.7496846751641727 0.14193646891958195 0 -0.056113345117998426 -0.13881185573728558 0.98872774877943026 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetToes_R_addX";
+	rename -uid "73A7C87D-4D05-6439-E484-749AB94B4D79";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetToes_R_addY";
+	rename -uid "A1B61B42-4550-D2DE-9EB6-41AEA44066B7";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetToes_R_addZ";
+	rename -uid "3D6616C5-4D73-DC53-0CDE-B2979D394962";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetHead_M__HEAD_PMM";
+	rename -uid "70EA19FF-44C3-9A0B-9BCB-6A8D219C8794";
+	setAttr ".im" -type "matrix" 0.92611856712460572 0.37723255347549095 1.5014429087909524e-05 0
+		 -0.3772325531211293 0.92611856712969498 -2.1985215571710907e-05 0 -2.2198680571621882e-05 1.4696984924843912e-05 0.99999999964560848 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetHead_M_addX";
+	rename -uid "81D4FD1D-43D9-C717-A51E-8987107BF633";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetHead_M_addY";
+	rename -uid "1C5C502A-40D0-D638-1470-309614C6E70B";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetHead_M_addZ";
+	rename -uid "BCD3F070-4F8C-6848-3228-518A03EF4692";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetShoulder_L__LArm_UpperArm_PMM";
+	rename -uid "8CFFBF4C-4175-CBA7-809E-F59D95E344A9";
+	setAttr ".im" -type "matrix" -0.76636309175718664 0.30307365139434428 -0.56642208062792598 0
+		 -0.10619699838669093 -0.92935505619171677 -0.35358362103546032 0 -0.63356910367065788 -0.21082111222880442 0.74440892627143496 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetShoulder_L_addX";
+	rename -uid "59C3DAE1-40E4-75E8-DA83-7FA99EA2FF8D";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetShoulder_L_addY";
+	rename -uid "2605E37B-4427-B1C6-C358-A7AE38A94141";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetShoulder_L_addZ";
+	rename -uid "AC179C1E-4B93-374A-A272-F9A393D821EC";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetShoulder_R__RArm_UpperArm_PMM";
+	rename -uid "C0711B10-4142-DFDD-06F1-70BD05E83FCF";
+	setAttr ".im" -type "matrix" 0.76636229973445502 -0.30306201789290799 0.56642937675971916 0
+		 0.11327141414709643 0.93166048373516208 0.3452221455577269 0 -0.63234358720781692 -0.20040498086884129 0.74831773422799186 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetShoulder_R_addX";
+	rename -uid "1CD1E976-41F6-3B1F-5C87-4FAF4A9195EF";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetShoulder_R_addY";
+	rename -uid "1DE3DFDD-495F-E49F-F042-63AB04AFBDC2";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetShoulder_R_addZ";
+	rename -uid "EEA85DB3-47A0-BC56-5951-409844043897";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetElbow_L__LArm_ForeArm1_PMM";
+	rename -uid "96E3A9AD-4B27-2649-6372-E1AD62E75246";
+	setAttr ".im" -type "matrix" -0.92233434051579255 0.38639135642070621 0.0010411477622978057 0
+		 -0.38175804606176889 -0.91085170273513005 -0.15687565104761531 0 -0.05966706438557861 -0.14508926668738645 0.98761781379221991 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetElbow_L_addX";
+	rename -uid "3504514E-4846-0DF7-42D7-8CA133534A01";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetElbow_L_addY";
+	rename -uid "E37A4C67-4C98-2619-54ED-8E86ECC20C7F";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetElbow_L_addZ";
+	rename -uid "F997FCE6-4A1A-3A8C-1DE3-9EBE88AC9C7D";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetElbow_R__RArm_ForeArm1_PMM";
+	rename -uid "374349A4-42B4-5FA9-BBC5-998EFE91D0E3";
+	setAttr ".im" -type "matrix" 0.92233429892407459 -0.38639141684446959 -0.0010554701086725703 0
+		 0.38170814273071746 0.91072423593361695 0.15773477693963334 0 -0.059986121739068012 -0.14588707643945417 0.98748094975379308 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetElbow_R_addX";
+	rename -uid "9B54FFF2-4877-87BD-9F8A-92B114212272";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetElbow_R_addY";
+	rename -uid "FEECEE60-4D37-2BB9-E589-22929FF5C523";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetElbow_R_addZ";
+	rename -uid "44862195-41C8-B285-9831-3DA03C23D53E";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetWrist_L__LArm_Hand_PMM";
+	rename -uid "87FF49B8-4536-BB3D-13D9-EBAE15D4AC4E";
+	setAttr ".im" -type "matrix" -0.88599370033377611 0.2755701984093441 -0.3729292543063521 0
+		 -0.18411787358018636 -0.94720354288826369 -0.26249963232018564 0 -0.42557698668650468 -0.16391007927688714 0.88995377088603644 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetWrist_L_addX";
+	rename -uid "FA4E313F-4CB6-D0DE-35F1-4B9771CB000A";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetWrist_L_addY";
+	rename -uid "05D27B80-4A32-A6A4-E9D5-21862DC0BB71";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetWrist_L_addZ";
+	rename -uid "BE1ED371-4ADB-A577-2F8C-429E1EAD15F0";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetWrist_R__RArm_Hand_PMM";
+	rename -uid "95AD3AC6-4B13-0870-664E-9A9E7BDA830A";
+	setAttr ".im" -type "matrix" 0.88599396195946278 -0.27557029284371243 0.37292856296267157 0
+		 0.18411746367340356 0.94720324761408781 0.26250098529300436 0 -0.4255766193552436 -0.16391162683395905 0.88995366151660582 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetWrist_R_addX";
+	rename -uid "74068C38-480F-6992-4B0D-95B006070E19";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetWrist_R_addY";
+	rename -uid "9B6D3942-4BFD-2471-24E2-ABA9DC805557";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetWrist_R_addZ";
+	rename -uid "A33DFD99-47E2-07DC-5090-728B72A279F7";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetIndexFinger1_L__LArm_Finger21_PMM";
+	rename -uid "FA36CED0-4489-FD99-2F6F-34B5E9C23B67";
+	setAttr ".im" -type "matrix" -0.94570139332943659 0.23790725603712637 -0.22147011577103828 0
+		 0.29893563355153285 0.3690878512937108 -0.88000661646406708 0 -0.12761803026178703 -0.89842879269994025 -0.42016585153939673 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetIndexFinger1_L_addX";
+	rename -uid "7C472164-4742-283F-8A70-F0860E59DB84";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -9.1437755291401004;
+createNode addDoubleLinear -n "fo4BO_FKOffsetIndexFinger1_L_addY";
+	rename -uid "875A9D27-4356-62D5-E08F-E68614E0C029";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -2.1863700718024042;
+createNode addDoubleLinear -n "fo4BO_FKOffsetIndexFinger1_L_addZ";
+	rename -uid "97BF62A6-41D4-EB11-4095-348932F76F51";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -1.5672532446624174;
+createNode pointMatrixMult -n "fo4BO_FKOffsetIndexFinger1_R__RArm_Finger21_PMM";
+	rename -uid "AA09D1D5-43DB-1E9C-7AEB-CA9615A03DC5";
+	setAttr ".im" -type "matrix" 0.94570158735522392 -0.23790709371820501 0.22146946162475095 0
+		 -0.29893516256276897 -0.36908931810361745 0.88000616125421716 0 -0.12761769570625076 -0.89842823309397613 -0.42016714974193692 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetIndexFinger1_R_addX";
+	rename -uid "E1136317-4312-4E1B-79FA-32AAF7275586";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 9.1437755291400862;
+createNode addDoubleLinear -n "fo4BO_FKOffsetIndexFinger1_R_addY";
+	rename -uid "827D792D-49FC-7C58-3D9F-A19270DBBE29";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 2.1863700718024184;
+createNode addDoubleLinear -n "fo4BO_FKOffsetIndexFinger1_R_addZ";
+	rename -uid "22F3A540-42BA-0E8A-6997-00BA76DF7660";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 1.5672532446624103;
+createNode pointMatrixMult -n "fo4BO_FKOffsetMiddleFinger1_L__LArm_Finger31_PMM";
+	rename -uid "8F5E3D12-425C-DEDB-13A3-C5A66CBB5B8A";
+	setAttr ".im" -type "matrix" -0.94570139332943648 0.23790725603712673 -0.22147011577103876 0
+		 0.29893563355153296 0.36908785129370997 -0.88000661646406753 0 -0.12761803026178675 -0.89842879269994091 -0.42016585153939623 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetMiddleFinger1_L_addX";
+	rename -uid "972B2EF3-4A79-5461-6880-D4849C43869F";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -8.619557572743787;
+createNode addDoubleLinear -n "fo4BO_FKOffsetMiddleFinger1_L_addY";
+	rename -uid "2A6079D8-4A7E-AD84-B4F0-BD97B78BEBC7";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 3.5527136788005009e-15;
+createNode addDoubleLinear -n "fo4BO_FKOffsetMiddleFinger1_L_addZ";
+	rename -uid "7F50E737-4452-444C-EB78-D687F84E7D82";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 4.2632564145606011e-14;
+createNode pointMatrixMult -n "fo4BO_FKOffsetMiddleFinger1_R__RArm_Finger31_PMM";
+	rename -uid "0C6583E6-4500-6BED-4CE7-24857FCC3891";
+	setAttr ".im" -type "matrix" 0.94570158735522369 -0.23790709371820501 0.22146946162475059 0
+		 -0.29893516256276886 -0.36908931810361745 0.88000616125421716 0 -0.12761769570625092 -0.89842823309397646 -0.42016714974193714 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetMiddleFinger1_R_addX";
+	rename -uid "9CEBA062-4257-ACD2-9A70-91A925273063";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 8.6195575727437301;
+createNode addDoubleLinear -n "fo4BO_FKOffsetMiddleFinger1_R_addY";
+	rename -uid "89CA00F5-42C3-E2C0-67FC-999B0E795D29";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 1.0658141036401503e-14;
+createNode addDoubleLinear -n "fo4BO_FKOffsetMiddleFinger1_R_addZ";
+	rename -uid "F994499B-4540-BEBB-6816-9AA182EB6A1B";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -4.9737991503207013e-14;
+createNode pointMatrixMult -n "fo4BO_FKOffsetPinkyFinger1_L__LArm_Finger51_PMM";
+	rename -uid "80437AEF-45A5-633B-CA2E-17B6C2DF291B";
+	setAttr ".im" -type "matrix" -0.94570139332943626 0.2379072560371267 -0.22147011577103815 0
+		 0.29893563355153258 0.36908785129371047 -0.88000661646406741 0 -0.12761803026178697 -0.89842879269994058 -0.42016585153939678 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetPinkyFinger1_L_addX";
+	rename -uid "0477B853-4AA2-A5B1-DEE9-F4B20346EDB4";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -8.2159216594689042;
+createNode addDoubleLinear -n "fo4BO_FKOffsetPinkyFinger1_L_addY";
+	rename -uid "7CAD0D35-41F3-5950-29DC-518052C70E69";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 4.3592707919190552;
+createNode addDoubleLinear -n "fo4BO_FKOffsetPinkyFinger1_L_addZ";
+	rename -uid "4BAEB5D1-4170-B70B-A394-C48A86BE7D01";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 1.9958403750372113;
+createNode pointMatrixMult -n "fo4BO_FKOffsetPinkyFinger1_R__RArm_Finger51_PMM";
+	rename -uid "EC82189B-4ABD-3367-DB20-2C95E15B99B2";
+	setAttr ".im" -type "matrix" 0.94570158735522425 -0.23790709371820482 0.22146946162475048 0
+		 -0.29893516256276864 -0.36908931810361756 0.88000616125421738 0 -0.12761769570625103 -0.89842823309397635 -0.4201671497419372 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetPinkyFinger1_R_addX";
+	rename -uid "79985C38-460A-2560-CB91-4F8A5C7BD88A";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 8.2159216594688758;
+createNode addDoubleLinear -n "fo4BO_FKOffsetPinkyFinger1_R_addY";
+	rename -uid "36CD4184-4E07-5949-B3D3-F6A0745C0FE2";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -4.3592707919190552;
+createNode addDoubleLinear -n "fo4BO_FKOffsetPinkyFinger1_R_addZ";
+	rename -uid "A0285B85-40D4-D9BE-C444-419D4498DD45";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -1.9958403750372113;
+createNode pointMatrixMult -n "fo4BO_FKOffsetRingFinger1_L__LArm_Finger41_PMM";
+	rename -uid "850C12C5-4797-4C55-0B1F-CCA74DD10611";
+	setAttr ".im" -type "matrix" -0.94570139332943615 0.23790725603712667 -0.22147011577103842 0
+		 0.29893563355153263 0.36908785129371013 -0.88000661646406741 0 -0.12761803026178686 -0.8984287926999408 -0.42016585153939656 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetRingFinger1_L_addX";
+	rename -uid "E35C237B-4D08-8B5E-B917-9198484700BD";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -8.0394503232790839;
+createNode addDoubleLinear -n "fo4BO_FKOffsetRingFinger1_L_addY";
+	rename -uid "C6491E71-4073-F340-610E-1385EB21F18F";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 2.2634460157896399;
+createNode addDoubleLinear -n "fo4BO_FKOffsetRingFinger1_L_addZ";
+	rename -uid "39C6974B-4269-21F7-B2C0-0385BAAEE76B";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 0.78523617891835329;
+createNode pointMatrixMult -n "fo4BO_FKOffsetRingFinger1_R__RArm_Finger41_PMM";
+	rename -uid "E85CC2EC-4D19-855C-9765-B0ACD2E56BA3";
+	setAttr ".im" -type "matrix" 0.94570158735522392 -0.23790709371820457 0.22146946162475084 0
+		 -0.29893516256276875 -0.36908931810361739 0.88000616125421738 0 -0.12761769570625059 -0.89842823309397657 -0.42016714974193681 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetRingFinger1_R_addX";
+	rename -uid "424BA42D-4A59-0355-E2F8-CAA0B8F2EFB9";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 8.0394503232790413;
+createNode addDoubleLinear -n "fo4BO_FKOffsetRingFinger1_R_addY";
+	rename -uid "019BBBD4-498E-4370-F849-4D8ABA7FD398";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -2.2634460157896292;
+createNode addDoubleLinear -n "fo4BO_FKOffsetRingFinger1_R_addZ";
+	rename -uid "3DB3020F-49BC-106A-6995-F687AD3FA7EC";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -0.78523617891836039;
+createNode pointMatrixMult -n "fo4BO_FKOffsetThumbFinger1_L__LArm_Finger11_PMM";
+	rename -uid "CB2F039F-4A7A-8631-E6D5-F982F891C375";
+	setAttr ".im" -type "matrix" -0.94570139332942349 0.23790725603712046 -0.22147011577104067 0
+		 0.29893563355153285 0.36908785129370986 -0.8800066164640673 0 -0.12761803026177404 -0.89842879269994624 -0.42016585153939817 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetThumbFinger1_L_addX";
+	rename -uid "16E768C1-4C42-8D24-350C-C48B0F7027BC";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -5.4763281462629578;
+createNode addDoubleLinear -n "fo4BO_FKOffsetThumbFinger1_L_addY";
+	rename -uid "D90A8D88-447C-36C4-2FF7-E69FF3BB0FC7";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -3.8054386929839055;
+createNode addDoubleLinear -n "fo4BO_FKOffsetThumbFinger1_L_addZ";
+	rename -uid "92F981AA-409D-B5CF-BD47-79B3EB20D254";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 1.2667255863852915;
+createNode pointMatrixMult -n "fo4BO_FKOffsetThumbFinger1_R__RArm_Finger11_PMM";
+	rename -uid "332233AB-46E2-103F-D6A2-F18590E0D5E8";
+	setAttr ".im" -type "matrix" 0.94570158735522369 -0.23790709371820476 0.22146946162475081 0
+		 -0.29893516256276881 -0.36908931810361745 0.88000616125421749 0 -0.12761769570625059 -0.89842823309397657 -0.42016714974193697 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetThumbFinger1_R_addX";
+	rename -uid "469A42E4-4167-6669-7091-059C7C0D98D6";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 5.4763281462629152;
+createNode addDoubleLinear -n "fo4BO_FKOffsetThumbFinger1_R_addY";
+	rename -uid "0C1C79FE-4081-34FD-D5A8-03A6D716F0C0";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 3.8054386929839197;
+createNode addDoubleLinear -n "fo4BO_FKOffsetThumbFinger1_R_addZ";
+	rename -uid "33967FE1-4DC8-F987-D1F5-53AC2C5889F3";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -1.2667255863852915;
+createNode pointMatrixMult -n "fo4BO_FKOffsetIndexFinger2_L__LArm_Finger22_PMM";
+	rename -uid "925C7F97-44A3-E646-04A7-EFA6E41BF0F9";
+	setAttr ".im" -type "matrix" -0.53138014552119117 0.33386115168820651 -0.77857040294331004 0
+		 0.84713348463466609 0.20943415852885949 -0.48836686256545758 0 1.2514013450648509e-05 -0.91906151297654581 -0.39411411444994759 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetIndexFinger2_L_addX";
+	rename -uid "AF7A4BE1-4508-2E14-04E9-2789E1DEEAFD";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetIndexFinger2_L_addY";
+	rename -uid "2E669512-468D-D965-98F9-37A19BAAE809";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetIndexFinger2_L_addZ";
+	rename -uid "F7E081CC-404E-2319-90FD-0FABB4CE9EF4";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetIndexFinger2_R__RArm_Finger22_PMM";
+	rename -uid "6321D9D9-4BF7-F16F-0F2D-3EB3CF31DB01";
+	setAttr ".im" -type "matrix" 0.53138075418279762 -0.33386153216138792 0.77856982437477462 0
+		 -0.84713310282644694 -0.20943570094041777 0.48836686340008989 0 1.3407627381667453e-05 -0.91906102328106254 -0.39411525637279665 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetIndexFinger2_R_addX";
+	rename -uid "FDC4BB0F-4FD4-7F94-6F02-84BF8F58EC21";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetIndexFinger2_R_addY";
+	rename -uid "6FE8E641-4BB2-AEB3-5C71-74BDFEE0BB85";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetIndexFinger2_R_addZ";
+	rename -uid "B86A4D69-44D6-E1E4-C505-6190C90EC809";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetMiddleFinger2_L__LArm_Finger32_PMM";
+	rename -uid "D97ABE52-41C5-E7EB-15EA-14BFAC89E4A8";
+	setAttr ".im" -type "matrix" -0.5128719355531457 0.21836616681681531 -0.83022803789784649 0
+		 0.85846512886609194 0.13047583128015441 -0.49599766125727279 0 1.5585357961200863e-05 -0.96710510010106243 -0.25437713166795073 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetMiddleFinger2_L_addX";
+	rename -uid "59BBA0AE-4DB8-BE19-24AD-FDB758954F4F";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetMiddleFinger2_L_addY";
+	rename -uid "2E6AE779-4634-B995-8D8C-B28414D212A6";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetMiddleFinger2_L_addZ";
+	rename -uid "AA5FB6E0-443F-F250-208B-ED8577B8E079";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetMiddleFinger2_R__RArm_Finger32_PMM";
+	rename -uid "F5B79960-41FB-4ACF-CB91-7DAB73CDA021";
+	setAttr ".im" -type "matrix" 0.51287246365122396 -0.21836673439966339 0.83022756238031303 0
+		 -0.85846481334958535 -0.13047727112719179 0.49599782858381586 0 1.6400656791315527e-05 -0.96710477768793046 -0.25437835738165937 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetMiddleFinger2_R_addX";
+	rename -uid "42C4BE43-4C12-F5F3-1530-82B1ED25D09B";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetMiddleFinger2_R_addY";
+	rename -uid "813B0326-4CBC-54DF-1A6F-AEB1FD1FA934";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetMiddleFinger2_R_addZ";
+	rename -uid "0AAE01F1-4201-154E-5A88-C4A165D39355";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetPinkyFinger2_L__LArm_Finger52_PMM";
+	rename -uid "675C4ED3-401B-AA23-7746-678A00451BA1";
+	setAttr ".im" -type "matrix" -0.49926220377268204 0.31287983611027426 -0.80798728952852361 0
+		 0.86645095167640007 0.18030219143361195 -0.465568328071508 0 1.4936767346318547e-05 -0.93252202543416773 -0.36111310119828954 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetPinkyFinger2_L_addX";
+	rename -uid "F8281CC8-4092-1C5C-7DEF-F6AC13940747";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetPinkyFinger2_L_addY";
+	rename -uid "4DA9FFA7-4E29-D21B-9C7E-FB9F5AD2F97F";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetPinkyFinger2_L_addZ";
+	rename -uid "C55E26A4-4E1A-8320-ADD1-A5BAF5E094A5";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetPinkyFinger2_R__RArm_Finger52_PMM";
+	rename -uid "4AC2ED57-4FFD-EF0A-E743-D2ACA15B73EB";
+	setAttr ".im" -type "matrix" 0.4992629294037057 -0.31288039483047436 0.80798662479892347 0
+		 -0.86645053354446244 -0.18030358966836418 0.46556856473909419 0 1.5612499048078821e-05 -0.93252156762373184 -0.36111428339630275 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetPinkyFinger2_R_addX";
+	rename -uid "BFF750B9-4C5E-468D-CA2F-B5850202D40A";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetPinkyFinger2_R_addY";
+	rename -uid "8D1B4836-42B4-06E7-E91A-24875E7CB7D6";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetPinkyFinger2_R_addZ";
+	rename -uid "DAE736CD-405F-6B27-1C26-EDBDCF97D4B9";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetRingFinger2_L__LArm_Finger42_PMM";
+	rename -uid "B02BFE23-473A-D3B6-75BF-9DAFF5BADEAE";
+	setAttr ".im" -type "matrix" -0.67103575977761121 0.19103605093605053 -0.71639111967029045 0
+		 0.74142498536606705 0.17291673765778048 -0.64837396069916264 0 1.3214318661802782e-05 -0.96623238875570405 -0.25767221570210053 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetRingFinger2_L_addX";
+	rename -uid "C967B5CA-4D16-7783-DF99-ED8B4AB40711";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetRingFinger2_L_addY";
+	rename -uid "31DA23D6-450B-5181-CEFA-1C844590037B";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetRingFinger2_L_addZ";
+	rename -uid "AE24AF61-4AB4-13F7-BAAD-618DC1A1F291";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetRingFinger2_R__RArm_Finger42_PMM";
+	rename -uid "4DFEC501-4B5B-BC82-C49F-D1A7F9A7960A";
+	setAttr ".im" -type "matrix" 0.67103629143506993 -0.19103638856840385 0.71639053163747202 0
+		 -0.74142450416950734 -0.17291822669514093 0.6483741138367678 0 1.3931203328654274e-05 -0.96623205552255675 -0.25767346523569906 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetRingFinger2_R_addX";
+	rename -uid "E5E65A2C-43E1-F723-82A4-F5907181ADC9";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetRingFinger2_R_addY";
+	rename -uid "1C2A0C9C-41C4-13A9-96E9-31B7EC4C4DFB";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetRingFinger2_R_addZ";
+	rename -uid "F2602EA0-430C-C56C-96B2-C6AED6AA0919";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetThumbFinger2_L__LArm_Finger12_PMM";
+	rename -uid "3CC3EB27-4A8D-3EE5-C426-039B9FB05736";
+	setAttr ".im" -type "matrix" -0.62255944704183452 -0.16363576597195489 -0.76527320023226963 0
+		 0.7825687152730243 -0.13322214507371333 -0.6081431294834222 0 -0.0024373704887609374 -0.97748411555213244 0.2109949361202062 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetThumbFinger2_L_addX";
+	rename -uid "B8ECACE5-4C22-7275-3BC5-51AD09D86EBA";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetThumbFinger2_L_addY";
+	rename -uid "65D94CFD-4C35-1C83-FFA2-E7A6CAEEDFF1";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetThumbFinger2_L_addZ";
+	rename -uid "E20B6BF2-489B-48E4-BBA9-9EAE6A37A33A";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetThumbFinger2_R__RArm_Finger12_PMM";
+	rename -uid "9A715F18-4546-78D7-AB12-D6BA00EC772E";
+	setAttr ".im" -type "matrix" 0.62255922059789981 0.16363503302735036 0.76527354116987323 0
+		 -0.78256889723462197 0.13322075547262127 0.60814319974188202 0 -0.0024367867227404316 -0.97748442763935584 0.21099349703966228 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetThumbFinger2_R_addX";
+	rename -uid "60D92DA1-441B-7D3C-F5EA-0793B1EBEB33";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetThumbFinger2_R_addY";
+	rename -uid "A305574D-4E3D-CB6F-3120-6CBDA9206BBC";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetThumbFinger2_R_addZ";
+	rename -uid "2199002B-4871-2C73-8C03-BAA040086BE4";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetIndexFinger3_L__LArm_Finger23_PMM";
+	rename -uid "9B08C300-44E4-04CE-7C0A-928DA7E2595F";
+	setAttr ".im" -type "matrix" -0.99999999986212085 -1.1001395562260097e-05 -1.243868406645976e-05 0
+		 1.007990726771546e-05 0.19312229553655857 -0.98117469334725804 0 1.3196478130528266e-05 -0.9811746933373563 -0.19312229539903994 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetIndexFinger3_L_addX";
+	rename -uid "4D02FF73-4344-3E7F-D7E0-098563A7D3AC";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetIndexFinger3_L_addY";
+	rename -uid "E81722E7-4729-437D-7A47-E8888F6C5EEE";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetIndexFinger3_L_addZ";
+	rename -uid "A86062FA-41F2-73D9-BCF3-039C56C746E1";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetIndexFinger3_R__RArm_Finger23_PMM";
+	rename -uid "F0DF4DD3-4D43-3207-7BA5-4AAD6C7EF350";
+	setAttr ".im" -type "matrix" 0.99999999985619858 1.1996965364968748e-05 1.1986105291683646e-05 0
+		 -9.4435647350621377e-06 -0.19312347690668719 0.98117446082656068 0 1.4085914347039541e-05 -0.98117446079865633 -0.19312347676562874 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetIndexFinger3_R_addX";
+	rename -uid "423592B5-4764-DBF3-1361-24A4A55D1A52";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetIndexFinger3_R_addY";
+	rename -uid "24554E9E-4DAB-93C2-0950-D4B8C978A2DF";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetIndexFinger3_R_addZ";
+	rename -uid "90028337-4856-D6A2-DBF7-AE81C6848E3F";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetMiddleFinger3_L__LArm_Finger33_PMM";
+	rename -uid "8415D57D-48A7-5B0A-8D98-A89CF70D0D3F";
+	setAttr ".im" -type "matrix" -0.99999999968570918 -1.5394170399196661e-05 -1.9789209416497255e-05 0
+		 1.8803202127645746e-05 0.061608728845935476 -0.99810037780597549 0 1.6584115329343341e-05 -0.998100377864376 -0.061608728537108443 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetMiddleFinger3_L_addX";
+	rename -uid "E6AB280C-403F-C446-2C5A-C2B8CE6F6328";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetMiddleFinger3_L_addY";
+	rename -uid "15DB7CF6-4847-B17F-9FD3-AE940F7196FE";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetMiddleFinger3_L_addZ";
+	rename -uid "A16266C0-4090-F2C2-2371-0496E1E552B9";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetMiddleFinger3_R__RArm_Finger33_PMM";
+	rename -uid "0B42EF8C-40FD-2EFE-BF16-4DB0B8D10388";
+	setAttr ".im" -type "matrix" 0.9999999996830462 1.6255790158736794e-05 1.9226066930881636e-05 0
+		 -1.8188023523810215e-05 -0.061610023654709148 0.99810029789318655 0 1.7409427437553582e-05 -0.99810029792651966 -0.061610023339525991 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetMiddleFinger3_R_addX";
+	rename -uid "B92ED24E-4C62-B47C-C4E2-098213EB4B7B";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetMiddleFinger3_R_addY";
+	rename -uid "5F0D5309-400E-4EF8-7BDD-DCAAE10A03D3";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetMiddleFinger3_R_addZ";
+	rename -uid "DF9AE56D-4B59-8A72-894B-279EA0091E8C";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetPinkyFinger3_L__LArm_Finger53_PMM";
+	rename -uid "C67DBA62-4909-EC10-5E09-0F92AA3ACB0D";
+	setAttr ".im" -type "matrix" -0.99999999871010659 -9.9998344278984241e-06 -4.9797437535036709e-05 0
+		 4.9106482034606824e-05 0.060096128104300151 -0.99819259312791286 0 1.2974393837961173e-05 -0.99819259428572882 -0.060096127535731181 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetPinkyFinger3_L_addX";
+	rename -uid "9D69C760-457B-029C-F5D2-D4A4A7499A29";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetPinkyFinger3_L_addY";
+	rename -uid "A1D7C42A-4882-7429-75DD-74895C31F99B";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetPinkyFinger3_L_addZ";
+	rename -uid "B9F9A373-475F-1B6B-41CC-6E8BE6074C85";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetPinkyFinger3_R__RArm_Finger53_PMM";
+	rename -uid "A40C7ADE-4692-DCC7-43A9-B39C99A71572";
+	setAttr ".im" -type "matrix" 0.999999998742227 1.0699408867331783e-05 4.9000568878805606e-05 0
+		 -4.8268995177597196e-05 -0.060097355952044976 0.99819251924550001 0 1.362487451334049e-05 -0.99819252035520933 -0.060097355360008917 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetPinkyFinger3_R_addX";
+	rename -uid "FFE77660-47BE-2709-6DA7-CABAEADB3909";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetPinkyFinger3_R_addY";
+	rename -uid "2255A8C1-4667-0B30-AECF-3197B2711D18";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetPinkyFinger3_R_addZ";
+	rename -uid "7AA88458-48A5-B2D2-ABA6-0A8E1C148D69";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetRingFinger3_L__LArm_Finger43_PMM";
+	rename -uid "28D5C774-4FAD-74BB-D2E6-63A6F9D62A72";
+	setAttr ".im" -type "matrix" -0.99999999967624187 -1.3637640122798889e-05 -2.1483075213635325e-05 0
+		 2.1276102901676523e-05 0.014999335622438631 -0.99988750341136601 0 1.3958337790331843e-05 -0.99988750354472478 -0.014999335327425383 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetRingFinger3_L_addX";
+	rename -uid "7C1A4878-47BB-3816-C9EC-2A972C35D103";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetRingFinger3_L_addY";
+	rename -uid "07AEAD7E-4865-0B17-B3D2-6488CDBFDC29";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetRingFinger3_L_addZ";
+	rename -uid "BAFDCFA0-4468-D66C-069C-AE99F40D824B";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetRingFinger3_R__RArm_Finger43_PMM";
+	rename -uid "46E1D753-4BE3-983E-C9CB-CFA74E29A139";
+	setAttr ".im" -type "matrix" 0.99999999968139064 1.4337278818055132e-05 2.0776420683469091e-05 0
+		 -2.0559015199488224e-05 -0.015000602043796565 0.99988748442795461 0 1.4647324465488776e-05 -0.99988748453651299 -0.015000601744258704 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetRingFinger3_R_addX";
+	rename -uid "8132A9A8-4289-1457-44FA-6A9FF3871382";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetRingFinger3_R_addY";
+	rename -uid "3FC05B4B-42C9-4BC3-7631-009E820E96C9";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetRingFinger3_R_addZ";
+	rename -uid "C742FB68-46AE-7C07-FC18-41A69231BB2B";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetThumbFinger3_L__LArm_Finger13_PMM";
+	rename -uid "8B4F1A16-472B-0876-6BE1-6BA52E96A4E8";
+	setAttr ".im" -type "matrix" -0.99999999959290198 -9.7347797854488438e-06 2.6822010679439234e-05 0
+		 -2.6467400254803763e-05 -0.034761934275523293 -0.99939562097544865 0 1.0661281262999353e-05 -0.99939562127851289 0.034761934003711914 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetThumbFinger3_L_addX";
+	rename -uid "5AC3878E-4D97-F14D-1E35-649EE42C5685";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetThumbFinger3_L_addY";
+	rename -uid "C5799682-4998-C7D9-E6B7-979F2E734B43";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetThumbFinger3_L_addZ";
+	rename -uid "A97C259D-4529-A34C-6CC9-22A6CE61A64B";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_FKOffsetThumbFinger3_R__RArm_Finger13_PMM";
+	rename -uid "B9E3C2C3-4D10-9105-4CA5-028E07FE7017";
+	setAttr ".im" -type "matrix" 0.99999999972896292 1.0500143181331467e-05 -2.0780598126768357e-05 0
+		 2.0403050194239825e-05 0.034760445676418894 0.99939567289442199 0 1.1216140520327669e-05 -0.99939567304752597 0.03476044545275965 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_FKOffsetThumbFinger3_R_addX";
+	rename -uid "6DA7002D-49EF-2B0D-E24D-659C0CAE0B1D";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetThumbFinger3_R_addY";
+	rename -uid "94F4F4EA-46D6-A766-F19F-AA9364F26311";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_FKOffsetThumbFinger3_R_addZ";
+	rename -uid "F1D9219F-4D06-F5D9-8023-E4AC8784F1FF";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_TwistForeArm2_L__LArm_ForeArm2_PMM";
+	rename -uid "90596821-4C95-30A3-5B36-F3B193C80CB7";
+	setAttr ".im" -type "matrix" -0.99999999896057057 -5.1104519180888985e-06 4.5307131923043309e-05 0
+		 -2.141031472668864e-06 -0.98733912709027283 -0.15862360515393759 0 4.5544142395598577e-05 -0.1586236050860626 0.9873391260530644 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode pointMatrixMult -n "fo4BO_TwistForeArm2_L__LArm_Hand_PMM";
+	rename -uid "6925586F-47D1-03D6-A211-C0867C4A9F42";
+	setAttr ".im" -type "matrix" 0.33333301544189986 1.7034840331109358e-06 -1.5102377809234763e-05 0
+		 9.5367431637849442e-07 0.32911306619644443 0.052874535322187076 0 -1.5258789053137914e-05 0.052874535322189595 -0.32911306619645064 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode plusMinusAverage -n "fo4BO_TwistForeArm2_L_SUM";
+	rename -uid "D5E5AF8F-4816-3693-3AFA-129980B00F7A";
+	setAttr -s 2 ".i3";
+	setAttr -s 2 ".i3";
+createNode addDoubleLinear -n "fo4BO_TwistForeArm2_L_addX";
+	rename -uid "BBDE1996-4AD3-B092-6C2D-FD88B8B09206";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_TwistForeArm2_L_addY";
+	rename -uid "31AEC139-48B5-9365-FE6D-309ECD848D91";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_TwistForeArm2_L_addZ";
+	rename -uid "61E7AF13-491A-BFD7-5821-9DB38C121B88";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_TwistForeArm2_R__RArm_ForeArm2_PMM";
+	rename -uid "09AD3B84-402F-D683-5E91-EB828A76C7E6";
+	setAttr ".im" -type "matrix" 0.99999999892742841 5.0033176756114628e-06 -4.6044589847735184e-05 0
+		 2.3638535375236636e-06 0.98733890074582886 0.15862501400607942 0 4.6255266068609565e-05 -0.15862501394478828 0.98733889967500976 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode pointMatrixMult -n "fo4BO_TwistForeArm2_R__RArm_Hand_PMM";
+	rename -uid "0F10A3B8-4A63-3F55-2FCC-7FB8EC5E9E7A";
+	setAttr ".im" -type "matrix" -0.33333301544189703 -1.6677726125263748e-06 1.5348196011566451e-05 0
+		 -9.5367431451887086e-07 -0.32911297678948087 -0.052875004708783688 0 -1.5258789065390754e-05 0.052875004708763024 -0.3291129767894922 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode plusMinusAverage -n "fo4BO_TwistForeArm2_R_SUM";
+	rename -uid "068BB163-478F-2A88-9330-8691C9A6B5B4";
+	setAttr -s 2 ".i3";
+	setAttr -s 2 ".i3";
+createNode addDoubleLinear -n "fo4BO_TwistForeArm2_R_addX";
+	rename -uid "3C54CCAC-4BC0-BB04-9B3E-E78E855FD4ED";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_TwistForeArm2_R_addY";
+	rename -uid "E1D0E532-41B3-F565-7073-BB9720C3B15A";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_TwistForeArm2_R_addZ";
+	rename -uid "EC2FB2FD-420C-C7AA-AC12-B3984C498A8B";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_TwistForeArm3_L__LArm_ForeArm2_PMM";
+	rename -uid "E6FE8ACC-4C74-874A-C196-67A8B2B4793A";
+	setAttr ".im" -type "matrix" -0.99999999896057057 -5.1104519180888985e-06 4.5307131923043309e-05 0
+		 -2.141031472668864e-06 -0.98733912709027283 -0.15862360515393759 0 4.5544142395598577e-05 -0.1586236050860626 0.9873391260530644 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode pointMatrixMult -n "fo4BO_TwistForeArm3_L__LArm_ForeArm3_PMM";
+	rename -uid "50FCF6F1-4B0F-5831-573C-48A0B11CAD52";
+	setAttr ".im" -type "matrix" -0.99999999896057001 -5.110451916423564e-06 4.5307131923320865e-05 0
+		 -2.1410314729464197e-06 -0.9873391270902736 -0.15862360515393772 0 4.5544142395598577e-05 -0.1586236050860626 0.9873391260530644 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode pointMatrixMult -n "fo4BO_TwistForeArm3_L__LArm_Hand_PMM";
+	rename -uid "0CB6CAC5-48CB-FFCD-0531-CBB567E3DB10";
+	setAttr ".im" -type "matrix" 0.66666603088378751 3.4069680688586512e-06 -3.0204755611641654e-05 0
+		 1.9073486312581878e-06 0.65822613239288985 0.10574907064437108 0 -3.0517578131886419e-05 0.10574907064438624 -0.65822613239289052 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode plusMinusAverage -n "fo4BO_TwistForeArm3_L_SUM";
+	rename -uid "3F9EA16B-4567-6393-BA4D-538E87C3B2CC";
+	setAttr -s 3 ".i3";
+	setAttr -s 3 ".i3";
+createNode addDoubleLinear -n "fo4BO_TwistForeArm3_L_addX";
+	rename -uid "60A5ABD0-4B1D-E9C5-8F92-F8AC362AC10D";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_TwistForeArm3_L_addY";
+	rename -uid "65BDA558-4D23-D6BF-8F33-A88333F66A0E";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_TwistForeArm3_L_addZ";
+	rename -uid "F02B9622-4E37-35DE-70A8-33936CFA2B96";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_TwistForeArm3_R__RArm_ForeArm2_PMM";
+	rename -uid "987377A0-4F80-8C6C-96F9-D0900D59D291";
+	setAttr ".im" -type "matrix" 0.99999999892742841 5.0033176756114628e-06 -4.6044589847735184e-05 0
+		 2.363853537301619e-06 0.98733890074582809 0.15862501400607931 0 4.6255266068609565e-05 -0.15862501394478828 0.98733889967500976 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode pointMatrixMult -n "fo4BO_TwistForeArm3_R__RArm_ForeArm3_PMM";
+	rename -uid "5574E0B6-405C-BC1D-F6BD-3CB3CBE17B03";
+	setAttr ".im" -type "matrix" 0.99999999892956604 5.0256512402757636e-06 -4.5995725023395551e-05 0
+		 2.3340515551972807e-06 0.9873389007456792 0.15862501400745488 0 4.6210562580100431e-05 -0.15862501394501066 0.98733889967706989 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode pointMatrixMult -n "fo4BO_TwistForeArm3_R__RArm_Hand_PMM";
+	rename -uid "1AC442E2-488C-79ED-8DFF-6BB40CA880BD";
+	setAttr ".im" -type "matrix" -0.66666603088378129 -3.3355452259964391e-06 3.0696392016579116e-05 0
+		 -1.9073486315357435e-06 -0.65822595357895819 -0.10575000941757323 0 -3.0517578120067856e-05 0.10575000941752435 -0.65822595357899427 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode plusMinusAverage -n "fo4BO_TwistForeArm3_R_SUM";
+	rename -uid "CFACB43B-4BE3-9DCE-7FC8-8589B3740562";
+	setAttr -s 3 ".i3";
+	setAttr -s 3 ".i3";
+createNode addDoubleLinear -n "fo4BO_TwistForeArm3_R_addX";
+	rename -uid "11430FF1-47A4-A793-6313-FA8A8B732201";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_TwistForeArm3_R_addY";
+	rename -uid "EA838166-4FB0-76EA-B7DD-0DB89BF2F64F";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_TwistForeArm3_R_addZ";
+	rename -uid "9CEB491D-491A-6529-2D6D-AF8310DE62A5";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_TwistUpperArm1_L__LArm_ForeArm1_PMM";
+	rename -uid "3E1D5C10-430B-7439-10D6-048F5E1DE924";
+	setAttr ".im" -type "matrix" 0.11997175216675371 -0.0025907184462997269 -0.00012493779649349604 0
+		 0.0025780200958267878 0.11848615109920435 0.018825080245740901 0 0.00028276443481448836 0.018823366612195427 -0.11851413547991795 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode pointMatrixMult -n "fo4BO_TwistUpperArm1_L__LArm_UpperTwist1_PMM";
+	rename -uid "4E369C52-4503-4F0D-34A6-F1B8695916DA";
+	setAttr ".im" -type "matrix" -0.99976638135492257 0.021589319645119634 0.0010411482807616401 0
+		 -0.021485312559641659 -0.98738462820370709 -0.15687567475947681 0 -0.0023588252788176839 -0.15686139507312788 0.9876178100252222 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode plusMinusAverage -n "fo4BO_TwistUpperArm1_L_SUM";
+	rename -uid "70FFA028-4500-E578-836F-CEA649BF405C";
+	setAttr -s 2 ".i3";
+	setAttr -s 2 ".i3";
+createNode addDoubleLinear -n "fo4BO_TwistUpperArm1_L_addX";
+	rename -uid "6B9F2B8D-4EBD-BD56-5282-ACBC428688CD";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_TwistUpperArm1_L_addY";
+	rename -uid "FE7A88A8-4B61-9A12-C293-B0B6E956E541";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_TwistUpperArm1_L_addZ";
+	rename -uid "671A2783-4B4B-29C4-EF3D-F68379F8F3C8";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_TwistUpperArm1_R__RArm_ForeArm1_PMM";
+	rename -uid "0AF31410-4051-524A-63E0-6284CF7C3FB1";
+	setAttr ".im" -type "matrix" -0.11997175216675046 0.0025907268282042775 0.00012665640678732556 0
+		 -0.0025780200958229627 -0.11846973001956619 -0.018928173929460584 0 0.0002837181091390541 0.018926471471790027 -0.11849770694972166 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode pointMatrixMult -n "fo4BO_TwistUpperArm1_R__RArm_UpperTwist1_PMM";
+	rename -uid "D34883E8-4BDA-2C76-02DD-C6B862B3AB8A";
+	setAttr ".im" -type "matrix" 0.99976636479401493 -0.021589391130870328 -0.0010554701086721331 0
+		 0.021485581839381818 0.98724774495403511 0.15773477693963314 0 -0.0023633873096272403 -0.15772060193192994 0.98748094975378997 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode plusMinusAverage -n "fo4BO_TwistUpperArm1_R_SUM";
+	rename -uid "052120DE-4330-E284-08DC-D1ABB39C865E";
+	setAttr -s 2 ".i3";
+	setAttr -s 2 ".i3";
+createNode addDoubleLinear -n "fo4BO_TwistUpperArm1_R_addX";
+	rename -uid "40AABD7A-4770-3EA3-F5A2-1AA25AD45DF9";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_TwistUpperArm1_R_addY";
+	rename -uid "098DFD8C-44DF-2163-B1E2-13A1B8EE6E1D";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_TwistUpperArm1_R_addZ";
+	rename -uid "A8BDDD5D-4707-4A58-10AF-3E8B1F5EEC1C";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_TwistUpperArm2_L__LArm_ForeArm1_PMM";
+	rename -uid "6F4F38A9-4045-8119-CDE7-1F894FF85852";
+	setAttr ".im" -type "matrix" 0.49988269805908186 -0.010794660076502628 -0.00052057416174528751 0
+		 0.010742187499998133 0.49369230866431796 0.078437834978139997 0 0.0011787414550768476 0.078430697321887455 -0.49380889534946371 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode pointMatrixMult -n "fo4BO_TwistUpperArm2_L__LArm_UpperTwist1_PMM";
+	rename -uid "5219D257-4441-0685-CB41-50B200B0A463";
+	setAttr ".im" -type "matrix" -0.99976638135492246 0.02158931964511876 0.001041148280761503 0
+		 -0.021485312559641659 -0.98738462820370709 -0.15687567475947681 0 -0.0023588252788176839 -0.15686139507312788 0.9876178100252222 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode pointMatrixMult -n "fo4BO_TwistUpperArm2_L__LArm_UpperTwist2_PMM";
+	rename -uid "A58E3130-4B7C-F3C3-9745-2BBB081943CB";
+	setAttr ".im" -type "matrix" -0.99976638910104199 0.021588986238074703 0.0010406234124981199 0
+		 -0.020971674086413622 -0.95727741929903465 -0.28840965896827114 0 -0.0052303068636244936 -0.28836410694362224 0.9575065460437977 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode plusMinusAverage -n "fo4BO_TwistUpperArm2_L_SUM";
+	rename -uid "FC10F17F-4D6C-B440-6CC4-C6BBD19B6B6B";
+	setAttr -s 3 ".i3";
+	setAttr -s 3 ".i3";
+createNode addDoubleLinear -n "fo4BO_TwistUpperArm2_L_addX";
+	rename -uid "7410F0A7-48E0-7AF0-8EE8-8DBEA05F1233";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_TwistUpperArm2_L_addY";
+	rename -uid "EE33EA04-4A48-3B82-9C10-358959CB733D";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_TwistUpperArm2_L_addZ";
+	rename -uid "DA1E6F07-4E3A-3513-F688-AE8441278B4A";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_TwistUpperArm2_R__RArm_ForeArm1_PMM";
+	rename -uid "B595CE88-4CFE-FB27-84C7-6491F086D8CB";
+	setAttr ".im" -type "matrix" -0.49988269805907659 0.010794695466767507 0.00052773504281879418 0
+		 -0.010742187499989488 -0.49362388253210837 -0.078867390751871269 0 0.0011816024780364205 0.078860297799121459 -0.49374046921733267 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode pointMatrixMult -n "fo4BO_TwistUpperArm2_R__RArm_UpperTwist1_PMM";
+	rename -uid "49B70870-43F6-F080-6BCF-22BA93ADFCE3";
+	setAttr ".im" -type "matrix" 0.99976636479401493 -0.021589391130871202 -0.0010554701086722702 0
+		 0.021485581839381887 0.98724774495403433 0.157734776939633 0 -0.0023633873096271726 -0.1577206019319308 0.98748094975378986 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode pointMatrixMult -n "fo4BO_TwistUpperArm2_R__RArm_UpperTwist2_PMM";
+	rename -uid "B46315EE-4D17-BEF3-7402-C0B02A52231A";
+	setAttr ".im" -type "matrix" 0.99976636479401337 -0.021589391130872618 -0.0010554701086755991 0
+		 0.021485581628077538 0.98724773085274198 0.15773486522711358 0 -0.0023633892305901269 -0.15772069019856139 0.98748093565123352 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode plusMinusAverage -n "fo4BO_TwistUpperArm2_R_SUM";
+	rename -uid "90C6CDDC-4B6E-F4D0-BCC5-C284798C77F7";
+	setAttr -s 3 ".i3";
+	setAttr -s 3 ".i3";
+createNode addDoubleLinear -n "fo4BO_TwistUpperArm2_R_addX";
+	rename -uid "559B306E-49EC-1C0A-6885-3EB48523E747";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_TwistUpperArm2_R_addY";
+	rename -uid "D6C8A7FB-4508-A574-C987-7F899C6420B1";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_TwistUpperArm2_R_addZ";
+	rename -uid "DDAC0D30-4777-1817-F208-E9BC1C4850C4";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_OffsetBackArmor_M__Back_Armor_PMM";
+	rename -uid "E387C027-4689-A809-A81D-E0A0B727AA84";
+	setAttr ".im" -type "matrix" 7.9075374549551072e-07 -8.7422790986252084e-08 0.99999999999967615 0
+		 3.3152869555533315e-18 -0.99999999999999623 -8.7422793670946859e-08 0 0.99999999999968747 6.9174613551274699e-14 -7.9075375348867773e-07 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_OffsetBackArmor_M_addX";
+	rename -uid "7A3088B6-43CE-63E5-6BF4-A69216CBB9D4";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetBackArmor_M_addY";
+	rename -uid "B4538DFB-4FBC-ECAA-8680-DE8CCEF76816";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetBackArmor_M_addZ";
+	rename -uid "EB04136A-4881-D146-39EA-9C8A03D66C66";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_OffsetCalfArmor1_L__LLeg_Calf_Armor1_PMM";
+	rename -uid "47D753D1-4439-6443-27F1-7A8ABF516987";
+	setAttr ".im" -type "matrix" -0.0057339667306454132 0.01127561888382155 0.99991998782118263 0
+		 -0.99913094742147945 -0.04134789987911959 -0.0052631815700162855 0 0.041285245914062213 -0.99908118368547572 0.011502907260446137 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_OffsetCalfArmor1_L_addX";
+	rename -uid "7477A094-45FB-D65F-22D0-31BC3D6061EE";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetCalfArmor1_L_addY";
+	rename -uid "9B3E8434-41F9-EB47-AAB0-3A8A68102FEE";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetCalfArmor1_L_addZ";
+	rename -uid "88A6D717-45AA-C864-7520-978158654072";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_OffsetCalfArmor1_R__RLeg_Calf_Armor1_PMM";
+	rename -uid "8AA5CE65-40C8-2B9A-1BAC-3EAC513E8063";
+	setAttr ".im" -type "matrix" 0.0057339067512167221 0.011749565508354225 -0.99991453135941954 0
+		 0.99913094171986205 0.041215906340692367 0.0062137237221355649 0 0.041285392227131748 -0.99908117626891535 -0.011503026287539641 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_OffsetCalfArmor1_R_addX";
+	rename -uid "5298C463-49B5-C1A6-ACFD-DB800CA06E90";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetCalfArmor1_R_addY";
+	rename -uid "482E7C38-4B74-1229-A6CC-E5A2109F9294";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetCalfArmor1_R_addZ";
+	rename -uid "B6469B70-46E8-8C43-A885-74B279C48FB4";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_OffsetCalfArmor2_L__LLeg_Calf_Armor2_PMM";
+	rename -uid "6C0B8BEB-45A3-6EC0-2906-5D9232BB7D37";
+	setAttr ".im" -type "matrix" 0.99999938423645029 -3.8567719486484048e-05 -0.0011090713454869926 0
+		 -3.8589484723218492e-05 -0.99999999906328063 -1.9603347631970717e-05 0 -0.0011090705883877855 1.9646134050689285e-05 -0.99999938478804351 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_OffsetCalfArmor2_L_addX";
+	rename -uid "B4E12F53-40DE-F0E7-5FA9-B186FED7FD77";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetCalfArmor2_L_addY";
+	rename -uid "46EC8E02-4346-9EC1-E680-9A80867EFB4D";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetCalfArmor2_L_addZ";
+	rename -uid "AD19F0B5-49B4-619E-0153-FBAA65131457";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_OffsetCalfArmor2_R__RLeg_Calf_Armor2_PMM";
+	rename -uid "718864FD-447A-D5D9-5086-1E880EB7F132";
+	setAttr ".im" -type "matrix" 0.99999936726494709 -3.802690560734262e-05 -0.0011242880685069872 0
+		 -1.2146424800636713e-05 -0.99973522353762823 0.023010490447423291 0 -0.0011248654012375459 -0.023010462231800283 -0.99973459143199495 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_OffsetCalfArmor2_R_addX";
+	rename -uid "7FF7FFE2-4A19-661E-BE8F-0388314DD782";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetCalfArmor2_R_addY";
+	rename -uid "7A759B36-432E-72DE-7850-F2A1387CFBEF";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetCalfArmor2_R_addZ";
+	rename -uid "A98465A9-46BA-DC53-7724-35A62C43555D";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_OffsetForeArmArmor_L__LArm_ForeArm_Armor_PMM";
+	rename -uid "FDAE959E-4ECF-B261-971B-63980E8D9A31";
+	setAttr ".im" -type "matrix" 0.99084520436270029 0.0030298204568999232 0.1349688896725087 0
+		 0.0095498524699053067 -0.99881670022806979 -0.047686472540063377 0 0.13466469956611588 0.048538845613695182 -0.98970167179674207 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_OffsetForeArmArmor_L_addX";
+	rename -uid "3E8D24DB-4FC7-37A0-303D-F48A1D1AAF86";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetForeArmArmor_L_addY";
+	rename -uid "817B9D3F-4573-DDE8-754A-38BB7499082D";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetForeArmArmor_L_addZ";
+	rename -uid "3930E0F9-4A97-C173-3462-BDA3358C7065";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_OffsetForeArmArmor_R__RArm_ForeArm_Armor_PMM";
+	rename -uid "3357C98C-4753-FD4E-9995-8EAB2D588254";
+	setAttr ".im" -type "matrix" 0.99084520404544751 0.0030298451179599506 -0.13496889144795085 0
+		 0.0095498859944565528 -0.99881669689791597 0.047686535578015235 0 -0.13466469952300097 -0.048538912601136283 -0.98970166851726527 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_OffsetForeArmArmor_R_addX";
+	rename -uid "4384E615-420B-E1B6-80D5-AEA6BE73BB8E";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetForeArmArmor_R_addY";
+	rename -uid "57DC206B-426F-63E0-8E74-66A247EE32B6";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetForeArmArmor_R_addZ";
+	rename -uid "9354BD88-4600-645C-ACDB-9C8B17DC6E65";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_OffsetHelmetArmor_M__Helmet_Armor_PMM";
+	rename -uid "90AF4636-4553-E1B1-1996-A7A852880688";
+	setAttr ".im" -type "matrix" 0.93969261679503557 0.34202015413473702 1.0320105281843213e-05 0
+		 -0.34202015412029579 0.93969261685157446 -3.1887443520910429e-06 0 -1.0788341575654787e-05 -5.3324447663593647e-07 0.99999999994166344 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_OffsetHelmetArmor_M_addX";
+	rename -uid "568FFA26-4842-2157-1903-CE932D4DA5EE";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetHelmetArmor_M_addY";
+	rename -uid "655E60B3-4A68-3116-CE40-EBAC011AB44C";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetHelmetArmor_M_addZ";
+	rename -uid "BC7B573F-4708-5F10-1B8D-E0B8B3AF8AB1";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_OffsetPauldronArmor_M__Pauldron_Armor_PMM";
+	rename -uid "6B4CD58E-4393-B394-7860-418D9D0D2B06";
+	setAttr ".im" -type "matrix" 7.9075374549552332e-07 -8.7422790986255895e-08 0.99999999999969036 0
+		 3.3152869555533315e-18 -0.99999999999999623 -8.7422793670946859e-08 0 0.99999999999968747 6.9174609739626437e-14 -7.9075373927782302e-07 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_OffsetPauldronArmor_M_addX";
+	rename -uid "421031AE-4FE8-5A32-49A4-C0B2559F7820";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetPauldronArmor_M_addY";
+	rename -uid "4BEC86F2-4E1A-0899-2F92-0EA340BD5804";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetPauldronArmor_M_addZ";
+	rename -uid "2745C41F-4A21-DCE3-5A36-779ACDBAB72F";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_OffsetPipboyBone_L__PipboyBone_PMM";
+	rename -uid "CCD880BB-4B0C-2E3B-D87B-35971DB9F428";
+	setAttr ".im" -type "matrix" 0.99999999999999634 8.8817841970012523e-16 -1.9439744952665095e-15 0
+		 9.4368957093138306e-16 1.0000000000000004 -7.9970752242530807e-16 0 -2.2899434085066339e-15 -4.3758399681514959e-16 0.99999999999999767 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_OffsetPipboyBone_L_addX";
+	rename -uid "15A70522-463F-2A1A-9435-01B3FB215B26";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetPipboyBone_L_addY";
+	rename -uid "8BB58287-4927-76F5-BA2B-7E84C5434E03";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetPipboyBone_L_addZ";
+	rename -uid "A332B2A1-4FAF-E112-E4CF-07BA70E7F3C1";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_OffsetTankArmor_M__Tank_Armor_PMM";
+	rename -uid "5086FD7E-484D-B205-4DAE-4797FFF1AB64";
+	setAttr ".im" -type "matrix" -0.99999999999939004 1.1046701037871342e-06 5.1823310613449065e-13 0
+		 -1.1046701048360164e-06 -0.99999999999927724 -4.7683715545600805e-07 0 -7.7564363160051778e-17 -4.7683715864724439e-07 0.99999999999988975 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_OffsetTankArmor_M_addX";
+	rename -uid "84129A4B-4041-71EF-3D63-6C957673E193";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetTankArmor_M_addY";
+	rename -uid "45634E92-4EA4-EEA1-DAA8-D9AE6D7E7874";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetTankArmor_M_addZ";
+	rename -uid "3C53CED5-4306-2BAC-6F0D-AC93B3A0CFB5";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_OffsetThighArmor_L__LLeg_Thigh_Armor_PMM";
+	rename -uid "0616071A-4BBF-9BA0-BDE3-15998D35B0FC";
+	setAttr ".im" -type "matrix" 0.99933553969340816 -0.010155490329716313 0.035004929964922257 0
+		 0.025804981906236989 -0.48112324905203574 -0.87627308650353342 0 0.025740668493745164 0.87659413940419073 -0.48054149950625469 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_OffsetThighArmor_L_addX";
+	rename -uid "35E3A7F4-4D76-E509-4DD9-55AC4E86F57B";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetThighArmor_L_addY";
+	rename -uid "8F503544-46DB-6356-7C9B-6CA0E3F15974";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetThighArmor_L_addZ";
+	rename -uid "BE9E4779-4E9D-FF12-DE02-76BC47A32DC5";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_OffsetThighArmor_R__RLeg_Thigh_Armor_PMM";
+	rename -uid "2B44EE3C-47D5-1FE1-3141-809EA063A80D";
+	setAttr ".im" -type "matrix" -0.99933563087443322 -0.010147292182466496 0.035004704342975652 0
+		 -0.025808638201471543 -0.48112619878059892 -0.87627135924958965 0 0.025733461853418474 -0.87659261536263056 0.48054466559596831 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_OffsetThighArmor_R_addX";
+	rename -uid "675AA389-4AA7-ECC3-97EE-87B3EB501069";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetThighArmor_R_addY";
+	rename -uid "A5E9C231-481A-9169-02A9-A3B14C4CC3C4";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetThighArmor_R_addZ";
+	rename -uid "4FBF6E89-407D-F6F3-FE81-12A1A7819103";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_OffsetUpperArmArmor_L__LArm_UpperArm_Armor_PMM";
+	rename -uid "4CCAC4BA-4AB6-AE29-5315-8DB365A0AB43";
+	setAttr ".im" -type "matrix" 0.98363534159662191 -0.0020542136152763568 -0.18015908239253101 0
+		 -0.0027917234001199748 -0.99998872949955409 -0.0038402023804005002 0 -0.18014916331350178 0.0042803131063041799 -0.98362999033028398 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_OffsetUpperArmArmor_L_addX";
+	rename -uid "9A4EEBEE-477B-DAFA-91E9-C9971CC344AD";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetUpperArmArmor_L_addY";
+	rename -uid "45F5FAAD-473D-18E8-BCE2-F58AFC95E90D";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetUpperArmArmor_L_addZ";
+	rename -uid "1134E41B-4E67-ADC7-88CF-168D4ECA8CD0";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_OffsetUpperArmArmor_R__RArm_UpperArm_Armor_PMM";
+	rename -uid "EE748BB0-4EA3-9DF0-368E-C78E269E8D94";
+	setAttr ".im" -type "matrix" 0.98363532914514518 -0.0020542028117313677 0.18015915049844167 0
+		 -0.0027917070029666174 -0.99998872966516983 0.0038401711744862361 0 0.18014923155408091 -0.0042802795992849087 -0.98362997797801177 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_OffsetUpperArmArmor_R_addX";
+	rename -uid "05BFC173-455F-67F3-24B0-FE865314CBE8";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetUpperArmArmor_R_addY";
+	rename -uid "A7F7EEDB-4C00-4F09-C92F-659E5633A113";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_OffsetUpperArmArmor_R_addZ";
+	rename -uid "04D90F1A-4820-0B06-1D01-E5A087914934";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_IKXOffsetHip_R__Pelvis_PMM";
+	rename -uid "1CF4CA42-45D3-2EB4-1C77-F09FC0D9C196";
+	setAttr ".vm" yes;
+createNode multMatrix -n "fo4BO_IKXOffsetHip_R__Pelvis_liveMM";
+	rename -uid "657001ED-428C-C040-F620-9AA320E3D7F5";
+	setAttr -s 2 ".i";
+createNode pointMatrixMult -n "fo4BO_IKXOffsetHip_R__RLeg_Thigh_PMM";
+	rename -uid "2A02A594-4633-2C5F-3377-37AFA0F10412";
+	setAttr ".vm" yes;
+createNode multMatrix -n "fo4BO_IKXOffsetHip_R__RLeg_Thigh_liveMM";
+	rename -uid "E8F088A7-4F5E-9DC4-8ACA-0F9D01203921";
+	setAttr -s 2 ".i";
+createNode plusMinusAverage -n "fo4BO_IKXOffsetHip_R_SUM";
+	rename -uid "80A3F4B4-48DD-E65A-698E-83B244F035FD";
+	setAttr -s 2 ".i3";
+	setAttr -s 2 ".i3";
+createNode addDoubleLinear -n "fo4BO_IKXOffsetHip_R_addX";
+	rename -uid "B8D4CE79-46DC-0B03-AC1C-BD988D28011A";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 4.5483067192193971;
+createNode addDoubleLinear -n "fo4BO_IKXOffsetHip_R_addY";
+	rename -uid "62745922-445B-71ED-8EEC-F9A116B9C5B8";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -1.3219470017158388;
+createNode addDoubleLinear -n "fo4BO_IKXOffsetHip_R_addZ";
+	rename -uid "5EA29635-407F-9B85-77CF-EFBCE0851BB9";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -6.8979622784824519;
+createNode pointMatrixMult -n "fo4BO_IKXOffsetHip_L__LLeg_Thigh_PMM";
+	rename -uid "082E6447-4296-9BC0-5666-09A6A3C3A8AB";
+	setAttr ".vm" yes;
+createNode multMatrix -n "fo4BO_IKXOffsetHip_L__LLeg_Thigh_liveMM";
+	rename -uid "DFB754B8-4053-30DA-177A-7892DEC419C0";
+	setAttr -s 2 ".i";
+createNode pointMatrixMult -n "fo4BO_IKXOffsetHip_L__Pelvis_PMM";
+	rename -uid "76682714-4960-00F2-D77F-63B0981CD0A4";
+	setAttr ".vm" yes;
+createNode multMatrix -n "fo4BO_IKXOffsetHip_L__Pelvis_liveMM";
+	rename -uid "76E7B7A0-4C65-F398-64F0-738E8A4EA688";
+	setAttr -s 2 ".i";
+createNode plusMinusAverage -n "fo4BO_IKXOffsetHip_L_SUM";
+	rename -uid "C002460B-4C74-ED30-BDA5-F78034235A8E";
+	setAttr -s 2 ".i3";
+	setAttr -s 2 ".i3";
+createNode addDoubleLinear -n "fo4BO_IKXOffsetHip_L_addX";
+	rename -uid "3C8C4AE7-40BD-9A47-5B9F-81BFDCCDEADE";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 4.5483067192193829;
+createNode addDoubleLinear -n "fo4BO_IKXOffsetHip_L_addY";
+	rename -uid "1E1B1D05-4C7D-3E50-8806-6D8C3D82E065";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -1.3219470017158423;
+createNode addDoubleLinear -n "fo4BO_IKXOffsetHip_L_addZ";
+	rename -uid "8C46E72B-4B43-5E5A-910D-1EB7A8B3C14D";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 6.8979622784824475;
+createNode pointMatrixMult -n "fo4BO_IKXKnee_R__RLeg_Calf_PMM";
+	rename -uid "42BABED7-4890-B324-8E24-C29965C71C70";
+	setAttr ".im" -type "matrix" 0.99999999999986233 -5.2737471768760091e-07 -5.8854068671808023e-08 0
+		 5.0857972094547699e-08 -0.015149260289537898 0.99988524337179951 0 -5.2820578960733502e-07 -0.99988524337165963 -0.015149260289509046 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_IKXKnee_R_addX";
+	rename -uid "69743776-422C-2B18-1F30-CDB315955C3C";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 34.297920227050781;
+createNode addDoubleLinear -n "fo4BO_IKXKnee_R_addY";
+	rename -uid "312A099D-4141-5D64-BD30-508956847C1B";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -2.4980018054066022e-14;
+createNode addDoubleLinear -n "fo4BO_IKXKnee_R_addZ";
+	rename -uid "316C3077-457C-7C66-B5E1-FABE35099369";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_IKXKnee_L__LLeg_Calf_PMM";
+	rename -uid "DE7605D2-4618-49BA-32AF-EDBF89094C86";
+	setAttr ".im" -type "matrix" -0.9999998501486741 -0.00035474848128964903 0.00041696060638882313 0
+		 -0.00042228876867462216 0.015154449581828128 -0.9998850755612213 0 0.00034838890352665815 -0.99988510180489532 -0.015154597117211578 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_IKXKnee_L_addX";
+	rename -uid "27B2B492-4E6A-2FB0-8192-159726C9163C";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -34.297920227050781;
+createNode addDoubleLinear -n "fo4BO_IKXKnee_L_addY";
+	rename -uid "38242BE1-427E-B0FC-FE38-8F96F6F52086";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 2.6478819137309983e-14;
+createNode addDoubleLinear -n "fo4BO_IKXKnee_L_addZ";
+	rename -uid "B873E483-4978-A2DB-10E9-A088AF9E668B";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 3.5527136788005009e-15;
+createNode pointMatrixMult -n "fo4BO_IKXAnkle_R__RLeg_Foot_PMM";
+	rename -uid "496C955B-4750-7F6F-34BB-F9AD30D1A712";
+	setAttr ".im" -type "matrix" 0.99999999999995215 2.9264274528043727e-07 8.1698464049484443e-08 0
+		 -7.8171660727877068e-08 -0.012031355967649603 0.99992762061740159 0 2.9360451024237899e-07 -0.99992762061736029 -0.012031355967622771 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_IKXAnkle_R_addX";
+	rename -uid "F986562E-4757-F8F0-E04F-DFBC61302FCD";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 52.540794372558594;
+createNode addDoubleLinear -n "fo4BO_IKXAnkle_R_addY";
+	rename -uid "37731CE9-4E7E-44E3-C949-D7AF827ADFBD";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -3.0198066269804258e-14;
+createNode addDoubleLinear -n "fo4BO_IKXAnkle_R_addZ";
+	rename -uid "C0F99A8D-4A39-C769-417F-FF81326775AE";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 2.8421709430404007e-14;
+createNode pointMatrixMult -n "fo4BO_IKXAnkle_L__LLeg_Foot_PMM";
+	rename -uid "B182BC39-4B85-5BE5-6FFF-D192C3E218B8";
+	setAttr ".im" -type "matrix" -0.99999999107130255 0.00010885172366235148 -7.7515754984130991e-05 0
+		 7.8818574050149026e-05 0.01202019309990562 -0.99992775176283422 0 -0.00010791210497608679 -0.99992774894446457 -0.012020201572119093 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_IKXAnkle_L_addX";
+	rename -uid "56DE63D4-4981-0861-2695-48B96700D0F6";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -52.540794372558594;
+createNode addDoubleLinear -n "fo4BO_IKXAnkle_L_addY";
+	rename -uid "1FEC7DD9-4BCA-FCFB-6C76-26B7A39C4593";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 1.2967404927621828e-13;
+createNode addDoubleLinear -n "fo4BO_IKXAnkle_L_addZ";
+	rename -uid "C3F0C535-4FD2-D970-B566-4B8DA03F0782";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -3.907985046680551e-14;
+createNode pointMatrixMult -n "fo4BO_IKXOffsetShoulder_R__RArm_UpperArm_PMM";
+	rename -uid "C9DB1AC2-4704-D7C4-1FC6-15912E2C2631";
+	setAttr ".im" -type "matrix" 0.99999999999087497 -2.9646466049582099e-06 -3.0755272207305673e-06 0
+		 3.0019018636140427e-06 0.99992575990189558 0.012185018490112637 0 3.0391746093094696e-06 -0.012185018499227152 0.99992575990168198 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_IKXOffsetShoulder_R_addX";
+	rename -uid "2D11874E-46FC-293A-38B4-1BBCCB4C2F9E";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 14.598806381359214;
+createNode addDoubleLinear -n "fo4BO_IKXOffsetShoulder_R_addY";
+	rename -uid "FEAF8EFF-429B-7C8A-6051-9B8EED30DC2A";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 3.5527136788005009e-15;
+createNode addDoubleLinear -n "fo4BO_IKXOffsetShoulder_R_addZ";
+	rename -uid "A39D2339-4D94-C5BE-3E36-9599BB1E34BD";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 1.2789769243681803e-13;
+createNode pointMatrixMult -n "fo4BO_IKXOffsetShoulder_L__LArm_UpperArm_PMM";
+	rename -uid "FC7CE502-4A18-7630-8BF4-8EB121F61E8E";
+	setAttr ".im" -type "matrix" -0.99999999984542443 1.6186985532018472e-05 6.8661667582681218e-06 0
+		 -1.6343065499691001e-05 -0.99972674512410964 -0.023375945252693653 0 6.4859044495713114e-06 -0.023375945361292505 0.9997267452341263 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_IKXOffsetShoulder_L_addX";
+	rename -uid "2F15006D-4DAC-1F92-6379-7DB1FD0E34DC";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -14.598806381359228;
+createNode addDoubleLinear -n "fo4BO_IKXOffsetShoulder_L_addY";
+	rename -uid "3EC284B5-4380-FD8F-3172-218EEE95ABA8";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -7.1054273576010019e-15;
+createNode addDoubleLinear -n "fo4BO_IKXOffsetShoulder_L_addZ";
+	rename -uid "F8E39527-4A0D-12A0-DD85-C48167557F75";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -1.4210854715202004e-13;
+createNode pointMatrixMult -n "fo4BO_IKXElbow_R__RArm_ForeArm1_PMM";
+	rename -uid "06C971E6-4336-B9E1-A39C-CDBCB8466D56";
+	setAttr ".im" -type "matrix" 0.99976636558203247 -0.021589354639155844 -0.0010554701086779347 0
+		 0.021485545804599916 0.98724774573826291 0.157734776939633 0 -0.0023633815527794064 -0.15772060201819293 0.98748094975379563 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_IKXElbow_R_addX";
+	rename -uid "D9FB0571-4824-E454-566B-F49259D92DB0";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 19.541126251220703;
+createNode addDoubleLinear -n "fo4BO_IKXElbow_R_addY";
+	rename -uid "ED1FF745-453E-59B4-A53E-449A3B1B1317";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 3.5527136788005009e-15;
+createNode addDoubleLinear -n "fo4BO_IKXElbow_R_addZ";
+	rename -uid "487EEE9E-4978-C4F6-7D5A-E8B4FE6EC314";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -4.2632564145606011e-14;
+createNode pointMatrixMult -n "fo4BO_IKXElbow_L__LArm_ForeArm1_PMM";
+	rename -uid "71078564-492E-EC4A-53A6-D4B796AED1E1";
+	setAttr ".im" -type "matrix" -0.99976638226484571 0.021589277508119033 0.0010411482807590792 0
+		 -0.021485270944491472 -0.98738462910924463 -0.15687567475947828 0 -0.0023588186676069159 -0.15686139517254627 0.98761781002522298 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_IKXElbow_L_addX";
+	rename -uid "315F2561-4908-CC76-54E3-01AD1DC0E50D";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -19.541126251220703;
+createNode addDoubleLinear -n "fo4BO_IKXElbow_L_addY";
+	rename -uid "F6466C7A-449D-4C2D-7230-E5B88D702375";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -1.4210854715202004e-14;
+createNode addDoubleLinear -n "fo4BO_IKXElbow_L_addZ";
+	rename -uid "00FDB34F-4B04-6660-86AE-C1B900CED94D";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 7.1054273576010019e-14;
+createNode pointMatrixMult -n "fo4BO_IKXWrist_R__RArm_Hand_PMM";
+	rename -uid "A1EB9A5E-41A7-77FA-F2A2-EF9ED93281AD";
+	setAttr ".im" -type "matrix" 0.99999999892765035 4.9593719438495443e-06 -4.6044589850302575e-05 0
+		 2.4072428712329508e-06 0.98733890074572139 0.15862501400608889 0 4.6248295185014054e-05 -0.15862501394682499 0.98733889967501787 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_IKXWrist_R_addX";
+	rename -uid "2C700FBD-42E2-30BC-124A-CC9ADE8B7F51";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 26.964559555053711;
+createNode addDoubleLinear -n "fo4BO_IKXWrist_R_addY";
+	rename -uid "48D3ED32-4BCA-63B1-8F2D-8B939DFCCC79";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -2.2204460492503131e-14;
+createNode addDoubleLinear -n "fo4BO_IKXWrist_R_addZ";
+	rename -uid "54E860D8-4A45-A75C-BA0E-AB88785AC90F";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_IKXWrist_L__LArm_Hand_PMM";
+	rename -uid "6DAE7D2A-4939-ACFA-6D91-28BC906B67AA";
+	setAttr ".im" -type "matrix" -0.99999999896116509 -5.0721527968256019e-06 4.529833316069265e-05 0
+		 -2.1774500027771371e-06 -0.98733912709019278 -0.15862360515395679 0 4.55293798882761e-05 -0.15862360508780698 0.98733912605346519 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_IKXWrist_L_addX";
+	rename -uid "3E74EE9D-45BD-23FA-D341-CDADD4DDB2D2";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -26.964559555053711;
+createNode addDoubleLinear -n "fo4BO_IKXWrist_L_addY";
+	rename -uid "DBDA5EC8-4CA8-2410-BB49-7AAF4719C60E";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 2.042810365310288e-14;
+createNode addDoubleLinear -n "fo4BO_IKXWrist_L_addZ";
+	rename -uid "EC09C5D2-452D-9709-DA12-389C70796D4F";
+	setAttr ".ihi" 2;
+createNode multDoubleLinear -n "fo4BO_StretchLeg_R_Knee_R_signed";
+	rename -uid "AC733721-439B-41FE-79D0-D1A86F395393";
+	setAttr ".i2" 1;
+createNode multDoubleLinear -n "fo4BO_StretchLeg_R_Ankle_R_signed";
+	rename -uid "DCCEC34F-40C4-3B85-28ED-1C861ACEE102";
+	setAttr ".i2" 1;
+createNode addDoubleLinear -n "fo4BO_StretchLeg_R_change";
+	rename -uid "C9E56DEB-4766-49E4-0AB9-11B520CF6955";
+	setAttr ".ihi" 2;
+createNode multDoubleLinear -n "fo4BO_StretchLeg_R_changeNeg";
+	rename -uid "44037332-426A-1822-7E61-C1B01CAED51C";
+	setAttr ".i2" -1;
+createNode addDoubleLinear -n "fo4BO_StretchLeg_R_distanceIn";
+	rename -uid "9325E513-47EF-B41E-EB55-B884FE5DCB08";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_StretchLeg_R_distanceOut";
+	rename -uid "E7BC64F9-4B8E-42EF-5484-04A1CF7AFB0D";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_StretchLeg_R_clamp";
+	rename -uid "0790F973-4262-1FB9-1A67-ECBEB868FD02";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 86.838714599609375;
+createNode addDoubleLinear -n "fo4BO_StretchLeg_R_div";
+	rename -uid "744CE8C4-4BE9-5720-12EB-05BF891E0ED9";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 86.838714599609375;
+createNode multDoubleLinear -n "fo4BO_StretchLeg_L_Knee_L_signed";
+	rename -uid "0969D799-480C-C0F2-D2A4-A4B4BCF22158";
+	setAttr ".i2" -1;
+createNode multDoubleLinear -n "fo4BO_StretchLeg_L_Ankle_L_signed";
+	rename -uid "33A45345-4ECD-BAB3-69BD-7DB2DD6FA3DD";
+	setAttr ".i2" -1;
+createNode addDoubleLinear -n "fo4BO_StretchLeg_L_change";
+	rename -uid "D1412259-4339-5150-E852-189132C41529";
+	setAttr ".ihi" 2;
+createNode multDoubleLinear -n "fo4BO_StretchLeg_L_changeNeg";
+	rename -uid "6837C40E-497B-F788-9244-339C2245127C";
+	setAttr ".i2" -1;
+createNode addDoubleLinear -n "fo4BO_StretchLeg_L_distanceIn";
+	rename -uid "02A24DA1-45CF-1EDC-3BC9-2BA3D6B2F890";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_StretchLeg_L_distanceOut";
+	rename -uid "4228AC44-4D68-5545-F77B-B1B8CE8C47A9";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_StretchLeg_L_clamp";
+	rename -uid "C654A2C3-4527-C7D7-8D0E-B18F7428EBE2";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 86.838714599609375;
+createNode addDoubleLinear -n "fo4BO_StretchLeg_L_div";
+	rename -uid "A33CB028-4D6C-0A68-C167-D2876F4ACDB2";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 86.838714599609375;
+createNode multDoubleLinear -n "fo4BO_StretchArm_R_Elbow_R_signed";
+	rename -uid "77EE5CCD-4A23-5D9E-7FD7-BF84ED8A4D5E";
+	setAttr ".i2" 1;
+createNode multDoubleLinear -n "fo4BO_StretchArm_R_Wrist_R_signed";
+	rename -uid "919FF732-44F3-C13C-1E01-48B10CEFB292";
+	setAttr ".i2" 1;
+createNode addDoubleLinear -n "fo4BO_StretchArm_R_change";
+	rename -uid "27D48BBF-49C3-ECE5-E3D6-4AB2AC3D99DA";
+	setAttr ".ihi" 2;
+createNode multDoubleLinear -n "fo4BO_StretchArm_R_changeNeg";
+	rename -uid "479CF712-4B05-8CBB-2845-2F9BA6638F85";
+	setAttr ".i2" -1;
+createNode addDoubleLinear -n "fo4BO_StretchArm_R_distanceIn";
+	rename -uid "0BCA0460-4E0C-EC42-A93E-EC9F54E35C51";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_StretchArm_R_distanceOut";
+	rename -uid "35DCA86A-4BE7-5002-CE94-FABBD0C36D3E";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_StretchArm_R_clamp";
+	rename -uid "DC99640F-403A-56E0-1B38-209AD046D5F1";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 46.505683898925781;
+createNode addDoubleLinear -n "fo4BO_StretchArm_R_div";
+	rename -uid "AA7D35FD-4994-0934-7031-65A401B1C1A1";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 46.505683898925781;
+createNode multDoubleLinear -n "fo4BO_StretchArm_L_Elbow_L_signed";
+	rename -uid "97EAFC95-4783-49D2-CFAD-B0BEF08A715F";
+	setAttr ".i2" -1;
+createNode multDoubleLinear -n "fo4BO_StretchArm_L_Wrist_L_signed";
+	rename -uid "F1F6F4BA-4EF8-5194-5D17-0F9A6ABE1757";
+	setAttr ".i2" -1;
+createNode addDoubleLinear -n "fo4BO_StretchArm_L_change";
+	rename -uid "5E5CC931-4056-6C88-7B8C-6EA245E451CA";
+	setAttr ".ihi" 2;
+createNode multDoubleLinear -n "fo4BO_StretchArm_L_changeNeg";
+	rename -uid "3EC5901D-4079-94CD-3454-96A885F14593";
+	setAttr ".i2" -1;
+createNode addDoubleLinear -n "fo4BO_StretchArm_L_distanceIn";
+	rename -uid "BC6670B5-47E9-0BD6-8A22-99AA3446AA10";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_StretchArm_L_distanceOut";
+	rename -uid "E58E405F-41CE-0E81-0C2F-1C9F2DA68970";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_StretchArm_L_clamp";
+	rename -uid "42036E48-4B35-0DAD-F19B-1B9001313558";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 46.505683898925781;
+createNode addDoubleLinear -n "fo4BO_StretchArm_L_div";
+	rename -uid "12C42312-4452-8A66-F8BE-A1AA51230A00";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 46.505683898925781;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_hip_addX";
+	rename -uid "AA0604F4-48DE-3260-3A21-9EBDCA9AF956";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 4.5476303100585938;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_hip_addY";
+	rename -uid "AE2293E1-4140-39B2-E9B9-1C8A83A007AB";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -1.3242754936218271;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_hip_addZ";
+	rename -uid "399491A6-4C23-1DBF-3385-A08F5A062F66";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -6.8979921340942374;
+createNode pointMatrixMult -n "fo4BO_LegSolve_R_kneeVec_PMM";
+	rename -uid "276010AA-4C30-7414-F811-E2B2AC5E4EF0";
+	setAttr ".im" -type "matrix" 0.999999999999859 -5.2737471728514507e-07 -5.8854069750081256e-08 0
+		 5.0857979047753965e-08 -0.015149260289539345 0.99988524337179685 0 -5.2820579314605265e-07 -0.99988524337165918 -0.015149260289510313 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_hipCarryKnee_addX";
+	rename -uid "81957FDB-48F1-DA39-9B7D-688CFF88EC73";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 34.297920227071167;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_hipCarryKnee_addY";
+	rename -uid "E480BE78-4B71-4B7C-E3E1-0C987E919C3B";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 4.5809323001577695e-10;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_hipCarryKnee_addZ";
+	rename -uid "D7924379-4BE8-603E-3AFA-38A95B8942E5";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 1.9285276309233268e-07;
+createNode distanceBetween -n "fo4BO_LegSolve_R_thigh_len";
+	rename -uid "614CA58A-48B9-0616-A3A4-60AD45B3B955";
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_thigh_restX";
+	rename -uid "7DBDB77B-4F57-4F3F-83F9-CD9DFFBA79FC";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 34.297920227050781;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_thigh_restY";
+	rename -uid "1559B937-4AD8-F636-E937-929B6BB0005F";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 1.9371509552001953e-06;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_thigh_restZ";
+	rename -uid "49BCAE76-4DA4-BD0F-B6F0-168130801CE2";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -1.811981201171875e-05;
+createNode distanceBetween -n "fo4BO_LegSolve_R_calf_len";
+	rename -uid "9CE87B01-4E99-E799-988E-F78565451D82";
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_calf_restX";
+	rename -uid "0157CF77-4B4C-27FA-5793-898E34BF86BF";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 52.540794372558594;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_calf_restY";
+	rename -uid "32FDB1C8-4D65-0D62-6CFB-3E978ED2AD4A";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -3.814697265625e-06;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_calf_restZ";
+	rename -uid "70C661DB-4A26-7689-84A9-7BBA053AA199";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 1.52587890625e-05;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_reachMax";
+	rename -uid "686D69FD-4D1B-CB15-E1AA-C39B621C9362";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_reachMax_change";
+	rename -uid "F64BBD69-4BFD-F0D3-47AC-F29E0B1EC6CB";
+	setAttr ".ihi" 2;
+	setAttr ".i2" -86.838714599616566;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_reachMax_value";
+	rename -uid "B95A7369-423E-A02C-2DDB-7CA21EF201A0";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 86.838714599609375;
+createNode distanceBetween -n "fo4BO_LegSolve_R_reachMin";
+	rename -uid "D191FD67-4F75-D274-9895-3DA6B06F1A4C";
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_reachMin_change";
+	rename -uid "C7D3FCFD-4C1E-F12A-D1E4-849B0FB1BC4C";
+	setAttr ".ihi" 2;
+	setAttr ".i2" -18.242874145505318;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_reachMin_value";
+	rename -uid "5E9D7FCB-4BD4-39E3-8946-8883C8111426";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 18.243873596191406;
+createNode multDoubleLinear -n "fo4BO_LegSolve_R_l1sq";
+	rename -uid "F09FB245-49D2-4AA0-71A7-02B4C7160477";
+createNode multDoubleLinear -n "fo4BO_LegSolve_R_l2sq";
+	rename -uid "ADE7FAB8-4B67-03FA-7F28-71A34B51A6E6";
+createNode multDoubleLinear -n "fo4BO_LegSolve_R_l2sqNeg";
+	rename -uid "0E89CBA1-4949-809B-548A-97B192FCD451";
+	setAttr ".i2" -1;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_sqDiff";
+	rename -uid "695E5D5D-4BF2-55D5-4EB7-AFA00B88EB1A";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_num_change";
+	rename -uid "7011E604-45D7-3187-5878-1288BB7791E3";
+	setAttr ".ihi" 2;
+	setAttr ".i2" 1584.1877413982602;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_num_value";
+	rename -uid "C06FE00F-4EE0-DD7B-7D31-53A2504CB6EA";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -1584.1877413982616;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_hh_change";
+	rename -uid "16CC763A-4170-7221-D71C-83A6CB9D9EF2";
+	setAttr ".ihi" 2;
+	setAttr ".i2" -1176.3473319014715;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_hh_value";
+	rename -uid "B35DBF09-47CB-0255-75C5-CD835D9CA221";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 1176.3472900390625;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_hhMax_change";
+	rename -uid "514813E9-4F9C-A7B2-B84E-719E52D0F38E";
+	setAttr ".ihi" 2;
+	setAttr ".i2" -1176.3473319014715;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_hhMax_value";
+	rename -uid "19A87E0B-442A-94AE-A3D6-86819C35AE33";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 1176.3472900390625;
+createNode pointMatrixMult -n "fo4BO_LegSolve_R_ThighAxis_PMM";
+	rename -uid "FBC3D574-4B38-5D91-B596-CA92D7799902";
+	setAttr ".im" -type "matrix" 0.029156286835455559 2.5767493222472737e-08 -2.0972261905767434e-09 0
+		 2.487343230953606e-09 -0.00044169531917232743 0.029152940971316123 0 2.573276488117629e-08 -0.029152940971304848 -0.00044169531917435424 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_ThighAxis_addX";
+	rename -uid "2EBBD7C0-4EE3-8060-A95B-61B1C44F17EA";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 1;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_ThighAxis_addY";
+	rename -uid "A82BE098-4BC0-675D-6E02-6F93C34A85A0";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_ThighAxis_addZ";
+	rename -uid "00A7A5A4-473C-B023-2E99-8CAABB1EFB8A";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_LegSolve_R_CalfAxis_PMM";
+	rename -uid "FE6D2A32-419E-E9A2-B3C1-56B4EF66D3EA";
+	setAttr ".im" -type "matrix" 0.019032829859954373 -1.1922807811621128e-08 1.5408756426549584e-09 0
+		 -1.6842112910700889e-09 -0.00022899015406159816 0.01903145228266764 0 -1.1903406076736647e-08 -0.019031452282663969 -0.00022899015406260836 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_CalfAxis_addX";
+	rename -uid "0C38A3C6-4128-E942-DAA2-EB9C059F7371";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 1;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_CalfAxis_addY";
+	rename -uid "AD55B42C-4182-F688-B399-25A2849CD704";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_LegSolve_R_CalfAxis_addZ";
+	rename -uid "45DF0B35-4EFB-D8E2-E48A-94AF31E5DE90";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_hip_addX";
+	rename -uid "BD6DF449-48A8-582E-BF47-3CA30B143AB1";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 4.548744201660142;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_hip_addY";
+	rename -uid "52F545E2-4C22-3D83-9BE0-B7967C4291DA";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -1.329979419708252;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_hip_addZ";
+	rename -uid "3972F921-404F-80EC-1E4C-9C822621D05B";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 6.9083147048950195;
+createNode pointMatrixMult -n "fo4BO_LegSolve_L_kneeVec_PMM";
+	rename -uid "676EC20C-48E1-ABA2-78CD-BAAD3A71F90A";
+	setAttr ".im" -type "matrix" -0.99999985014867243 -0.00035474848129021797 0.00041696060638789613 0
+		 -0.00042228876867884393 0.015154449581826247 -0.99988507556122097 0 0.00034838890353297569 -0.99988510180489598 -0.015154597117211396 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_hipCarryKnee_addX";
+	rename -uid "39A3041B-4A5F-C90B-EA82-4E82F7FB6E04";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -34.297993920908702;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_hipCarryKnee_addY";
+	rename -uid "484318A0-4478-96DC-20A3-2A95E2B88533";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -0.0061010752709030336;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_hipCarryKnee_addZ";
+	rename -uid "6D66F3CF-4C2B-2419-4B7F-84AE2EF56B5B";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 0.0040403252346727925;
+createNode distanceBetween -n "fo4BO_LegSolve_L_thigh_len";
+	rename -uid "31A1D2CC-410E-4BDE-2591-AFBE46DB6DF0";
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_thigh_restX";
+	rename -uid "0EE3E949-42B0-2D62-D317-8386365B1B04";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 34.297992706298828;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_thigh_restY";
+	rename -uid "70635142-4F2F-489F-DBFE-6AB4BB3FBB63";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 2.9541552066802979e-05;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_thigh_restZ";
+	rename -uid "B4CCEDD0-4CAB-7309-C17E-2C9DA55D67C8";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 8.1658363342285156e-06;
+createNode distanceBetween -n "fo4BO_LegSolve_L_calf_len";
+	rename -uid "1DDD0979-4D4C-3328-0DAC-FB8A74A0B354";
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_calf_restX";
+	rename -uid "067AACD2-4389-E1E9-5ADD-9FA183C5E296";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 52.541229248046875;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_calf_restY";
+	rename -uid "5E53259A-437D-7C59-AE27-6F826CB685FD";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -6.67572021484375e-06;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_calf_restZ";
+	rename -uid "BDD1060F-4F7C-03C5-61E1-61BE0120D75F";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 7.05718994140625e-05;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_reachMax";
+	rename -uid "204A1A3B-4C8E-483D-156E-638CB7F29632";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_reachMax_change";
+	rename -uid "901F43E8-4AD6-0224-7D50-C490A3BC162B";
+	setAttr ".ihi" 2;
+	setAttr ".i2" -86.839221954407208;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_reachMax_value";
+	rename -uid "8EB8B80A-4F54-02F1-EB56-F99CB664610B";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 86.839225769042969;
+createNode distanceBetween -n "fo4BO_LegSolve_L_reachMin";
+	rename -uid "990FB4EE-4C09-713F-CEB8-B1B2ED5F7E34";
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_reachMin_change";
+	rename -uid "993F8CBE-45BF-15A2-810D-EAAAEB70BDE0";
+	setAttr ".ihi" 2;
+	setAttr ".i2" -18.243236541782174;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_reachMin_value";
+	rename -uid "5F4C1A2B-4445-6DC5-8EFD-0E9D0EE12711";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 18.244235992431641;
+createNode multDoubleLinear -n "fo4BO_LegSolve_L_l1sq";
+	rename -uid "781027DC-4C06-2792-2BD3-BAA5F837A8CA";
+createNode multDoubleLinear -n "fo4BO_LegSolve_L_l2sq";
+	rename -uid "4A417B83-47F0-871B-87D4-1C87876689CD";
+createNode multDoubleLinear -n "fo4BO_LegSolve_L_l2sqNeg";
+	rename -uid "85F6B3F2-41AB-0720-5514-709C3C799F8F";
+	setAttr ".i2" -1;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_sqDiff";
+	rename -uid "8133E00E-4AC7-4F23-89A3-CFBCEF9103F7";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_num_change";
+	rename -uid "27D8812B-4976-087F-91E6-14BB213395E7";
+	setAttr ".ihi" 2;
+	setAttr ".i2" 1584.2284672185745;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_num_value";
+	rename -uid "E5FB850A-49E4-4F3F-04CE-B8A412550D47";
+	setAttr ".ihi" 2;
+	setAttr ".i1" -1584.2284672185745;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_hh_change";
+	rename -uid "D70435D4-45F2-A817-9A35-B8B500B37EA8";
+	setAttr ".ihi" 2;
+	setAttr ".i2" -1176.3523036822669;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_hh_value";
+	rename -uid "A32C3926-4879-81CA-709A-73BDD95B0DAB";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 1176.352294921875;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_hhMax_change";
+	rename -uid "128D552E-4A3C-1F4B-5526-949502362F46";
+	setAttr ".ihi" 2;
+	setAttr ".i2" -1176.3523036822669;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_hhMax_value";
+	rename -uid "D18F920E-42AF-5B39-F937-CAB8F50BB337";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 1176.352294921875;
+createNode pointMatrixMult -n "fo4BO_LegSolve_L_ThighAxis_PMM";
+	rename -uid "886AD095-47D2-F046-ED91-98905003893E";
+	setAttr ".im" -type "matrix" 0.029156225221687853 -6.6048208920317653e-08 2.5378315811241579e-08 0
+		 2.3964517908429321e-08 -0.00062155891439316896 -0.029149599203044937 0 6.6574219456660977e-08 0.029149599202979961 -0.00062155891433704892 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_ThighAxis_addX";
+	rename -uid "7F09F3C6-4AF2-26A8-D2CD-4D8B5D2AFC65";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 1;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_ThighAxis_addY";
+	rename -uid "E146F104-4E1A-698F-F34E-2E99BE627DE1";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_ThighAxis_addZ";
+	rename -uid "63A72445-4257-36C3-33BB-15B345B53122";
+	setAttr ".ihi" 2;
+createNode pointMatrixMult -n "fo4BO_LegSolve_L_CalfAxis_PMM";
+	rename -uid "78B78D8B-4061-2729-D5FB-8C97108533E4";
+	setAttr ".im" -type "matrix" 0.019032672328203239 -3.1170812458958252e-18 -2.0051179587650349e-09 0
+		 -2.0047859300786363e-09 -0.00034634976655460698 -0.01902952069264912 0 -3.6488416563403014e-11 0.01902952069264922 -0.00034634976655460259 0
+		 0 0 0 1;
+	setAttr ".vm" yes;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_CalfAxis_addX";
+	rename -uid "842FC43A-4CB9-EC53-3F10-F680C5041BF6";
+	setAttr ".ihi" 2;
+	setAttr ".i1" 1;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_CalfAxis_addY";
+	rename -uid "15812DB6-4E92-BDAB-1754-20BB5141DC56";
+	setAttr ".ihi" 2;
+createNode addDoubleLinear -n "fo4BO_LegSolve_L_CalfAxis_addZ";
+	rename -uid "3F7392D3-49C5-9586-0ADD-7F9B930F8B00";
+	setAttr ".ihi" 2;
+createNode multMatrix -n "IKArm_L_zeroPoseMM";
+	rename -uid "71629A20-4C03-36DB-1960-69A10C1575CD";
+	setAttr -s 2 ".i";
+	setAttr ".i[1]" -type "matrix" 0.26904294758410607 0.96252094740990757 0.034195294301837903 -8.6736173798840355e-19
+		 -0.91774054535686522 0.24543184874764867 0.31227471724171629 1.7347234759768071e-18
+		 0.29217834239268786 -0.11539771842391186 0.94937620721145988 -8.6736173798840355e-19
+		 0 -1.4210854715202004e-14 3.5527136788005009e-15 1;
+createNode multMatrix -n "IKArm_R_zeroPoseMM";
+	rename -uid "263CFAAE-4E6E-D958-EDB0-18A52214295E";
+	setAttr -s 2 ".i";
+	setAttr ".i[1]" -type "matrix" -0.26904228004981373 -0.96252108385189339 0.03419670577955701 0
+		 -0.91774075091799023 0.24543076829890104 -0.31227496229556145 0 0.29217831139576489 -0.11539887829951975 -0.94937607576614835 0
+		 1.4210854715202004e-14 -7.1054273576010019e-15 7.1054273576010019e-15 1;
+createNode multDoubleLinear -n "fo4ViewAid_distance";
+	rename -uid "FD81C17A-4DF8-1673-636E-2FA4A42FA542";
+	setAttr ".i2" 2;
+createNode multDoubleLinear -n "fo4ViewAid_reachMm";
+	rename -uid "0DA3686C-4A9D-8FD7-59AC-75A07D3AEF86";
+	setAttr ".i2" 17.999964;
+createNode multiplyDivide -n "fo4ViewAid_halfWidth";
+	rename -uid "85725585-42F9-E9DB-D12F-B89182D93950";
+	setAttr ".op" 2;
+createNode surfaceShader -n "fo4ViewAid_crosshairShader";
+	rename -uid "79856E0B-4CB2-D429-E9C3-DB8D5C45B15E";
+	setAttr ".oc" -type "float3" 1 1 1 ;
+createNode shadingEngine -n "fo4ViewAid_crosshairSG";
+	rename -uid "B057B401-409B-DF90-CDAE-6580E60EB5AB";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo69";
+	rename -uid "09E90FD8-468E-B365-FFB4-D681859AE5F4";
+createNode multMatrix -n "fo4ViewAid_crosshairRest";
+	rename -uid "117A9B14-412A-2930-EFAC-139B0C14811B";
+	setAttr -s 3 ".i";
+createNode decomposeMatrix -n "fo4ViewAid_crosshairRestTurn";
+	rename -uid "C6A8A5F8-440B-E55C-5FEB-D4A685645A9F";
+createNode decomposeMatrix -n "fo4ViewAid_crosshairEye";
+	rename -uid "A91B5A44-41D7-63CF-47AA-D9A13A130EAB";
+createNode composeMatrix -n "fo4ViewAid_crosshairAim";
+	rename -uid "80682DD1-4514-ED43-34AF-B796CDD28C6A";
+	setAttr ".uer" no;
+createNode multMatrix -n "fo4ViewAid_crosshairAimLocal";
+	rename -uid "77915901-4467-6776-2C24-AB9548CAC468";
+	setAttr -s 2 ".i";
+createNode composeMatrix -n "fo4ViewAid_crosshairFollow";
+	rename -uid "7DBD0CF9-40F9-9D4D-910E-7F89312710DD";
+createNode choice -n "fo4ViewAid_crosshairChoice";
+	rename -uid "261114B2-420A-2E18-C46E-66B5FE588AC7";
+	setAttr -s 2 ".i";
+createNode composeMatrix -n "fo4ViewAid_handleScale";
+	rename -uid "5AA3C71C-442B-B955-FE42-33A0B16E3954";
+createNode multMatrix -n "fo4ViewAid_handleMatrix";
+	rename -uid "7DC35ED8-415C-C2B6-4044-C0A5D7628AB3";
+	setAttr -s 3 ".i";
+createNode transformGeometry -n "fo4ViewAid_handleGeometry";
+	rename -uid "1C171B4C-4A89-8653-AECF-3E8B1F3FA0AA";
+createNode multDoubleLinear -n "fo4ViewAid_handleVis";
+	rename -uid "230A427C-4A5E-D6C4-5567-6EA892A323D6";
+	setAttr ".i2" 1;
 select -ne :time1;
 	setAttr ".o" 0;
 select -ne :hardwareRenderingGlobals;
@@ -317679,10 +320710,10 @@ select -ne :hardwareRenderingGlobals;
 	setAttr ".fprt" yes;
 	setAttr ".rtfm" 1;
 select -ne :renderPartition;
-	setAttr -s 54 ".st";
+	setAttr -s 55 ".st";
 select -ne :renderGlobalsList1;
 select -ne :defaultShaderList1;
-	setAttr -s 57 ".s";
+	setAttr -s 58 ".s";
 select -ne :postProcessList1;
 	setAttr -s 2 ".p";
 select -ne :defaultRenderUtilityList1;
@@ -317723,18 +320754,23 @@ connectAttr "COM_fo4Drive.ot" "COM.t";
 connectAttr "COM_fo4Drive.or" "COM.r";
 connectAttr "Pelvis_fo4Drive.ot" "Pelvis.t";
 connectAttr "Pelvis_fo4Drive.or" "Pelvis.r";
+connectAttr "Pelvis_fo4Offset_needsNewerF4Toolkit.omat" "Pelvis.opm";
 connectAttr "LLeg_Thigh_fo4Drive.crx" "LLeg_Thigh.rx";
 connectAttr "LLeg_Thigh_fo4Drive.cry" "LLeg_Thigh.ry";
 connectAttr "LLeg_Thigh_fo4Drive.crz" "LLeg_Thigh.rz";
+connectAttr "LLeg_Thigh_fo4Offset_needsNewerF4Toolkit.omat" "LLeg_Thigh.opm";
 connectAttr "LLeg_Calf_fo4Drive.crx" "LLeg_Calf.rx";
 connectAttr "LLeg_Calf_fo4Drive.cry" "LLeg_Calf.ry";
 connectAttr "LLeg_Calf_fo4Drive.crz" "LLeg_Calf.rz";
+connectAttr "LLeg_Calf_fo4Offset_needsNewerF4Toolkit.omat" "LLeg_Calf.opm";
 connectAttr "LLeg_Foot_fo4Drive.crx" "LLeg_Foot.rx";
 connectAttr "LLeg_Foot_fo4Drive.cry" "LLeg_Foot.ry";
 connectAttr "LLeg_Foot_fo4Drive.crz" "LLeg_Foot.rz";
+connectAttr "LLeg_Foot_fo4Offset_needsNewerF4Toolkit.omat" "LLeg_Foot.opm";
 connectAttr "LLeg_Toe1_fo4Drive.crx" "LLeg_Toe1.rx";
 connectAttr "LLeg_Toe1_fo4Drive.cry" "LLeg_Toe1.ry";
 connectAttr "LLeg_Toe1_fo4Drive.crz" "LLeg_Toe1.rz";
+connectAttr "LLeg_Toe1_fo4Offset_needsNewerF4Toolkit.omat" "LLeg_Toe1.opm";
 connectAttr "LLeg_Toe1.ro" "LLeg_Toe1_fo4Drive.cro";
 connectAttr "LLeg_Toe1.pim" "LLeg_Toe1_fo4Drive.cpim";
 connectAttr "LLeg_Toe1.jo" "LLeg_Toe1_fo4Drive.cjo";
@@ -317756,9 +320792,13 @@ connectAttr "LLeg_Foot_fo4Drive.w0" "LLeg_Foot_fo4Drive.tg[0].tw";
 connectAttr "LLeg_Calf_Armor1_fo4Drive.crx" "LLeg_Calf_Armor1.rx";
 connectAttr "LLeg_Calf_Armor1_fo4Drive.cry" "LLeg_Calf_Armor1.ry";
 connectAttr "LLeg_Calf_Armor1_fo4Drive.crz" "LLeg_Calf_Armor1.rz";
+connectAttr "LLeg_Calf_Armor1_fo4Offset_needsNewerF4Toolkit.omat" "LLeg_Calf_Armor1.opm"
+		;
 connectAttr "LLeg_Calf_Armor2_fo4Drive.crx" "LLeg_Calf_Armor2.rx";
 connectAttr "LLeg_Calf_Armor2_fo4Drive.cry" "LLeg_Calf_Armor2.ry";
 connectAttr "LLeg_Calf_Armor2_fo4Drive.crz" "LLeg_Calf_Armor2.rz";
+connectAttr "LLeg_Calf_Armor2_fo4Offset_needsNewerF4Toolkit.omat" "LLeg_Calf_Armor2.opm"
+		;
 connectAttr "LLeg_Calf_Armor2.ro" "LLeg_Calf_Armor2_fo4Drive.cro";
 connectAttr "LLeg_Calf_Armor2.pim" "LLeg_Calf_Armor2_fo4Drive.cpim";
 connectAttr "LLeg_Calf_Armor2.jo" "LLeg_Calf_Armor2_fo4Drive.cjo";
@@ -317792,6 +320832,8 @@ connectAttr "LegSolve_L_weight.o" "LLeg_Calf_fo4Drive.w1";
 connectAttr "LLeg_Thigh_Armor_fo4Drive.crx" "LLeg_Thigh_Armor.rx";
 connectAttr "LLeg_Thigh_Armor_fo4Drive.cry" "LLeg_Thigh_Armor.ry";
 connectAttr "LLeg_Thigh_Armor_fo4Drive.crz" "LLeg_Thigh_Armor.rz";
+connectAttr "LLeg_Thigh_Armor_fo4Offset_needsNewerF4Toolkit.omat" "LLeg_Thigh_Armor.opm"
+		;
 connectAttr "LLeg_Thigh_Armor.ro" "LLeg_Thigh_Armor_fo4Drive.cro";
 connectAttr "LLeg_Thigh_Armor.pim" "LLeg_Thigh_Armor_fo4Drive.cpim";
 connectAttr "LLeg_Thigh_Armor.jo" "LLeg_Thigh_Armor_fo4Drive.cjo";
@@ -317817,15 +320859,19 @@ connectAttr "LegSolve_L_weight.o" "LLeg_Thigh_fo4Drive.w1";
 connectAttr "RLeg_Thigh_fo4Drive.crx" "RLeg_Thigh.rx";
 connectAttr "RLeg_Thigh_fo4Drive.cry" "RLeg_Thigh.ry";
 connectAttr "RLeg_Thigh_fo4Drive.crz" "RLeg_Thigh.rz";
+connectAttr "RLeg_Thigh_fo4Offset_needsNewerF4Toolkit.omat" "RLeg_Thigh.opm";
 connectAttr "RLeg_Calf_fo4Drive.crx" "RLeg_Calf.rx";
 connectAttr "RLeg_Calf_fo4Drive.cry" "RLeg_Calf.ry";
 connectAttr "RLeg_Calf_fo4Drive.crz" "RLeg_Calf.rz";
+connectAttr "RLeg_Calf_fo4Offset_needsNewerF4Toolkit.omat" "RLeg_Calf.opm";
 connectAttr "RLeg_Foot_fo4Drive.crx" "RLeg_Foot.rx";
 connectAttr "RLeg_Foot_fo4Drive.cry" "RLeg_Foot.ry";
 connectAttr "RLeg_Foot_fo4Drive.crz" "RLeg_Foot.rz";
+connectAttr "RLeg_Foot_fo4Offset_needsNewerF4Toolkit.omat" "RLeg_Foot.opm";
 connectAttr "RLeg_Toe1_fo4Drive.crx" "RLeg_Toe1.rx";
 connectAttr "RLeg_Toe1_fo4Drive.cry" "RLeg_Toe1.ry";
 connectAttr "RLeg_Toe1_fo4Drive.crz" "RLeg_Toe1.rz";
+connectAttr "RLeg_Toe1_fo4Offset_needsNewerF4Toolkit.omat" "RLeg_Toe1.opm";
 connectAttr "RLeg_Toe1.ro" "RLeg_Toe1_fo4Drive.cro";
 connectAttr "RLeg_Toe1.pim" "RLeg_Toe1_fo4Drive.cpim";
 connectAttr "RLeg_Toe1.jo" "RLeg_Toe1_fo4Drive.cjo";
@@ -317847,9 +320893,13 @@ connectAttr "RLeg_Foot_fo4Drive.w0" "RLeg_Foot_fo4Drive.tg[0].tw";
 connectAttr "RLeg_Calf_Armor1_fo4Drive.crx" "RLeg_Calf_Armor1.rx";
 connectAttr "RLeg_Calf_Armor1_fo4Drive.cry" "RLeg_Calf_Armor1.ry";
 connectAttr "RLeg_Calf_Armor1_fo4Drive.crz" "RLeg_Calf_Armor1.rz";
+connectAttr "RLeg_Calf_Armor1_fo4Offset_needsNewerF4Toolkit.omat" "RLeg_Calf_Armor1.opm"
+		;
 connectAttr "RLeg_Calf_Armor2_fo4Drive.crx" "RLeg_Calf_Armor2.rx";
 connectAttr "RLeg_Calf_Armor2_fo4Drive.cry" "RLeg_Calf_Armor2.ry";
 connectAttr "RLeg_Calf_Armor2_fo4Drive.crz" "RLeg_Calf_Armor2.rz";
+connectAttr "RLeg_Calf_Armor2_fo4Offset_needsNewerF4Toolkit.omat" "RLeg_Calf_Armor2.opm"
+		;
 connectAttr "RLeg_Calf_Armor2.ro" "RLeg_Calf_Armor2_fo4Drive.cro";
 connectAttr "RLeg_Calf_Armor2.pim" "RLeg_Calf_Armor2_fo4Drive.cpim";
 connectAttr "RLeg_Calf_Armor2.jo" "RLeg_Calf_Armor2_fo4Drive.cjo";
@@ -317883,6 +320933,8 @@ connectAttr "LegSolve_R_weight.o" "RLeg_Calf_fo4Drive.w1";
 connectAttr "RLeg_Thigh_Armor_fo4Drive.crx" "RLeg_Thigh_Armor.rx";
 connectAttr "RLeg_Thigh_Armor_fo4Drive.cry" "RLeg_Thigh_Armor.ry";
 connectAttr "RLeg_Thigh_Armor_fo4Drive.crz" "RLeg_Thigh_Armor.rz";
+connectAttr "RLeg_Thigh_Armor_fo4Offset_needsNewerF4Toolkit.omat" "RLeg_Thigh_Armor.opm"
+		;
 connectAttr "RLeg_Thigh_Armor.ro" "RLeg_Thigh_Armor_fo4Drive.cro";
 connectAttr "RLeg_Thigh_Armor.pim" "RLeg_Thigh_Armor_fo4Drive.cpim";
 connectAttr "RLeg_Thigh_Armor.jo" "RLeg_Thigh_Armor_fo4Drive.cjo";
@@ -317910,33 +320962,49 @@ connectAttr "Pelvis_Armor_fo4Drive.or" "Pelvis_Armor.r";
 connectAttr "SPINE1_fo4Drive.crx" "SPINE1.rx";
 connectAttr "SPINE1_fo4Drive.cry" "SPINE1.ry";
 connectAttr "SPINE1_fo4Drive.crz" "SPINE1.rz";
+connectAttr "SPINE1_fo4Offset_needsNewerF4Toolkit.omat" "SPINE1.opm";
 connectAttr "SPINE2_fo4Drive.crx" "SPINE2.rx";
 connectAttr "SPINE2_fo4Drive.cry" "SPINE2.ry";
 connectAttr "SPINE2_fo4Drive.crz" "SPINE2.rz";
+connectAttr "SPINE2_fo4Offset_needsNewerF4Toolkit.omat" "SPINE2.opm";
 connectAttr "Chest_fo4Drive.crx" "Chest.rx";
 connectAttr "Chest_fo4Drive.cry" "Chest.ry";
 connectAttr "Chest_fo4Drive.crz" "Chest.rz";
+connectAttr "Chest_fo4Offset_needsNewerF4Toolkit.omat" "Chest.opm";
 connectAttr "LArm_Collarbone_fo4Drive.crx" "LArm_Collarbone.rx";
 connectAttr "LArm_Collarbone_fo4Drive.cry" "LArm_Collarbone.ry";
 connectAttr "LArm_Collarbone_fo4Drive.crz" "LArm_Collarbone.rz";
+connectAttr "LArm_Collarbone_fo4Offset_needsNewerF4Toolkit.omat" "LArm_Collarbone.opm"
+		;
 connectAttr "LArm_UpperArm_fo4Drive.crx" "LArm_UpperArm.rx";
 connectAttr "LArm_UpperArm_fo4Drive.cry" "LArm_UpperArm.ry";
 connectAttr "LArm_UpperArm_fo4Drive.crz" "LArm_UpperArm.rz";
+connectAttr "LArm_UpperArm_fo4Offset_needsNewerF4Toolkit.omat" "LArm_UpperArm.opm"
+		;
 connectAttr "LArm_ForeArm1_fo4Drive.crx" "LArm_ForeArm1.rx";
 connectAttr "LArm_ForeArm1_fo4Drive.cry" "LArm_ForeArm1.ry";
 connectAttr "LArm_ForeArm1_fo4Drive.crz" "LArm_ForeArm1.rz";
+connectAttr "LArm_ForeArm1_fo4Offset_needsNewerF4Toolkit.omat" "LArm_ForeArm1.opm"
+		;
 connectAttr "LArm_Hand_fo4Drive.crx" "LArm_Hand.rx";
 connectAttr "LArm_Hand_fo4Drive.cry" "LArm_Hand.ry";
 connectAttr "LArm_Hand_fo4Drive.crz" "LArm_Hand.rz";
+connectAttr "LArm_Hand_fo4Offset_needsNewerF4Toolkit.omat" "LArm_Hand.opm";
 connectAttr "LArm_Finger11_fo4Drive.crx" "LArm_Finger11.rx";
 connectAttr "LArm_Finger11_fo4Drive.cry" "LArm_Finger11.ry";
 connectAttr "LArm_Finger11_fo4Drive.crz" "LArm_Finger11.rz";
+connectAttr "LArm_Finger11_fo4Offset_needsNewerF4Toolkit.omat" "LArm_Finger11.opm"
+		;
 connectAttr "LArm_Finger12_fo4Drive.crx" "LArm_Finger12.rx";
 connectAttr "LArm_Finger12_fo4Drive.cry" "LArm_Finger12.ry";
 connectAttr "LArm_Finger12_fo4Drive.crz" "LArm_Finger12.rz";
+connectAttr "LArm_Finger12_fo4Offset_needsNewerF4Toolkit.omat" "LArm_Finger12.opm"
+		;
 connectAttr "LArm_Finger13_fo4Drive.crx" "LArm_Finger13.rx";
 connectAttr "LArm_Finger13_fo4Drive.cry" "LArm_Finger13.ry";
 connectAttr "LArm_Finger13_fo4Drive.crz" "LArm_Finger13.rz";
+connectAttr "LArm_Finger13_fo4Offset_needsNewerF4Toolkit.omat" "LArm_Finger13.opm"
+		;
 connectAttr "LArm_Finger13.ro" "LArm_Finger13_fo4Drive.cro";
 connectAttr "LArm_Finger13.pim" "LArm_Finger13_fo4Drive.cpim";
 connectAttr "LArm_Finger13.jo" "LArm_Finger13_fo4Drive.cjo";
@@ -317967,12 +321035,18 @@ connectAttr "LArm_Finger11_fo4Drive.w0" "LArm_Finger11_fo4Drive.tg[0].tw";
 connectAttr "LArm_Finger21_fo4Drive.crx" "LArm_Finger21.rx";
 connectAttr "LArm_Finger21_fo4Drive.cry" "LArm_Finger21.ry";
 connectAttr "LArm_Finger21_fo4Drive.crz" "LArm_Finger21.rz";
+connectAttr "LArm_Finger21_fo4Offset_needsNewerF4Toolkit.omat" "LArm_Finger21.opm"
+		;
 connectAttr "LArm_Finger22_fo4Drive.crx" "LArm_Finger22.rx";
 connectAttr "LArm_Finger22_fo4Drive.cry" "LArm_Finger22.ry";
 connectAttr "LArm_Finger22_fo4Drive.crz" "LArm_Finger22.rz";
+connectAttr "LArm_Finger22_fo4Offset_needsNewerF4Toolkit.omat" "LArm_Finger22.opm"
+		;
 connectAttr "LArm_Finger23_fo4Drive.crx" "LArm_Finger23.rx";
 connectAttr "LArm_Finger23_fo4Drive.cry" "LArm_Finger23.ry";
 connectAttr "LArm_Finger23_fo4Drive.crz" "LArm_Finger23.rz";
+connectAttr "LArm_Finger23_fo4Offset_needsNewerF4Toolkit.omat" "LArm_Finger23.opm"
+		;
 connectAttr "LArm_Finger23.ro" "LArm_Finger23_fo4Drive.cro";
 connectAttr "LArm_Finger23.pim" "LArm_Finger23_fo4Drive.cpim";
 connectAttr "LArm_Finger23.jo" "LArm_Finger23_fo4Drive.cjo";
@@ -318003,12 +321077,18 @@ connectAttr "LArm_Finger21_fo4Drive.w0" "LArm_Finger21_fo4Drive.tg[0].tw";
 connectAttr "LArm_Finger31_fo4Drive.crx" "LArm_Finger31.rx";
 connectAttr "LArm_Finger31_fo4Drive.cry" "LArm_Finger31.ry";
 connectAttr "LArm_Finger31_fo4Drive.crz" "LArm_Finger31.rz";
+connectAttr "LArm_Finger31_fo4Offset_needsNewerF4Toolkit.omat" "LArm_Finger31.opm"
+		;
 connectAttr "LArm_Finger32_fo4Drive.crx" "LArm_Finger32.rx";
 connectAttr "LArm_Finger32_fo4Drive.cry" "LArm_Finger32.ry";
 connectAttr "LArm_Finger32_fo4Drive.crz" "LArm_Finger32.rz";
+connectAttr "LArm_Finger32_fo4Offset_needsNewerF4Toolkit.omat" "LArm_Finger32.opm"
+		;
 connectAttr "LArm_Finger33_fo4Drive.crx" "LArm_Finger33.rx";
 connectAttr "LArm_Finger33_fo4Drive.cry" "LArm_Finger33.ry";
 connectAttr "LArm_Finger33_fo4Drive.crz" "LArm_Finger33.rz";
+connectAttr "LArm_Finger33_fo4Offset_needsNewerF4Toolkit.omat" "LArm_Finger33.opm"
+		;
 connectAttr "LArm_Finger33.ro" "LArm_Finger33_fo4Drive.cro";
 connectAttr "LArm_Finger33.pim" "LArm_Finger33_fo4Drive.cpim";
 connectAttr "LArm_Finger33.jo" "LArm_Finger33_fo4Drive.cjo";
@@ -318039,12 +321119,18 @@ connectAttr "LArm_Finger31_fo4Drive.w0" "LArm_Finger31_fo4Drive.tg[0].tw";
 connectAttr "LArm_Finger41_fo4Drive.crx" "LArm_Finger41.rx";
 connectAttr "LArm_Finger41_fo4Drive.cry" "LArm_Finger41.ry";
 connectAttr "LArm_Finger41_fo4Drive.crz" "LArm_Finger41.rz";
+connectAttr "LArm_Finger41_fo4Offset_needsNewerF4Toolkit.omat" "LArm_Finger41.opm"
+		;
 connectAttr "LArm_Finger42_fo4Drive.crx" "LArm_Finger42.rx";
 connectAttr "LArm_Finger42_fo4Drive.cry" "LArm_Finger42.ry";
 connectAttr "LArm_Finger42_fo4Drive.crz" "LArm_Finger42.rz";
+connectAttr "LArm_Finger42_fo4Offset_needsNewerF4Toolkit.omat" "LArm_Finger42.opm"
+		;
 connectAttr "LArm_Finger43_fo4Drive.crx" "LArm_Finger43.rx";
 connectAttr "LArm_Finger43_fo4Drive.cry" "LArm_Finger43.ry";
 connectAttr "LArm_Finger43_fo4Drive.crz" "LArm_Finger43.rz";
+connectAttr "LArm_Finger43_fo4Offset_needsNewerF4Toolkit.omat" "LArm_Finger43.opm"
+		;
 connectAttr "LArm_Finger43.ro" "LArm_Finger43_fo4Drive.cro";
 connectAttr "LArm_Finger43.pim" "LArm_Finger43_fo4Drive.cpim";
 connectAttr "LArm_Finger43.jo" "LArm_Finger43_fo4Drive.cjo";
@@ -318075,12 +321161,18 @@ connectAttr "LArm_Finger41_fo4Drive.w0" "LArm_Finger41_fo4Drive.tg[0].tw";
 connectAttr "LArm_Finger51_fo4Drive.crx" "LArm_Finger51.rx";
 connectAttr "LArm_Finger51_fo4Drive.cry" "LArm_Finger51.ry";
 connectAttr "LArm_Finger51_fo4Drive.crz" "LArm_Finger51.rz";
+connectAttr "LArm_Finger51_fo4Offset_needsNewerF4Toolkit.omat" "LArm_Finger51.opm"
+		;
 connectAttr "LArm_Finger52_fo4Drive.crx" "LArm_Finger52.rx";
 connectAttr "LArm_Finger52_fo4Drive.cry" "LArm_Finger52.ry";
 connectAttr "LArm_Finger52_fo4Drive.crz" "LArm_Finger52.rz";
+connectAttr "LArm_Finger52_fo4Offset_needsNewerF4Toolkit.omat" "LArm_Finger52.opm"
+		;
 connectAttr "LArm_Finger53_fo4Drive.crx" "LArm_Finger53.rx";
 connectAttr "LArm_Finger53_fo4Drive.cry" "LArm_Finger53.ry";
 connectAttr "LArm_Finger53_fo4Drive.crz" "LArm_Finger53.rz";
+connectAttr "LArm_Finger53_fo4Offset_needsNewerF4Toolkit.omat" "LArm_Finger53.opm"
+		;
 connectAttr "LArm_Finger53.ro" "LArm_Finger53_fo4Drive.cro";
 connectAttr "LArm_Finger53.pim" "LArm_Finger53_fo4Drive.cpim";
 connectAttr "LArm_Finger53.jo" "LArm_Finger53_fo4Drive.cjo";
@@ -318128,6 +321220,8 @@ connectAttr "LArm_Hand_fo4Drive.w0" "LArm_Hand_fo4Drive.tg[0].tw";
 connectAttr "LArm_ForeArm_Armor_fo4Drive.crx" "LArm_ForeArm_Armor.rx";
 connectAttr "LArm_ForeArm_Armor_fo4Drive.cry" "LArm_ForeArm_Armor.ry";
 connectAttr "LArm_ForeArm_Armor_fo4Drive.crz" "LArm_ForeArm_Armor.rz";
+connectAttr "LArm_ForeArm_Armor_fo4Offset_needsNewerF4Toolkit.omat" "LArm_ForeArm_Armor.opm"
+		;
 connectAttr "LArm_ForeArm_Armor.ro" "LArm_ForeArm_Armor_fo4Drive.cro";
 connectAttr "LArm_ForeArm_Armor.pim" "LArm_ForeArm_Armor_fo4Drive.cpim";
 connectAttr "LArm_ForeArm_Armor.jo" "LArm_ForeArm_Armor_fo4Drive.cjo";
@@ -318140,9 +321234,13 @@ connectAttr "LArm_ForeArm_Armor_fo4Drive.w0" "LArm_ForeArm_Armor_fo4Drive.tg[0].
 connectAttr "LArm_ForeArm2_fo4Drive.crx" "LArm_ForeArm2.rx";
 connectAttr "LArm_ForeArm2_fo4Drive.cry" "LArm_ForeArm2.ry";
 connectAttr "LArm_ForeArm2_fo4Drive.crz" "LArm_ForeArm2.rz";
+connectAttr "LArm_ForeArm2_fo4Offset_needsNewerF4Toolkit.omat" "LArm_ForeArm2.opm"
+		;
 connectAttr "LArm_ForeArm3_fo4Drive.crx" "LArm_ForeArm3.rx";
 connectAttr "LArm_ForeArm3_fo4Drive.cry" "LArm_ForeArm3.ry";
 connectAttr "LArm_ForeArm3_fo4Drive.crz" "LArm_ForeArm3.rz";
+connectAttr "LArm_ForeArm3_fo4Offset_needsNewerF4Toolkit.omat" "LArm_ForeArm3.opm"
+		;
 connectAttr "LArm_ForeArm3.ro" "LArm_ForeArm3_fo4Drive.cro";
 connectAttr "LArm_ForeArm3.pim" "LArm_ForeArm3_fo4Drive.cpim";
 connectAttr "LArm_ForeArm3.jo" "LArm_ForeArm3_fo4Drive.cjo";
@@ -318164,6 +321262,7 @@ connectAttr "LArm_ForeArm2_fo4Drive.w0" "LArm_ForeArm2_fo4Drive.tg[0].tw";
 connectAttr "PipboyBone_fo4Drive.crx" "PipboyBone.rx";
 connectAttr "PipboyBone_fo4Drive.cry" "PipboyBone.ry";
 connectAttr "PipboyBone_fo4Drive.crz" "PipboyBone.rz";
+connectAttr "PipboyBone_fo4Offset_needsNewerF4Toolkit.omat" "PipboyBone.opm";
 connectAttr "PipboyBone.ro" "PipboyBone_fo4Drive.cro";
 connectAttr "PipboyBone.pim" "PipboyBone_fo4Drive.cpim";
 connectAttr "PipboyBone.jo" "PipboyBone_fo4Drive.cjo";
@@ -318184,9 +321283,13 @@ connectAttr "LArm_ForeArm1_fo4Drive.w0" "LArm_ForeArm1_fo4Drive.tg[0].tw";
 connectAttr "LArm_UpperTwist1_fo4Drive.crx" "LArm_UpperTwist1.rx";
 connectAttr "LArm_UpperTwist1_fo4Drive.cry" "LArm_UpperTwist1.ry";
 connectAttr "LArm_UpperTwist1_fo4Drive.crz" "LArm_UpperTwist1.rz";
+connectAttr "LArm_UpperTwist1_fo4Offset_needsNewerF4Toolkit.omat" "LArm_UpperTwist1.opm"
+		;
 connectAttr "LArm_UpperTwist2_fo4Drive.crx" "LArm_UpperTwist2.rx";
 connectAttr "LArm_UpperTwist2_fo4Drive.cry" "LArm_UpperTwist2.ry";
 connectAttr "LArm_UpperTwist2_fo4Drive.crz" "LArm_UpperTwist2.rz";
+connectAttr "LArm_UpperTwist2_fo4Offset_needsNewerF4Toolkit.omat" "LArm_UpperTwist2.opm"
+		;
 connectAttr "LArm_UpperTwist2.ro" "LArm_UpperTwist2_fo4Drive.cro";
 connectAttr "LArm_UpperTwist2.pim" "LArm_UpperTwist2_fo4Drive.cpim";
 connectAttr "LArm_UpperTwist2.jo" "LArm_UpperTwist2_fo4Drive.cjo";
@@ -318207,6 +321310,8 @@ connectAttr "LArm_UpperTwist1_fo4Drive.w0" "LArm_UpperTwist1_fo4Drive.tg[0].tw";
 connectAttr "LArm_UpperArm_Armor_fo4Drive.crx" "LArm_UpperArm_Armor.rx";
 connectAttr "LArm_UpperArm_Armor_fo4Drive.cry" "LArm_UpperArm_Armor.ry";
 connectAttr "LArm_UpperArm_Armor_fo4Drive.crz" "LArm_UpperArm_Armor.rz";
+connectAttr "LArm_UpperArm_Armor_fo4Offset_needsNewerF4Toolkit.omat" "LArm_UpperArm_Armor.opm"
+		;
 connectAttr "LArm_UpperArm_Armor.ro" "LArm_UpperArm_Armor_fo4Drive.cro";
 connectAttr "LArm_UpperArm_Armor.pim" "LArm_UpperArm_Armor_fo4Drive.cpim";
 connectAttr "LArm_UpperArm_Armor.jo" "LArm_UpperArm_Armor_fo4Drive.cjo";
@@ -318237,12 +321342,16 @@ connectAttr "LArm_Collarbone_fo4Drive.w0" "LArm_Collarbone_fo4Drive.tg[0].tw";
 connectAttr "Neck_fo4Drive.crx" "Neck.rx";
 connectAttr "Neck_fo4Drive.cry" "Neck.ry";
 connectAttr "Neck_fo4Drive.crz" "Neck.rz";
+connectAttr "Neck_fo4Offset_needsNewerF4Toolkit.omat" "Neck.opm";
 connectAttr "HEAD_fo4Drive.crx" "HEAD.rx";
 connectAttr "HEAD_fo4Drive.cry" "HEAD.ry";
 connectAttr "HEAD_fo4Drive.crz" "HEAD.rz";
+connectAttr "HEAD_fo4Offset_needsNewerF4Toolkit.omat" "HEAD.opm";
 connectAttr "Helmet_Armor_fo4Drive.crx" "Helmet_Armor.rx";
 connectAttr "Helmet_Armor_fo4Drive.cry" "Helmet_Armor.ry";
 connectAttr "Helmet_Armor_fo4Drive.crz" "Helmet_Armor.rz";
+connectAttr "Helmet_Armor_fo4Offset_needsNewerF4Toolkit.omat" "Helmet_Armor.opm"
+		;
 connectAttr "Helmet_Armor.ro" "Helmet_Armor_fo4Drive.cro";
 connectAttr "Helmet_Armor.pim" "Helmet_Armor_fo4Drive.cpim";
 connectAttr "Helmet_Armor.jo" "Helmet_Armor_fo4Drive.cjo";
@@ -318272,24 +321381,37 @@ connectAttr "Neck_fo4Drive.w0" "Neck_fo4Drive.tg[0].tw";
 connectAttr "RArm_Collarbone_fo4Drive.crx" "RArm_Collarbone.rx";
 connectAttr "RArm_Collarbone_fo4Drive.cry" "RArm_Collarbone.ry";
 connectAttr "RArm_Collarbone_fo4Drive.crz" "RArm_Collarbone.rz";
+connectAttr "RArm_Collarbone_fo4Offset_needsNewerF4Toolkit.omat" "RArm_Collarbone.opm"
+		;
 connectAttr "RArm_UpperArm_fo4Drive.crx" "RArm_UpperArm.rx";
 connectAttr "RArm_UpperArm_fo4Drive.cry" "RArm_UpperArm.ry";
 connectAttr "RArm_UpperArm_fo4Drive.crz" "RArm_UpperArm.rz";
+connectAttr "RArm_UpperArm_fo4Offset_needsNewerF4Toolkit.omat" "RArm_UpperArm.opm"
+		;
 connectAttr "RArm_ForeArm1_fo4Drive.crx" "RArm_ForeArm1.rx";
 connectAttr "RArm_ForeArm1_fo4Drive.cry" "RArm_ForeArm1.ry";
 connectAttr "RArm_ForeArm1_fo4Drive.crz" "RArm_ForeArm1.rz";
+connectAttr "RArm_ForeArm1_fo4Offset_needsNewerF4Toolkit.omat" "RArm_ForeArm1.opm"
+		;
 connectAttr "RArm_Hand_fo4Drive.crx" "RArm_Hand.rx";
 connectAttr "RArm_Hand_fo4Drive.cry" "RArm_Hand.ry";
 connectAttr "RArm_Hand_fo4Drive.crz" "RArm_Hand.rz";
+connectAttr "RArm_Hand_fo4Offset_needsNewerF4Toolkit.omat" "RArm_Hand.opm";
 connectAttr "RArm_Finger11_fo4Drive.crx" "RArm_Finger11.rx";
 connectAttr "RArm_Finger11_fo4Drive.cry" "RArm_Finger11.ry";
 connectAttr "RArm_Finger11_fo4Drive.crz" "RArm_Finger11.rz";
+connectAttr "RArm_Finger11_fo4Offset_needsNewerF4Toolkit.omat" "RArm_Finger11.opm"
+		;
 connectAttr "RArm_Finger12_fo4Drive.crx" "RArm_Finger12.rx";
 connectAttr "RArm_Finger12_fo4Drive.cry" "RArm_Finger12.ry";
 connectAttr "RArm_Finger12_fo4Drive.crz" "RArm_Finger12.rz";
+connectAttr "RArm_Finger12_fo4Offset_needsNewerF4Toolkit.omat" "RArm_Finger12.opm"
+		;
 connectAttr "RArm_Finger13_fo4Drive.crx" "RArm_Finger13.rx";
 connectAttr "RArm_Finger13_fo4Drive.cry" "RArm_Finger13.ry";
 connectAttr "RArm_Finger13_fo4Drive.crz" "RArm_Finger13.rz";
+connectAttr "RArm_Finger13_fo4Offset_needsNewerF4Toolkit.omat" "RArm_Finger13.opm"
+		;
 connectAttr "RArm_Finger13.ro" "RArm_Finger13_fo4Drive.cro";
 connectAttr "RArm_Finger13.pim" "RArm_Finger13_fo4Drive.cpim";
 connectAttr "RArm_Finger13.jo" "RArm_Finger13_fo4Drive.cjo";
@@ -318320,12 +321442,18 @@ connectAttr "RArm_Finger11_fo4Drive.w0" "RArm_Finger11_fo4Drive.tg[0].tw";
 connectAttr "RArm_Finger21_fo4Drive.crx" "RArm_Finger21.rx";
 connectAttr "RArm_Finger21_fo4Drive.cry" "RArm_Finger21.ry";
 connectAttr "RArm_Finger21_fo4Drive.crz" "RArm_Finger21.rz";
+connectAttr "RArm_Finger21_fo4Offset_needsNewerF4Toolkit.omat" "RArm_Finger21.opm"
+		;
 connectAttr "RArm_Finger22_fo4Drive.crx" "RArm_Finger22.rx";
 connectAttr "RArm_Finger22_fo4Drive.cry" "RArm_Finger22.ry";
 connectAttr "RArm_Finger22_fo4Drive.crz" "RArm_Finger22.rz";
+connectAttr "RArm_Finger22_fo4Offset_needsNewerF4Toolkit.omat" "RArm_Finger22.opm"
+		;
 connectAttr "RArm_Finger23_fo4Drive.crx" "RArm_Finger23.rx";
 connectAttr "RArm_Finger23_fo4Drive.cry" "RArm_Finger23.ry";
 connectAttr "RArm_Finger23_fo4Drive.crz" "RArm_Finger23.rz";
+connectAttr "RArm_Finger23_fo4Offset_needsNewerF4Toolkit.omat" "RArm_Finger23.opm"
+		;
 connectAttr "RArm_Finger23.ro" "RArm_Finger23_fo4Drive.cro";
 connectAttr "RArm_Finger23.pim" "RArm_Finger23_fo4Drive.cpim";
 connectAttr "RArm_Finger23.jo" "RArm_Finger23_fo4Drive.cjo";
@@ -318356,12 +321484,18 @@ connectAttr "RArm_Finger21_fo4Drive.w0" "RArm_Finger21_fo4Drive.tg[0].tw";
 connectAttr "RArm_Finger31_fo4Drive.crx" "RArm_Finger31.rx";
 connectAttr "RArm_Finger31_fo4Drive.cry" "RArm_Finger31.ry";
 connectAttr "RArm_Finger31_fo4Drive.crz" "RArm_Finger31.rz";
+connectAttr "RArm_Finger31_fo4Offset_needsNewerF4Toolkit.omat" "RArm_Finger31.opm"
+		;
 connectAttr "RArm_Finger32_fo4Drive.crx" "RArm_Finger32.rx";
 connectAttr "RArm_Finger32_fo4Drive.cry" "RArm_Finger32.ry";
 connectAttr "RArm_Finger32_fo4Drive.crz" "RArm_Finger32.rz";
+connectAttr "RArm_Finger32_fo4Offset_needsNewerF4Toolkit.omat" "RArm_Finger32.opm"
+		;
 connectAttr "RArm_Finger33_fo4Drive.crx" "RArm_Finger33.rx";
 connectAttr "RArm_Finger33_fo4Drive.cry" "RArm_Finger33.ry";
 connectAttr "RArm_Finger33_fo4Drive.crz" "RArm_Finger33.rz";
+connectAttr "RArm_Finger33_fo4Offset_needsNewerF4Toolkit.omat" "RArm_Finger33.opm"
+		;
 connectAttr "RArm_Finger33.ro" "RArm_Finger33_fo4Drive.cro";
 connectAttr "RArm_Finger33.pim" "RArm_Finger33_fo4Drive.cpim";
 connectAttr "RArm_Finger33.jo" "RArm_Finger33_fo4Drive.cjo";
@@ -318392,12 +321526,18 @@ connectAttr "RArm_Finger31_fo4Drive.w0" "RArm_Finger31_fo4Drive.tg[0].tw";
 connectAttr "RArm_Finger41_fo4Drive.crx" "RArm_Finger41.rx";
 connectAttr "RArm_Finger41_fo4Drive.cry" "RArm_Finger41.ry";
 connectAttr "RArm_Finger41_fo4Drive.crz" "RArm_Finger41.rz";
+connectAttr "RArm_Finger41_fo4Offset_needsNewerF4Toolkit.omat" "RArm_Finger41.opm"
+		;
 connectAttr "RArm_Finger42_fo4Drive.crx" "RArm_Finger42.rx";
 connectAttr "RArm_Finger42_fo4Drive.cry" "RArm_Finger42.ry";
 connectAttr "RArm_Finger42_fo4Drive.crz" "RArm_Finger42.rz";
+connectAttr "RArm_Finger42_fo4Offset_needsNewerF4Toolkit.omat" "RArm_Finger42.opm"
+		;
 connectAttr "RArm_Finger43_fo4Drive.crx" "RArm_Finger43.rx";
 connectAttr "RArm_Finger43_fo4Drive.cry" "RArm_Finger43.ry";
 connectAttr "RArm_Finger43_fo4Drive.crz" "RArm_Finger43.rz";
+connectAttr "RArm_Finger43_fo4Offset_needsNewerF4Toolkit.omat" "RArm_Finger43.opm"
+		;
 connectAttr "RArm_Finger43.ro" "RArm_Finger43_fo4Drive.cro";
 connectAttr "RArm_Finger43.pim" "RArm_Finger43_fo4Drive.cpim";
 connectAttr "RArm_Finger43.jo" "RArm_Finger43_fo4Drive.cjo";
@@ -318428,12 +321568,18 @@ connectAttr "RArm_Finger41_fo4Drive.w0" "RArm_Finger41_fo4Drive.tg[0].tw";
 connectAttr "RArm_Finger51_fo4Drive.crx" "RArm_Finger51.rx";
 connectAttr "RArm_Finger51_fo4Drive.cry" "RArm_Finger51.ry";
 connectAttr "RArm_Finger51_fo4Drive.crz" "RArm_Finger51.rz";
+connectAttr "RArm_Finger51_fo4Offset_needsNewerF4Toolkit.omat" "RArm_Finger51.opm"
+		;
 connectAttr "RArm_Finger52_fo4Drive.crx" "RArm_Finger52.rx";
 connectAttr "RArm_Finger52_fo4Drive.cry" "RArm_Finger52.ry";
 connectAttr "RArm_Finger52_fo4Drive.crz" "RArm_Finger52.rz";
+connectAttr "RArm_Finger52_fo4Offset_needsNewerF4Toolkit.omat" "RArm_Finger52.opm"
+		;
 connectAttr "RArm_Finger53_fo4Drive.crx" "RArm_Finger53.rx";
 connectAttr "RArm_Finger53_fo4Drive.cry" "RArm_Finger53.ry";
 connectAttr "RArm_Finger53_fo4Drive.crz" "RArm_Finger53.rz";
+connectAttr "RArm_Finger53_fo4Offset_needsNewerF4Toolkit.omat" "RArm_Finger53.opm"
+		;
 connectAttr "RArm_Finger53.ro" "RArm_Finger53_fo4Drive.cro";
 connectAttr "RArm_Finger53.pim" "RArm_Finger53_fo4Drive.cpim";
 connectAttr "RArm_Finger53.jo" "RArm_Finger53_fo4Drive.cjo";
@@ -318515,6 +321661,8 @@ connectAttr "RArm_Hand_fo4Drive.w0" "RArm_Hand_fo4Drive.tg[0].tw";
 connectAttr "RArm_ForeArm_Armor_fo4Drive.crx" "RArm_ForeArm_Armor.rx";
 connectAttr "RArm_ForeArm_Armor_fo4Drive.cry" "RArm_ForeArm_Armor.ry";
 connectAttr "RArm_ForeArm_Armor_fo4Drive.crz" "RArm_ForeArm_Armor.rz";
+connectAttr "RArm_ForeArm_Armor_fo4Offset_needsNewerF4Toolkit.omat" "RArm_ForeArm_Armor.opm"
+		;
 connectAttr "RArm_ForeArm_Armor.ro" "RArm_ForeArm_Armor_fo4Drive.cro";
 connectAttr "RArm_ForeArm_Armor.pim" "RArm_ForeArm_Armor_fo4Drive.cpim";
 connectAttr "RArm_ForeArm_Armor.jo" "RArm_ForeArm_Armor_fo4Drive.cjo";
@@ -318527,9 +321675,13 @@ connectAttr "RArm_ForeArm_Armor_fo4Drive.w0" "RArm_ForeArm_Armor_fo4Drive.tg[0].
 connectAttr "RArm_ForeArm2_fo4Drive.crx" "RArm_ForeArm2.rx";
 connectAttr "RArm_ForeArm2_fo4Drive.cry" "RArm_ForeArm2.ry";
 connectAttr "RArm_ForeArm2_fo4Drive.crz" "RArm_ForeArm2.rz";
+connectAttr "RArm_ForeArm2_fo4Offset_needsNewerF4Toolkit.omat" "RArm_ForeArm2.opm"
+		;
 connectAttr "RArm_ForeArm3_fo4Drive.crx" "RArm_ForeArm3.rx";
 connectAttr "RArm_ForeArm3_fo4Drive.cry" "RArm_ForeArm3.ry";
 connectAttr "RArm_ForeArm3_fo4Drive.crz" "RArm_ForeArm3.rz";
+connectAttr "RArm_ForeArm3_fo4Offset_needsNewerF4Toolkit.omat" "RArm_ForeArm3.opm"
+		;
 connectAttr "RArm_ForeArm3.ro" "RArm_ForeArm3_fo4Drive.cro";
 connectAttr "RArm_ForeArm3.pim" "RArm_ForeArm3_fo4Drive.cpim";
 connectAttr "RArm_ForeArm3.jo" "RArm_ForeArm3_fo4Drive.cjo";
@@ -318560,9 +321712,13 @@ connectAttr "RArm_ForeArm1_fo4Drive.w0" "RArm_ForeArm1_fo4Drive.tg[0].tw";
 connectAttr "RArm_UpperTwist1_fo4Drive.crx" "RArm_UpperTwist1.rx";
 connectAttr "RArm_UpperTwist1_fo4Drive.cry" "RArm_UpperTwist1.ry";
 connectAttr "RArm_UpperTwist1_fo4Drive.crz" "RArm_UpperTwist1.rz";
+connectAttr "RArm_UpperTwist1_fo4Offset_needsNewerF4Toolkit.omat" "RArm_UpperTwist1.opm"
+		;
 connectAttr "RArm_UpperTwist2_fo4Drive.crx" "RArm_UpperTwist2.rx";
 connectAttr "RArm_UpperTwist2_fo4Drive.cry" "RArm_UpperTwist2.ry";
 connectAttr "RArm_UpperTwist2_fo4Drive.crz" "RArm_UpperTwist2.rz";
+connectAttr "RArm_UpperTwist2_fo4Offset_needsNewerF4Toolkit.omat" "RArm_UpperTwist2.opm"
+		;
 connectAttr "RArm_UpperTwist2.ro" "RArm_UpperTwist2_fo4Drive.cro";
 connectAttr "RArm_UpperTwist2.pim" "RArm_UpperTwist2_fo4Drive.cpim";
 connectAttr "RArm_UpperTwist2.jo" "RArm_UpperTwist2_fo4Drive.cjo";
@@ -318583,6 +321739,8 @@ connectAttr "RArm_UpperTwist1_fo4Drive.w0" "RArm_UpperTwist1_fo4Drive.tg[0].tw";
 connectAttr "RArm_UpperArm_Armor_fo4Drive.crx" "RArm_UpperArm_Armor.rx";
 connectAttr "RArm_UpperArm_Armor_fo4Drive.cry" "RArm_UpperArm_Armor.ry";
 connectAttr "RArm_UpperArm_Armor_fo4Drive.crz" "RArm_UpperArm_Armor.rz";
+connectAttr "RArm_UpperArm_Armor_fo4Offset_needsNewerF4Toolkit.omat" "RArm_UpperArm_Armor.opm"
+		;
 connectAttr "RArm_UpperArm_Armor.ro" "RArm_UpperArm_Armor_fo4Drive.cro";
 connectAttr "RArm_UpperArm_Armor.pim" "RArm_UpperArm_Armor_fo4Drive.cpim";
 connectAttr "RArm_UpperArm_Armor.jo" "RArm_UpperArm_Armor_fo4Drive.cjo";
@@ -318613,6 +321771,8 @@ connectAttr "RArm_Collarbone_fo4Drive.w0" "RArm_Collarbone_fo4Drive.tg[0].tw";
 connectAttr "Pauldron_Armor_fo4Drive.crx" "Pauldron_Armor.rx";
 connectAttr "Pauldron_Armor_fo4Drive.cry" "Pauldron_Armor.ry";
 connectAttr "Pauldron_Armor_fo4Drive.crz" "Pauldron_Armor.rz";
+connectAttr "Pauldron_Armor_fo4Offset_needsNewerF4Toolkit.omat" "Pauldron_Armor.opm"
+		;
 connectAttr "L_Pauldron_fo4Drive.ot" "L_Pauldron.t";
 connectAttr "L_Pauldron_fo4Drive.or" "L_Pauldron.r";
 connectAttr "R_Pauldron_fo4Drive.ot" "R_Pauldron.t";
@@ -318628,9 +321788,11 @@ connectAttr "Pauldron_Armor_fo4Drive.w0" "Pauldron_Armor_fo4Drive.tg[0].tw";
 connectAttr "Back_Armor_fo4Drive.crx" "Back_Armor.rx";
 connectAttr "Back_Armor_fo4Drive.cry" "Back_Armor.ry";
 connectAttr "Back_Armor_fo4Drive.crz" "Back_Armor.rz";
+connectAttr "Back_Armor_fo4Offset_needsNewerF4Toolkit.omat" "Back_Armor.opm";
 connectAttr "Tank_Armor_fo4Drive.crx" "Tank_Armor.rx";
 connectAttr "Tank_Armor_fo4Drive.cry" "Tank_Armor.ry";
 connectAttr "Tank_Armor_fo4Drive.crz" "Tank_Armor.rz";
+connectAttr "Tank_Armor_fo4Offset_needsNewerF4Toolkit.omat" "Tank_Armor.opm";
 connectAttr "Tank_Armor.ro" "Tank_Armor_fo4Drive.cro";
 connectAttr "Tank_Armor.pim" "Tank_Armor_fo4Drive.cpim";
 connectAttr "Tank_Armor.jo" "Tank_Armor_fo4Drive.cjo";
@@ -318756,132 +321918,231 @@ connectAttr "MainScaleMultiplyDivide.o" "FKSystem.s";
 connectAttr "Main.fkVis" "FKSystem.v";
 connectAttr "FKParentConstraintToChestPM_M.tmat" "FKParentConstraintToChest_M.opm"
 		;
+connectAttr "fo4BO_FKOffsetNeck_M_addX.o" "FKOffsetNeck_M.tx";
+connectAttr "fo4BO_FKOffsetNeck_M_addY.o" "FKOffsetNeck_M.ty";
+connectAttr "fo4BO_FKOffsetNeck_M_addZ.o" "FKOffsetNeck_M.tz";
 connectAttr "FKNeck_M.subControl" "FKSubNeck_MShape.v";
 connectAttr "FKNeck_M.s" "FKXNeck_M.is";
 connectAttr "HeadPM_M.tmat" "FKOffsetHead_M.opm";
+connectAttr "fo4BO_FKOffsetHead_M_addX.o" "FKOffsetHead_M.tx";
+connectAttr "fo4BO_FKOffsetHead_M_addY.o" "FKOffsetHead_M.ty";
+connectAttr "fo4BO_FKOffsetHead_M_addZ.o" "FKOffsetHead_M.tz";
 connectAttr "FKGlobalHeadBMRot_M.omat" "FKGlobalHead_M.opm";
 connectAttr "FKHead_M.subControl" "FKSubHead_MShape.v";
 connectAttr "FKHead_M.s" "FKXHead_M.is";
+connectAttr "fo4BO_FKOffsetScapula_R_addX.o" "FKOffsetScapula_R.tx";
+connectAttr "fo4BO_FKOffsetScapula_R_addY.o" "FKOffsetScapula_R.ty";
+connectAttr "fo4BO_FKOffsetScapula_R_addZ.o" "FKOffsetScapula_R.tz";
 connectAttr "FKScapula_R.subControl" "FKSubScapula_RShape.v";
 connectAttr "FKScapula_R.s" "FKXScapula_R.is";
 connectAttr "ShoulderPM_R.tmat" "FKOffsetShoulder_R.opm";
 connectAttr "FKIKBlendArmCondition_R.ocg" "FKOffsetShoulder_R.v";
+connectAttr "fo4BO_FKOffsetShoulder_R_addX.o" "FKOffsetShoulder_R.tx";
+connectAttr "fo4BO_FKOffsetShoulder_R_addY.o" "FKOffsetShoulder_R.ty";
+connectAttr "fo4BO_FKOffsetShoulder_R_addZ.o" "FKOffsetShoulder_R.tz";
 connectAttr "FKShoulder_R.subControl" "FKSubShoulder_RShape.v";
 connectAttr "FKShoulder_R.s" "FKXShoulder_R.is";
 connectAttr "ElbowPM_R.tmat" "FKOffsetElbow_R.opm";
 connectAttr "FKIKBlendArmCondition_R.ocg" "FKOffsetElbow_R.v";
+connectAttr "fo4BO_FKOffsetElbow_R_addX.o" "FKOffsetElbow_R.tx";
+connectAttr "fo4BO_FKOffsetElbow_R_addY.o" "FKOffsetElbow_R.ty";
+connectAttr "fo4BO_FKOffsetElbow_R_addZ.o" "FKOffsetElbow_R.tz";
 connectAttr "FKElbow_R.subControl" "FKSubElbow_RShape.v";
 connectAttr "FKElbow_R.s" "FKXElbow_R.is";
 connectAttr "WristPM_R.tmat" "FKOffsetWrist_R.opm";
 connectAttr "FKIKBlendArmCondition_R.ocg" "FKOffsetWrist_R.v";
+connectAttr "fo4BO_FKOffsetWrist_R_addX.o" "FKOffsetWrist_R.tx";
+connectAttr "fo4BO_FKOffsetWrist_R_addY.o" "FKOffsetWrist_R.ty";
+connectAttr "fo4BO_FKOffsetWrist_R_addZ.o" "FKOffsetWrist_R.tz";
 connectAttr "FKWrist_R.subControl" "FKSubWrist_RShape.v";
 connectAttr "FKWrist_R.s" "FKXWrist_R.is";
+connectAttr "fo4BO_FKOffsetScapula_L_addX.o" "FKOffsetScapula_L.tx";
+connectAttr "fo4BO_FKOffsetScapula_L_addY.o" "FKOffsetScapula_L.ty";
+connectAttr "fo4BO_FKOffsetScapula_L_addZ.o" "FKOffsetScapula_L.tz";
 connectAttr "FKScapula_L.subControl" "FKSubScapula_LShape.v";
 connectAttr "FKScapula_L.s" "FKXScapula_L.is";
 connectAttr "ShoulderPM_L.tmat" "FKOffsetShoulder_L.opm";
 connectAttr "FKIKBlendArmCondition_L.ocg" "FKOffsetShoulder_L.v";
+connectAttr "fo4BO_FKOffsetShoulder_L_addX.o" "FKOffsetShoulder_L.tx";
+connectAttr "fo4BO_FKOffsetShoulder_L_addY.o" "FKOffsetShoulder_L.ty";
+connectAttr "fo4BO_FKOffsetShoulder_L_addZ.o" "FKOffsetShoulder_L.tz";
 connectAttr "FKShoulder_L.subControl" "FKSubShoulder_LShape.v";
 connectAttr "FKShoulder_L.s" "FKXShoulder_L.is";
 connectAttr "ElbowPM_L.tmat" "FKOffsetElbow_L.opm";
 connectAttr "FKIKBlendArmCondition_L.ocg" "FKOffsetElbow_L.v";
+connectAttr "fo4BO_FKOffsetElbow_L_addX.o" "FKOffsetElbow_L.tx";
+connectAttr "fo4BO_FKOffsetElbow_L_addY.o" "FKOffsetElbow_L.ty";
+connectAttr "fo4BO_FKOffsetElbow_L_addZ.o" "FKOffsetElbow_L.tz";
 connectAttr "FKElbow_L.subControl" "FKSubElbow_LShape.v";
 connectAttr "FKElbow_L.s" "FKXElbow_L.is";
 connectAttr "WristPM_L.tmat" "FKOffsetWrist_L.opm";
 connectAttr "FKIKBlendArmCondition_L.ocg" "FKOffsetWrist_L.v";
+connectAttr "fo4BO_FKOffsetWrist_L_addX.o" "FKOffsetWrist_L.tx";
+connectAttr "fo4BO_FKOffsetWrist_L_addY.o" "FKOffsetWrist_L.ty";
+connectAttr "fo4BO_FKOffsetWrist_L_addZ.o" "FKOffsetWrist_L.tz";
 connectAttr "FKWrist_L.subControl" "FKSubWrist_LShape.v";
 connectAttr "FKWrist_L.s" "FKXWrist_L.is";
 connectAttr "FKParentConstraintToWristPM_R.tmat" "FKParentConstraintToWrist_R.opm"
 		;
+connectAttr "fo4BO_FKOffsetMiddleFinger1_R_addX.o" "FKOffsetMiddleFinger1_R.tx";
+connectAttr "fo4BO_FKOffsetMiddleFinger1_R_addY.o" "FKOffsetMiddleFinger1_R.ty";
+connectAttr "fo4BO_FKOffsetMiddleFinger1_R_addZ.o" "FKOffsetMiddleFinger1_R.tz";
 connectAttr "bwSDKFKMiddleFinger1_R_rotateY_outputUC.o" "SDKFKMiddleFinger1_R.ry"
 		;
 connectAttr "FKMiddleFinger1_R.subControl" "FKSubMiddleFinger1_RShape.v";
 connectAttr "FKMiddleFinger1_R.s" "FKXMiddleFinger1_R.is";
 connectAttr "MiddleFinger2PM_R.tmat" "FKOffsetMiddleFinger2_R.opm";
+connectAttr "fo4BO_FKOffsetMiddleFinger2_R_addX.o" "FKOffsetMiddleFinger2_R.tx";
+connectAttr "fo4BO_FKOffsetMiddleFinger2_R_addY.o" "FKOffsetMiddleFinger2_R.ty";
+connectAttr "fo4BO_FKOffsetMiddleFinger2_R_addZ.o" "FKOffsetMiddleFinger2_R.tz";
 connectAttr "bwSDKFKMiddleFinger2_R_rotateY_outputUC.o" "SDKFKMiddleFinger2_R.ry"
 		;
 connectAttr "FKMiddleFinger2_R.subControl" "FKSubMiddleFinger2_RShape.v";
 connectAttr "FKMiddleFinger2_R.s" "FKXMiddleFinger2_R.is";
 connectAttr "MiddleFinger3PM_R.tmat" "FKOffsetMiddleFinger3_R.opm";
+connectAttr "fo4BO_FKOffsetMiddleFinger3_R_addX.o" "FKOffsetMiddleFinger3_R.tx";
+connectAttr "fo4BO_FKOffsetMiddleFinger3_R_addY.o" "FKOffsetMiddleFinger3_R.ty";
+connectAttr "fo4BO_FKOffsetMiddleFinger3_R_addZ.o" "FKOffsetMiddleFinger3_R.tz";
 connectAttr "bwSDKFKMiddleFinger3_R_rotateY_outputUC.o" "SDKFKMiddleFinger3_R.ry"
 		;
 connectAttr "FKMiddleFinger3_R.subControl" "FKSubMiddleFinger3_RShape.v";
 connectAttr "FKMiddleFinger3_R.s" "FKXMiddleFinger3_R.is";
+connectAttr "fo4BO_FKOffsetThumbFinger1_R_addX.o" "FKOffsetThumbFinger1_R.tx";
+connectAttr "fo4BO_FKOffsetThumbFinger1_R_addY.o" "FKOffsetThumbFinger1_R.ty";
+connectAttr "fo4BO_FKOffsetThumbFinger1_R_addZ.o" "FKOffsetThumbFinger1_R.tz";
 connectAttr "FKThumbFinger1_R.subControl" "FKSubThumbFinger1_RShape.v";
 connectAttr "FKThumbFinger1_R.s" "FKXThumbFinger1_R.is";
 connectAttr "ThumbFinger2PM_R.tmat" "FKOffsetThumbFinger2_R.opm";
+connectAttr "fo4BO_FKOffsetThumbFinger2_R_addX.o" "FKOffsetThumbFinger2_R.tx";
+connectAttr "fo4BO_FKOffsetThumbFinger2_R_addY.o" "FKOffsetThumbFinger2_R.ty";
+connectAttr "fo4BO_FKOffsetThumbFinger2_R_addZ.o" "FKOffsetThumbFinger2_R.tz";
 connectAttr "bwSDKFKThumbFinger2_R_rotateY_outputUC.o" "SDKFKThumbFinger2_R.ry";
 connectAttr "FKThumbFinger2_R.subControl" "FKSubThumbFinger2_RShape.v";
 connectAttr "FKThumbFinger2_R.s" "FKXThumbFinger2_R.is";
 connectAttr "ThumbFinger3PM_R.tmat" "FKOffsetThumbFinger3_R.opm";
+connectAttr "fo4BO_FKOffsetThumbFinger3_R_addX.o" "FKOffsetThumbFinger3_R.tx";
+connectAttr "fo4BO_FKOffsetThumbFinger3_R_addY.o" "FKOffsetThumbFinger3_R.ty";
+connectAttr "fo4BO_FKOffsetThumbFinger3_R_addZ.o" "FKOffsetThumbFinger3_R.tz";
 connectAttr "bwSDKFKThumbFinger3_R_rotateY_outputUC.o" "SDKFKThumbFinger3_R.ry";
 connectAttr "FKThumbFinger3_R.subControl" "FKSubThumbFinger3_RShape.v";
 connectAttr "FKThumbFinger3_R.s" "FKXThumbFinger3_R.is";
+connectAttr "fo4BO_FKOffsetIndexFinger1_R_addX.o" "FKOffsetIndexFinger1_R.tx";
+connectAttr "fo4BO_FKOffsetIndexFinger1_R_addY.o" "FKOffsetIndexFinger1_R.ty";
+connectAttr "fo4BO_FKOffsetIndexFinger1_R_addZ.o" "FKOffsetIndexFinger1_R.tz";
 connectAttr "bwSDKFKIndexFinger1_R_rotateZ_outputUC.o" "SDKFKIndexFinger1_R.rz";
 connectAttr "bwSDKFKIndexFinger1_R_rotateY_outputUC.o" "SDKFKIndexFinger1_R.ry";
 connectAttr "FKIndexFinger1_R.subControl" "FKSubIndexFinger1_RShape.v";
 connectAttr "FKIndexFinger1_R.s" "FKXIndexFinger1_R.is";
 connectAttr "IndexFinger2PM_R.tmat" "FKOffsetIndexFinger2_R.opm";
+connectAttr "fo4BO_FKOffsetIndexFinger2_R_addX.o" "FKOffsetIndexFinger2_R.tx";
+connectAttr "fo4BO_FKOffsetIndexFinger2_R_addY.o" "FKOffsetIndexFinger2_R.ty";
+connectAttr "fo4BO_FKOffsetIndexFinger2_R_addZ.o" "FKOffsetIndexFinger2_R.tz";
 connectAttr "bwSDKFKIndexFinger2_R_rotateY_outputUC.o" "SDKFKIndexFinger2_R.ry";
 connectAttr "FKIndexFinger2_R.subControl" "FKSubIndexFinger2_RShape.v";
 connectAttr "FKIndexFinger2_R.s" "FKXIndexFinger2_R.is";
 connectAttr "IndexFinger3PM_R.tmat" "FKOffsetIndexFinger3_R.opm";
+connectAttr "fo4BO_FKOffsetIndexFinger3_R_addX.o" "FKOffsetIndexFinger3_R.tx";
+connectAttr "fo4BO_FKOffsetIndexFinger3_R_addY.o" "FKOffsetIndexFinger3_R.ty";
+connectAttr "fo4BO_FKOffsetIndexFinger3_R_addZ.o" "FKOffsetIndexFinger3_R.tz";
 connectAttr "bwSDKFKIndexFinger3_R_rotateY_outputUC.o" "SDKFKIndexFinger3_R.ry";
 connectAttr "FKIndexFinger3_R.subControl" "FKSubIndexFinger3_RShape.v";
 connectAttr "FKIndexFinger3_R.s" "FKXIndexFinger3_R.is";
+connectAttr "fo4BO_FKOffsetRingFinger1_R_addX.o" "FKOffsetRingFinger1_R.tx";
+connectAttr "fo4BO_FKOffsetRingFinger1_R_addY.o" "FKOffsetRingFinger1_R.ty";
+connectAttr "fo4BO_FKOffsetRingFinger1_R_addZ.o" "FKOffsetRingFinger1_R.tz";
 connectAttr "bwSDKFKRingFinger1_R_rotateZ_outputUC.o" "SDKFKRingFinger1_R.rz";
 connectAttr "bwSDKFKRingFinger1_R_rotateY_outputUC.o" "SDKFKRingFinger1_R.ry";
 connectAttr "FKRingFinger1_R.subControl" "FKSubRingFinger1_RShape.v";
 connectAttr "FKRingFinger1_R.s" "FKXRingFinger1_R.is";
 connectAttr "RingFinger2PM_R.tmat" "FKOffsetRingFinger2_R.opm";
+connectAttr "fo4BO_FKOffsetRingFinger2_R_addX.o" "FKOffsetRingFinger2_R.tx";
+connectAttr "fo4BO_FKOffsetRingFinger2_R_addY.o" "FKOffsetRingFinger2_R.ty";
+connectAttr "fo4BO_FKOffsetRingFinger2_R_addZ.o" "FKOffsetRingFinger2_R.tz";
 connectAttr "bwSDKFKRingFinger2_R_rotateY_outputUC.o" "SDKFKRingFinger2_R.ry";
 connectAttr "FKRingFinger2_R.subControl" "FKSubRingFinger2_RShape.v";
 connectAttr "FKRingFinger2_R.s" "FKXRingFinger2_R.is";
 connectAttr "RingFinger3PM_R.tmat" "FKOffsetRingFinger3_R.opm";
+connectAttr "fo4BO_FKOffsetRingFinger3_R_addX.o" "FKOffsetRingFinger3_R.tx";
+connectAttr "fo4BO_FKOffsetRingFinger3_R_addY.o" "FKOffsetRingFinger3_R.ty";
+connectAttr "fo4BO_FKOffsetRingFinger3_R_addZ.o" "FKOffsetRingFinger3_R.tz";
 connectAttr "bwSDKFKRingFinger3_R_rotateY_outputUC.o" "SDKFKRingFinger3_R.ry";
 connectAttr "FKRingFinger3_R.subControl" "FKSubRingFinger3_RShape.v";
 connectAttr "FKRingFinger3_R.s" "FKXRingFinger3_R.is";
+connectAttr "fo4BO_FKOffsetPinkyFinger1_R_addX.o" "FKOffsetPinkyFinger1_R.tx";
+connectAttr "fo4BO_FKOffsetPinkyFinger1_R_addY.o" "FKOffsetPinkyFinger1_R.ty";
+connectAttr "fo4BO_FKOffsetPinkyFinger1_R_addZ.o" "FKOffsetPinkyFinger1_R.tz";
 connectAttr "bwSDKFKPinkyFinger1_R_rotateZ_outputUC.o" "SDKFKPinkyFinger1_R.rz";
 connectAttr "bwSDKFKPinkyFinger1_R_rotateY_outputUC.o" "SDKFKPinkyFinger1_R.ry";
 connectAttr "FKPinkyFinger1_R.subControl" "FKSubPinkyFinger1_RShape.v";
 connectAttr "FKPinkyFinger1_R.s" "FKXPinkyFinger1_R.is";
 connectAttr "PinkyFinger2PM_R.tmat" "FKOffsetPinkyFinger2_R.opm";
+connectAttr "fo4BO_FKOffsetPinkyFinger2_R_addX.o" "FKOffsetPinkyFinger2_R.tx";
+connectAttr "fo4BO_FKOffsetPinkyFinger2_R_addY.o" "FKOffsetPinkyFinger2_R.ty";
+connectAttr "fo4BO_FKOffsetPinkyFinger2_R_addZ.o" "FKOffsetPinkyFinger2_R.tz";
 connectAttr "bwSDKFKPinkyFinger2_R_rotateY_outputUC.o" "SDKFKPinkyFinger2_R.ry";
 connectAttr "FKPinkyFinger2_R.subControl" "FKSubPinkyFinger2_RShape.v";
 connectAttr "FKPinkyFinger2_R.s" "FKXPinkyFinger2_R.is";
 connectAttr "PinkyFinger3PM_R.tmat" "FKOffsetPinkyFinger3_R.opm";
+connectAttr "fo4BO_FKOffsetPinkyFinger3_R_addX.o" "FKOffsetPinkyFinger3_R.tx";
+connectAttr "fo4BO_FKOffsetPinkyFinger3_R_addY.o" "FKOffsetPinkyFinger3_R.ty";
+connectAttr "fo4BO_FKOffsetPinkyFinger3_R_addZ.o" "FKOffsetPinkyFinger3_R.tz";
 connectAttr "bwSDKFKPinkyFinger3_R_rotateY_outputUC.o" "SDKFKPinkyFinger3_R.ry";
 connectAttr "FKPinkyFinger3_R.subControl" "FKSubPinkyFinger3_RShape.v";
 connectAttr "FKPinkyFinger3_R.s" "FKXPinkyFinger3_R.is";
 connectAttr "FKParentConstraintToRootPM_M.tmat" "FKParentConstraintToRoot_M.opm"
 		;
 connectAttr "FKIKBlendLegCondition_R.ocg" "FKOffsetHip_R.v";
+connectAttr "fo4BO_FKOffsetHip_R_addX.o" "FKOffsetHip_R.tx";
+connectAttr "fo4BO_FKOffsetHip_R_addY.o" "FKOffsetHip_R.ty";
+connectAttr "fo4BO_FKOffsetHip_R_addZ.o" "FKOffsetHip_R.tz";
 connectAttr "FKHip_R.subControl" "FKSubHip_RShape.v";
 connectAttr "FKHip_R.s" "FKXHip_R.is";
 connectAttr "KneePM_R.tmat" "FKOffsetKnee_R.opm";
 connectAttr "FKIKBlendLegCondition_R.ocg" "FKOffsetKnee_R.v";
+connectAttr "fo4BO_FKOffsetKnee_R_addX.o" "FKOffsetKnee_R.tx";
+connectAttr "fo4BO_FKOffsetKnee_R_addY.o" "FKOffsetKnee_R.ty";
+connectAttr "fo4BO_FKOffsetKnee_R_addZ.o" "FKOffsetKnee_R.tz";
 connectAttr "FKKnee_R.subControl" "FKSubKnee_RShape.v";
 connectAttr "FKKnee_R.s" "FKXKnee_R.is";
 connectAttr "AnklePM_R.tmat" "FKOffsetAnkle_R.opm";
 connectAttr "FKIKBlendLegCondition_R.ocg" "FKOffsetAnkle_R.v";
+connectAttr "fo4BO_FKOffsetAnkle_R_addX.o" "FKOffsetAnkle_R.tx";
+connectAttr "fo4BO_FKOffsetAnkle_R_addY.o" "FKOffsetAnkle_R.ty";
+connectAttr "fo4BO_FKOffsetAnkle_R_addZ.o" "FKOffsetAnkle_R.tz";
 connectAttr "FKAnkle_R.subControl" "FKSubAnkle_RShape.v";
 connectAttr "FKAnkle_R.s" "FKXAnkle_R.is";
 connectAttr "ToesPM_R.tmat" "FKOffsetToes_R.opm";
 connectAttr "FKIKBlendLegCondition_R.ocg" "FKOffsetToes_R.v";
+connectAttr "fo4BO_FKOffsetToes_R_addX.o" "FKOffsetToes_R.tx";
+connectAttr "fo4BO_FKOffsetToes_R_addY.o" "FKOffsetToes_R.ty";
+connectAttr "fo4BO_FKOffsetToes_R_addZ.o" "FKOffsetToes_R.tz";
 connectAttr "FKToes_R.subControl" "FKSubToes_RShape.v";
 connectAttr "FKToes_R.s" "FKXToes_R.is";
 connectAttr "FKIKBlendLegCondition_L.ocg" "FKOffsetHip_L.v";
+connectAttr "fo4BO_FKOffsetHip_L_addX.o" "FKOffsetHip_L.tx";
+connectAttr "fo4BO_FKOffsetHip_L_addY.o" "FKOffsetHip_L.ty";
+connectAttr "fo4BO_FKOffsetHip_L_addZ.o" "FKOffsetHip_L.tz";
 connectAttr "FKHip_L.subControl" "FKSubHip_LShape.v";
 connectAttr "FKHip_L.s" "FKXHip_L.is";
 connectAttr "KneePM_L.tmat" "FKOffsetKnee_L.opm";
 connectAttr "FKIKBlendLegCondition_L.ocg" "FKOffsetKnee_L.v";
+connectAttr "fo4BO_FKOffsetKnee_L_addX.o" "FKOffsetKnee_L.tx";
+connectAttr "fo4BO_FKOffsetKnee_L_addY.o" "FKOffsetKnee_L.ty";
+connectAttr "fo4BO_FKOffsetKnee_L_addZ.o" "FKOffsetKnee_L.tz";
 connectAttr "FKKnee_L.subControl" "FKSubKnee_LShape.v";
 connectAttr "FKKnee_L.s" "FKXKnee_L.is";
 connectAttr "AnklePM_L.tmat" "FKOffsetAnkle_L.opm";
 connectAttr "FKIKBlendLegCondition_L.ocg" "FKOffsetAnkle_L.v";
+connectAttr "fo4BO_FKOffsetAnkle_L_addX.o" "FKOffsetAnkle_L.tx";
+connectAttr "fo4BO_FKOffsetAnkle_L_addY.o" "FKOffsetAnkle_L.ty";
+connectAttr "fo4BO_FKOffsetAnkle_L_addZ.o" "FKOffsetAnkle_L.tz";
 connectAttr "FKAnkle_L.subControl" "FKSubAnkle_LShape.v";
 connectAttr "FKAnkle_L.s" "FKXAnkle_L.is";
 connectAttr "ToesPM_L.tmat" "FKOffsetToes_L.opm";
 connectAttr "FKIKBlendLegCondition_L.ocg" "FKOffsetToes_L.v";
+connectAttr "fo4BO_FKOffsetToes_L_addX.o" "FKOffsetToes_L.tx";
+connectAttr "fo4BO_FKOffsetToes_L_addY.o" "FKOffsetToes_L.ty";
+connectAttr "fo4BO_FKOffsetToes_L_addZ.o" "FKOffsetToes_L.tz";
 connectAttr "FKToes_L.subControl" "FKSubToes_LShape.v";
 connectAttr "FKToes_L.s" "FKXToes_L.is";
 connectAttr "RootFKMM_M.o" "FKOffsetRoot_M.opm";
@@ -318891,77 +322152,131 @@ connectAttr "FKRoot_M.s" "FKXRoot_M.is";
 connectAttr "FKXRootMM_M.o" "FKXRoot_M.opm";
 connectAttr "Spine1PM_M.tmat" "FKOffsetSpine1_M.opm";
 connectAttr "FKIKBlendSpineCondition_M.ocg" "FKOffsetSpine1_M.v";
+connectAttr "fo4BO_FKOffsetSpine1_M_addX.o" "FKOffsetSpine1_M.tx";
+connectAttr "fo4BO_FKOffsetSpine1_M_addY.o" "FKOffsetSpine1_M.ty";
+connectAttr "fo4BO_FKOffsetSpine1_M_addZ.o" "FKOffsetSpine1_M.tz";
 connectAttr "FKSpine1_M.subControl" "FKSubSpine1_MShape.v";
 connectAttr "FKSpine1_M.s" "FKXSpine1_M.is";
 connectAttr "Spine2PM_M.tmat" "FKOffsetSpine2_M.opm";
 connectAttr "FKIKBlendSpineCondition_M.ocg" "FKOffsetSpine2_M.v";
+connectAttr "fo4BO_FKOffsetSpine2_M_addX.o" "FKOffsetSpine2_M.tx";
+connectAttr "fo4BO_FKOffsetSpine2_M_addY.o" "FKOffsetSpine2_M.ty";
+connectAttr "fo4BO_FKOffsetSpine2_M_addZ.o" "FKOffsetSpine2_M.tz";
 connectAttr "FKSpine2_M.subControl" "FKSubSpine2_MShape.v";
 connectAttr "FKSpine2_M.s" "FKXSpine2_M.is";
 connectAttr "ChestPM_M.tmat" "FKOffsetChest_M.opm";
 connectAttr "FKIKBlendSpineCondition_M.ocg" "FKOffsetChest_M.v";
+connectAttr "fo4BO_FKOffsetChest_M_addX.o" "FKOffsetChest_M.tx";
+connectAttr "fo4BO_FKOffsetChest_M_addY.o" "FKOffsetChest_M.ty";
+connectAttr "fo4BO_FKOffsetChest_M_addZ.o" "FKOffsetChest_M.tz";
 connectAttr "FKChest_M.subControl" "FKSubChest_MShape.v";
 connectAttr "FKChest_M.s" "FKXChest_M.is";
 connectAttr "FKIKBlendSpineCondition_M.ocg" "HipSwingerOffset_M.v";
 connectAttr "HipSwinger_M.r" "HipSwingReverse.r";
 connectAttr "FKParentConstraintToWristPM_L.tmat" "FKParentConstraintToWrist_L.opm"
 		;
+connectAttr "fo4BO_FKOffsetMiddleFinger1_L_addX.o" "FKOffsetMiddleFinger1_L.tx";
+connectAttr "fo4BO_FKOffsetMiddleFinger1_L_addY.o" "FKOffsetMiddleFinger1_L.ty";
+connectAttr "fo4BO_FKOffsetMiddleFinger1_L_addZ.o" "FKOffsetMiddleFinger1_L.tz";
 connectAttr "bwSDKFKMiddleFinger1_L_rotateY_outputUC.o" "SDKFKMiddleFinger1_L.ry"
 		;
 connectAttr "FKMiddleFinger1_L.subControl" "FKSubMiddleFinger1_LShape.v";
 connectAttr "FKMiddleFinger1_L.s" "FKXMiddleFinger1_L.is";
 connectAttr "MiddleFinger2PM_L.tmat" "FKOffsetMiddleFinger2_L.opm";
+connectAttr "fo4BO_FKOffsetMiddleFinger2_L_addX.o" "FKOffsetMiddleFinger2_L.tx";
+connectAttr "fo4BO_FKOffsetMiddleFinger2_L_addY.o" "FKOffsetMiddleFinger2_L.ty";
+connectAttr "fo4BO_FKOffsetMiddleFinger2_L_addZ.o" "FKOffsetMiddleFinger2_L.tz";
 connectAttr "bwSDKFKMiddleFinger2_L_rotateY_outputUC.o" "SDKFKMiddleFinger2_L.ry"
 		;
 connectAttr "FKMiddleFinger2_L.subControl" "FKSubMiddleFinger2_LShape.v";
 connectAttr "FKMiddleFinger2_L.s" "FKXMiddleFinger2_L.is";
 connectAttr "MiddleFinger3PM_L.tmat" "FKOffsetMiddleFinger3_L.opm";
+connectAttr "fo4BO_FKOffsetMiddleFinger3_L_addX.o" "FKOffsetMiddleFinger3_L.tx";
+connectAttr "fo4BO_FKOffsetMiddleFinger3_L_addY.o" "FKOffsetMiddleFinger3_L.ty";
+connectAttr "fo4BO_FKOffsetMiddleFinger3_L_addZ.o" "FKOffsetMiddleFinger3_L.tz";
 connectAttr "bwSDKFKMiddleFinger3_L_rotateY_outputUC.o" "SDKFKMiddleFinger3_L.ry"
 		;
 connectAttr "FKMiddleFinger3_L.subControl" "FKSubMiddleFinger3_LShape.v";
 connectAttr "FKMiddleFinger3_L.s" "FKXMiddleFinger3_L.is";
+connectAttr "fo4BO_FKOffsetThumbFinger1_L_addX.o" "FKOffsetThumbFinger1_L.tx";
+connectAttr "fo4BO_FKOffsetThumbFinger1_L_addY.o" "FKOffsetThumbFinger1_L.ty";
+connectAttr "fo4BO_FKOffsetThumbFinger1_L_addZ.o" "FKOffsetThumbFinger1_L.tz";
 connectAttr "FKThumbFinger1_L.subControl" "FKSubThumbFinger1_LShape.v";
 connectAttr "FKThumbFinger1_L.s" "FKXThumbFinger1_L.is";
 connectAttr "ThumbFinger2PM_L.tmat" "FKOffsetThumbFinger2_L.opm";
+connectAttr "fo4BO_FKOffsetThumbFinger2_L_addX.o" "FKOffsetThumbFinger2_L.tx";
+connectAttr "fo4BO_FKOffsetThumbFinger2_L_addY.o" "FKOffsetThumbFinger2_L.ty";
+connectAttr "fo4BO_FKOffsetThumbFinger2_L_addZ.o" "FKOffsetThumbFinger2_L.tz";
 connectAttr "bwSDKFKThumbFinger2_L_rotateY_outputUC.o" "SDKFKThumbFinger2_L.ry";
 connectAttr "FKThumbFinger2_L.subControl" "FKSubThumbFinger2_LShape.v";
 connectAttr "FKThumbFinger2_L.s" "FKXThumbFinger2_L.is";
 connectAttr "ThumbFinger3PM_L.tmat" "FKOffsetThumbFinger3_L.opm";
+connectAttr "fo4BO_FKOffsetThumbFinger3_L_addX.o" "FKOffsetThumbFinger3_L.tx";
+connectAttr "fo4BO_FKOffsetThumbFinger3_L_addY.o" "FKOffsetThumbFinger3_L.ty";
+connectAttr "fo4BO_FKOffsetThumbFinger3_L_addZ.o" "FKOffsetThumbFinger3_L.tz";
 connectAttr "bwSDKFKThumbFinger3_L_rotateY_outputUC.o" "SDKFKThumbFinger3_L.ry";
 connectAttr "FKThumbFinger3_L.subControl" "FKSubThumbFinger3_LShape.v";
 connectAttr "FKThumbFinger3_L.s" "FKXThumbFinger3_L.is";
+connectAttr "fo4BO_FKOffsetIndexFinger1_L_addX.o" "FKOffsetIndexFinger1_L.tx";
+connectAttr "fo4BO_FKOffsetIndexFinger1_L_addY.o" "FKOffsetIndexFinger1_L.ty";
+connectAttr "fo4BO_FKOffsetIndexFinger1_L_addZ.o" "FKOffsetIndexFinger1_L.tz";
 connectAttr "bwSDKFKIndexFinger1_L_rotateZ_outputUC.o" "SDKFKIndexFinger1_L.rz";
 connectAttr "bwSDKFKIndexFinger1_L_rotateY_outputUC.o" "SDKFKIndexFinger1_L.ry";
 connectAttr "FKIndexFinger1_L.subControl" "FKSubIndexFinger1_LShape.v";
 connectAttr "FKIndexFinger1_L.s" "FKXIndexFinger1_L.is";
 connectAttr "IndexFinger2PM_L.tmat" "FKOffsetIndexFinger2_L.opm";
+connectAttr "fo4BO_FKOffsetIndexFinger2_L_addX.o" "FKOffsetIndexFinger2_L.tx";
+connectAttr "fo4BO_FKOffsetIndexFinger2_L_addY.o" "FKOffsetIndexFinger2_L.ty";
+connectAttr "fo4BO_FKOffsetIndexFinger2_L_addZ.o" "FKOffsetIndexFinger2_L.tz";
 connectAttr "bwSDKFKIndexFinger2_L_rotateY_outputUC.o" "SDKFKIndexFinger2_L.ry";
 connectAttr "FKIndexFinger2_L.subControl" "FKSubIndexFinger2_LShape.v";
 connectAttr "FKIndexFinger2_L.s" "FKXIndexFinger2_L.is";
 connectAttr "IndexFinger3PM_L.tmat" "FKOffsetIndexFinger3_L.opm";
+connectAttr "fo4BO_FKOffsetIndexFinger3_L_addX.o" "FKOffsetIndexFinger3_L.tx";
+connectAttr "fo4BO_FKOffsetIndexFinger3_L_addY.o" "FKOffsetIndexFinger3_L.ty";
+connectAttr "fo4BO_FKOffsetIndexFinger3_L_addZ.o" "FKOffsetIndexFinger3_L.tz";
 connectAttr "bwSDKFKIndexFinger3_L_rotateY_outputUC.o" "SDKFKIndexFinger3_L.ry";
 connectAttr "FKIndexFinger3_L.subControl" "FKSubIndexFinger3_LShape.v";
 connectAttr "FKIndexFinger3_L.s" "FKXIndexFinger3_L.is";
+connectAttr "fo4BO_FKOffsetRingFinger1_L_addX.o" "FKOffsetRingFinger1_L.tx";
+connectAttr "fo4BO_FKOffsetRingFinger1_L_addY.o" "FKOffsetRingFinger1_L.ty";
+connectAttr "fo4BO_FKOffsetRingFinger1_L_addZ.o" "FKOffsetRingFinger1_L.tz";
 connectAttr "bwSDKFKRingFinger1_L_rotateZ_outputUC.o" "SDKFKRingFinger1_L.rz";
 connectAttr "bwSDKFKRingFinger1_L_rotateY_outputUC.o" "SDKFKRingFinger1_L.ry";
 connectAttr "FKRingFinger1_L.subControl" "FKSubRingFinger1_LShape.v";
 connectAttr "FKRingFinger1_L.s" "FKXRingFinger1_L.is";
 connectAttr "RingFinger2PM_L.tmat" "FKOffsetRingFinger2_L.opm";
+connectAttr "fo4BO_FKOffsetRingFinger2_L_addX.o" "FKOffsetRingFinger2_L.tx";
+connectAttr "fo4BO_FKOffsetRingFinger2_L_addY.o" "FKOffsetRingFinger2_L.ty";
+connectAttr "fo4BO_FKOffsetRingFinger2_L_addZ.o" "FKOffsetRingFinger2_L.tz";
 connectAttr "bwSDKFKRingFinger2_L_rotateY_outputUC.o" "SDKFKRingFinger2_L.ry";
 connectAttr "FKRingFinger2_L.subControl" "FKSubRingFinger2_LShape.v";
 connectAttr "FKRingFinger2_L.s" "FKXRingFinger2_L.is";
 connectAttr "RingFinger3PM_L.tmat" "FKOffsetRingFinger3_L.opm";
+connectAttr "fo4BO_FKOffsetRingFinger3_L_addX.o" "FKOffsetRingFinger3_L.tx";
+connectAttr "fo4BO_FKOffsetRingFinger3_L_addY.o" "FKOffsetRingFinger3_L.ty";
+connectAttr "fo4BO_FKOffsetRingFinger3_L_addZ.o" "FKOffsetRingFinger3_L.tz";
 connectAttr "bwSDKFKRingFinger3_L_rotateY_outputUC.o" "SDKFKRingFinger3_L.ry";
 connectAttr "FKRingFinger3_L.subControl" "FKSubRingFinger3_LShape.v";
 connectAttr "FKRingFinger3_L.s" "FKXRingFinger3_L.is";
+connectAttr "fo4BO_FKOffsetPinkyFinger1_L_addX.o" "FKOffsetPinkyFinger1_L.tx";
+connectAttr "fo4BO_FKOffsetPinkyFinger1_L_addY.o" "FKOffsetPinkyFinger1_L.ty";
+connectAttr "fo4BO_FKOffsetPinkyFinger1_L_addZ.o" "FKOffsetPinkyFinger1_L.tz";
 connectAttr "bwSDKFKPinkyFinger1_L_rotateZ_outputUC.o" "SDKFKPinkyFinger1_L.rz";
 connectAttr "bwSDKFKPinkyFinger1_L_rotateY_outputUC.o" "SDKFKPinkyFinger1_L.ry";
 connectAttr "FKPinkyFinger1_L.subControl" "FKSubPinkyFinger1_LShape.v";
 connectAttr "FKPinkyFinger1_L.s" "FKXPinkyFinger1_L.is";
 connectAttr "PinkyFinger2PM_L.tmat" "FKOffsetPinkyFinger2_L.opm";
+connectAttr "fo4BO_FKOffsetPinkyFinger2_L_addX.o" "FKOffsetPinkyFinger2_L.tx";
+connectAttr "fo4BO_FKOffsetPinkyFinger2_L_addY.o" "FKOffsetPinkyFinger2_L.ty";
+connectAttr "fo4BO_FKOffsetPinkyFinger2_L_addZ.o" "FKOffsetPinkyFinger2_L.tz";
 connectAttr "bwSDKFKPinkyFinger2_L_rotateY_outputUC.o" "SDKFKPinkyFinger2_L.ry";
 connectAttr "FKPinkyFinger2_L.subControl" "FKSubPinkyFinger2_LShape.v";
 connectAttr "FKPinkyFinger2_L.s" "FKXPinkyFinger2_L.is";
 connectAttr "PinkyFinger3PM_L.tmat" "FKOffsetPinkyFinger3_L.opm";
+connectAttr "fo4BO_FKOffsetPinkyFinger3_L_addX.o" "FKOffsetPinkyFinger3_L.tx";
+connectAttr "fo4BO_FKOffsetPinkyFinger3_L_addY.o" "FKOffsetPinkyFinger3_L.ty";
+connectAttr "fo4BO_FKOffsetPinkyFinger3_L_addZ.o" "FKOffsetPinkyFinger3_L.tz";
 connectAttr "bwSDKFKPinkyFinger3_L_rotateY_outputUC.o" "SDKFKPinkyFinger3_L.ry";
 connectAttr "FKPinkyFinger3_L.subControl" "FKSubPinkyFinger3_LShape.v";
 connectAttr "FKPinkyFinger3_L.s" "FKXPinkyFinger3_L.is";
@@ -318970,11 +322285,18 @@ connectAttr "MainScaleMultiplyDivide.o" "IKJoints.s";
 connectAttr "IKParentConstraintShoulderPM_R.tmat" "IKParentConstraintShoulder_R.opm"
 		;
 connectAttr "FKIKBlendArmCondition_R.ocr" "IKParentConstraintShoulder_R.v";
+connectAttr "fo4BO_IKXOffsetShoulder_R_addX.o" "IKXOffsetShoulder_R.tx";
+connectAttr "fo4BO_IKXOffsetShoulder_R_addY.o" "IKXOffsetShoulder_R.ty";
+connectAttr "fo4BO_IKXOffsetShoulder_R_addZ.o" "IKXOffsetShoulder_R.tz";
 connectAttr "IKXShoulder_R.s" "IKXElbow_R.is";
 connectAttr "PoleLockBlenderIKXElbow_R.o" "IKXElbow_R.tx";
+connectAttr "fo4BO_IKXElbow_R_addY.o" "IKXElbow_R.ty";
+connectAttr "fo4BO_IKXElbow_R_addZ.o" "IKXElbow_R.tz";
 connectAttr "IKXElbow_R.s" "IKXWrist_R.is";
 connectAttr "IKXWristOrientConstrainedDM_R.or" "IKXWrist_R.r";
 connectAttr "PoleLockBlenderIKXWrist_R.o" "IKXWrist_R.tx";
+connectAttr "fo4BO_IKXWrist_R_addY.o" "IKXWrist_R.ty";
+connectAttr "fo4BO_IKXWrist_R_addZ.o" "IKXWrist_R.tz";
 connectAttr "IKArm_R.s" "IKXWrist_R.s";
 connectAttr "IKXWrist_R.tx" "IKArmEffector_R.tx";
 connectAttr "IKXWrist_R.ty" "IKArmEffector_R.ty";
@@ -318984,12 +322306,19 @@ connectAttr "Main.arrowVis" "PoleAnnotationArm_R.v";
 connectAttr "PoleLocArm_RShape.wm" "PoleAnnotationArm_RShape.dom" -na;
 connectAttr "IKParentConstraintHipPM_R.tmat" "IKParentConstraintHip_R.opm";
 connectAttr "FKIKBlendLegCondition_R.ocr" "IKParentConstraintHip_R.v";
+connectAttr "fo4BO_IKXOffsetHip_R_addX.o" "IKXOffsetHip_R.tx";
+connectAttr "fo4BO_IKXOffsetHip_R_addY.o" "IKXOffsetHip_R.ty";
+connectAttr "fo4BO_IKXOffsetHip_R_addZ.o" "IKXOffsetHip_R.tz";
 connectAttr "IKXHip_R.s" "IKXKnee_R.is";
 connectAttr "PoleLockBlenderIKXKnee_R.o" "IKXKnee_R.tx";
+connectAttr "fo4BO_IKXKnee_R_addY.o" "IKXKnee_R.ty";
+connectAttr "fo4BO_IKXKnee_R_addZ.o" "IKXKnee_R.tz";
 connectAttr "IKXKnee_R.s" "IKXAnkle_R.is";
 connectAttr "IKLeg_R.s" "IKXAnkle_R.s";
 connectAttr "IKXAnkleOrientConstrainedDM_R.or" "IKXAnkle_R.r";
 connectAttr "PoleLockBlenderIKXAnkle_R.o" "IKXAnkle_R.tx";
+connectAttr "fo4BO_IKXAnkle_R_addY.o" "IKXAnkle_R.ty";
+connectAttr "fo4BO_IKXAnkle_R_addZ.o" "IKXAnkle_R.tz";
 connectAttr "IKLeg_R.s" "IKXToes_R.s";
 connectAttr "IKXAnkle_R.s" "IKXToes_R.is";
 connectAttr "IKXToes_R.s" "IKXToesEnd_R.is";
@@ -319030,11 +322359,18 @@ connectAttr "IKfake1Spine_M.opm" "IKSpineEffector_M.opm";
 connectAttr "IKParentConstraintShoulderPM_L.tmat" "IKParentConstraintShoulder_L.opm"
 		;
 connectAttr "FKIKBlendArmCondition_L.ocr" "IKParentConstraintShoulder_L.v";
+connectAttr "fo4BO_IKXOffsetShoulder_L_addX.o" "IKXOffsetShoulder_L.tx";
+connectAttr "fo4BO_IKXOffsetShoulder_L_addY.o" "IKXOffsetShoulder_L.ty";
+connectAttr "fo4BO_IKXOffsetShoulder_L_addZ.o" "IKXOffsetShoulder_L.tz";
 connectAttr "IKXShoulder_L.s" "IKXElbow_L.is";
 connectAttr "PoleLockBlenderIKXElbow_L.o" "IKXElbow_L.tx";
+connectAttr "fo4BO_IKXElbow_L_addY.o" "IKXElbow_L.ty";
+connectAttr "fo4BO_IKXElbow_L_addZ.o" "IKXElbow_L.tz";
 connectAttr "IKXElbow_L.s" "IKXWrist_L.is";
 connectAttr "IKXWristOrientConstrainedDM_L.or" "IKXWrist_L.r";
 connectAttr "PoleLockBlenderIKXWrist_L.o" "IKXWrist_L.tx";
+connectAttr "fo4BO_IKXWrist_L_addY.o" "IKXWrist_L.ty";
+connectAttr "fo4BO_IKXWrist_L_addZ.o" "IKXWrist_L.tz";
 connectAttr "IKArm_L.s" "IKXWrist_L.s";
 connectAttr "IKXWrist_L.tx" "IKArmEffector_L.tx";
 connectAttr "IKXWrist_L.ty" "IKArmEffector_L.ty";
@@ -319044,12 +322380,19 @@ connectAttr "Main.arrowVis" "PoleAnnotationArm_L.v";
 connectAttr "PoleLocArm_LShape.wm" "PoleAnnotationArm_LShape.dom" -na;
 connectAttr "IKParentConstraintHipPM_L.tmat" "IKParentConstraintHip_L.opm";
 connectAttr "FKIKBlendLegCondition_L.ocr" "IKParentConstraintHip_L.v";
+connectAttr "fo4BO_IKXOffsetHip_L_addX.o" "IKXOffsetHip_L.tx";
+connectAttr "fo4BO_IKXOffsetHip_L_addY.o" "IKXOffsetHip_L.ty";
+connectAttr "fo4BO_IKXOffsetHip_L_addZ.o" "IKXOffsetHip_L.tz";
 connectAttr "IKXHip_L.s" "IKXKnee_L.is";
 connectAttr "PoleLockBlenderIKXKnee_L.o" "IKXKnee_L.tx";
+connectAttr "fo4BO_IKXKnee_L_addY.o" "IKXKnee_L.ty";
+connectAttr "fo4BO_IKXKnee_L_addZ.o" "IKXKnee_L.tz";
 connectAttr "IKXKnee_L.s" "IKXAnkle_L.is";
 connectAttr "IKLeg_L.s" "IKXAnkle_L.s";
 connectAttr "IKXAnkleOrientConstrainedDM_L.or" "IKXAnkle_L.r";
 connectAttr "PoleLockBlenderIKXAnkle_L.o" "IKXAnkle_L.tx";
+connectAttr "fo4BO_IKXAnkle_L_addY.o" "IKXAnkle_L.ty";
+connectAttr "fo4BO_IKXAnkle_L_addZ.o" "IKXAnkle_L.tz";
 connectAttr "IKLeg_L.s" "IKXToes_L.s";
 connectAttr "IKXAnkle_L.s" "IKXToes_L.is";
 connectAttr "IKXToes_L.s" "IKXToesEnd_L.is";
@@ -319220,6 +322563,7 @@ connectAttr "IKSpine2X_M_parentConstraint1.w0" "IKSpine2X_M_parentConstraint1.tg
 connectAttr "IKArm_R_spaceChoice.o" "IKOffsetArm_R.opm";
 connectAttr "FKIKBlendArmCondition_R.ocr" "IKOffsetArm_R.v";
 connectAttr "fo4SpaceSwitch.IKArm_R" "IKArm_R.space";
+connectAttr "IKArm_R_zeroPoseMM.o" "IKArm_R.opm";
 connectAttr "IKArm_R.subControl" "IKSubArm_RShape.v";
 connectAttr "IKXShoulder_R.msg" "IKArmHandle_R.hsj";
 connectAttr "IKArmEffector_R.hp" "IKArmHandle_R.hee";
@@ -319337,6 +322681,7 @@ connectAttr "PoleAimSwivelMMLeg_R.o" "PoleAimLeg_R.opm";
 connectAttr "IKArm_L_spaceChoice.o" "IKOffsetArm_L.opm";
 connectAttr "FKIKBlendArmCondition_L.ocr" "IKOffsetArm_L.v";
 connectAttr "fo4SpaceSwitch.IKArm_L" "IKArm_L.space";
+connectAttr "IKArm_L_zeroPoseMM.o" "IKArm_L.opm";
 connectAttr "IKArm_L.subControl" "IKSubArm_LShape.v";
 connectAttr "IKXShoulder_L.msg" "IKArmHandle_L.hsj";
 connectAttr "IKArmEffector_L.hp" "IKArmHandle_L.hee";
@@ -319459,26 +322804,33 @@ connectAttr "Main.rootMotionVis" "OffsetRootMotion_M.v";
 connectAttr "Weapon_R_spaceChoice.o" "OffsetWeapon_R.opm";
 connectAttr "Main.weaponVis" "OffsetWeapon_R.v";
 connectAttr "fo4SpaceSwitch.Weapon_R" "Weapon_R.space";
+connectAttr "ZeroWeapon_R.m" "Weapon_R.opm";
 connectAttr "WeaponLeft_L_spaceChoice.o" "OffsetWeaponLeft_L.opm";
 connectAttr "Main.weaponVis" "OffsetWeaponLeft_L.v";
 connectAttr "fo4SpaceSwitch.WeaponLeft_L" "WeaponLeft_L.space";
+connectAttr "ZeroWeaponLeft_L.m" "WeaponLeft_L.opm";
 connectAttr "WeaponBolt_R_spaceChoice.o" "OffsetWeaponBolt_R.opm";
 connectAttr "Main.weaponPartsVis" "OffsetWeaponBolt_R.v";
 connectAttr "fo4SpaceSwitch.WeaponBolt_R" "WeaponBolt_R.space";
+connectAttr "ZeroWeaponBolt_R.m" "WeaponBolt_R.opm";
 connectAttr "WeaponExtra1_R_spaceChoice.o" "OffsetWeaponExtra1_R.opm";
 connectAttr "Main.weaponPartsVis" "OffsetWeaponExtra1_R.v";
 connectAttr "WeaponExtra1_R_restChoice.o" "RestWeaponExtra1_R.opm";
 connectAttr "fo4SpaceSwitch.WeaponExtra1_R" "WeaponExtra1_R.space";
+connectAttr "ZeroWeaponExtra1_R.m" "WeaponExtra1_R.opm";
 connectAttr "WeaponExtra2_R_spaceChoice.o" "OffsetWeaponExtra2_R.opm";
 connectAttr "Main.weaponPartsVis" "OffsetWeaponExtra2_R.v";
 connectAttr "fo4SpaceSwitch.WeaponExtra2_R" "WeaponExtra2_R.space";
+connectAttr "ZeroWeaponExtra2_R.m" "WeaponExtra2_R.opm";
 connectAttr "WeaponExtra3_R_spaceChoice.o" "OffsetWeaponExtra3_R.opm";
 connectAttr "Main.weaponPartsVis" "OffsetWeaponExtra3_R.v";
 connectAttr "WeaponExtra3_R_restChoice.o" "RestWeaponExtra3_R.opm";
 connectAttr "fo4SpaceSwitch.WeaponExtra3_R" "WeaponExtra3_R.space";
+connectAttr "ZeroWeaponExtra3_R.m" "WeaponExtra3_R.opm";
 connectAttr "WeaponMagazine_R_spaceChoice.o" "OffsetWeaponMagazine_R.opm";
 connectAttr "Main.weaponPartsVis" "OffsetWeaponMagazine_R.v";
 connectAttr "fo4SpaceSwitch.WeaponMagazine_R" "WeaponMagazine_R.space";
+connectAttr "ZeroWeaponMagazine_R.m" "WeaponMagazine_R.opm";
 connectAttr "WeaponMagazineChild1_R_spaceChoice.o" "OffsetWeaponMagazineChild1_R.opm"
 		;
 connectAttr "Main.weaponPartsVis" "OffsetWeaponMagazineChild1_R.v";
@@ -319486,6 +322838,7 @@ connectAttr "WeaponMagazineChild1_R_restChoice.o" "RestWeaponMagazineChild1_R.op
 		;
 connectAttr "fo4SpaceSwitch.WeaponMagazineChild1_R" "WeaponMagazineChild1_R.space"
 		;
+connectAttr "ZeroWeaponMagazineChild1_R.m" "WeaponMagazineChild1_R.opm";
 connectAttr "WeaponMagazineChild2_R_spaceChoice.o" "OffsetWeaponMagazineChild2_R.opm"
 		;
 connectAttr "Main.weaponPartsVis" "OffsetWeaponMagazineChild2_R.v";
@@ -319493,6 +322846,7 @@ connectAttr "WeaponMagazineChild2_R_restChoice.o" "RestWeaponMagazineChild2_R.op
 		;
 connectAttr "fo4SpaceSwitch.WeaponMagazineChild2_R" "WeaponMagazineChild2_R.space"
 		;
+connectAttr "ZeroWeaponMagazineChild2_R.m" "WeaponMagazineChild2_R.opm";
 connectAttr "WeaponMagazineChild3_R_spaceChoice.o" "OffsetWeaponMagazineChild3_R.opm"
 		;
 connectAttr "Main.weaponPartsVis" "OffsetWeaponMagazineChild3_R.v";
@@ -319500,6 +322854,7 @@ connectAttr "WeaponMagazineChild3_R_restChoice.o" "RestWeaponMagazineChild3_R.op
 		;
 connectAttr "fo4SpaceSwitch.WeaponMagazineChild3_R" "WeaponMagazineChild3_R.space"
 		;
+connectAttr "ZeroWeaponMagazineChild3_R.m" "WeaponMagazineChild3_R.opm";
 connectAttr "WeaponMagazineChild4_R_spaceChoice.o" "OffsetWeaponMagazineChild4_R.opm"
 		;
 connectAttr "Main.weaponPartsVis" "OffsetWeaponMagazineChild4_R.v";
@@ -319507,6 +322862,7 @@ connectAttr "WeaponMagazineChild4_R_restChoice.o" "RestWeaponMagazineChild4_R.op
 		;
 connectAttr "fo4SpaceSwitch.WeaponMagazineChild4_R" "WeaponMagazineChild4_R.space"
 		;
+connectAttr "ZeroWeaponMagazineChild4_R.m" "WeaponMagazineChild4_R.opm";
 connectAttr "WeaponMagazineChild5_R_spaceChoice.o" "OffsetWeaponMagazineChild5_R.opm"
 		;
 connectAttr "Main.weaponPartsVis" "OffsetWeaponMagazineChild5_R.v";
@@ -319514,24 +322870,30 @@ connectAttr "WeaponMagazineChild5_R_restChoice.o" "RestWeaponMagazineChild5_R.op
 		;
 connectAttr "fo4SpaceSwitch.WeaponMagazineChild5_R" "WeaponMagazineChild5_R.space"
 		;
+connectAttr "ZeroWeaponMagazineChild5_R.m" "WeaponMagazineChild5_R.opm";
 connectAttr "WeaponOptics1_R_spaceChoice.o" "OffsetWeaponOptics1_R.opm";
 connectAttr "Main.weaponPartsVis" "OffsetWeaponOptics1_R.v";
 connectAttr "fo4SpaceSwitch.WeaponOptics1_R" "WeaponOptics1_R.space";
+connectAttr "ZeroWeaponOptics1_R.m" "WeaponOptics1_R.opm";
 connectAttr "WeaponOptics2_R_spaceChoice.o" "OffsetWeaponOptics2_R.opm";
 connectAttr "Main.weaponPartsVis" "OffsetWeaponOptics2_R.v";
 connectAttr "WeaponOptics2_R_restChoice.o" "RestWeaponOptics2_R.opm";
 connectAttr "fo4SpaceSwitch.WeaponOptics2_R" "WeaponOptics2_R.space";
+connectAttr "ZeroWeaponOptics2_R.m" "WeaponOptics2_R.opm";
 connectAttr "WeaponTrigger_R_spaceChoice.o" "OffsetWeaponTrigger_R.opm";
 connectAttr "Main.weaponPartsVis" "OffsetWeaponTrigger_R.v";
 connectAttr "fo4SpaceSwitch.WeaponTrigger_R" "WeaponTrigger_R.space";
+connectAttr "ZeroWeaponTrigger_R.m" "WeaponTrigger_R.opm";
 connectAttr "WeaponIKTargetL_R_spaceChoice.o" "OffsetWeaponIKTargetL_R.opm";
 connectAttr "Main.weaponPartsVis" "OffsetWeaponIKTargetL_R.v";
 connectAttr "WeaponIKTargetL_R_restChoice.o" "RestWeaponIKTargetL_R.opm";
 connectAttr "fo4SpaceSwitch.WeaponIKTargetL_R" "WeaponIKTargetL_R.space";
+connectAttr "ZeroWeaponIKTargetL_R.m" "WeaponIKTargetL_R.opm";
 connectAttr "WeaponIKTargetR_R_spaceChoice.o" "OffsetWeaponIKTargetR_R.opm";
 connectAttr "Main.weaponPartsVis" "OffsetWeaponIKTargetR_R.v";
 connectAttr "WeaponIKTargetR_R_restChoice.o" "RestWeaponIKTargetR_R.opm";
 connectAttr "fo4SpaceSwitch.WeaponIKTargetR_R" "WeaponIKTargetR_R.space";
+connectAttr "ZeroWeaponIKTargetR_R.m" "WeaponIKTargetR_R.opm";
 connectAttr "WeaponIKTargetLMirror_R_spaceChoice.o" "OffsetWeaponIKTargetLMirror_R.opm"
 		;
 connectAttr "Main.weaponPartsVis" "OffsetWeaponIKTargetLMirror_R.v";
@@ -319539,6 +322901,7 @@ connectAttr "WeaponIKTargetLMirror_R_restChoice.o" "RestWeaponIKTargetLMirror_R.
 		;
 connectAttr "fo4SpaceSwitch.WeaponIKTargetLMirror_R" "WeaponIKTargetLMirror_R.space"
 		;
+connectAttr "ZeroWeaponIKTargetLMirror_R.m" "WeaponIKTargetLMirror_R.opm";
 connectAttr "WeaponIKTargetRMirror_R_spaceChoice.o" "OffsetWeaponIKTargetRMirror_R.opm"
 		;
 connectAttr "Main.weaponPartsVis" "OffsetWeaponIKTargetRMirror_R.v";
@@ -319546,40 +322909,54 @@ connectAttr "WeaponIKTargetRMirror_R_restChoice.o" "RestWeaponIKTargetRMirror_R.
 		;
 connectAttr "fo4SpaceSwitch.WeaponIKTargetRMirror_R" "WeaponIKTargetRMirror_R.space"
 		;
+connectAttr "ZeroWeaponIKTargetRMirror_R.m" "WeaponIKTargetRMirror_R.opm";
 connectAttr "OffsetAnimObjectA_M_followMM.o" "OffsetAnimObjectA_M.opm";
 connectAttr "Main.animObjectsVis" "OffsetAnimObjectA_M.v";
+connectAttr "ZeroAnimObjectA_M.m" "AnimObjectA_M.opm";
 connectAttr "View_M.animObjectControls" "AnimObjectA_MShape.ovv";
 connectAttr "OffsetAnimObjectB_M_followMM.o" "OffsetAnimObjectB_M.opm";
 connectAttr "Main.animObjectsVis" "OffsetAnimObjectB_M.v";
+connectAttr "ZeroAnimObjectB_M.m" "AnimObjectB_M.opm";
 connectAttr "View_M.animObjectControls" "AnimObjectB_MShape.ovv";
 connectAttr "OffsetAnimObjectL1_L_followMM.o" "OffsetAnimObjectL1_L.opm";
 connectAttr "Main.animObjectsVis" "OffsetAnimObjectL1_L.v";
+connectAttr "ZeroAnimObjectL1_L.m" "AnimObjectL1_L.opm";
 connectAttr "View_M.animObjectControls" "AnimObjectL1_LShape.ovv";
 connectAttr "View_M.animObjectControls" "AnimObjectL1_LShape1.ovv";
 connectAttr "OffsetAnimObjectL2_L_followMM.o" "OffsetAnimObjectL2_L.opm";
 connectAttr "Main.animObjectsVis" "OffsetAnimObjectL2_L.v";
+connectAttr "ZeroAnimObjectL2_L.m" "AnimObjectL2_L.opm";
 connectAttr "View_M.animObjectControls" "AnimObjectL2_LShape.ovv";
 connectAttr "View_M.animObjectControls" "AnimObjectL2_LShape1.ovv";
 connectAttr "OffsetAnimObjectL3_L_followMM.o" "OffsetAnimObjectL3_L.opm";
 connectAttr "Main.animObjectsVis" "OffsetAnimObjectL3_L.v";
+connectAttr "ZeroAnimObjectL3_L.m" "AnimObjectL3_L.opm";
 connectAttr "View_M.animObjectControls" "AnimObjectL3_LShape.ovv";
 connectAttr "View_M.animObjectControls" "AnimObjectL3_LShape1.ovv";
 connectAttr "OffsetAnimObjectR1_R_followMM.o" "OffsetAnimObjectR1_R.opm";
 connectAttr "Main.animObjectsVis" "OffsetAnimObjectR1_R.v";
+connectAttr "ZeroAnimObjectR1_R.m" "AnimObjectR1_R.opm";
 connectAttr "View_M.animObjectControls" "AnimObjectR1_RShape.ovv";
 connectAttr "View_M.animObjectControls" "AnimObjectR1_RShape1.ovv";
 connectAttr "OffsetAnimObjectR2_R_followMM.o" "OffsetAnimObjectR2_R.opm";
 connectAttr "Main.animObjectsVis" "OffsetAnimObjectR2_R.v";
+connectAttr "ZeroAnimObjectR2_R.m" "AnimObjectR2_R.opm";
 connectAttr "View_M.animObjectControls" "AnimObjectR2_RShape.ovv";
 connectAttr "View_M.animObjectControls" "AnimObjectR2_RShape1.ovv";
 connectAttr "OffsetAnimObjectR3_R_followMM.o" "OffsetAnimObjectR3_R.opm";
 connectAttr "Main.animObjectsVis" "OffsetAnimObjectR3_R.v";
+connectAttr "ZeroAnimObjectR3_R.m" "AnimObjectR3_R.opm";
 connectAttr "View_M.animObjectControls" "AnimObjectR3_RShape.ovv";
 connectAttr "View_M.animObjectControls" "AnimObjectR3_RShape1.ovv";
 connectAttr "OffsetPipboyBone_L_followMM.o" "OffsetPipboyBone_L.opm";
 connectAttr "Main.helpersVis" "OffsetPipboyBone_L.v";
+connectAttr "fo4BO_OffsetPipboyBone_L_addX.o" "OffsetPipboyBone_L.tx";
+connectAttr "fo4BO_OffsetPipboyBone_L_addY.o" "OffsetPipboyBone_L.ty";
+connectAttr "fo4BO_OffsetPipboyBone_L_addZ.o" "OffsetPipboyBone_L.tz";
 connectAttr "OffsetCamera_M_followMM.o" "OffsetCamera_M.opm";
 connectAttr "Main.cameraVis" "OffsetCamera_M.v";
+connectAttr "fo4ViewAid_handleGeometry.og" "Camera_MViewHandleShape.cr";
+connectAttr "fo4ViewAid_handleVis.o" "Camera_MViewHandleShape.v";
 connectAttr "OffsetCameraControl_M_followMM.o" "OffsetCameraControl_M.opm";
 connectAttr "Main.cameraVis" "OffsetCameraControl_M.v";
 connectAttr "OffsetCamTarget_M_followMM.o" "OffsetCamTarget_M.opm";
@@ -319589,38 +322966,81 @@ connectAttr "View_M.camTargetControl" "CamTarget_MShape1.ovv";
 connectAttr "View_M.camTargetControl" "CamTarget_MShape2.ovv";
 connectAttr "OffsetBackArmor_M_followMM.o" "OffsetBackArmor_M.opm";
 connectAttr "Main.armorVis" "OffsetBackArmor_M.v";
+connectAttr "fo4BO_OffsetBackArmor_M_addX.o" "OffsetBackArmor_M.tx";
+connectAttr "fo4BO_OffsetBackArmor_M_addY.o" "OffsetBackArmor_M.ty";
+connectAttr "fo4BO_OffsetBackArmor_M_addZ.o" "OffsetBackArmor_M.tz";
 connectAttr "OffsetTankArmor_M_followMM.o" "OffsetTankArmor_M.opm";
 connectAttr "Main.armorVis" "OffsetTankArmor_M.v";
+connectAttr "fo4BO_OffsetTankArmor_M_addX.o" "OffsetTankArmor_M.tx";
+connectAttr "fo4BO_OffsetTankArmor_M_addY.o" "OffsetTankArmor_M.ty";
+connectAttr "fo4BO_OffsetTankArmor_M_addZ.o" "OffsetTankArmor_M.tz";
 connectAttr "OffsetPauldronArmor_M_followMM.o" "OffsetPauldronArmor_M.opm";
 connectAttr "Main.armorVis" "OffsetPauldronArmor_M.v";
+connectAttr "fo4BO_OffsetPauldronArmor_M_addX.o" "OffsetPauldronArmor_M.tx";
+connectAttr "fo4BO_OffsetPauldronArmor_M_addY.o" "OffsetPauldronArmor_M.ty";
+connectAttr "fo4BO_OffsetPauldronArmor_M_addZ.o" "OffsetPauldronArmor_M.tz";
 connectAttr "OffsetPauldron_R_followMM.o" "OffsetPauldron_R.opm";
 connectAttr "Main.armorVis" "OffsetPauldron_R.v";
 connectAttr "OffsetPauldron_L_followMM.o" "OffsetPauldron_L.opm";
 connectAttr "Main.armorVis" "OffsetPauldron_L.v";
 connectAttr "OffsetUpperArmArmor_L_followMM.o" "OffsetUpperArmArmor_L.opm";
 connectAttr "Main.armorVis" "OffsetUpperArmArmor_L.v";
+connectAttr "fo4BO_OffsetUpperArmArmor_L_addX.o" "OffsetUpperArmArmor_L.tx";
+connectAttr "fo4BO_OffsetUpperArmArmor_L_addY.o" "OffsetUpperArmArmor_L.ty";
+connectAttr "fo4BO_OffsetUpperArmArmor_L_addZ.o" "OffsetUpperArmArmor_L.tz";
 connectAttr "OffsetUpperArmArmor_R_followMM.o" "OffsetUpperArmArmor_R.opm";
 connectAttr "Main.armorVis" "OffsetUpperArmArmor_R.v";
+connectAttr "fo4BO_OffsetUpperArmArmor_R_addX.o" "OffsetUpperArmArmor_R.tx";
+connectAttr "fo4BO_OffsetUpperArmArmor_R_addY.o" "OffsetUpperArmArmor_R.ty";
+connectAttr "fo4BO_OffsetUpperArmArmor_R_addZ.o" "OffsetUpperArmArmor_R.tz";
 connectAttr "OffsetForeArmArmor_R_followMM.o" "OffsetForeArmArmor_R.opm";
 connectAttr "Main.armorVis" "OffsetForeArmArmor_R.v";
+connectAttr "fo4BO_OffsetForeArmArmor_R_addX.o" "OffsetForeArmArmor_R.tx";
+connectAttr "fo4BO_OffsetForeArmArmor_R_addY.o" "OffsetForeArmArmor_R.ty";
+connectAttr "fo4BO_OffsetForeArmArmor_R_addZ.o" "OffsetForeArmArmor_R.tz";
 connectAttr "OffsetForeArmArmor_L_followMM.o" "OffsetForeArmArmor_L.opm";
 connectAttr "Main.armorVis" "OffsetForeArmArmor_L.v";
+connectAttr "fo4BO_OffsetForeArmArmor_L_addX.o" "OffsetForeArmArmor_L.tx";
+connectAttr "fo4BO_OffsetForeArmArmor_L_addY.o" "OffsetForeArmArmor_L.ty";
+connectAttr "fo4BO_OffsetForeArmArmor_L_addZ.o" "OffsetForeArmArmor_L.tz";
 connectAttr "OffsetCalfArmor1_L_followMM.o" "OffsetCalfArmor1_L.opm";
 connectAttr "Main.armorVis" "OffsetCalfArmor1_L.v";
+connectAttr "fo4BO_OffsetCalfArmor1_L_addX.o" "OffsetCalfArmor1_L.tx";
+connectAttr "fo4BO_OffsetCalfArmor1_L_addY.o" "OffsetCalfArmor1_L.ty";
+connectAttr "fo4BO_OffsetCalfArmor1_L_addZ.o" "OffsetCalfArmor1_L.tz";
 connectAttr "OffsetCalfArmor2_L_followMM.o" "OffsetCalfArmor2_L.opm";
 connectAttr "Main.armorVis" "OffsetCalfArmor2_L.v";
+connectAttr "fo4BO_OffsetCalfArmor2_L_addX.o" "OffsetCalfArmor2_L.tx";
+connectAttr "fo4BO_OffsetCalfArmor2_L_addY.o" "OffsetCalfArmor2_L.ty";
+connectAttr "fo4BO_OffsetCalfArmor2_L_addZ.o" "OffsetCalfArmor2_L.tz";
 connectAttr "OffsetThighArmor_L_followMM.o" "OffsetThighArmor_L.opm";
 connectAttr "Main.armorVis" "OffsetThighArmor_L.v";
+connectAttr "fo4BO_OffsetThighArmor_L_addX.o" "OffsetThighArmor_L.tx";
+connectAttr "fo4BO_OffsetThighArmor_L_addY.o" "OffsetThighArmor_L.ty";
+connectAttr "fo4BO_OffsetThighArmor_L_addZ.o" "OffsetThighArmor_L.tz";
 connectAttr "OffsetCalfArmor1_R_followMM.o" "OffsetCalfArmor1_R.opm";
 connectAttr "Main.armorVis" "OffsetCalfArmor1_R.v";
+connectAttr "fo4BO_OffsetCalfArmor1_R_addX.o" "OffsetCalfArmor1_R.tx";
+connectAttr "fo4BO_OffsetCalfArmor1_R_addY.o" "OffsetCalfArmor1_R.ty";
+connectAttr "fo4BO_OffsetCalfArmor1_R_addZ.o" "OffsetCalfArmor1_R.tz";
 connectAttr "OffsetCalfArmor2_R_followMM.o" "OffsetCalfArmor2_R.opm";
 connectAttr "Main.armorVis" "OffsetCalfArmor2_R.v";
+connectAttr "fo4BO_OffsetCalfArmor2_R_addX.o" "OffsetCalfArmor2_R.tx";
+connectAttr "fo4BO_OffsetCalfArmor2_R_addY.o" "OffsetCalfArmor2_R.ty";
+connectAttr "fo4BO_OffsetCalfArmor2_R_addZ.o" "OffsetCalfArmor2_R.tz";
 connectAttr "OffsetThighArmor_R_followMM.o" "OffsetThighArmor_R.opm";
 connectAttr "Main.armorVis" "OffsetThighArmor_R.v";
+connectAttr "fo4BO_OffsetThighArmor_R_addX.o" "OffsetThighArmor_R.tx";
+connectAttr "fo4BO_OffsetThighArmor_R_addY.o" "OffsetThighArmor_R.ty";
+connectAttr "fo4BO_OffsetThighArmor_R_addZ.o" "OffsetThighArmor_R.tz";
 connectAttr "OffsetHelmetArmor_M_followMM.o" "OffsetHelmetArmor_M.opm";
 connectAttr "Main.armorVis" "OffsetHelmetArmor_M.v";
+connectAttr "fo4BO_OffsetHelmetArmor_M_addX.o" "OffsetHelmetArmor_M.tx";
+connectAttr "fo4BO_OffsetHelmetArmor_M_addY.o" "OffsetHelmetArmor_M.ty";
+connectAttr "fo4BO_OffsetHelmetArmor_M_addZ.o" "OffsetHelmetArmor_M.tz";
 connectAttr "OffsetPelvisArmor_M_followMM.o" "OffsetPelvisArmor_M.opm";
 connectAttr "Main.armorVis" "OffsetPelvisArmor_M.v";
+connectAttr "ZeroPelvisArmor_M.m" "PelvisArmor_M.opm";
 connectAttr "FootTarget_R_followMM.o" "FootTarget_R.opm";
 connectAttr "HandTarget_R_followMM.o" "HandTarget_R.opm";
 connectAttr "LegSolve_R_ThighAim.tmat" "LegSolveThigh_R.opm";
@@ -319636,11 +323056,16 @@ connectAttr "LegFollowLLeg_Calf_followMM.o" "LegFollowLLeg_Calf.opm";
 connectAttr "OffsetView_M_followMM.o" "OffsetView_M.opm";
 connectAttr "OffsetFirstPersonCam_followMM.o" "OffsetFirstPersonCam.opm";
 connectAttr "View_M.cameraVis" "OffsetFirstPersonCam.v";
-connectAttr "FirstPersonCam_zoom.ox" "FirstPersonCam.tx";
-connectAttr "FirstPersonCam_zoom.oz" "FirstPersonCam.ty";
-connectAttr "FirstPersonCam_zoomForward.o" "FirstPersonCam.tz";
+connectAttr "FirstPersonCam_zoom.ox" "FirstPersonCamSighted.tx";
+connectAttr "FirstPersonCam_zoom.oz" "FirstPersonCamSighted.ty";
+connectAttr "FirstPersonCam_zoomForward.o" "FirstPersonCamSighted.tz";
 connectAttr "FirstPersonCam_fovToFocal.o" "FirstPersonCamShape.fl";
 connectAttr "View_M.nearClip" "FirstPersonCamShape.ncp";
+connectAttr "fo4ViewAid_halfWidth.ox" "FirstPersonCamCrosshair.sx";
+connectAttr "fo4ViewAid_halfWidth.ox" "FirstPersonCamCrosshair.sy";
+connectAttr "fo4ViewAid_distance.o" "FirstPersonCamCrosshair.sz";
+connectAttr "View_M.crosshair" "FirstPersonCamCrosshair.v";
+connectAttr "fo4ViewAid_crosshairChoice.o" "FirstPersonCamCrosshair.opm";
 connectAttr "ThirdPersonCam_targetDM.ot" "OffsetThirdPersonCam.t";
 connectAttr "unitConversion17.o" "OffsetThirdPersonCam.ry";
 connectAttr "unitConversion18.o" "OffsetThirdPersonCam.rx";
@@ -320066,6 +323491,7 @@ relationship "link" ":lightLinker1" "fo4Panel_mat10SG.message" ":defaultLightSet
 relationship "link" ":lightLinker1" "fo4Panel_mat11SG.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" "fo4Panel_mat12SG.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" "fo4Panel_mat13SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "fo4ViewAid_crosshairSG.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" ":initialShadingGroup.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" ":initialParticleSE.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" "picker_fo4pa:surfaceShaderViewAndCameraSG.message" ":defaultLightSet.message";
@@ -320120,6 +323546,7 @@ relationship "shadowLink" ":lightLinker1" "fo4Panel_mat10SG.message" ":defaultLi
 relationship "shadowLink" ":lightLinker1" "fo4Panel_mat11SG.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" "fo4Panel_mat12SG.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" "fo4Panel_mat13SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "fo4ViewAid_crosshairSG.message" ":defaultLightSet.message";
 connectAttr "layerManager.dli[0]" "defaultLayer.id";
 connectAttr "renderLayerManager.rlmi[0]" "defaultRenderLayer.rlid";
 connectAttr "frame_BaseMaleHands_reducedShapeOrig.w" "frame_BaseMaleHands_reduced_skinCluster.ip[0].ig"
@@ -324268,22 +327695,27 @@ connectAttr "MainPM_M.tmat" "IKXOffsetMMShoulder_R.i[1]";
 connectAttr "IKmessureConstrainToArm_R.wm" "IKmessureConstrainToMMArm_R.i[0]";
 connectAttr "MainPM_M.tmat" "IKmessureConstrainToMMArm_R.i[1]";
 connectAttr "IKmessureBlendStretchArm_R.o" "IKmessureDivArm_R.i1x";
+connectAttr "fo4BO_StretchArm_R_div.o" "IKmessureDivArm_R.i2x";
 connectAttr "IKSetRangeAntiPopArm_R.ox" "IKmessureBlendAntiPopArm_R.ab";
 connectAttr "IKdistanceArm_RShape_normal.o" "IKmessureBlendAntiPopArm_R.i[0]";
 connectAttr "IKdistanceArm_RShape_antiPop.o" "IKmessureBlendAntiPopArm_R.i[1]";
-connectAttr "IKdistanceArm_RShape.d" "IKdistanceArm_RShape_antiPop.i";
-connectAttr "IKdistanceArm_RShape.d" "IKdistanceArm_RShape_normal.i";
-connectAttr "IKmessureBlendAntiPopArm_R.o" "IKdistanceClampArm_R.ipr";
+connectAttr "fo4BO_StretchArm_R_distanceIn.o" "IKdistanceArm_RShape_antiPop.i";
+connectAttr "fo4BO_StretchArm_R_distanceIn.o" "IKdistanceArm_RShape_normal.i";
+connectAttr "fo4BO_StretchArm_R_distanceOut.o" "IKdistanceClampArm_R.ipr";
+connectAttr "fo4BO_StretchArm_R_clamp.o" "IKdistanceClampArm_R.mxr";
 connectAttr "IKSetRangeStretchArm_R.ox" "IKmessureBlendStretchArm_R.ab";
 connectAttr "IKdistanceClampArm_R.opr" "IKmessureBlendStretchArm_R.i[0]";
-connectAttr "IKmessureBlendAntiPopArm_R.o" "IKmessureBlendStretchArm_R.i[1]";
+connectAttr "fo4BO_StretchArm_R_distanceOut.o" "IKmessureBlendStretchArm_R.i[1]"
+		;
 connectAttr "PoleArm_R.lock" "PoleArmUnitConversion_R.i";
 connectAttr "IKmessureDivArm_R.ox" "IKXElbow_R_IKmessureDiv_R.i1x";
 connectAttr "IKXElbow_R_IKLenght_R.ox" "IKXElbow_R_IKmessureDiv_R.i2x";
 connectAttr "IKArm_R.Lenght1" "IKXElbow_R_IKLenght_R.i1x";
+connectAttr "fo4BO_IKXElbow_R_addX.o" "IKXElbow_R_IKLenght_R.i2x";
 connectAttr "IKmessureDivArm_R.ox" "IKXWrist_R_IKmessureDiv_R.i1x";
 connectAttr "IKXWrist_R_IKLenght_R.ox" "IKXWrist_R_IKmessureDiv_R.i2x";
 connectAttr "IKArm_R.Lenght2" "IKXWrist_R_IKLenght_R.i1x";
+connectAttr "fo4BO_IKXWrist_R_addX.o" "IKXWrist_R_IKLenght_R.i2x";
 connectAttr "IKXElbow_R_IKmessureDiv_R.ox" "PoleLockBlenderIKXElbow_R.i[0]";
 connectAttr "PoleDistanceSideReverseIKXElbow_RUnitConversion_R.o" "PoleLockBlenderIKXElbow_R.i[1]"
 		;
@@ -324314,22 +327746,27 @@ connectAttr "MainPM_M.tmat" "IKXOffsetMMHip_R.i[1]";
 connectAttr "IKmessureConstrainToLeg_R.wm" "IKmessureConstrainToMMLeg_R.i[0]";
 connectAttr "MainPM_M.tmat" "IKmessureConstrainToMMLeg_R.i[1]";
 connectAttr "IKmessureBlendStretchLeg_R.o" "IKmessureDivLeg_R.i1x";
+connectAttr "fo4BO_StretchLeg_R_div.o" "IKmessureDivLeg_R.i2x";
 connectAttr "IKSetRangeAntiPopLeg_R.ox" "IKmessureBlendAntiPopLeg_R.ab";
 connectAttr "IKdistanceLeg_RShape_normal.o" "IKmessureBlendAntiPopLeg_R.i[0]";
 connectAttr "IKdistanceLeg_RShape_antiPop.o" "IKmessureBlendAntiPopLeg_R.i[1]";
-connectAttr "IKdistanceLeg_RShape.d" "IKdistanceLeg_RShape_antiPop.i";
-connectAttr "IKdistanceLeg_RShape.d" "IKdistanceLeg_RShape_normal.i";
-connectAttr "IKmessureBlendAntiPopLeg_R.o" "IKdistanceClampLeg_R.ipr";
+connectAttr "fo4BO_StretchLeg_R_distanceIn.o" "IKdistanceLeg_RShape_antiPop.i";
+connectAttr "fo4BO_StretchLeg_R_distanceIn.o" "IKdistanceLeg_RShape_normal.i";
+connectAttr "fo4BO_StretchLeg_R_distanceOut.o" "IKdistanceClampLeg_R.ipr";
+connectAttr "fo4BO_StretchLeg_R_clamp.o" "IKdistanceClampLeg_R.mxr";
 connectAttr "IKSetRangeStretchLeg_R.ox" "IKmessureBlendStretchLeg_R.ab";
 connectAttr "IKdistanceClampLeg_R.opr" "IKmessureBlendStretchLeg_R.i[0]";
-connectAttr "IKmessureBlendAntiPopLeg_R.o" "IKmessureBlendStretchLeg_R.i[1]";
+connectAttr "fo4BO_StretchLeg_R_distanceOut.o" "IKmessureBlendStretchLeg_R.i[1]"
+		;
 connectAttr "PoleLeg_R.lock" "PoleLegUnitConversion_R.i";
 connectAttr "IKmessureDivLeg_R.ox" "IKXKnee_R_IKmessureDiv_R.i1x";
 connectAttr "IKXKnee_R_IKLenght_R.ox" "IKXKnee_R_IKmessureDiv_R.i2x";
 connectAttr "IKLeg_R.Lenght1" "IKXKnee_R_IKLenght_R.i1x";
+connectAttr "fo4BO_IKXKnee_R_addX.o" "IKXKnee_R_IKLenght_R.i2x";
 connectAttr "IKmessureDivLeg_R.ox" "IKXAnkle_R_IKmessureDiv_R.i1x";
 connectAttr "IKXAnkle_R_IKLenght_R.ox" "IKXAnkle_R_IKmessureDiv_R.i2x";
 connectAttr "IKLeg_R.Lenght2" "IKXAnkle_R_IKLenght_R.i1x";
+connectAttr "fo4BO_IKXAnkle_R_addX.o" "IKXAnkle_R_IKLenght_R.i2x";
 connectAttr "IKLeg_R.Fatness1" "fatnessIKXHip_R.i1[0]";
 connectAttr "volumeBlendLegBlendTwo_R.o" "fatnessIKXHip_R.i1[1]";
 connectAttr "IKLeg_R.Fatness2" "fatnessIKXKnee_R.i1[0]";
@@ -324364,22 +327801,27 @@ connectAttr "MainPM_M.tmat" "IKXOffsetMMShoulder_L.i[1]";
 connectAttr "IKmessureConstrainToArm_L.wm" "IKmessureConstrainToMMArm_L.i[0]";
 connectAttr "MainPM_M.tmat" "IKmessureConstrainToMMArm_L.i[1]";
 connectAttr "IKmessureBlendStretchArm_L.o" "IKmessureDivArm_L.i1x";
+connectAttr "fo4BO_StretchArm_L_div.o" "IKmessureDivArm_L.i2x";
 connectAttr "IKSetRangeAntiPopArm_L.ox" "IKmessureBlendAntiPopArm_L.ab";
 connectAttr "IKdistanceArm_LShape_normal.o" "IKmessureBlendAntiPopArm_L.i[0]";
 connectAttr "IKdistanceArm_LShape_antiPop.o" "IKmessureBlendAntiPopArm_L.i[1]";
-connectAttr "IKdistanceArm_LShape.d" "IKdistanceArm_LShape_antiPop.i";
-connectAttr "IKdistanceArm_LShape.d" "IKdistanceArm_LShape_normal.i";
-connectAttr "IKmessureBlendAntiPopArm_L.o" "IKdistanceClampArm_L.ipr";
+connectAttr "fo4BO_StretchArm_L_distanceIn.o" "IKdistanceArm_LShape_antiPop.i";
+connectAttr "fo4BO_StretchArm_L_distanceIn.o" "IKdistanceArm_LShape_normal.i";
+connectAttr "fo4BO_StretchArm_L_distanceOut.o" "IKdistanceClampArm_L.ipr";
+connectAttr "fo4BO_StretchArm_L_clamp.o" "IKdistanceClampArm_L.mxr";
 connectAttr "IKSetRangeStretchArm_L.ox" "IKmessureBlendStretchArm_L.ab";
 connectAttr "IKdistanceClampArm_L.opr" "IKmessureBlendStretchArm_L.i[0]";
-connectAttr "IKmessureBlendAntiPopArm_L.o" "IKmessureBlendStretchArm_L.i[1]";
+connectAttr "fo4BO_StretchArm_L_distanceOut.o" "IKmessureBlendStretchArm_L.i[1]"
+		;
 connectAttr "PoleArm_L.lock" "PoleArmUnitConversion_L.i";
 connectAttr "IKmessureDivArm_L.ox" "IKXElbow_L_IKmessureDiv_L.i1x";
 connectAttr "IKXElbow_L_IKLenght_L.ox" "IKXElbow_L_IKmessureDiv_L.i2x";
 connectAttr "IKArm_L.Lenght1" "IKXElbow_L_IKLenght_L.i1x";
+connectAttr "fo4BO_IKXElbow_L_addX.o" "IKXElbow_L_IKLenght_L.i2x";
 connectAttr "IKmessureDivArm_L.ox" "IKXWrist_L_IKmessureDiv_L.i1x";
 connectAttr "IKXWrist_L_IKLenght_L.ox" "IKXWrist_L_IKmessureDiv_L.i2x";
 connectAttr "IKArm_L.Lenght2" "IKXWrist_L_IKLenght_L.i1x";
+connectAttr "fo4BO_IKXWrist_L_addX.o" "IKXWrist_L_IKLenght_L.i2x";
 connectAttr "IKXElbow_L_IKmessureDiv_L.ox" "PoleLockBlenderIKXElbow_L.i[0]";
 connectAttr "PoleDistanceSideReverseIKXElbow_LUnitConversion_L.o" "PoleLockBlenderIKXElbow_L.i[1]"
 		;
@@ -324410,22 +327852,27 @@ connectAttr "MainPM_M.tmat" "IKXOffsetMMHip_L.i[1]";
 connectAttr "IKmessureConstrainToLeg_L.wm" "IKmessureConstrainToMMLeg_L.i[0]";
 connectAttr "MainPM_M.tmat" "IKmessureConstrainToMMLeg_L.i[1]";
 connectAttr "IKmessureBlendStretchLeg_L.o" "IKmessureDivLeg_L.i1x";
+connectAttr "fo4BO_StretchLeg_L_div.o" "IKmessureDivLeg_L.i2x";
 connectAttr "IKSetRangeAntiPopLeg_L.ox" "IKmessureBlendAntiPopLeg_L.ab";
 connectAttr "IKdistanceLeg_LShape_normal.o" "IKmessureBlendAntiPopLeg_L.i[0]";
 connectAttr "IKdistanceLeg_LShape_antiPop.o" "IKmessureBlendAntiPopLeg_L.i[1]";
-connectAttr "IKdistanceLeg_LShape.d" "IKdistanceLeg_LShape_antiPop.i";
-connectAttr "IKdistanceLeg_LShape.d" "IKdistanceLeg_LShape_normal.i";
-connectAttr "IKmessureBlendAntiPopLeg_L.o" "IKdistanceClampLeg_L.ipr";
+connectAttr "fo4BO_StretchLeg_L_distanceIn.o" "IKdistanceLeg_LShape_antiPop.i";
+connectAttr "fo4BO_StretchLeg_L_distanceIn.o" "IKdistanceLeg_LShape_normal.i";
+connectAttr "fo4BO_StretchLeg_L_distanceOut.o" "IKdistanceClampLeg_L.ipr";
+connectAttr "fo4BO_StretchLeg_L_clamp.o" "IKdistanceClampLeg_L.mxr";
 connectAttr "IKSetRangeStretchLeg_L.ox" "IKmessureBlendStretchLeg_L.ab";
 connectAttr "IKdistanceClampLeg_L.opr" "IKmessureBlendStretchLeg_L.i[0]";
-connectAttr "IKmessureBlendAntiPopLeg_L.o" "IKmessureBlendStretchLeg_L.i[1]";
+connectAttr "fo4BO_StretchLeg_L_distanceOut.o" "IKmessureBlendStretchLeg_L.i[1]"
+		;
 connectAttr "PoleLeg_L.lock" "PoleLegUnitConversion_L.i";
 connectAttr "IKmessureDivLeg_L.ox" "IKXKnee_L_IKmessureDiv_L.i1x";
 connectAttr "IKXKnee_L_IKLenght_L.ox" "IKXKnee_L_IKmessureDiv_L.i2x";
 connectAttr "IKLeg_L.Lenght1" "IKXKnee_L_IKLenght_L.i1x";
+connectAttr "fo4BO_IKXKnee_L_addX.o" "IKXKnee_L_IKLenght_L.i2x";
 connectAttr "IKmessureDivLeg_L.ox" "IKXAnkle_L_IKmessureDiv_L.i1x";
 connectAttr "IKXAnkle_L_IKLenght_L.ox" "IKXAnkle_L_IKmessureDiv_L.i2x";
 connectAttr "IKLeg_L.Lenght2" "IKXAnkle_L_IKLenght_L.i1x";
+connectAttr "fo4BO_IKXAnkle_L_addX.o" "IKXAnkle_L_IKLenght_L.i2x";
 connectAttr "IKLeg_L.Fatness1" "fatnessIKXHip_L.i1[0]";
 connectAttr "volumeBlendLegBlendTwo_L.o" "fatnessIKXHip_L.i1[1]";
 connectAttr "IKLeg_L.Fatness2" "fatnessIKXKnee_L.i1[0]";
@@ -324753,7 +328200,9 @@ connectAttr "UpperArmSeg_R_inv.omat" "UpperArmSeg_R_relMM.i[1]";
 connectAttr "ForeArmTwist_R_relMM.o" "foreArmSeg_R_DM.imat";
 connectAttr "UpperArmSeg_R_relMM.o" "upArmSeg_R_DM.imat";
 connectAttr "upArmSeg_R_DM.ot" "TwistUpperArm1_R_posMD.i1";
-connectAttr "TwistUpperArm1_R_posMD.o" "TwistUpperArm1_R_posCM.it";
+connectAttr "fo4BO_TwistUpperArm1_R_addX.o" "TwistUpperArm1_R_posCM.itx";
+connectAttr "fo4BO_TwistUpperArm1_R_addY.o" "TwistUpperArm1_R_posCM.ity";
+connectAttr "fo4BO_TwistUpperArm1_R_addZ.o" "TwistUpperArm1_R_posCM.itz";
 connectAttr "TwistUpperArm1_R_posCM.omat" "TwistUpperArm1_R_frameMM.i[1]";
 connectAttr "ShoulderBM_R.omat" "TwistUpperArm1_R_frameMM.i[2]";
 connectAttr "FKIKArm_R.autoUpperArmTwist" "TwistUpperArm1_R_factorMDL.i1";
@@ -324767,7 +328216,9 @@ connectAttr "TwistUpperArm1_R_axisSignMDL.o" "TwistUpperArm1_R_totalADL.i1";
 connectAttr "TwistUpperArm1_R.twistOffset" "TwistUpperArm1_R_totalADL.i2";
 connectAttr "TwistUpperArm1_R_totalADL.o" "unitConversion2.i";
 connectAttr "upArmSeg_R_DM.ot" "TwistUpperArm2_R_posMD.i1";
-connectAttr "TwistUpperArm2_R_posMD.o" "TwistUpperArm2_R_posCM.it";
+connectAttr "fo4BO_TwistUpperArm2_R_addX.o" "TwistUpperArm2_R_posCM.itx";
+connectAttr "fo4BO_TwistUpperArm2_R_addY.o" "TwistUpperArm2_R_posCM.ity";
+connectAttr "fo4BO_TwistUpperArm2_R_addZ.o" "TwistUpperArm2_R_posCM.itz";
 connectAttr "TwistUpperArm2_R_posCM.omat" "TwistUpperArm2_R_frameMM.i[1]";
 connectAttr "ShoulderBM_R.omat" "TwistUpperArm2_R_frameMM.i[2]";
 connectAttr "FKIKArm_R.autoUpperArmTwist" "TwistUpperArm2_R_factorMDL.i1";
@@ -324781,7 +328232,9 @@ connectAttr "TwistUpperArm2_R_axisSignMDL.o" "TwistUpperArm2_R_totalADL.i1";
 connectAttr "TwistUpperArm2_R.twistOffset" "TwistUpperArm2_R_totalADL.i2";
 connectAttr "TwistUpperArm2_R_totalADL.o" "unitConversion4.i";
 connectAttr "foreArmSeg_R_DM.ot" "TwistForeArm2_R_posMD.i1";
-connectAttr "TwistForeArm2_R_posMD.o" "TwistForeArm2_R_posCM.it";
+connectAttr "fo4BO_TwistForeArm2_R_addX.o" "TwistForeArm2_R_posCM.itx";
+connectAttr "fo4BO_TwistForeArm2_R_addY.o" "TwistForeArm2_R_posCM.ity";
+connectAttr "fo4BO_TwistForeArm2_R_addZ.o" "TwistForeArm2_R_posCM.itz";
 connectAttr "TwistForeArm2_R_posCM.omat" "TwistForeArm2_R_frameMM.i[1]";
 connectAttr "ElbowBM_R.omat" "TwistForeArm2_R_frameMM.i[2]";
 connectAttr "FKIKArm_R.autoForearmTwist" "TwistForeArm2_R_factorMDL.i1";
@@ -324794,7 +328247,9 @@ connectAttr "TwistForeArm2_R_axisSignMDL.o" "TwistForeArm2_R_totalADL.i1";
 connectAttr "TwistForeArm2_R.twistOffset" "TwistForeArm2_R_totalADL.i2";
 connectAttr "TwistForeArm2_R_totalADL.o" "unitConversion6.i";
 connectAttr "foreArmSeg_R_DM.ot" "TwistForeArm3_R_posMD.i1";
-connectAttr "TwistForeArm3_R_posMD.o" "TwistForeArm3_R_posCM.it";
+connectAttr "fo4BO_TwistForeArm3_R_addX.o" "TwistForeArm3_R_posCM.itx";
+connectAttr "fo4BO_TwistForeArm3_R_addY.o" "TwistForeArm3_R_posCM.ity";
+connectAttr "fo4BO_TwistForeArm3_R_addZ.o" "TwistForeArm3_R_posCM.itz";
 connectAttr "TwistForeArm3_R_posCM.omat" "TwistForeArm3_R_frameMM.i[1]";
 connectAttr "ElbowBM_R.omat" "TwistForeArm3_R_frameMM.i[2]";
 connectAttr "FKIKArm_R.autoForearmTwist" "TwistForeArm3_R_factorMDL.i1";
@@ -324836,7 +328291,9 @@ connectAttr "UpperArmSeg_L_inv.omat" "UpperArmSeg_L_relMM.i[1]";
 connectAttr "ForeArmTwist_L_relMM.o" "foreArmSeg_L_DM.imat";
 connectAttr "UpperArmSeg_L_relMM.o" "upArmSeg_L_DM.imat";
 connectAttr "upArmSeg_L_DM.ot" "TwistUpperArm1_L_posMD.i1";
-connectAttr "TwistUpperArm1_L_posMD.o" "TwistUpperArm1_L_posCM.it";
+connectAttr "fo4BO_TwistUpperArm1_L_addX.o" "TwistUpperArm1_L_posCM.itx";
+connectAttr "fo4BO_TwistUpperArm1_L_addY.o" "TwistUpperArm1_L_posCM.ity";
+connectAttr "fo4BO_TwistUpperArm1_L_addZ.o" "TwistUpperArm1_L_posCM.itz";
 connectAttr "TwistUpperArm1_L_posCM.omat" "TwistUpperArm1_L_frameMM.i[1]";
 connectAttr "ShoulderBM_L.omat" "TwistUpperArm1_L_frameMM.i[2]";
 connectAttr "FKIKArm_L.autoUpperArmTwist" "TwistUpperArm1_L_factorMDL.i1";
@@ -324850,7 +328307,9 @@ connectAttr "TwistUpperArm1_L_axisSignMDL.o" "TwistUpperArm1_L_totalADL.i1";
 connectAttr "TwistUpperArm1_L.twistOffset" "TwistUpperArm1_L_totalADL.i2";
 connectAttr "TwistUpperArm1_L_totalADL.o" "unitConversion10.i";
 connectAttr "upArmSeg_L_DM.ot" "TwistUpperArm2_L_posMD.i1";
-connectAttr "TwistUpperArm2_L_posMD.o" "TwistUpperArm2_L_posCM.it";
+connectAttr "fo4BO_TwistUpperArm2_L_addX.o" "TwistUpperArm2_L_posCM.itx";
+connectAttr "fo4BO_TwistUpperArm2_L_addY.o" "TwistUpperArm2_L_posCM.ity";
+connectAttr "fo4BO_TwistUpperArm2_L_addZ.o" "TwistUpperArm2_L_posCM.itz";
 connectAttr "TwistUpperArm2_L_posCM.omat" "TwistUpperArm2_L_frameMM.i[1]";
 connectAttr "ShoulderBM_L.omat" "TwistUpperArm2_L_frameMM.i[2]";
 connectAttr "FKIKArm_L.autoUpperArmTwist" "TwistUpperArm2_L_factorMDL.i1";
@@ -324864,7 +328323,9 @@ connectAttr "TwistUpperArm2_L_axisSignMDL.o" "TwistUpperArm2_L_totalADL.i1";
 connectAttr "TwistUpperArm2_L.twistOffset" "TwistUpperArm2_L_totalADL.i2";
 connectAttr "TwistUpperArm2_L_totalADL.o" "unitConversion12.i";
 connectAttr "foreArmSeg_L_DM.ot" "TwistForeArm2_L_posMD.i1";
-connectAttr "TwistForeArm2_L_posMD.o" "TwistForeArm2_L_posCM.it";
+connectAttr "fo4BO_TwistForeArm2_L_addX.o" "TwistForeArm2_L_posCM.itx";
+connectAttr "fo4BO_TwistForeArm2_L_addY.o" "TwistForeArm2_L_posCM.ity";
+connectAttr "fo4BO_TwistForeArm2_L_addZ.o" "TwistForeArm2_L_posCM.itz";
 connectAttr "TwistForeArm2_L_posCM.omat" "TwistForeArm2_L_frameMM.i[1]";
 connectAttr "ElbowBM_L.omat" "TwistForeArm2_L_frameMM.i[2]";
 connectAttr "FKIKArm_L.autoForearmTwist" "TwistForeArm2_L_factorMDL.i1";
@@ -324877,7 +328338,9 @@ connectAttr "TwistForeArm2_L_axisSignMDL.o" "TwistForeArm2_L_totalADL.i1";
 connectAttr "TwistForeArm2_L.twistOffset" "TwistForeArm2_L_totalADL.i2";
 connectAttr "TwistForeArm2_L_totalADL.o" "unitConversion14.i";
 connectAttr "foreArmSeg_L_DM.ot" "TwistForeArm3_L_posMD.i1";
-connectAttr "TwistForeArm3_L_posMD.o" "TwistForeArm3_L_posCM.it";
+connectAttr "fo4BO_TwistForeArm3_L_addX.o" "TwistForeArm3_L_posCM.itx";
+connectAttr "fo4BO_TwistForeArm3_L_addY.o" "TwistForeArm3_L_posCM.ity";
+connectAttr "fo4BO_TwistForeArm3_L_addZ.o" "TwistForeArm3_L_posCM.itz";
 connectAttr "TwistForeArm3_L_posCM.omat" "TwistForeArm3_L_frameMM.i[1]";
 connectAttr "ElbowBM_L.omat" "TwistForeArm3_L_frameMM.i[2]";
 connectAttr "FKIKArm_L.autoForearmTwist" "TwistForeArm3_L_factorMDL.i1";
@@ -325354,9 +328817,18 @@ connectAttr "Pelvis_Armor_fo4DriveMM.o" "Pelvis_Armor_fo4Drive.imat";
 connectAttr "Ankle_R.wm" "FootTarget_R_followMM.i[1]";
 connectAttr "Wrist_R.wm" "HandTarget_R_followMM.i[1]";
 connectAttr "Pelvis.wm" "LegSolve_R_hip.im";
+connectAttr "fo4BO_LegSolve_R_hip_addX.o" "LegSolve_R_hip.ipx";
+connectAttr "fo4BO_LegSolve_R_hip_addY.o" "LegSolve_R_hip.ipy";
+connectAttr "fo4BO_LegSolve_R_hip_addZ.o" "LegSolve_R_hip.ipz";
 connectAttr "FootTarget_R.wm" "LegSolve_R_target.im";
 connectAttr "Hip_R.wm" "LegSolve_R_hipCarry0.im";
 connectAttr "Hip_R.wm" "LegSolve_R_hipCarryKnee.im";
+connectAttr "fo4BO_LegSolve_R_hipCarryKnee_addX.o" "LegSolve_R_hipCarryKnee.ipx"
+		;
+connectAttr "fo4BO_LegSolve_R_hipCarryKnee_addY.o" "LegSolve_R_hipCarryKnee.ipy"
+		;
+connectAttr "fo4BO_LegSolve_R_hipCarryKnee_addZ.o" "LegSolve_R_hipCarryKnee.ipz"
+		;
 connectAttr "LegSolve_R_hipCarryKnee.o" "LegSolve_R_kneeVec.i3[0]";
 connectAttr "LegSolve_R_hipCarry0.o" "LegSolve_R_kneeVec.i3[1]";
 connectAttr "Hip_R.wm" "LegSolve_R_hipCarryRef.im";
@@ -325369,16 +328841,21 @@ connectAttr "LegSolve_R_kneeCarry0.o" "LegSolve_R_calfRef.i3[1]";
 connectAttr "LegSolve_R_hip.o" "LegSolve_R_reach.p1";
 connectAttr "LegSolve_R_target.o" "LegSolve_R_reach.p2";
 connectAttr "LegSolve_R_reach.d" "LegSolve_R_reachClamp.ipr";
+connectAttr "fo4BO_LegSolve_R_reachMax_value.o" "LegSolve_R_reachClamp.mxr";
+connectAttr "fo4BO_LegSolve_R_reachMin_value.o" "LegSolve_R_reachClamp.mnr";
 connectAttr "LegSolve_R_reachClamp.opr" "LegSolve_R_dd.i1";
 connectAttr "LegSolve_R_reachClamp.opr" "LegSolve_R_dd.i2";
 connectAttr "LegSolve_R_dd.o" "LegSolve_R_num.i1";
+connectAttr "fo4BO_LegSolve_R_num_value.o" "LegSolve_R_num.i2";
 connectAttr "LegSolve_R_reachClamp.opr" "LegSolve_R_den.i1";
 connectAttr "LegSolve_R_num.o" "LegSolve_R_a.i1x";
 connectAttr "LegSolve_R_den.o" "LegSolve_R_a.i2x";
 connectAttr "LegSolve_R_a.ox" "LegSolve_R_aa.i1";
 connectAttr "LegSolve_R_a.ox" "LegSolve_R_aa.i2";
+connectAttr "fo4BO_LegSolve_R_hh_value.o" "LegSolve_R_hh.i1[0]";
 connectAttr "LegSolve_R_aa.o" "LegSolve_R_hh.i1[1]";
 connectAttr "LegSolve_R_hh.o1" "LegSolve_R_hhClamp.ipr";
+connectAttr "fo4BO_LegSolve_R_hhMax_value.o" "LegSolve_R_hhClamp.mxr";
 connectAttr "LegSolve_R_hhClamp.opr" "LegSolve_R_h.i1x";
 connectAttr "LegSolve_R_target.o" "LegSolve_R_HT.i3[0]";
 connectAttr "LegSolve_R_hip.o" "LegSolve_R_HT.i3[1]";
@@ -325408,6 +328885,9 @@ connectAttr "LegSolve_R_au.o" "LegSolve_R_knee.i3[1]";
 connectAttr "LegSolve_R_hv.o" "LegSolve_R_knee.i3[2]";
 connectAttr "LegSolve_R_ThighOrigin.omat" "LegSolve_R_ThighAim.imat";
 connectAttr "LegSolve_R_ThighAimAt.omat" "LegSolve_R_ThighAim.pmat";
+connectAttr "fo4BO_LegSolve_R_ThighAxis_addX.o" "LegSolve_R_ThighAim.pmx";
+connectAttr "fo4BO_LegSolve_R_ThighAxis_addY.o" "LegSolve_R_ThighAim.pmy";
+connectAttr "fo4BO_LegSolve_R_ThighAxis_addZ.o" "LegSolve_R_ThighAim.pmz";
 connectAttr "LegSolve_R_ThighSecond.omat" "LegSolve_R_ThighAim.smat";
 connectAttr "LegSolve_R_hip.o" "LegSolve_R_ThighOrigin.it";
 connectAttr "LegSolve_R_knee.o3" "LegSolve_R_ThighAimAt.it";
@@ -325416,6 +328896,9 @@ connectAttr "LegSolve_R_thighRef.o3" "LegSolve_R_ThighSecondAt.i3[1]";
 connectAttr "LegSolve_R_ThighSecondAt.o3" "LegSolve_R_ThighSecond.it";
 connectAttr "LegSolve_R_CalfOrigin.omat" "LegSolve_R_CalfAim.imat";
 connectAttr "LegSolve_R_CalfAimAt.omat" "LegSolve_R_CalfAim.pmat";
+connectAttr "fo4BO_LegSolve_R_CalfAxis_addX.o" "LegSolve_R_CalfAim.pmx";
+connectAttr "fo4BO_LegSolve_R_CalfAxis_addY.o" "LegSolve_R_CalfAim.pmy";
+connectAttr "fo4BO_LegSolve_R_CalfAxis_addZ.o" "LegSolve_R_CalfAim.pmz";
 connectAttr "LegSolve_R_CalfSecond.omat" "LegSolve_R_CalfAim.smat";
 connectAttr "LegSolve_R_knee.o3" "LegSolve_R_CalfOrigin.it";
 connectAttr "LegSolve_R_target.o" "LegSolve_R_CalfAimAt.it";
@@ -325431,9 +328914,18 @@ connectAttr "Knee_R.wm" "LegFollowRLeg_Calf_followMM.i[1]";
 connectAttr "Ankle_L.wm" "FootTarget_L_followMM.i[1]";
 connectAttr "Wrist_L.wm" "HandTarget_L_followMM.i[1]";
 connectAttr "Pelvis.wm" "LegSolve_L_hip.im";
+connectAttr "fo4BO_LegSolve_L_hip_addX.o" "LegSolve_L_hip.ipx";
+connectAttr "fo4BO_LegSolve_L_hip_addY.o" "LegSolve_L_hip.ipy";
+connectAttr "fo4BO_LegSolve_L_hip_addZ.o" "LegSolve_L_hip.ipz";
 connectAttr "FootTarget_L.wm" "LegSolve_L_target.im";
 connectAttr "Hip_L.wm" "LegSolve_L_hipCarry0.im";
 connectAttr "Hip_L.wm" "LegSolve_L_hipCarryKnee.im";
+connectAttr "fo4BO_LegSolve_L_hipCarryKnee_addX.o" "LegSolve_L_hipCarryKnee.ipx"
+		;
+connectAttr "fo4BO_LegSolve_L_hipCarryKnee_addY.o" "LegSolve_L_hipCarryKnee.ipy"
+		;
+connectAttr "fo4BO_LegSolve_L_hipCarryKnee_addZ.o" "LegSolve_L_hipCarryKnee.ipz"
+		;
 connectAttr "LegSolve_L_hipCarryKnee.o" "LegSolve_L_kneeVec.i3[0]";
 connectAttr "LegSolve_L_hipCarry0.o" "LegSolve_L_kneeVec.i3[1]";
 connectAttr "Hip_L.wm" "LegSolve_L_hipCarryRef.im";
@@ -325446,16 +328938,21 @@ connectAttr "LegSolve_L_kneeCarry0.o" "LegSolve_L_calfRef.i3[1]";
 connectAttr "LegSolve_L_hip.o" "LegSolve_L_reach.p1";
 connectAttr "LegSolve_L_target.o" "LegSolve_L_reach.p2";
 connectAttr "LegSolve_L_reach.d" "LegSolve_L_reachClamp.ipr";
+connectAttr "fo4BO_LegSolve_L_reachMax_value.o" "LegSolve_L_reachClamp.mxr";
+connectAttr "fo4BO_LegSolve_L_reachMin_value.o" "LegSolve_L_reachClamp.mnr";
 connectAttr "LegSolve_L_reachClamp.opr" "LegSolve_L_dd.i1";
 connectAttr "LegSolve_L_reachClamp.opr" "LegSolve_L_dd.i2";
 connectAttr "LegSolve_L_dd.o" "LegSolve_L_num.i1";
+connectAttr "fo4BO_LegSolve_L_num_value.o" "LegSolve_L_num.i2";
 connectAttr "LegSolve_L_reachClamp.opr" "LegSolve_L_den.i1";
 connectAttr "LegSolve_L_num.o" "LegSolve_L_a.i1x";
 connectAttr "LegSolve_L_den.o" "LegSolve_L_a.i2x";
 connectAttr "LegSolve_L_a.ox" "LegSolve_L_aa.i1";
 connectAttr "LegSolve_L_a.ox" "LegSolve_L_aa.i2";
+connectAttr "fo4BO_LegSolve_L_hh_value.o" "LegSolve_L_hh.i1[0]";
 connectAttr "LegSolve_L_aa.o" "LegSolve_L_hh.i1[1]";
 connectAttr "LegSolve_L_hh.o1" "LegSolve_L_hhClamp.ipr";
+connectAttr "fo4BO_LegSolve_L_hhMax_value.o" "LegSolve_L_hhClamp.mxr";
 connectAttr "LegSolve_L_hhClamp.opr" "LegSolve_L_h.i1x";
 connectAttr "LegSolve_L_target.o" "LegSolve_L_HT.i3[0]";
 connectAttr "LegSolve_L_hip.o" "LegSolve_L_HT.i3[1]";
@@ -325485,6 +328982,9 @@ connectAttr "LegSolve_L_au.o" "LegSolve_L_knee.i3[1]";
 connectAttr "LegSolve_L_hv.o" "LegSolve_L_knee.i3[2]";
 connectAttr "LegSolve_L_ThighOrigin.omat" "LegSolve_L_ThighAim.imat";
 connectAttr "LegSolve_L_ThighAimAt.omat" "LegSolve_L_ThighAim.pmat";
+connectAttr "fo4BO_LegSolve_L_ThighAxis_addX.o" "LegSolve_L_ThighAim.pmx";
+connectAttr "fo4BO_LegSolve_L_ThighAxis_addY.o" "LegSolve_L_ThighAim.pmy";
+connectAttr "fo4BO_LegSolve_L_ThighAxis_addZ.o" "LegSolve_L_ThighAim.pmz";
 connectAttr "LegSolve_L_ThighSecond.omat" "LegSolve_L_ThighAim.smat";
 connectAttr "LegSolve_L_hip.o" "LegSolve_L_ThighOrigin.it";
 connectAttr "LegSolve_L_knee.o3" "LegSolve_L_ThighAimAt.it";
@@ -325493,6 +328993,9 @@ connectAttr "LegSolve_L_thighRef.o3" "LegSolve_L_ThighSecondAt.i3[1]";
 connectAttr "LegSolve_L_ThighSecondAt.o3" "LegSolve_L_ThighSecond.it";
 connectAttr "LegSolve_L_CalfOrigin.omat" "LegSolve_L_CalfAim.imat";
 connectAttr "LegSolve_L_CalfAimAt.omat" "LegSolve_L_CalfAim.pmat";
+connectAttr "fo4BO_LegSolve_L_CalfAxis_addX.o" "LegSolve_L_CalfAim.pmx";
+connectAttr "fo4BO_LegSolve_L_CalfAxis_addY.o" "LegSolve_L_CalfAim.pmy";
+connectAttr "fo4BO_LegSolve_L_CalfAxis_addZ.o" "LegSolve_L_CalfAim.pmz";
 connectAttr "LegSolve_L_CalfSecond.omat" "LegSolve_L_CalfAim.smat";
 connectAttr "LegSolve_L_knee.o3" "LegSolve_L_CalfOrigin.it";
 connectAttr "LegSolve_L_target.o" "LegSolve_L_CalfAimAt.it";
@@ -325918,10 +329421,11 @@ connectAttr "RootX_M.wm" "IKLeg_L_space1MM.i[1]";
 connectAttr "Main.wm" "IKLeg_R_space0MM.i[1]";
 connectAttr "RootX_M.wm" "IKLeg_R_space1MM.i[1]";
 connectAttr "Weapon_R.m" "IKSpaceWeaponTargetNoHand_MM.i[0]";
-connectAttr "OffsetWeapon_R.m" "IKSpaceWeaponTargetNoHand_MM.i[1]";
-connectAttr "IKSpaceWeaponTargetNoHand_choice.o" "IKSpaceWeaponTargetNoHand_MM.i[2]"
+connectAttr "Weapon_R.opm" "IKSpaceWeaponTargetNoHand_MM.i[1]";
+connectAttr "OffsetWeapon_R.m" "IKSpaceWeaponTargetNoHand_MM.i[2]";
+connectAttr "IKSpaceWeaponTargetNoHand_choice.o" "IKSpaceWeaponTargetNoHand_MM.i[3]"
 		;
-connectAttr "FO4Extras.wm" "IKSpaceWeaponTargetNoHand_MM.i[3]";
+connectAttr "FO4Extras.wm" "IKSpaceWeaponTargetNoHand_MM.i[4]";
 connectAttr "IKSpaceWeaponTargetNoHand_sel1.ocr" "IKSpaceWeaponTargetNoHand_choice.s"
 		;
 connectAttr "Weapon_R_space2MM.o" "IKSpaceWeaponTargetNoHand_choice.i[2]";
@@ -325991,9 +329495,10 @@ connectAttr "IKSpaceHandTarget_R_blend.omat" "IKSpaceHandTarget_R_outMM.i[0]";
 connectAttr "FO4Extras.wim" "IKSpaceHandTarget_R_outMM.i[1]";
 connectAttr "IKSpaceHandTarget_RNoWeapon.wm" "IKSpaceWeaponRightHandMM.i[1]";
 connectAttr "Weapon_R.m" "IKSpaceWeaponTarget_L_MM.i[0]";
-connectAttr "OffsetWeapon_R.m" "IKSpaceWeaponTarget_L_MM.i[1]";
-connectAttr "IKSpaceWeaponTarget_L_choice.o" "IKSpaceWeaponTarget_L_MM.i[2]";
-connectAttr "FO4Extras.wm" "IKSpaceWeaponTarget_L_MM.i[3]";
+connectAttr "Weapon_R.opm" "IKSpaceWeaponTarget_L_MM.i[1]";
+connectAttr "OffsetWeapon_R.m" "IKSpaceWeaponTarget_L_MM.i[2]";
+connectAttr "IKSpaceWeaponTarget_L_choice.o" "IKSpaceWeaponTarget_L_MM.i[3]";
+connectAttr "FO4Extras.wm" "IKSpaceWeaponTarget_L_MM.i[4]";
 connectAttr "IKSpaceWeaponTarget_L_sel1.ocr" "IKSpaceWeaponTarget_L_choice.s";
 connectAttr "IKSpaceWeaponRightHandMM.o" "IKSpaceWeaponTarget_L_choice.i[0]";
 connectAttr "Weapon_R_space2MM.o" "IKSpaceWeaponTarget_L_choice.i[2]";
@@ -326003,9 +329508,10 @@ connectAttr "fo4SpaceSwitch.Weapon_R" "IKSpaceWeaponTarget_L_sel1.cfr";
 connectAttr "IKSpaceWeaponTarget_L_MM.o" "IKSpaceWeaponTarget_L_outMM.i[0]";
 connectAttr "FO4Extras.wim" "IKSpaceWeaponTarget_L_outMM.i[1]";
 connectAttr "Weapon_R.m" "IKSpaceWeaponTarget_R_MM.i[0]";
-connectAttr "OffsetWeapon_R.m" "IKSpaceWeaponTarget_R_MM.i[1]";
-connectAttr "IKSpaceWeaponTarget_R_choice.o" "IKSpaceWeaponTarget_R_MM.i[2]";
-connectAttr "FO4Extras.wm" "IKSpaceWeaponTarget_R_MM.i[3]";
+connectAttr "Weapon_R.opm" "IKSpaceWeaponTarget_R_MM.i[1]";
+connectAttr "OffsetWeapon_R.m" "IKSpaceWeaponTarget_R_MM.i[2]";
+connectAttr "IKSpaceWeaponTarget_R_choice.o" "IKSpaceWeaponTarget_R_MM.i[3]";
+connectAttr "FO4Extras.wm" "IKSpaceWeaponTarget_R_MM.i[4]";
 connectAttr "IKSpaceWeaponTarget_R_sel0.ocr" "IKSpaceWeaponTarget_R_choice.s";
 connectAttr "Weapon_R_space1MM.o" "IKSpaceWeaponTarget_R_choice.i[1]";
 connectAttr "Weapon_R_space2MM.o" "IKSpaceWeaponTarget_R_choice.i[2]";
@@ -327618,6 +331124,1105 @@ connectAttr "fo4p_240_MIRROR_L_RShape.iog" "fo4Panel_mat13SG.dsm" -na;
 connectAttr "fo4p_241_MIRROR_SWAPShape.iog" "fo4Panel_mat13SG.dsm" -na;
 connectAttr "fo4Panel_mat13SG.msg" "materialInfo68.sg";
 connectAttr "fo4Panel_mat13.msg" "materialInfo68.m";
+connectAttr "Back_Armor.fo4BoneOffset" "Back_Armor_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "Chest.fo4BoneOffset" "Chest_fo4Offset_needsNewerF4Toolkit.it";
+connectAttr "HEAD.fo4BoneOffset" "HEAD_fo4Offset_needsNewerF4Toolkit.it";
+connectAttr "Helmet_Armor.fo4BoneOffset" "Helmet_Armor_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_Collarbone.fo4BoneOffset" "LArm_Collarbone_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_Finger11.fo4BoneOffset" "LArm_Finger11_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_Finger12.fo4BoneOffset" "LArm_Finger12_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_Finger13.fo4BoneOffset" "LArm_Finger13_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_Finger21.fo4BoneOffset" "LArm_Finger21_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_Finger22.fo4BoneOffset" "LArm_Finger22_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_Finger23.fo4BoneOffset" "LArm_Finger23_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_Finger31.fo4BoneOffset" "LArm_Finger31_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_Finger32.fo4BoneOffset" "LArm_Finger32_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_Finger33.fo4BoneOffset" "LArm_Finger33_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_Finger41.fo4BoneOffset" "LArm_Finger41_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_Finger42.fo4BoneOffset" "LArm_Finger42_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_Finger43.fo4BoneOffset" "LArm_Finger43_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_Finger51.fo4BoneOffset" "LArm_Finger51_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_Finger52.fo4BoneOffset" "LArm_Finger52_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_Finger53.fo4BoneOffset" "LArm_Finger53_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_ForeArm1.fo4BoneOffset" "LArm_ForeArm1_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_ForeArm2.fo4BoneOffset" "LArm_ForeArm2_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_ForeArm3.fo4BoneOffset" "LArm_ForeArm3_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_ForeArm_Armor.fo4BoneOffset" "LArm_ForeArm_Armor_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_Hand.fo4BoneOffset" "LArm_Hand_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_UpperArm.fo4BoneOffset" "LArm_UpperArm_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_UpperArm_Armor.fo4BoneOffset" "LArm_UpperArm_Armor_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_UpperTwist1.fo4BoneOffset" "LArm_UpperTwist1_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LArm_UpperTwist2.fo4BoneOffset" "LArm_UpperTwist2_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LLeg_Calf.fo4BoneOffset" "LLeg_Calf_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LLeg_Calf_Armor1.fo4BoneOffset" "LLeg_Calf_Armor1_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LLeg_Calf_Armor2.fo4BoneOffset" "LLeg_Calf_Armor2_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LLeg_Foot.fo4BoneOffset" "LLeg_Foot_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LLeg_Thigh.fo4BoneOffset" "LLeg_Thigh_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LLeg_Thigh_Armor.fo4BoneOffset" "LLeg_Thigh_Armor_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LLeg_Toe1.fo4BoneOffset" "LLeg_Toe1_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "Neck.fo4BoneOffset" "Neck_fo4Offset_needsNewerF4Toolkit.it";
+connectAttr "Pauldron_Armor.fo4BoneOffset" "Pauldron_Armor_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "Pelvis.fo4BoneOffset" "Pelvis_fo4Offset_needsNewerF4Toolkit.it";
+connectAttr "PipboyBone.fo4BoneOffset" "PipboyBone_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_Collarbone.fo4BoneOffset" "RArm_Collarbone_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_Finger11.fo4BoneOffset" "RArm_Finger11_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_Finger12.fo4BoneOffset" "RArm_Finger12_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_Finger13.fo4BoneOffset" "RArm_Finger13_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_Finger21.fo4BoneOffset" "RArm_Finger21_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_Finger22.fo4BoneOffset" "RArm_Finger22_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_Finger23.fo4BoneOffset" "RArm_Finger23_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_Finger31.fo4BoneOffset" "RArm_Finger31_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_Finger32.fo4BoneOffset" "RArm_Finger32_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_Finger33.fo4BoneOffset" "RArm_Finger33_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_Finger41.fo4BoneOffset" "RArm_Finger41_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_Finger42.fo4BoneOffset" "RArm_Finger42_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_Finger43.fo4BoneOffset" "RArm_Finger43_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_Finger51.fo4BoneOffset" "RArm_Finger51_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_Finger52.fo4BoneOffset" "RArm_Finger52_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_Finger53.fo4BoneOffset" "RArm_Finger53_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_ForeArm1.fo4BoneOffset" "RArm_ForeArm1_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_ForeArm2.fo4BoneOffset" "RArm_ForeArm2_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_ForeArm3.fo4BoneOffset" "RArm_ForeArm3_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_ForeArm_Armor.fo4BoneOffset" "RArm_ForeArm_Armor_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_Hand.fo4BoneOffset" "RArm_Hand_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_UpperArm.fo4BoneOffset" "RArm_UpperArm_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_UpperArm_Armor.fo4BoneOffset" "RArm_UpperArm_Armor_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_UpperTwist1.fo4BoneOffset" "RArm_UpperTwist1_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RArm_UpperTwist2.fo4BoneOffset" "RArm_UpperTwist2_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RLeg_Calf.fo4BoneOffset" "RLeg_Calf_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RLeg_Calf_Armor1.fo4BoneOffset" "RLeg_Calf_Armor1_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RLeg_Calf_Armor2.fo4BoneOffset" "RLeg_Calf_Armor2_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RLeg_Foot.fo4BoneOffset" "RLeg_Foot_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RLeg_Thigh.fo4BoneOffset" "RLeg_Thigh_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RLeg_Thigh_Armor.fo4BoneOffset" "RLeg_Thigh_Armor_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "RLeg_Toe1.fo4BoneOffset" "RLeg_Toe1_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "SPINE1.fo4BoneOffset" "SPINE1_fo4Offset_needsNewerF4Toolkit.it";
+connectAttr "SPINE2.fo4BoneOffset" "SPINE2_fo4Offset_needsNewerF4Toolkit.it";
+connectAttr "Tank_Armor.fo4BoneOffset" "Tank_Armor_fo4Offset_needsNewerF4Toolkit.it"
+		;
+connectAttr "LLeg_Thigh.fo4BoneOffset" "fo4BO_FKOffsetHip_L__LLeg_Thigh_PMM.ip";
+connectAttr "fo4BO_FKOffsetHip_L__LLeg_Thigh_liveMM.o" "fo4BO_FKOffsetHip_L__LLeg_Thigh_PMM.im"
+		;
+connectAttr "Pelvis.wm" "fo4BO_FKOffsetHip_L__LLeg_Thigh_liveMM.i[0]";
+connectAttr "FKParentConstraintToRoot_M.wim" "fo4BO_FKOffsetHip_L__LLeg_Thigh_liveMM.i[1]"
+		;
+connectAttr "Pelvis.fo4BoneOffset" "fo4BO_FKOffsetHip_L__Pelvis_PMM.ip";
+connectAttr "fo4BO_FKOffsetHip_L__Pelvis_liveMM.o" "fo4BO_FKOffsetHip_L__Pelvis_PMM.im"
+		;
+connectAttr "COM.wm" "fo4BO_FKOffsetHip_L__Pelvis_liveMM.i[0]";
+connectAttr "FKParentConstraintToRoot_M.wim" "fo4BO_FKOffsetHip_L__Pelvis_liveMM.i[1]"
+		;
+connectAttr "fo4BO_FKOffsetHip_L__LLeg_Thigh_PMM.o" "fo4BO_FKOffsetHip_L_SUM.i3[0]"
+		;
+connectAttr "fo4BO_FKOffsetHip_L__Pelvis_PMM.o" "fo4BO_FKOffsetHip_L_SUM.i3[1]";
+connectAttr "fo4BO_FKOffsetHip_L_SUM.o3x" "fo4BO_FKOffsetHip_L_addX.i2";
+connectAttr "fo4BO_FKOffsetHip_L_SUM.o3y" "fo4BO_FKOffsetHip_L_addY.i2";
+connectAttr "fo4BO_FKOffsetHip_L_SUM.o3z" "fo4BO_FKOffsetHip_L_addZ.i2";
+connectAttr "Pelvis.fo4BoneOffset" "fo4BO_FKOffsetHip_R__Pelvis_PMM.ip";
+connectAttr "fo4BO_FKOffsetHip_R__Pelvis_liveMM.o" "fo4BO_FKOffsetHip_R__Pelvis_PMM.im"
+		;
+connectAttr "COM.wm" "fo4BO_FKOffsetHip_R__Pelvis_liveMM.i[0]";
+connectAttr "FKParentConstraintToRoot_M.wim" "fo4BO_FKOffsetHip_R__Pelvis_liveMM.i[1]"
+		;
+connectAttr "RLeg_Thigh.fo4BoneOffset" "fo4BO_FKOffsetHip_R__RLeg_Thigh_PMM.ip";
+connectAttr "fo4BO_FKOffsetHip_R__RLeg_Thigh_liveMM.o" "fo4BO_FKOffsetHip_R__RLeg_Thigh_PMM.im"
+		;
+connectAttr "Pelvis.wm" "fo4BO_FKOffsetHip_R__RLeg_Thigh_liveMM.i[0]";
+connectAttr "FKParentConstraintToRoot_M.wim" "fo4BO_FKOffsetHip_R__RLeg_Thigh_liveMM.i[1]"
+		;
+connectAttr "fo4BO_FKOffsetHip_R__Pelvis_PMM.o" "fo4BO_FKOffsetHip_R_SUM.i3[0]";
+connectAttr "fo4BO_FKOffsetHip_R__RLeg_Thigh_PMM.o" "fo4BO_FKOffsetHip_R_SUM.i3[1]"
+		;
+connectAttr "fo4BO_FKOffsetHip_R_SUM.o3x" "fo4BO_FKOffsetHip_R_addX.i2";
+connectAttr "fo4BO_FKOffsetHip_R_SUM.o3y" "fo4BO_FKOffsetHip_R_addY.i2";
+connectAttr "fo4BO_FKOffsetHip_R_SUM.o3z" "fo4BO_FKOffsetHip_R_addZ.i2";
+connectAttr "SPINE1.fo4BoneOffset" "fo4BO_FKOffsetSpine1_M__SPINE1_PMM.ip";
+connectAttr "fo4BO_FKOffsetSpine1_M__SPINE1_liveMM.o" "fo4BO_FKOffsetSpine1_M__SPINE1_PMM.im"
+		;
+connectAttr "COM.wm" "fo4BO_FKOffsetSpine1_M__SPINE1_liveMM.i[0]";
+connectAttr "fo4BO_FKOffsetSpine1_M__SPINE1_liveOpmInv.omat" "fo4BO_FKOffsetSpine1_M__SPINE1_liveMM.i[2]"
+		;
+connectAttr "Spine1PM_M.tmat" "fo4BO_FKOffsetSpine1_M__SPINE1_liveOpmInv.imat";
+connectAttr "fo4BO_FKOffsetSpine1_M__SPINE1_PMM.ox" "fo4BO_FKOffsetSpine1_M_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetSpine1_M__SPINE1_PMM.oy" "fo4BO_FKOffsetSpine1_M_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetSpine1_M__SPINE1_PMM.oz" "fo4BO_FKOffsetSpine1_M_addZ.i2"
+		;
+connectAttr "LLeg_Calf.fo4BoneOffset" "fo4BO_FKOffsetKnee_L__LLeg_Calf_PMM.ip";
+connectAttr "fo4BO_FKOffsetKnee_L__LLeg_Calf_PMM.ox" "fo4BO_FKOffsetKnee_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetKnee_L__LLeg_Calf_PMM.oy" "fo4BO_FKOffsetKnee_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetKnee_L__LLeg_Calf_PMM.oz" "fo4BO_FKOffsetKnee_L_addZ.i2"
+		;
+connectAttr "RLeg_Calf.fo4BoneOffset" "fo4BO_FKOffsetKnee_R__RLeg_Calf_PMM.ip";
+connectAttr "fo4BO_FKOffsetKnee_R__RLeg_Calf_PMM.ox" "fo4BO_FKOffsetKnee_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetKnee_R__RLeg_Calf_PMM.oy" "fo4BO_FKOffsetKnee_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetKnee_R__RLeg_Calf_PMM.oz" "fo4BO_FKOffsetKnee_R_addZ.i2"
+		;
+connectAttr "SPINE2.fo4BoneOffset" "fo4BO_FKOffsetSpine2_M__SPINE2_PMM.ip";
+connectAttr "fo4BO_FKOffsetSpine2_M__SPINE2_PMM.ox" "fo4BO_FKOffsetSpine2_M_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetSpine2_M__SPINE2_PMM.oy" "fo4BO_FKOffsetSpine2_M_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetSpine2_M__SPINE2_PMM.oz" "fo4BO_FKOffsetSpine2_M_addZ.i2"
+		;
+connectAttr "LLeg_Foot.fo4BoneOffset" "fo4BO_FKOffsetAnkle_L__LLeg_Foot_PMM.ip";
+connectAttr "fo4BO_FKOffsetAnkle_L__LLeg_Foot_PMM.ox" "fo4BO_FKOffsetAnkle_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetAnkle_L__LLeg_Foot_PMM.oy" "fo4BO_FKOffsetAnkle_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetAnkle_L__LLeg_Foot_PMM.oz" "fo4BO_FKOffsetAnkle_L_addZ.i2"
+		;
+connectAttr "RLeg_Foot.fo4BoneOffset" "fo4BO_FKOffsetAnkle_R__RLeg_Foot_PMM.ip";
+connectAttr "fo4BO_FKOffsetAnkle_R__RLeg_Foot_PMM.ox" "fo4BO_FKOffsetAnkle_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetAnkle_R__RLeg_Foot_PMM.oy" "fo4BO_FKOffsetAnkle_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetAnkle_R__RLeg_Foot_PMM.oz" "fo4BO_FKOffsetAnkle_R_addZ.i2"
+		;
+connectAttr "Chest.fo4BoneOffset" "fo4BO_FKOffsetChest_M__Chest_PMM.ip";
+connectAttr "fo4BO_FKOffsetChest_M__Chest_PMM.ox" "fo4BO_FKOffsetChest_M_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetChest_M__Chest_PMM.oy" "fo4BO_FKOffsetChest_M_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetChest_M__Chest_PMM.oz" "fo4BO_FKOffsetChest_M_addZ.i2"
+		;
+connectAttr "Neck.fo4BoneOffset" "fo4BO_FKOffsetNeck_M__Neck_PMM.ip";
+connectAttr "fo4BO_FKOffsetNeck_M__Neck_PMM.ox" "fo4BO_FKOffsetNeck_M_addX.i2";
+connectAttr "fo4BO_FKOffsetNeck_M__Neck_PMM.oy" "fo4BO_FKOffsetNeck_M_addY.i2";
+connectAttr "fo4BO_FKOffsetNeck_M__Neck_PMM.oz" "fo4BO_FKOffsetNeck_M_addZ.i2";
+connectAttr "LArm_Collarbone.fo4BoneOffset" "fo4BO_FKOffsetScapula_L__LArm_Collarbone_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetScapula_L__LArm_Collarbone_PMM.ox" "fo4BO_FKOffsetScapula_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetScapula_L__LArm_Collarbone_PMM.oy" "fo4BO_FKOffsetScapula_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetScapula_L__LArm_Collarbone_PMM.oz" "fo4BO_FKOffsetScapula_L_addZ.i2"
+		;
+connectAttr "RArm_Collarbone.fo4BoneOffset" "fo4BO_FKOffsetScapula_R__RArm_Collarbone_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetScapula_R__RArm_Collarbone_PMM.ox" "fo4BO_FKOffsetScapula_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetScapula_R__RArm_Collarbone_PMM.oy" "fo4BO_FKOffsetScapula_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetScapula_R__RArm_Collarbone_PMM.oz" "fo4BO_FKOffsetScapula_R_addZ.i2"
+		;
+connectAttr "LLeg_Toe1.fo4BoneOffset" "fo4BO_FKOffsetToes_L__LLeg_Toe1_PMM.ip";
+connectAttr "fo4BO_FKOffsetToes_L__LLeg_Toe1_PMM.ox" "fo4BO_FKOffsetToes_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetToes_L__LLeg_Toe1_PMM.oy" "fo4BO_FKOffsetToes_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetToes_L__LLeg_Toe1_PMM.oz" "fo4BO_FKOffsetToes_L_addZ.i2"
+		;
+connectAttr "RLeg_Toe1.fo4BoneOffset" "fo4BO_FKOffsetToes_R__RLeg_Toe1_PMM.ip";
+connectAttr "fo4BO_FKOffsetToes_R__RLeg_Toe1_PMM.ox" "fo4BO_FKOffsetToes_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetToes_R__RLeg_Toe1_PMM.oy" "fo4BO_FKOffsetToes_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetToes_R__RLeg_Toe1_PMM.oz" "fo4BO_FKOffsetToes_R_addZ.i2"
+		;
+connectAttr "HEAD.fo4BoneOffset" "fo4BO_FKOffsetHead_M__HEAD_PMM.ip";
+connectAttr "fo4BO_FKOffsetHead_M__HEAD_PMM.ox" "fo4BO_FKOffsetHead_M_addX.i2";
+connectAttr "fo4BO_FKOffsetHead_M__HEAD_PMM.oy" "fo4BO_FKOffsetHead_M_addY.i2";
+connectAttr "fo4BO_FKOffsetHead_M__HEAD_PMM.oz" "fo4BO_FKOffsetHead_M_addZ.i2";
+connectAttr "LArm_UpperArm.fo4BoneOffset" "fo4BO_FKOffsetShoulder_L__LArm_UpperArm_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetShoulder_L__LArm_UpperArm_PMM.ox" "fo4BO_FKOffsetShoulder_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetShoulder_L__LArm_UpperArm_PMM.oy" "fo4BO_FKOffsetShoulder_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetShoulder_L__LArm_UpperArm_PMM.oz" "fo4BO_FKOffsetShoulder_L_addZ.i2"
+		;
+connectAttr "RArm_UpperArm.fo4BoneOffset" "fo4BO_FKOffsetShoulder_R__RArm_UpperArm_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetShoulder_R__RArm_UpperArm_PMM.ox" "fo4BO_FKOffsetShoulder_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetShoulder_R__RArm_UpperArm_PMM.oy" "fo4BO_FKOffsetShoulder_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetShoulder_R__RArm_UpperArm_PMM.oz" "fo4BO_FKOffsetShoulder_R_addZ.i2"
+		;
+connectAttr "LArm_ForeArm1.fo4BoneOffset" "fo4BO_FKOffsetElbow_L__LArm_ForeArm1_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetElbow_L__LArm_ForeArm1_PMM.ox" "fo4BO_FKOffsetElbow_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetElbow_L__LArm_ForeArm1_PMM.oy" "fo4BO_FKOffsetElbow_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetElbow_L__LArm_ForeArm1_PMM.oz" "fo4BO_FKOffsetElbow_L_addZ.i2"
+		;
+connectAttr "RArm_ForeArm1.fo4BoneOffset" "fo4BO_FKOffsetElbow_R__RArm_ForeArm1_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetElbow_R__RArm_ForeArm1_PMM.ox" "fo4BO_FKOffsetElbow_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetElbow_R__RArm_ForeArm1_PMM.oy" "fo4BO_FKOffsetElbow_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetElbow_R__RArm_ForeArm1_PMM.oz" "fo4BO_FKOffsetElbow_R_addZ.i2"
+		;
+connectAttr "LArm_Hand.fo4BoneOffset" "fo4BO_FKOffsetWrist_L__LArm_Hand_PMM.ip";
+connectAttr "fo4BO_FKOffsetWrist_L__LArm_Hand_PMM.ox" "fo4BO_FKOffsetWrist_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetWrist_L__LArm_Hand_PMM.oy" "fo4BO_FKOffsetWrist_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetWrist_L__LArm_Hand_PMM.oz" "fo4BO_FKOffsetWrist_L_addZ.i2"
+		;
+connectAttr "RArm_Hand.fo4BoneOffset" "fo4BO_FKOffsetWrist_R__RArm_Hand_PMM.ip";
+connectAttr "fo4BO_FKOffsetWrist_R__RArm_Hand_PMM.ox" "fo4BO_FKOffsetWrist_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetWrist_R__RArm_Hand_PMM.oy" "fo4BO_FKOffsetWrist_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetWrist_R__RArm_Hand_PMM.oz" "fo4BO_FKOffsetWrist_R_addZ.i2"
+		;
+connectAttr "LArm_Finger21.fo4BoneOffset" "fo4BO_FKOffsetIndexFinger1_L__LArm_Finger21_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetIndexFinger1_L__LArm_Finger21_PMM.ox" "fo4BO_FKOffsetIndexFinger1_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetIndexFinger1_L__LArm_Finger21_PMM.oy" "fo4BO_FKOffsetIndexFinger1_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetIndexFinger1_L__LArm_Finger21_PMM.oz" "fo4BO_FKOffsetIndexFinger1_L_addZ.i2"
+		;
+connectAttr "RArm_Finger21.fo4BoneOffset" "fo4BO_FKOffsetIndexFinger1_R__RArm_Finger21_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetIndexFinger1_R__RArm_Finger21_PMM.ox" "fo4BO_FKOffsetIndexFinger1_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetIndexFinger1_R__RArm_Finger21_PMM.oy" "fo4BO_FKOffsetIndexFinger1_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetIndexFinger1_R__RArm_Finger21_PMM.oz" "fo4BO_FKOffsetIndexFinger1_R_addZ.i2"
+		;
+connectAttr "LArm_Finger31.fo4BoneOffset" "fo4BO_FKOffsetMiddleFinger1_L__LArm_Finger31_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetMiddleFinger1_L__LArm_Finger31_PMM.ox" "fo4BO_FKOffsetMiddleFinger1_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetMiddleFinger1_L__LArm_Finger31_PMM.oy" "fo4BO_FKOffsetMiddleFinger1_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetMiddleFinger1_L__LArm_Finger31_PMM.oz" "fo4BO_FKOffsetMiddleFinger1_L_addZ.i2"
+		;
+connectAttr "RArm_Finger31.fo4BoneOffset" "fo4BO_FKOffsetMiddleFinger1_R__RArm_Finger31_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetMiddleFinger1_R__RArm_Finger31_PMM.ox" "fo4BO_FKOffsetMiddleFinger1_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetMiddleFinger1_R__RArm_Finger31_PMM.oy" "fo4BO_FKOffsetMiddleFinger1_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetMiddleFinger1_R__RArm_Finger31_PMM.oz" "fo4BO_FKOffsetMiddleFinger1_R_addZ.i2"
+		;
+connectAttr "LArm_Finger51.fo4BoneOffset" "fo4BO_FKOffsetPinkyFinger1_L__LArm_Finger51_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetPinkyFinger1_L__LArm_Finger51_PMM.ox" "fo4BO_FKOffsetPinkyFinger1_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetPinkyFinger1_L__LArm_Finger51_PMM.oy" "fo4BO_FKOffsetPinkyFinger1_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetPinkyFinger1_L__LArm_Finger51_PMM.oz" "fo4BO_FKOffsetPinkyFinger1_L_addZ.i2"
+		;
+connectAttr "RArm_Finger51.fo4BoneOffset" "fo4BO_FKOffsetPinkyFinger1_R__RArm_Finger51_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetPinkyFinger1_R__RArm_Finger51_PMM.ox" "fo4BO_FKOffsetPinkyFinger1_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetPinkyFinger1_R__RArm_Finger51_PMM.oy" "fo4BO_FKOffsetPinkyFinger1_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetPinkyFinger1_R__RArm_Finger51_PMM.oz" "fo4BO_FKOffsetPinkyFinger1_R_addZ.i2"
+		;
+connectAttr "LArm_Finger41.fo4BoneOffset" "fo4BO_FKOffsetRingFinger1_L__LArm_Finger41_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetRingFinger1_L__LArm_Finger41_PMM.ox" "fo4BO_FKOffsetRingFinger1_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetRingFinger1_L__LArm_Finger41_PMM.oy" "fo4BO_FKOffsetRingFinger1_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetRingFinger1_L__LArm_Finger41_PMM.oz" "fo4BO_FKOffsetRingFinger1_L_addZ.i2"
+		;
+connectAttr "RArm_Finger41.fo4BoneOffset" "fo4BO_FKOffsetRingFinger1_R__RArm_Finger41_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetRingFinger1_R__RArm_Finger41_PMM.ox" "fo4BO_FKOffsetRingFinger1_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetRingFinger1_R__RArm_Finger41_PMM.oy" "fo4BO_FKOffsetRingFinger1_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetRingFinger1_R__RArm_Finger41_PMM.oz" "fo4BO_FKOffsetRingFinger1_R_addZ.i2"
+		;
+connectAttr "LArm_Finger11.fo4BoneOffset" "fo4BO_FKOffsetThumbFinger1_L__LArm_Finger11_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetThumbFinger1_L__LArm_Finger11_PMM.ox" "fo4BO_FKOffsetThumbFinger1_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetThumbFinger1_L__LArm_Finger11_PMM.oy" "fo4BO_FKOffsetThumbFinger1_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetThumbFinger1_L__LArm_Finger11_PMM.oz" "fo4BO_FKOffsetThumbFinger1_L_addZ.i2"
+		;
+connectAttr "RArm_Finger11.fo4BoneOffset" "fo4BO_FKOffsetThumbFinger1_R__RArm_Finger11_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetThumbFinger1_R__RArm_Finger11_PMM.ox" "fo4BO_FKOffsetThumbFinger1_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetThumbFinger1_R__RArm_Finger11_PMM.oy" "fo4BO_FKOffsetThumbFinger1_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetThumbFinger1_R__RArm_Finger11_PMM.oz" "fo4BO_FKOffsetThumbFinger1_R_addZ.i2"
+		;
+connectAttr "LArm_Finger22.fo4BoneOffset" "fo4BO_FKOffsetIndexFinger2_L__LArm_Finger22_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetIndexFinger2_L__LArm_Finger22_PMM.ox" "fo4BO_FKOffsetIndexFinger2_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetIndexFinger2_L__LArm_Finger22_PMM.oy" "fo4BO_FKOffsetIndexFinger2_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetIndexFinger2_L__LArm_Finger22_PMM.oz" "fo4BO_FKOffsetIndexFinger2_L_addZ.i2"
+		;
+connectAttr "RArm_Finger22.fo4BoneOffset" "fo4BO_FKOffsetIndexFinger2_R__RArm_Finger22_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetIndexFinger2_R__RArm_Finger22_PMM.ox" "fo4BO_FKOffsetIndexFinger2_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetIndexFinger2_R__RArm_Finger22_PMM.oy" "fo4BO_FKOffsetIndexFinger2_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetIndexFinger2_R__RArm_Finger22_PMM.oz" "fo4BO_FKOffsetIndexFinger2_R_addZ.i2"
+		;
+connectAttr "LArm_Finger32.fo4BoneOffset" "fo4BO_FKOffsetMiddleFinger2_L__LArm_Finger32_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetMiddleFinger2_L__LArm_Finger32_PMM.ox" "fo4BO_FKOffsetMiddleFinger2_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetMiddleFinger2_L__LArm_Finger32_PMM.oy" "fo4BO_FKOffsetMiddleFinger2_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetMiddleFinger2_L__LArm_Finger32_PMM.oz" "fo4BO_FKOffsetMiddleFinger2_L_addZ.i2"
+		;
+connectAttr "RArm_Finger32.fo4BoneOffset" "fo4BO_FKOffsetMiddleFinger2_R__RArm_Finger32_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetMiddleFinger2_R__RArm_Finger32_PMM.ox" "fo4BO_FKOffsetMiddleFinger2_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetMiddleFinger2_R__RArm_Finger32_PMM.oy" "fo4BO_FKOffsetMiddleFinger2_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetMiddleFinger2_R__RArm_Finger32_PMM.oz" "fo4BO_FKOffsetMiddleFinger2_R_addZ.i2"
+		;
+connectAttr "LArm_Finger52.fo4BoneOffset" "fo4BO_FKOffsetPinkyFinger2_L__LArm_Finger52_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetPinkyFinger2_L__LArm_Finger52_PMM.ox" "fo4BO_FKOffsetPinkyFinger2_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetPinkyFinger2_L__LArm_Finger52_PMM.oy" "fo4BO_FKOffsetPinkyFinger2_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetPinkyFinger2_L__LArm_Finger52_PMM.oz" "fo4BO_FKOffsetPinkyFinger2_L_addZ.i2"
+		;
+connectAttr "RArm_Finger52.fo4BoneOffset" "fo4BO_FKOffsetPinkyFinger2_R__RArm_Finger52_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetPinkyFinger2_R__RArm_Finger52_PMM.ox" "fo4BO_FKOffsetPinkyFinger2_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetPinkyFinger2_R__RArm_Finger52_PMM.oy" "fo4BO_FKOffsetPinkyFinger2_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetPinkyFinger2_R__RArm_Finger52_PMM.oz" "fo4BO_FKOffsetPinkyFinger2_R_addZ.i2"
+		;
+connectAttr "LArm_Finger42.fo4BoneOffset" "fo4BO_FKOffsetRingFinger2_L__LArm_Finger42_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetRingFinger2_L__LArm_Finger42_PMM.ox" "fo4BO_FKOffsetRingFinger2_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetRingFinger2_L__LArm_Finger42_PMM.oy" "fo4BO_FKOffsetRingFinger2_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetRingFinger2_L__LArm_Finger42_PMM.oz" "fo4BO_FKOffsetRingFinger2_L_addZ.i2"
+		;
+connectAttr "RArm_Finger42.fo4BoneOffset" "fo4BO_FKOffsetRingFinger2_R__RArm_Finger42_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetRingFinger2_R__RArm_Finger42_PMM.ox" "fo4BO_FKOffsetRingFinger2_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetRingFinger2_R__RArm_Finger42_PMM.oy" "fo4BO_FKOffsetRingFinger2_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetRingFinger2_R__RArm_Finger42_PMM.oz" "fo4BO_FKOffsetRingFinger2_R_addZ.i2"
+		;
+connectAttr "LArm_Finger12.fo4BoneOffset" "fo4BO_FKOffsetThumbFinger2_L__LArm_Finger12_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetThumbFinger2_L__LArm_Finger12_PMM.ox" "fo4BO_FKOffsetThumbFinger2_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetThumbFinger2_L__LArm_Finger12_PMM.oy" "fo4BO_FKOffsetThumbFinger2_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetThumbFinger2_L__LArm_Finger12_PMM.oz" "fo4BO_FKOffsetThumbFinger2_L_addZ.i2"
+		;
+connectAttr "RArm_Finger12.fo4BoneOffset" "fo4BO_FKOffsetThumbFinger2_R__RArm_Finger12_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetThumbFinger2_R__RArm_Finger12_PMM.ox" "fo4BO_FKOffsetThumbFinger2_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetThumbFinger2_R__RArm_Finger12_PMM.oy" "fo4BO_FKOffsetThumbFinger2_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetThumbFinger2_R__RArm_Finger12_PMM.oz" "fo4BO_FKOffsetThumbFinger2_R_addZ.i2"
+		;
+connectAttr "LArm_Finger23.fo4BoneOffset" "fo4BO_FKOffsetIndexFinger3_L__LArm_Finger23_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetIndexFinger3_L__LArm_Finger23_PMM.ox" "fo4BO_FKOffsetIndexFinger3_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetIndexFinger3_L__LArm_Finger23_PMM.oy" "fo4BO_FKOffsetIndexFinger3_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetIndexFinger3_L__LArm_Finger23_PMM.oz" "fo4BO_FKOffsetIndexFinger3_L_addZ.i2"
+		;
+connectAttr "RArm_Finger23.fo4BoneOffset" "fo4BO_FKOffsetIndexFinger3_R__RArm_Finger23_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetIndexFinger3_R__RArm_Finger23_PMM.ox" "fo4BO_FKOffsetIndexFinger3_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetIndexFinger3_R__RArm_Finger23_PMM.oy" "fo4BO_FKOffsetIndexFinger3_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetIndexFinger3_R__RArm_Finger23_PMM.oz" "fo4BO_FKOffsetIndexFinger3_R_addZ.i2"
+		;
+connectAttr "LArm_Finger33.fo4BoneOffset" "fo4BO_FKOffsetMiddleFinger3_L__LArm_Finger33_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetMiddleFinger3_L__LArm_Finger33_PMM.ox" "fo4BO_FKOffsetMiddleFinger3_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetMiddleFinger3_L__LArm_Finger33_PMM.oy" "fo4BO_FKOffsetMiddleFinger3_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetMiddleFinger3_L__LArm_Finger33_PMM.oz" "fo4BO_FKOffsetMiddleFinger3_L_addZ.i2"
+		;
+connectAttr "RArm_Finger33.fo4BoneOffset" "fo4BO_FKOffsetMiddleFinger3_R__RArm_Finger33_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetMiddleFinger3_R__RArm_Finger33_PMM.ox" "fo4BO_FKOffsetMiddleFinger3_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetMiddleFinger3_R__RArm_Finger33_PMM.oy" "fo4BO_FKOffsetMiddleFinger3_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetMiddleFinger3_R__RArm_Finger33_PMM.oz" "fo4BO_FKOffsetMiddleFinger3_R_addZ.i2"
+		;
+connectAttr "LArm_Finger53.fo4BoneOffset" "fo4BO_FKOffsetPinkyFinger3_L__LArm_Finger53_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetPinkyFinger3_L__LArm_Finger53_PMM.ox" "fo4BO_FKOffsetPinkyFinger3_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetPinkyFinger3_L__LArm_Finger53_PMM.oy" "fo4BO_FKOffsetPinkyFinger3_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetPinkyFinger3_L__LArm_Finger53_PMM.oz" "fo4BO_FKOffsetPinkyFinger3_L_addZ.i2"
+		;
+connectAttr "RArm_Finger53.fo4BoneOffset" "fo4BO_FKOffsetPinkyFinger3_R__RArm_Finger53_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetPinkyFinger3_R__RArm_Finger53_PMM.ox" "fo4BO_FKOffsetPinkyFinger3_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetPinkyFinger3_R__RArm_Finger53_PMM.oy" "fo4BO_FKOffsetPinkyFinger3_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetPinkyFinger3_R__RArm_Finger53_PMM.oz" "fo4BO_FKOffsetPinkyFinger3_R_addZ.i2"
+		;
+connectAttr "LArm_Finger43.fo4BoneOffset" "fo4BO_FKOffsetRingFinger3_L__LArm_Finger43_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetRingFinger3_L__LArm_Finger43_PMM.ox" "fo4BO_FKOffsetRingFinger3_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetRingFinger3_L__LArm_Finger43_PMM.oy" "fo4BO_FKOffsetRingFinger3_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetRingFinger3_L__LArm_Finger43_PMM.oz" "fo4BO_FKOffsetRingFinger3_L_addZ.i2"
+		;
+connectAttr "RArm_Finger43.fo4BoneOffset" "fo4BO_FKOffsetRingFinger3_R__RArm_Finger43_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetRingFinger3_R__RArm_Finger43_PMM.ox" "fo4BO_FKOffsetRingFinger3_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetRingFinger3_R__RArm_Finger43_PMM.oy" "fo4BO_FKOffsetRingFinger3_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetRingFinger3_R__RArm_Finger43_PMM.oz" "fo4BO_FKOffsetRingFinger3_R_addZ.i2"
+		;
+connectAttr "LArm_Finger13.fo4BoneOffset" "fo4BO_FKOffsetThumbFinger3_L__LArm_Finger13_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetThumbFinger3_L__LArm_Finger13_PMM.ox" "fo4BO_FKOffsetThumbFinger3_L_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetThumbFinger3_L__LArm_Finger13_PMM.oy" "fo4BO_FKOffsetThumbFinger3_L_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetThumbFinger3_L__LArm_Finger13_PMM.oz" "fo4BO_FKOffsetThumbFinger3_L_addZ.i2"
+		;
+connectAttr "RArm_Finger13.fo4BoneOffset" "fo4BO_FKOffsetThumbFinger3_R__RArm_Finger13_PMM.ip"
+		;
+connectAttr "fo4BO_FKOffsetThumbFinger3_R__RArm_Finger13_PMM.ox" "fo4BO_FKOffsetThumbFinger3_R_addX.i2"
+		;
+connectAttr "fo4BO_FKOffsetThumbFinger3_R__RArm_Finger13_PMM.oy" "fo4BO_FKOffsetThumbFinger3_R_addY.i2"
+		;
+connectAttr "fo4BO_FKOffsetThumbFinger3_R__RArm_Finger13_PMM.oz" "fo4BO_FKOffsetThumbFinger3_R_addZ.i2"
+		;
+connectAttr "LArm_ForeArm2.fo4BoneOffset" "fo4BO_TwistForeArm2_L__LArm_ForeArm2_PMM.ip"
+		;
+connectAttr "LArm_Hand.fo4BoneOffset" "fo4BO_TwistForeArm2_L__LArm_Hand_PMM.ip";
+connectAttr "fo4BO_TwistForeArm2_L__LArm_ForeArm2_PMM.o" "fo4BO_TwistForeArm2_L_SUM.i3[0]"
+		;
+connectAttr "fo4BO_TwistForeArm2_L__LArm_Hand_PMM.o" "fo4BO_TwistForeArm2_L_SUM.i3[1]"
+		;
+connectAttr "TwistForeArm2_L_posMD.ox" "fo4BO_TwistForeArm2_L_addX.i1";
+connectAttr "fo4BO_TwistForeArm2_L_SUM.o3x" "fo4BO_TwistForeArm2_L_addX.i2";
+connectAttr "TwistForeArm2_L_posMD.oy" "fo4BO_TwistForeArm2_L_addY.i1";
+connectAttr "fo4BO_TwistForeArm2_L_SUM.o3y" "fo4BO_TwistForeArm2_L_addY.i2";
+connectAttr "TwistForeArm2_L_posMD.oz" "fo4BO_TwistForeArm2_L_addZ.i1";
+connectAttr "fo4BO_TwistForeArm2_L_SUM.o3z" "fo4BO_TwistForeArm2_L_addZ.i2";
+connectAttr "RArm_ForeArm2.fo4BoneOffset" "fo4BO_TwistForeArm2_R__RArm_ForeArm2_PMM.ip"
+		;
+connectAttr "RArm_Hand.fo4BoneOffset" "fo4BO_TwistForeArm2_R__RArm_Hand_PMM.ip";
+connectAttr "fo4BO_TwistForeArm2_R__RArm_ForeArm2_PMM.o" "fo4BO_TwistForeArm2_R_SUM.i3[0]"
+		;
+connectAttr "fo4BO_TwistForeArm2_R__RArm_Hand_PMM.o" "fo4BO_TwistForeArm2_R_SUM.i3[1]"
+		;
+connectAttr "TwistForeArm2_R_posMD.ox" "fo4BO_TwistForeArm2_R_addX.i1";
+connectAttr "fo4BO_TwistForeArm2_R_SUM.o3x" "fo4BO_TwistForeArm2_R_addX.i2";
+connectAttr "TwistForeArm2_R_posMD.oy" "fo4BO_TwistForeArm2_R_addY.i1";
+connectAttr "fo4BO_TwistForeArm2_R_SUM.o3y" "fo4BO_TwistForeArm2_R_addY.i2";
+connectAttr "TwistForeArm2_R_posMD.oz" "fo4BO_TwistForeArm2_R_addZ.i1";
+connectAttr "fo4BO_TwistForeArm2_R_SUM.o3z" "fo4BO_TwistForeArm2_R_addZ.i2";
+connectAttr "LArm_ForeArm2.fo4BoneOffset" "fo4BO_TwistForeArm3_L__LArm_ForeArm2_PMM.ip"
+		;
+connectAttr "LArm_ForeArm3.fo4BoneOffset" "fo4BO_TwistForeArm3_L__LArm_ForeArm3_PMM.ip"
+		;
+connectAttr "LArm_Hand.fo4BoneOffset" "fo4BO_TwistForeArm3_L__LArm_Hand_PMM.ip";
+connectAttr "fo4BO_TwistForeArm3_L__LArm_ForeArm2_PMM.o" "fo4BO_TwistForeArm3_L_SUM.i3[0]"
+		;
+connectAttr "fo4BO_TwistForeArm3_L__LArm_ForeArm3_PMM.o" "fo4BO_TwistForeArm3_L_SUM.i3[1]"
+		;
+connectAttr "fo4BO_TwistForeArm3_L__LArm_Hand_PMM.o" "fo4BO_TwistForeArm3_L_SUM.i3[2]"
+		;
+connectAttr "TwistForeArm3_L_posMD.ox" "fo4BO_TwistForeArm3_L_addX.i1";
+connectAttr "fo4BO_TwistForeArm3_L_SUM.o3x" "fo4BO_TwistForeArm3_L_addX.i2";
+connectAttr "TwistForeArm3_L_posMD.oy" "fo4BO_TwistForeArm3_L_addY.i1";
+connectAttr "fo4BO_TwistForeArm3_L_SUM.o3y" "fo4BO_TwistForeArm3_L_addY.i2";
+connectAttr "TwistForeArm3_L_posMD.oz" "fo4BO_TwistForeArm3_L_addZ.i1";
+connectAttr "fo4BO_TwistForeArm3_L_SUM.o3z" "fo4BO_TwistForeArm3_L_addZ.i2";
+connectAttr "RArm_ForeArm2.fo4BoneOffset" "fo4BO_TwistForeArm3_R__RArm_ForeArm2_PMM.ip"
+		;
+connectAttr "RArm_ForeArm3.fo4BoneOffset" "fo4BO_TwistForeArm3_R__RArm_ForeArm3_PMM.ip"
+		;
+connectAttr "RArm_Hand.fo4BoneOffset" "fo4BO_TwistForeArm3_R__RArm_Hand_PMM.ip";
+connectAttr "fo4BO_TwistForeArm3_R__RArm_ForeArm2_PMM.o" "fo4BO_TwistForeArm3_R_SUM.i3[0]"
+		;
+connectAttr "fo4BO_TwistForeArm3_R__RArm_ForeArm3_PMM.o" "fo4BO_TwistForeArm3_R_SUM.i3[1]"
+		;
+connectAttr "fo4BO_TwistForeArm3_R__RArm_Hand_PMM.o" "fo4BO_TwistForeArm3_R_SUM.i3[2]"
+		;
+connectAttr "TwistForeArm3_R_posMD.ox" "fo4BO_TwistForeArm3_R_addX.i1";
+connectAttr "fo4BO_TwistForeArm3_R_SUM.o3x" "fo4BO_TwistForeArm3_R_addX.i2";
+connectAttr "TwistForeArm3_R_posMD.oy" "fo4BO_TwistForeArm3_R_addY.i1";
+connectAttr "fo4BO_TwistForeArm3_R_SUM.o3y" "fo4BO_TwistForeArm3_R_addY.i2";
+connectAttr "TwistForeArm3_R_posMD.oz" "fo4BO_TwistForeArm3_R_addZ.i1";
+connectAttr "fo4BO_TwistForeArm3_R_SUM.o3z" "fo4BO_TwistForeArm3_R_addZ.i2";
+connectAttr "LArm_ForeArm1.fo4BoneOffset" "fo4BO_TwistUpperArm1_L__LArm_ForeArm1_PMM.ip"
+		;
+connectAttr "LArm_UpperTwist1.fo4BoneOffset" "fo4BO_TwistUpperArm1_L__LArm_UpperTwist1_PMM.ip"
+		;
+connectAttr "fo4BO_TwistUpperArm1_L__LArm_ForeArm1_PMM.o" "fo4BO_TwistUpperArm1_L_SUM.i3[0]"
+		;
+connectAttr "fo4BO_TwistUpperArm1_L__LArm_UpperTwist1_PMM.o" "fo4BO_TwistUpperArm1_L_SUM.i3[1]"
+		;
+connectAttr "TwistUpperArm1_L_posMD.ox" "fo4BO_TwistUpperArm1_L_addX.i1";
+connectAttr "fo4BO_TwistUpperArm1_L_SUM.o3x" "fo4BO_TwistUpperArm1_L_addX.i2";
+connectAttr "TwistUpperArm1_L_posMD.oy" "fo4BO_TwistUpperArm1_L_addY.i1";
+connectAttr "fo4BO_TwistUpperArm1_L_SUM.o3y" "fo4BO_TwistUpperArm1_L_addY.i2";
+connectAttr "TwistUpperArm1_L_posMD.oz" "fo4BO_TwistUpperArm1_L_addZ.i1";
+connectAttr "fo4BO_TwistUpperArm1_L_SUM.o3z" "fo4BO_TwistUpperArm1_L_addZ.i2";
+connectAttr "RArm_ForeArm1.fo4BoneOffset" "fo4BO_TwistUpperArm1_R__RArm_ForeArm1_PMM.ip"
+		;
+connectAttr "RArm_UpperTwist1.fo4BoneOffset" "fo4BO_TwistUpperArm1_R__RArm_UpperTwist1_PMM.ip"
+		;
+connectAttr "fo4BO_TwistUpperArm1_R__RArm_ForeArm1_PMM.o" "fo4BO_TwistUpperArm1_R_SUM.i3[0]"
+		;
+connectAttr "fo4BO_TwistUpperArm1_R__RArm_UpperTwist1_PMM.o" "fo4BO_TwistUpperArm1_R_SUM.i3[1]"
+		;
+connectAttr "TwistUpperArm1_R_posMD.ox" "fo4BO_TwistUpperArm1_R_addX.i1";
+connectAttr "fo4BO_TwistUpperArm1_R_SUM.o3x" "fo4BO_TwistUpperArm1_R_addX.i2";
+connectAttr "TwistUpperArm1_R_posMD.oy" "fo4BO_TwistUpperArm1_R_addY.i1";
+connectAttr "fo4BO_TwistUpperArm1_R_SUM.o3y" "fo4BO_TwistUpperArm1_R_addY.i2";
+connectAttr "TwistUpperArm1_R_posMD.oz" "fo4BO_TwistUpperArm1_R_addZ.i1";
+connectAttr "fo4BO_TwistUpperArm1_R_SUM.o3z" "fo4BO_TwistUpperArm1_R_addZ.i2";
+connectAttr "LArm_ForeArm1.fo4BoneOffset" "fo4BO_TwistUpperArm2_L__LArm_ForeArm1_PMM.ip"
+		;
+connectAttr "LArm_UpperTwist1.fo4BoneOffset" "fo4BO_TwistUpperArm2_L__LArm_UpperTwist1_PMM.ip"
+		;
+connectAttr "LArm_UpperTwist2.fo4BoneOffset" "fo4BO_TwistUpperArm2_L__LArm_UpperTwist2_PMM.ip"
+		;
+connectAttr "fo4BO_TwistUpperArm2_L__LArm_ForeArm1_PMM.o" "fo4BO_TwistUpperArm2_L_SUM.i3[0]"
+		;
+connectAttr "fo4BO_TwistUpperArm2_L__LArm_UpperTwist1_PMM.o" "fo4BO_TwistUpperArm2_L_SUM.i3[1]"
+		;
+connectAttr "fo4BO_TwistUpperArm2_L__LArm_UpperTwist2_PMM.o" "fo4BO_TwistUpperArm2_L_SUM.i3[2]"
+		;
+connectAttr "TwistUpperArm2_L_posMD.ox" "fo4BO_TwistUpperArm2_L_addX.i1";
+connectAttr "fo4BO_TwistUpperArm2_L_SUM.o3x" "fo4BO_TwistUpperArm2_L_addX.i2";
+connectAttr "TwistUpperArm2_L_posMD.oy" "fo4BO_TwistUpperArm2_L_addY.i1";
+connectAttr "fo4BO_TwistUpperArm2_L_SUM.o3y" "fo4BO_TwistUpperArm2_L_addY.i2";
+connectAttr "TwistUpperArm2_L_posMD.oz" "fo4BO_TwistUpperArm2_L_addZ.i1";
+connectAttr "fo4BO_TwistUpperArm2_L_SUM.o3z" "fo4BO_TwistUpperArm2_L_addZ.i2";
+connectAttr "RArm_ForeArm1.fo4BoneOffset" "fo4BO_TwistUpperArm2_R__RArm_ForeArm1_PMM.ip"
+		;
+connectAttr "RArm_UpperTwist1.fo4BoneOffset" "fo4BO_TwistUpperArm2_R__RArm_UpperTwist1_PMM.ip"
+		;
+connectAttr "RArm_UpperTwist2.fo4BoneOffset" "fo4BO_TwistUpperArm2_R__RArm_UpperTwist2_PMM.ip"
+		;
+connectAttr "fo4BO_TwistUpperArm2_R__RArm_ForeArm1_PMM.o" "fo4BO_TwistUpperArm2_R_SUM.i3[0]"
+		;
+connectAttr "fo4BO_TwistUpperArm2_R__RArm_UpperTwist1_PMM.o" "fo4BO_TwistUpperArm2_R_SUM.i3[1]"
+		;
+connectAttr "fo4BO_TwistUpperArm2_R__RArm_UpperTwist2_PMM.o" "fo4BO_TwistUpperArm2_R_SUM.i3[2]"
+		;
+connectAttr "TwistUpperArm2_R_posMD.ox" "fo4BO_TwistUpperArm2_R_addX.i1";
+connectAttr "fo4BO_TwistUpperArm2_R_SUM.o3x" "fo4BO_TwistUpperArm2_R_addX.i2";
+connectAttr "TwistUpperArm2_R_posMD.oy" "fo4BO_TwistUpperArm2_R_addY.i1";
+connectAttr "fo4BO_TwistUpperArm2_R_SUM.o3y" "fo4BO_TwistUpperArm2_R_addY.i2";
+connectAttr "TwistUpperArm2_R_posMD.oz" "fo4BO_TwistUpperArm2_R_addZ.i1";
+connectAttr "fo4BO_TwistUpperArm2_R_SUM.o3z" "fo4BO_TwistUpperArm2_R_addZ.i2";
+connectAttr "Back_Armor.fo4BoneOffset" "fo4BO_OffsetBackArmor_M__Back_Armor_PMM.ip"
+		;
+connectAttr "fo4BO_OffsetBackArmor_M__Back_Armor_PMM.ox" "fo4BO_OffsetBackArmor_M_addX.i2"
+		;
+connectAttr "fo4BO_OffsetBackArmor_M__Back_Armor_PMM.oy" "fo4BO_OffsetBackArmor_M_addY.i2"
+		;
+connectAttr "fo4BO_OffsetBackArmor_M__Back_Armor_PMM.oz" "fo4BO_OffsetBackArmor_M_addZ.i2"
+		;
+connectAttr "LLeg_Calf_Armor1.fo4BoneOffset" "fo4BO_OffsetCalfArmor1_L__LLeg_Calf_Armor1_PMM.ip"
+		;
+connectAttr "fo4BO_OffsetCalfArmor1_L__LLeg_Calf_Armor1_PMM.ox" "fo4BO_OffsetCalfArmor1_L_addX.i2"
+		;
+connectAttr "fo4BO_OffsetCalfArmor1_L__LLeg_Calf_Armor1_PMM.oy" "fo4BO_OffsetCalfArmor1_L_addY.i2"
+		;
+connectAttr "fo4BO_OffsetCalfArmor1_L__LLeg_Calf_Armor1_PMM.oz" "fo4BO_OffsetCalfArmor1_L_addZ.i2"
+		;
+connectAttr "RLeg_Calf_Armor1.fo4BoneOffset" "fo4BO_OffsetCalfArmor1_R__RLeg_Calf_Armor1_PMM.ip"
+		;
+connectAttr "fo4BO_OffsetCalfArmor1_R__RLeg_Calf_Armor1_PMM.ox" "fo4BO_OffsetCalfArmor1_R_addX.i2"
+		;
+connectAttr "fo4BO_OffsetCalfArmor1_R__RLeg_Calf_Armor1_PMM.oy" "fo4BO_OffsetCalfArmor1_R_addY.i2"
+		;
+connectAttr "fo4BO_OffsetCalfArmor1_R__RLeg_Calf_Armor1_PMM.oz" "fo4BO_OffsetCalfArmor1_R_addZ.i2"
+		;
+connectAttr "LLeg_Calf_Armor2.fo4BoneOffset" "fo4BO_OffsetCalfArmor2_L__LLeg_Calf_Armor2_PMM.ip"
+		;
+connectAttr "fo4BO_OffsetCalfArmor2_L__LLeg_Calf_Armor2_PMM.ox" "fo4BO_OffsetCalfArmor2_L_addX.i2"
+		;
+connectAttr "fo4BO_OffsetCalfArmor2_L__LLeg_Calf_Armor2_PMM.oy" "fo4BO_OffsetCalfArmor2_L_addY.i2"
+		;
+connectAttr "fo4BO_OffsetCalfArmor2_L__LLeg_Calf_Armor2_PMM.oz" "fo4BO_OffsetCalfArmor2_L_addZ.i2"
+		;
+connectAttr "RLeg_Calf_Armor2.fo4BoneOffset" "fo4BO_OffsetCalfArmor2_R__RLeg_Calf_Armor2_PMM.ip"
+		;
+connectAttr "fo4BO_OffsetCalfArmor2_R__RLeg_Calf_Armor2_PMM.ox" "fo4BO_OffsetCalfArmor2_R_addX.i2"
+		;
+connectAttr "fo4BO_OffsetCalfArmor2_R__RLeg_Calf_Armor2_PMM.oy" "fo4BO_OffsetCalfArmor2_R_addY.i2"
+		;
+connectAttr "fo4BO_OffsetCalfArmor2_R__RLeg_Calf_Armor2_PMM.oz" "fo4BO_OffsetCalfArmor2_R_addZ.i2"
+		;
+connectAttr "LArm_ForeArm_Armor.fo4BoneOffset" "fo4BO_OffsetForeArmArmor_L__LArm_ForeArm_Armor_PMM.ip"
+		;
+connectAttr "fo4BO_OffsetForeArmArmor_L__LArm_ForeArm_Armor_PMM.ox" "fo4BO_OffsetForeArmArmor_L_addX.i2"
+		;
+connectAttr "fo4BO_OffsetForeArmArmor_L__LArm_ForeArm_Armor_PMM.oy" "fo4BO_OffsetForeArmArmor_L_addY.i2"
+		;
+connectAttr "fo4BO_OffsetForeArmArmor_L__LArm_ForeArm_Armor_PMM.oz" "fo4BO_OffsetForeArmArmor_L_addZ.i2"
+		;
+connectAttr "RArm_ForeArm_Armor.fo4BoneOffset" "fo4BO_OffsetForeArmArmor_R__RArm_ForeArm_Armor_PMM.ip"
+		;
+connectAttr "fo4BO_OffsetForeArmArmor_R__RArm_ForeArm_Armor_PMM.ox" "fo4BO_OffsetForeArmArmor_R_addX.i2"
+		;
+connectAttr "fo4BO_OffsetForeArmArmor_R__RArm_ForeArm_Armor_PMM.oy" "fo4BO_OffsetForeArmArmor_R_addY.i2"
+		;
+connectAttr "fo4BO_OffsetForeArmArmor_R__RArm_ForeArm_Armor_PMM.oz" "fo4BO_OffsetForeArmArmor_R_addZ.i2"
+		;
+connectAttr "Helmet_Armor.fo4BoneOffset" "fo4BO_OffsetHelmetArmor_M__Helmet_Armor_PMM.ip"
+		;
+connectAttr "fo4BO_OffsetHelmetArmor_M__Helmet_Armor_PMM.ox" "fo4BO_OffsetHelmetArmor_M_addX.i2"
+		;
+connectAttr "fo4BO_OffsetHelmetArmor_M__Helmet_Armor_PMM.oy" "fo4BO_OffsetHelmetArmor_M_addY.i2"
+		;
+connectAttr "fo4BO_OffsetHelmetArmor_M__Helmet_Armor_PMM.oz" "fo4BO_OffsetHelmetArmor_M_addZ.i2"
+		;
+connectAttr "Pauldron_Armor.fo4BoneOffset" "fo4BO_OffsetPauldronArmor_M__Pauldron_Armor_PMM.ip"
+		;
+connectAttr "fo4BO_OffsetPauldronArmor_M__Pauldron_Armor_PMM.ox" "fo4BO_OffsetPauldronArmor_M_addX.i2"
+		;
+connectAttr "fo4BO_OffsetPauldronArmor_M__Pauldron_Armor_PMM.oy" "fo4BO_OffsetPauldronArmor_M_addY.i2"
+		;
+connectAttr "fo4BO_OffsetPauldronArmor_M__Pauldron_Armor_PMM.oz" "fo4BO_OffsetPauldronArmor_M_addZ.i2"
+		;
+connectAttr "PipboyBone.fo4BoneOffset" "fo4BO_OffsetPipboyBone_L__PipboyBone_PMM.ip"
+		;
+connectAttr "fo4BO_OffsetPipboyBone_L__PipboyBone_PMM.ox" "fo4BO_OffsetPipboyBone_L_addX.i2"
+		;
+connectAttr "fo4BO_OffsetPipboyBone_L__PipboyBone_PMM.oy" "fo4BO_OffsetPipboyBone_L_addY.i2"
+		;
+connectAttr "fo4BO_OffsetPipboyBone_L__PipboyBone_PMM.oz" "fo4BO_OffsetPipboyBone_L_addZ.i2"
+		;
+connectAttr "Tank_Armor.fo4BoneOffset" "fo4BO_OffsetTankArmor_M__Tank_Armor_PMM.ip"
+		;
+connectAttr "fo4BO_OffsetTankArmor_M__Tank_Armor_PMM.ox" "fo4BO_OffsetTankArmor_M_addX.i2"
+		;
+connectAttr "fo4BO_OffsetTankArmor_M__Tank_Armor_PMM.oy" "fo4BO_OffsetTankArmor_M_addY.i2"
+		;
+connectAttr "fo4BO_OffsetTankArmor_M__Tank_Armor_PMM.oz" "fo4BO_OffsetTankArmor_M_addZ.i2"
+		;
+connectAttr "LLeg_Thigh_Armor.fo4BoneOffset" "fo4BO_OffsetThighArmor_L__LLeg_Thigh_Armor_PMM.ip"
+		;
+connectAttr "fo4BO_OffsetThighArmor_L__LLeg_Thigh_Armor_PMM.ox" "fo4BO_OffsetThighArmor_L_addX.i2"
+		;
+connectAttr "fo4BO_OffsetThighArmor_L__LLeg_Thigh_Armor_PMM.oy" "fo4BO_OffsetThighArmor_L_addY.i2"
+		;
+connectAttr "fo4BO_OffsetThighArmor_L__LLeg_Thigh_Armor_PMM.oz" "fo4BO_OffsetThighArmor_L_addZ.i2"
+		;
+connectAttr "RLeg_Thigh_Armor.fo4BoneOffset" "fo4BO_OffsetThighArmor_R__RLeg_Thigh_Armor_PMM.ip"
+		;
+connectAttr "fo4BO_OffsetThighArmor_R__RLeg_Thigh_Armor_PMM.ox" "fo4BO_OffsetThighArmor_R_addX.i2"
+		;
+connectAttr "fo4BO_OffsetThighArmor_R__RLeg_Thigh_Armor_PMM.oy" "fo4BO_OffsetThighArmor_R_addY.i2"
+		;
+connectAttr "fo4BO_OffsetThighArmor_R__RLeg_Thigh_Armor_PMM.oz" "fo4BO_OffsetThighArmor_R_addZ.i2"
+		;
+connectAttr "LArm_UpperArm_Armor.fo4BoneOffset" "fo4BO_OffsetUpperArmArmor_L__LArm_UpperArm_Armor_PMM.ip"
+		;
+connectAttr "fo4BO_OffsetUpperArmArmor_L__LArm_UpperArm_Armor_PMM.ox" "fo4BO_OffsetUpperArmArmor_L_addX.i2"
+		;
+connectAttr "fo4BO_OffsetUpperArmArmor_L__LArm_UpperArm_Armor_PMM.oy" "fo4BO_OffsetUpperArmArmor_L_addY.i2"
+		;
+connectAttr "fo4BO_OffsetUpperArmArmor_L__LArm_UpperArm_Armor_PMM.oz" "fo4BO_OffsetUpperArmArmor_L_addZ.i2"
+		;
+connectAttr "RArm_UpperArm_Armor.fo4BoneOffset" "fo4BO_OffsetUpperArmArmor_R__RArm_UpperArm_Armor_PMM.ip"
+		;
+connectAttr "fo4BO_OffsetUpperArmArmor_R__RArm_UpperArm_Armor_PMM.ox" "fo4BO_OffsetUpperArmArmor_R_addX.i2"
+		;
+connectAttr "fo4BO_OffsetUpperArmArmor_R__RArm_UpperArm_Armor_PMM.oy" "fo4BO_OffsetUpperArmArmor_R_addY.i2"
+		;
+connectAttr "fo4BO_OffsetUpperArmArmor_R__RArm_UpperArm_Armor_PMM.oz" "fo4BO_OffsetUpperArmArmor_R_addZ.i2"
+		;
+connectAttr "Pelvis.fo4BoneOffset" "fo4BO_IKXOffsetHip_R__Pelvis_PMM.ip";
+connectAttr "fo4BO_IKXOffsetHip_R__Pelvis_liveMM.o" "fo4BO_IKXOffsetHip_R__Pelvis_PMM.im"
+		;
+connectAttr "COM.wm" "fo4BO_IKXOffsetHip_R__Pelvis_liveMM.i[0]";
+connectAttr "IKParentConstraintHip_R.wim" "fo4BO_IKXOffsetHip_R__Pelvis_liveMM.i[1]"
+		;
+connectAttr "RLeg_Thigh.fo4BoneOffset" "fo4BO_IKXOffsetHip_R__RLeg_Thigh_PMM.ip"
+		;
+connectAttr "fo4BO_IKXOffsetHip_R__RLeg_Thigh_liveMM.o" "fo4BO_IKXOffsetHip_R__RLeg_Thigh_PMM.im"
+		;
+connectAttr "Pelvis.wm" "fo4BO_IKXOffsetHip_R__RLeg_Thigh_liveMM.i[0]";
+connectAttr "IKParentConstraintHip_R.wim" "fo4BO_IKXOffsetHip_R__RLeg_Thigh_liveMM.i[1]"
+		;
+connectAttr "fo4BO_IKXOffsetHip_R__Pelvis_PMM.o" "fo4BO_IKXOffsetHip_R_SUM.i3[0]"
+		;
+connectAttr "fo4BO_IKXOffsetHip_R__RLeg_Thigh_PMM.o" "fo4BO_IKXOffsetHip_R_SUM.i3[1]"
+		;
+connectAttr "fo4BO_IKXOffsetHip_R_SUM.o3x" "fo4BO_IKXOffsetHip_R_addX.i2";
+connectAttr "fo4BO_IKXOffsetHip_R_SUM.o3y" "fo4BO_IKXOffsetHip_R_addY.i2";
+connectAttr "fo4BO_IKXOffsetHip_R_SUM.o3z" "fo4BO_IKXOffsetHip_R_addZ.i2";
+connectAttr "LLeg_Thigh.fo4BoneOffset" "fo4BO_IKXOffsetHip_L__LLeg_Thigh_PMM.ip"
+		;
+connectAttr "fo4BO_IKXOffsetHip_L__LLeg_Thigh_liveMM.o" "fo4BO_IKXOffsetHip_L__LLeg_Thigh_PMM.im"
+		;
+connectAttr "Pelvis.wm" "fo4BO_IKXOffsetHip_L__LLeg_Thigh_liveMM.i[0]";
+connectAttr "IKParentConstraintHip_L.wim" "fo4BO_IKXOffsetHip_L__LLeg_Thigh_liveMM.i[1]"
+		;
+connectAttr "Pelvis.fo4BoneOffset" "fo4BO_IKXOffsetHip_L__Pelvis_PMM.ip";
+connectAttr "fo4BO_IKXOffsetHip_L__Pelvis_liveMM.o" "fo4BO_IKXOffsetHip_L__Pelvis_PMM.im"
+		;
+connectAttr "COM.wm" "fo4BO_IKXOffsetHip_L__Pelvis_liveMM.i[0]";
+connectAttr "IKParentConstraintHip_L.wim" "fo4BO_IKXOffsetHip_L__Pelvis_liveMM.i[1]"
+		;
+connectAttr "fo4BO_IKXOffsetHip_L__LLeg_Thigh_PMM.o" "fo4BO_IKXOffsetHip_L_SUM.i3[0]"
+		;
+connectAttr "fo4BO_IKXOffsetHip_L__Pelvis_PMM.o" "fo4BO_IKXOffsetHip_L_SUM.i3[1]"
+		;
+connectAttr "fo4BO_IKXOffsetHip_L_SUM.o3x" "fo4BO_IKXOffsetHip_L_addX.i2";
+connectAttr "fo4BO_IKXOffsetHip_L_SUM.o3y" "fo4BO_IKXOffsetHip_L_addY.i2";
+connectAttr "fo4BO_IKXOffsetHip_L_SUM.o3z" "fo4BO_IKXOffsetHip_L_addZ.i2";
+connectAttr "RLeg_Calf.fo4BoneOffset" "fo4BO_IKXKnee_R__RLeg_Calf_PMM.ip";
+connectAttr "fo4BO_IKXKnee_R__RLeg_Calf_PMM.ox" "fo4BO_IKXKnee_R_addX.i2";
+connectAttr "fo4BO_IKXKnee_R__RLeg_Calf_PMM.oy" "fo4BO_IKXKnee_R_addY.i2";
+connectAttr "fo4BO_IKXKnee_R__RLeg_Calf_PMM.oz" "fo4BO_IKXKnee_R_addZ.i2";
+connectAttr "LLeg_Calf.fo4BoneOffset" "fo4BO_IKXKnee_L__LLeg_Calf_PMM.ip";
+connectAttr "fo4BO_IKXKnee_L__LLeg_Calf_PMM.ox" "fo4BO_IKXKnee_L_addX.i2";
+connectAttr "fo4BO_IKXKnee_L__LLeg_Calf_PMM.oy" "fo4BO_IKXKnee_L_addY.i2";
+connectAttr "fo4BO_IKXKnee_L__LLeg_Calf_PMM.oz" "fo4BO_IKXKnee_L_addZ.i2";
+connectAttr "RLeg_Foot.fo4BoneOffset" "fo4BO_IKXAnkle_R__RLeg_Foot_PMM.ip";
+connectAttr "fo4BO_IKXAnkle_R__RLeg_Foot_PMM.ox" "fo4BO_IKXAnkle_R_addX.i2";
+connectAttr "fo4BO_IKXAnkle_R__RLeg_Foot_PMM.oy" "fo4BO_IKXAnkle_R_addY.i2";
+connectAttr "fo4BO_IKXAnkle_R__RLeg_Foot_PMM.oz" "fo4BO_IKXAnkle_R_addZ.i2";
+connectAttr "LLeg_Foot.fo4BoneOffset" "fo4BO_IKXAnkle_L__LLeg_Foot_PMM.ip";
+connectAttr "fo4BO_IKXAnkle_L__LLeg_Foot_PMM.ox" "fo4BO_IKXAnkle_L_addX.i2";
+connectAttr "fo4BO_IKXAnkle_L__LLeg_Foot_PMM.oy" "fo4BO_IKXAnkle_L_addY.i2";
+connectAttr "fo4BO_IKXAnkle_L__LLeg_Foot_PMM.oz" "fo4BO_IKXAnkle_L_addZ.i2";
+connectAttr "RArm_UpperArm.fo4BoneOffset" "fo4BO_IKXOffsetShoulder_R__RArm_UpperArm_PMM.ip"
+		;
+connectAttr "fo4BO_IKXOffsetShoulder_R__RArm_UpperArm_PMM.ox" "fo4BO_IKXOffsetShoulder_R_addX.i2"
+		;
+connectAttr "fo4BO_IKXOffsetShoulder_R__RArm_UpperArm_PMM.oy" "fo4BO_IKXOffsetShoulder_R_addY.i2"
+		;
+connectAttr "fo4BO_IKXOffsetShoulder_R__RArm_UpperArm_PMM.oz" "fo4BO_IKXOffsetShoulder_R_addZ.i2"
+		;
+connectAttr "LArm_UpperArm.fo4BoneOffset" "fo4BO_IKXOffsetShoulder_L__LArm_UpperArm_PMM.ip"
+		;
+connectAttr "fo4BO_IKXOffsetShoulder_L__LArm_UpperArm_PMM.ox" "fo4BO_IKXOffsetShoulder_L_addX.i2"
+		;
+connectAttr "fo4BO_IKXOffsetShoulder_L__LArm_UpperArm_PMM.oy" "fo4BO_IKXOffsetShoulder_L_addY.i2"
+		;
+connectAttr "fo4BO_IKXOffsetShoulder_L__LArm_UpperArm_PMM.oz" "fo4BO_IKXOffsetShoulder_L_addZ.i2"
+		;
+connectAttr "RArm_ForeArm1.fo4BoneOffset" "fo4BO_IKXElbow_R__RArm_ForeArm1_PMM.ip"
+		;
+connectAttr "fo4BO_IKXElbow_R__RArm_ForeArm1_PMM.ox" "fo4BO_IKXElbow_R_addX.i2";
+connectAttr "fo4BO_IKXElbow_R__RArm_ForeArm1_PMM.oy" "fo4BO_IKXElbow_R_addY.i2";
+connectAttr "fo4BO_IKXElbow_R__RArm_ForeArm1_PMM.oz" "fo4BO_IKXElbow_R_addZ.i2";
+connectAttr "LArm_ForeArm1.fo4BoneOffset" "fo4BO_IKXElbow_L__LArm_ForeArm1_PMM.ip"
+		;
+connectAttr "fo4BO_IKXElbow_L__LArm_ForeArm1_PMM.ox" "fo4BO_IKXElbow_L_addX.i2";
+connectAttr "fo4BO_IKXElbow_L__LArm_ForeArm1_PMM.oy" "fo4BO_IKXElbow_L_addY.i2";
+connectAttr "fo4BO_IKXElbow_L__LArm_ForeArm1_PMM.oz" "fo4BO_IKXElbow_L_addZ.i2";
+connectAttr "RArm_Hand.fo4BoneOffset" "fo4BO_IKXWrist_R__RArm_Hand_PMM.ip";
+connectAttr "fo4BO_IKXWrist_R__RArm_Hand_PMM.ox" "fo4BO_IKXWrist_R_addX.i2";
+connectAttr "fo4BO_IKXWrist_R__RArm_Hand_PMM.oy" "fo4BO_IKXWrist_R_addY.i2";
+connectAttr "fo4BO_IKXWrist_R__RArm_Hand_PMM.oz" "fo4BO_IKXWrist_R_addZ.i2";
+connectAttr "LArm_Hand.fo4BoneOffset" "fo4BO_IKXWrist_L__LArm_Hand_PMM.ip";
+connectAttr "fo4BO_IKXWrist_L__LArm_Hand_PMM.ox" "fo4BO_IKXWrist_L_addX.i2";
+connectAttr "fo4BO_IKXWrist_L__LArm_Hand_PMM.oy" "fo4BO_IKXWrist_L_addY.i2";
+connectAttr "fo4BO_IKXWrist_L__LArm_Hand_PMM.oz" "fo4BO_IKXWrist_L_addZ.i2";
+connectAttr "fo4BO_IKXKnee_R__RLeg_Calf_PMM.ox" "fo4BO_StretchLeg_R_Knee_R_signed.i1"
+		;
+connectAttr "fo4BO_IKXAnkle_R__RLeg_Foot_PMM.ox" "fo4BO_StretchLeg_R_Ankle_R_signed.i1"
+		;
+connectAttr "fo4BO_StretchLeg_R_Knee_R_signed.o" "fo4BO_StretchLeg_R_change.i1";
+connectAttr "fo4BO_StretchLeg_R_Ankle_R_signed.o" "fo4BO_StretchLeg_R_change.i2"
+		;
+connectAttr "fo4BO_StretchLeg_R_change.o" "fo4BO_StretchLeg_R_changeNeg.i1";
+connectAttr "IKdistanceLeg_RShape.d" "fo4BO_StretchLeg_R_distanceIn.i1";
+connectAttr "fo4BO_StretchLeg_R_changeNeg.o" "fo4BO_StretchLeg_R_distanceIn.i2";
+connectAttr "IKmessureBlendAntiPopLeg_R.o" "fo4BO_StretchLeg_R_distanceOut.i1";
+connectAttr "fo4BO_StretchLeg_R_change.o" "fo4BO_StretchLeg_R_distanceOut.i2";
+connectAttr "fo4BO_StretchLeg_R_change.o" "fo4BO_StretchLeg_R_clamp.i2";
+connectAttr "fo4BO_StretchLeg_R_change.o" "fo4BO_StretchLeg_R_div.i2";
+connectAttr "fo4BO_IKXKnee_L__LLeg_Calf_PMM.ox" "fo4BO_StretchLeg_L_Knee_L_signed.i1"
+		;
+connectAttr "fo4BO_IKXAnkle_L__LLeg_Foot_PMM.ox" "fo4BO_StretchLeg_L_Ankle_L_signed.i1"
+		;
+connectAttr "fo4BO_StretchLeg_L_Knee_L_signed.o" "fo4BO_StretchLeg_L_change.i1";
+connectAttr "fo4BO_StretchLeg_L_Ankle_L_signed.o" "fo4BO_StretchLeg_L_change.i2"
+		;
+connectAttr "fo4BO_StretchLeg_L_change.o" "fo4BO_StretchLeg_L_changeNeg.i1";
+connectAttr "IKdistanceLeg_LShape.d" "fo4BO_StretchLeg_L_distanceIn.i1";
+connectAttr "fo4BO_StretchLeg_L_changeNeg.o" "fo4BO_StretchLeg_L_distanceIn.i2";
+connectAttr "IKmessureBlendAntiPopLeg_L.o" "fo4BO_StretchLeg_L_distanceOut.i1";
+connectAttr "fo4BO_StretchLeg_L_change.o" "fo4BO_StretchLeg_L_distanceOut.i2";
+connectAttr "fo4BO_StretchLeg_L_change.o" "fo4BO_StretchLeg_L_clamp.i2";
+connectAttr "fo4BO_StretchLeg_L_change.o" "fo4BO_StretchLeg_L_div.i2";
+connectAttr "fo4BO_IKXElbow_R__RArm_ForeArm1_PMM.ox" "fo4BO_StretchArm_R_Elbow_R_signed.i1"
+		;
+connectAttr "fo4BO_IKXWrist_R__RArm_Hand_PMM.ox" "fo4BO_StretchArm_R_Wrist_R_signed.i1"
+		;
+connectAttr "fo4BO_StretchArm_R_Elbow_R_signed.o" "fo4BO_StretchArm_R_change.i1"
+		;
+connectAttr "fo4BO_StretchArm_R_Wrist_R_signed.o" "fo4BO_StretchArm_R_change.i2"
+		;
+connectAttr "fo4BO_StretchArm_R_change.o" "fo4BO_StretchArm_R_changeNeg.i1";
+connectAttr "IKdistanceArm_RShape.d" "fo4BO_StretchArm_R_distanceIn.i1";
+connectAttr "fo4BO_StretchArm_R_changeNeg.o" "fo4BO_StretchArm_R_distanceIn.i2";
+connectAttr "IKmessureBlendAntiPopArm_R.o" "fo4BO_StretchArm_R_distanceOut.i1";
+connectAttr "fo4BO_StretchArm_R_change.o" "fo4BO_StretchArm_R_distanceOut.i2";
+connectAttr "fo4BO_StretchArm_R_change.o" "fo4BO_StretchArm_R_clamp.i2";
+connectAttr "fo4BO_StretchArm_R_change.o" "fo4BO_StretchArm_R_div.i2";
+connectAttr "fo4BO_IKXElbow_L__LArm_ForeArm1_PMM.ox" "fo4BO_StretchArm_L_Elbow_L_signed.i1"
+		;
+connectAttr "fo4BO_IKXWrist_L__LArm_Hand_PMM.ox" "fo4BO_StretchArm_L_Wrist_L_signed.i1"
+		;
+connectAttr "fo4BO_StretchArm_L_Elbow_L_signed.o" "fo4BO_StretchArm_L_change.i1"
+		;
+connectAttr "fo4BO_StretchArm_L_Wrist_L_signed.o" "fo4BO_StretchArm_L_change.i2"
+		;
+connectAttr "fo4BO_StretchArm_L_change.o" "fo4BO_StretchArm_L_changeNeg.i1";
+connectAttr "IKdistanceArm_LShape.d" "fo4BO_StretchArm_L_distanceIn.i1";
+connectAttr "fo4BO_StretchArm_L_changeNeg.o" "fo4BO_StretchArm_L_distanceIn.i2";
+connectAttr "IKmessureBlendAntiPopArm_L.o" "fo4BO_StretchArm_L_distanceOut.i1";
+connectAttr "fo4BO_StretchArm_L_change.o" "fo4BO_StretchArm_L_distanceOut.i2";
+connectAttr "fo4BO_StretchArm_L_change.o" "fo4BO_StretchArm_L_clamp.i2";
+connectAttr "fo4BO_StretchArm_L_change.o" "fo4BO_StretchArm_L_div.i2";
+connectAttr "RLeg_Thigh.fo4BoneOffsetX" "fo4BO_LegSolve_R_hip_addX.i2";
+connectAttr "RLeg_Thigh.fo4BoneOffsetY" "fo4BO_LegSolve_R_hip_addY.i2";
+connectAttr "RLeg_Thigh.fo4BoneOffsetZ" "fo4BO_LegSolve_R_hip_addZ.i2";
+connectAttr "RLeg_Calf.fo4BoneOffset" "fo4BO_LegSolve_R_kneeVec_PMM.ip";
+connectAttr "fo4BO_LegSolve_R_kneeVec_PMM.ox" "fo4BO_LegSolve_R_hipCarryKnee_addX.i2"
+		;
+connectAttr "fo4BO_LegSolve_R_kneeVec_PMM.oy" "fo4BO_LegSolve_R_hipCarryKnee_addY.i2"
+		;
+connectAttr "fo4BO_LegSolve_R_kneeVec_PMM.oz" "fo4BO_LegSolve_R_hipCarryKnee_addZ.i2"
+		;
+connectAttr "fo4BO_LegSolve_R_thigh_restX.o" "fo4BO_LegSolve_R_thigh_len.p1x";
+connectAttr "fo4BO_LegSolve_R_thigh_restY.o" "fo4BO_LegSolve_R_thigh_len.p1y";
+connectAttr "fo4BO_LegSolve_R_thigh_restZ.o" "fo4BO_LegSolve_R_thigh_len.p1z";
+connectAttr "RLeg_Calf.fo4BoneOffsetX" "fo4BO_LegSolve_R_thigh_restX.i2";
+connectAttr "RLeg_Calf.fo4BoneOffsetY" "fo4BO_LegSolve_R_thigh_restY.i2";
+connectAttr "RLeg_Calf.fo4BoneOffsetZ" "fo4BO_LegSolve_R_thigh_restZ.i2";
+connectAttr "fo4BO_LegSolve_R_calf_restX.o" "fo4BO_LegSolve_R_calf_len.p1x";
+connectAttr "fo4BO_LegSolve_R_calf_restY.o" "fo4BO_LegSolve_R_calf_len.p1y";
+connectAttr "fo4BO_LegSolve_R_calf_restZ.o" "fo4BO_LegSolve_R_calf_len.p1z";
+connectAttr "RLeg_Foot.fo4BoneOffsetX" "fo4BO_LegSolve_R_calf_restX.i2";
+connectAttr "RLeg_Foot.fo4BoneOffsetY" "fo4BO_LegSolve_R_calf_restY.i2";
+connectAttr "RLeg_Foot.fo4BoneOffsetZ" "fo4BO_LegSolve_R_calf_restZ.i2";
+connectAttr "fo4BO_LegSolve_R_thigh_len.d" "fo4BO_LegSolve_R_reachMax.i1";
+connectAttr "fo4BO_LegSolve_R_calf_len.d" "fo4BO_LegSolve_R_reachMax.i2";
+connectAttr "fo4BO_LegSolve_R_reachMax.o" "fo4BO_LegSolve_R_reachMax_change.i1";
+connectAttr "fo4BO_LegSolve_R_reachMax_change.o" "fo4BO_LegSolve_R_reachMax_value.i2"
+		;
+connectAttr "fo4BO_LegSolve_R_thigh_len.d" "fo4BO_LegSolve_R_reachMin.p1x";
+connectAttr "fo4BO_LegSolve_R_calf_len.d" "fo4BO_LegSolve_R_reachMin.p2x";
+connectAttr "fo4BO_LegSolve_R_reachMin.d" "fo4BO_LegSolve_R_reachMin_change.i1";
+connectAttr "fo4BO_LegSolve_R_reachMin_change.o" "fo4BO_LegSolve_R_reachMin_value.i2"
+		;
+connectAttr "fo4BO_LegSolve_R_thigh_len.d" "fo4BO_LegSolve_R_l1sq.i1";
+connectAttr "fo4BO_LegSolve_R_thigh_len.d" "fo4BO_LegSolve_R_l1sq.i2";
+connectAttr "fo4BO_LegSolve_R_calf_len.d" "fo4BO_LegSolve_R_l2sq.i1";
+connectAttr "fo4BO_LegSolve_R_calf_len.d" "fo4BO_LegSolve_R_l2sq.i2";
+connectAttr "fo4BO_LegSolve_R_l2sq.o" "fo4BO_LegSolve_R_l2sqNeg.i1";
+connectAttr "fo4BO_LegSolve_R_l1sq.o" "fo4BO_LegSolve_R_sqDiff.i1";
+connectAttr "fo4BO_LegSolve_R_l2sqNeg.o" "fo4BO_LegSolve_R_sqDiff.i2";
+connectAttr "fo4BO_LegSolve_R_sqDiff.o" "fo4BO_LegSolve_R_num_change.i1";
+connectAttr "fo4BO_LegSolve_R_num_change.o" "fo4BO_LegSolve_R_num_value.i2";
+connectAttr "fo4BO_LegSolve_R_l1sq.o" "fo4BO_LegSolve_R_hh_change.i1";
+connectAttr "fo4BO_LegSolve_R_hh_change.o" "fo4BO_LegSolve_R_hh_value.i2";
+connectAttr "fo4BO_LegSolve_R_l1sq.o" "fo4BO_LegSolve_R_hhMax_change.i1";
+connectAttr "fo4BO_LegSolve_R_hhMax_change.o" "fo4BO_LegSolve_R_hhMax_value.i2";
+connectAttr "RLeg_Calf.fo4BoneOffset" "fo4BO_LegSolve_R_ThighAxis_PMM.ip";
+connectAttr "fo4BO_LegSolve_R_ThighAxis_PMM.ox" "fo4BO_LegSolve_R_ThighAxis_addX.i2"
+		;
+connectAttr "fo4BO_LegSolve_R_ThighAxis_PMM.oy" "fo4BO_LegSolve_R_ThighAxis_addY.i2"
+		;
+connectAttr "fo4BO_LegSolve_R_ThighAxis_PMM.oz" "fo4BO_LegSolve_R_ThighAxis_addZ.i2"
+		;
+connectAttr "RLeg_Foot.fo4BoneOffset" "fo4BO_LegSolve_R_CalfAxis_PMM.ip";
+connectAttr "fo4BO_LegSolve_R_CalfAxis_PMM.ox" "fo4BO_LegSolve_R_CalfAxis_addX.i2"
+		;
+connectAttr "fo4BO_LegSolve_R_CalfAxis_PMM.oy" "fo4BO_LegSolve_R_CalfAxis_addY.i2"
+		;
+connectAttr "fo4BO_LegSolve_R_CalfAxis_PMM.oz" "fo4BO_LegSolve_R_CalfAxis_addZ.i2"
+		;
+connectAttr "LLeg_Thigh.fo4BoneOffsetX" "fo4BO_LegSolve_L_hip_addX.i2";
+connectAttr "LLeg_Thigh.fo4BoneOffsetY" "fo4BO_LegSolve_L_hip_addY.i2";
+connectAttr "LLeg_Thigh.fo4BoneOffsetZ" "fo4BO_LegSolve_L_hip_addZ.i2";
+connectAttr "LLeg_Calf.fo4BoneOffset" "fo4BO_LegSolve_L_kneeVec_PMM.ip";
+connectAttr "fo4BO_LegSolve_L_kneeVec_PMM.ox" "fo4BO_LegSolve_L_hipCarryKnee_addX.i2"
+		;
+connectAttr "fo4BO_LegSolve_L_kneeVec_PMM.oy" "fo4BO_LegSolve_L_hipCarryKnee_addY.i2"
+		;
+connectAttr "fo4BO_LegSolve_L_kneeVec_PMM.oz" "fo4BO_LegSolve_L_hipCarryKnee_addZ.i2"
+		;
+connectAttr "fo4BO_LegSolve_L_thigh_restX.o" "fo4BO_LegSolve_L_thigh_len.p1x";
+connectAttr "fo4BO_LegSolve_L_thigh_restY.o" "fo4BO_LegSolve_L_thigh_len.p1y";
+connectAttr "fo4BO_LegSolve_L_thigh_restZ.o" "fo4BO_LegSolve_L_thigh_len.p1z";
+connectAttr "LLeg_Calf.fo4BoneOffsetX" "fo4BO_LegSolve_L_thigh_restX.i2";
+connectAttr "LLeg_Calf.fo4BoneOffsetY" "fo4BO_LegSolve_L_thigh_restY.i2";
+connectAttr "LLeg_Calf.fo4BoneOffsetZ" "fo4BO_LegSolve_L_thigh_restZ.i2";
+connectAttr "fo4BO_LegSolve_L_calf_restX.o" "fo4BO_LegSolve_L_calf_len.p1x";
+connectAttr "fo4BO_LegSolve_L_calf_restY.o" "fo4BO_LegSolve_L_calf_len.p1y";
+connectAttr "fo4BO_LegSolve_L_calf_restZ.o" "fo4BO_LegSolve_L_calf_len.p1z";
+connectAttr "LLeg_Foot.fo4BoneOffsetX" "fo4BO_LegSolve_L_calf_restX.i2";
+connectAttr "LLeg_Foot.fo4BoneOffsetY" "fo4BO_LegSolve_L_calf_restY.i2";
+connectAttr "LLeg_Foot.fo4BoneOffsetZ" "fo4BO_LegSolve_L_calf_restZ.i2";
+connectAttr "fo4BO_LegSolve_L_thigh_len.d" "fo4BO_LegSolve_L_reachMax.i1";
+connectAttr "fo4BO_LegSolve_L_calf_len.d" "fo4BO_LegSolve_L_reachMax.i2";
+connectAttr "fo4BO_LegSolve_L_reachMax.o" "fo4BO_LegSolve_L_reachMax_change.i1";
+connectAttr "fo4BO_LegSolve_L_reachMax_change.o" "fo4BO_LegSolve_L_reachMax_value.i2"
+		;
+connectAttr "fo4BO_LegSolve_L_thigh_len.d" "fo4BO_LegSolve_L_reachMin.p1x";
+connectAttr "fo4BO_LegSolve_L_calf_len.d" "fo4BO_LegSolve_L_reachMin.p2x";
+connectAttr "fo4BO_LegSolve_L_reachMin.d" "fo4BO_LegSolve_L_reachMin_change.i1";
+connectAttr "fo4BO_LegSolve_L_reachMin_change.o" "fo4BO_LegSolve_L_reachMin_value.i2"
+		;
+connectAttr "fo4BO_LegSolve_L_thigh_len.d" "fo4BO_LegSolve_L_l1sq.i1";
+connectAttr "fo4BO_LegSolve_L_thigh_len.d" "fo4BO_LegSolve_L_l1sq.i2";
+connectAttr "fo4BO_LegSolve_L_calf_len.d" "fo4BO_LegSolve_L_l2sq.i1";
+connectAttr "fo4BO_LegSolve_L_calf_len.d" "fo4BO_LegSolve_L_l2sq.i2";
+connectAttr "fo4BO_LegSolve_L_l2sq.o" "fo4BO_LegSolve_L_l2sqNeg.i1";
+connectAttr "fo4BO_LegSolve_L_l1sq.o" "fo4BO_LegSolve_L_sqDiff.i1";
+connectAttr "fo4BO_LegSolve_L_l2sqNeg.o" "fo4BO_LegSolve_L_sqDiff.i2";
+connectAttr "fo4BO_LegSolve_L_sqDiff.o" "fo4BO_LegSolve_L_num_change.i1";
+connectAttr "fo4BO_LegSolve_L_num_change.o" "fo4BO_LegSolve_L_num_value.i2";
+connectAttr "fo4BO_LegSolve_L_l1sq.o" "fo4BO_LegSolve_L_hh_change.i1";
+connectAttr "fo4BO_LegSolve_L_hh_change.o" "fo4BO_LegSolve_L_hh_value.i2";
+connectAttr "fo4BO_LegSolve_L_l1sq.o" "fo4BO_LegSolve_L_hhMax_change.i1";
+connectAttr "fo4BO_LegSolve_L_hhMax_change.o" "fo4BO_LegSolve_L_hhMax_value.i2";
+connectAttr "LLeg_Calf.fo4BoneOffset" "fo4BO_LegSolve_L_ThighAxis_PMM.ip";
+connectAttr "fo4BO_LegSolve_L_ThighAxis_PMM.ox" "fo4BO_LegSolve_L_ThighAxis_addX.i2"
+		;
+connectAttr "fo4BO_LegSolve_L_ThighAxis_PMM.oy" "fo4BO_LegSolve_L_ThighAxis_addY.i2"
+		;
+connectAttr "fo4BO_LegSolve_L_ThighAxis_PMM.oz" "fo4BO_LegSolve_L_ThighAxis_addZ.i2"
+		;
+connectAttr "LLeg_Foot.fo4BoneOffset" "fo4BO_LegSolve_L_CalfAxis_PMM.ip";
+connectAttr "fo4BO_LegSolve_L_CalfAxis_PMM.ox" "fo4BO_LegSolve_L_CalfAxis_addX.i2"
+		;
+connectAttr "fo4BO_LegSolve_L_CalfAxis_PMM.oy" "fo4BO_LegSolve_L_CalfAxis_addY.i2"
+		;
+connectAttr "fo4BO_LegSolve_L_CalfAxis_PMM.oz" "fo4BO_LegSolve_L_CalfAxis_addZ.i2"
+		;
+connectAttr "ZeroIKArm_L.m" "IKArm_L_zeroPoseMM.i[0]";
+connectAttr "ZeroIKArm_R.m" "IKArm_R_zeroPoseMM.i[0]";
+connectAttr "FirstPersonCamShape.ncp" "fo4ViewAid_distance.i1";
+connectAttr "fo4ViewAid_distance.o" "fo4ViewAid_reachMm.i1";
+connectAttr "fo4ViewAid_reachMm.o" "fo4ViewAid_halfWidth.i1x";
+connectAttr "FirstPersonCamShape.fl" "fo4ViewAid_halfWidth.i2x";
+connectAttr "fo4ViewAid_crosshairShader.oc" "fo4ViewAid_crosshairSG.ss";
+connectAttr "FirstPersonCamCrosshairShape.iog" "fo4ViewAid_crosshairSG.dsm" -na;
+connectAttr "fo4ViewAid_crosshairSG.msg" "materialInfo69.sg";
+connectAttr "FirstPersonCam.pm" "fo4ViewAid_crosshairRest.i[0]";
+connectAttr "Camera_M.wim" "fo4ViewAid_crosshairRest.i[1]";
+connectAttr "Camera_M.pm" "fo4ViewAid_crosshairRest.i[2]";
+connectAttr "fo4ViewAid_crosshairRest.o" "fo4ViewAid_crosshairRestTurn.imat";
+connectAttr "FirstPersonCam.wm" "fo4ViewAid_crosshairEye.imat";
+connectAttr "fo4ViewAid_crosshairEye.ot" "fo4ViewAid_crosshairAim.it";
+connectAttr "fo4ViewAid_crosshairRestTurn.oq" "fo4ViewAid_crosshairAim.iq";
+connectAttr "fo4ViewAid_crosshairAim.omat" "fo4ViewAid_crosshairAimLocal.i[0]";
+connectAttr "FirstPersonCam.wim" "fo4ViewAid_crosshairAimLocal.i[1]";
+connectAttr "View_M.crosshairFollowsCamera" "fo4ViewAid_crosshairChoice.s";
+connectAttr "fo4ViewAid_crosshairAimLocal.o" "fo4ViewAid_crosshairChoice.i[0]";
+connectAttr "fo4ViewAid_crosshairFollow.omat" "fo4ViewAid_crosshairChoice.i[1]";
+connectAttr "fo4ViewAid_halfWidth.ox" "fo4ViewAid_handleScale.isx";
+connectAttr "fo4ViewAid_halfWidth.ox" "fo4ViewAid_handleScale.isy";
+connectAttr "fo4ViewAid_distance.o" "fo4ViewAid_handleScale.isz";
+connectAttr "fo4ViewAid_handleScale.omat" "fo4ViewAid_handleMatrix.i[0]";
+connectAttr "FirstPersonCam.wm" "fo4ViewAid_handleMatrix.i[1]";
+connectAttr "Camera_M.wim" "fo4ViewAid_handleMatrix.i[2]";
+connectAttr "Camera_MViewHandleOrig.l" "fo4ViewAid_handleGeometry.ig";
+connectAttr "fo4ViewAid_handleMatrix.o" "fo4ViewAid_handleGeometry.txf";
+connectAttr "View_M.cameraHandle" "fo4ViewAid_handleVis.i1";
 connectAttr "fo4tex_basehumanmaleskinhands_SG.pa" ":renderPartition.st" -na;
 connectAttr "fo4tex_paframe01_SG.pa" ":renderPartition.st" -na;
 connectAttr "fo4tex_vaultsuit111_SG.pa" ":renderPartition.st" -na;
@@ -327677,6 +332282,7 @@ connectAttr "fo4Panel_mat10SG.pa" ":renderPartition.st" -na;
 connectAttr "fo4Panel_mat11SG.pa" ":renderPartition.st" -na;
 connectAttr "fo4Panel_mat12SG.pa" ":renderPartition.st" -na;
 connectAttr "fo4Panel_mat13SG.pa" ":renderPartition.st" -na;
+connectAttr "fo4ViewAid_crosshairSG.pa" ":renderPartition.st" -na;
 connectAttr "fo4tex_basehumanmaleskinhands_MAT.msg" ":defaultShaderList1.s" -na;
 connectAttr "fo4tex_paframe01_MAT.msg" ":defaultShaderList1.s" -na;
 connectAttr "fo4tex_vaultsuit111_MAT.msg" ":defaultShaderList1.s" -na;
@@ -327737,6 +332343,7 @@ connectAttr "fo4Panel_mat10.msg" ":defaultShaderList1.s" -na;
 connectAttr "fo4Panel_mat11.msg" ":defaultShaderList1.s" -na;
 connectAttr "fo4Panel_mat12.msg" ":defaultShaderList1.s" -na;
 connectAttr "fo4Panel_mat13.msg" ":defaultShaderList1.s" -na;
+connectAttr "fo4ViewAid_crosshairShader.msg" ":defaultShaderList1.s" -na;
 connectAttr "fo4tex_basehumanmaleskinhands_p2d.msg" ":defaultRenderUtilityList1.u"
 		 -na;
 connectAttr "fo4tex_basehumanmaleskinhands_bump.msg" ":defaultRenderUtilityList1.u"

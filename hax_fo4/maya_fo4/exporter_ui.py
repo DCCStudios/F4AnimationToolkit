@@ -140,6 +140,11 @@ class Fallout4SettingsPanel(QtWidgets.QWidget):
         self.annotations.setToolTip("Every bookmark inside a clip's frame range becomes an event on track 0, on the nearest\n"
                                     "whole frame. The bookmark name is the event text.")
         f.addRow("", self.annotations)
+        self.bone_names = QtWidgets.QCheckBox("Write bone names into the clip")
+        self.bone_names.setToolTip("Stores each track's bone name in the file. The game ignores it, and the animation is\n"
+                                   "the same either way. Open Animation Replacer's planned dynamic bones use the names to\n"
+                                   "match tracks to bones. Leave it off unless a mod asks for it.")
+        f.addRow("", self.bone_names)
         self.partial = _combo(PARTIALS)
         self.partial.setToolTip("Auto: an imported clip keeps its own track list (a partial or 94 track clip stays so);\n"
                                 "a newly authored clip gets every bone.")
@@ -270,7 +275,8 @@ class Fallout4SettingsPanel(QtWidgets.QWidget):
         f.addRow("Annotation times:", self.offset)
         self.lock_rest = QtWidgets.QCheckBox("Write a constant translation on bones the rig drives in rotation only")
         self.lock_rest.setToolTip("On: bones with fo4AllowTranslate off get the translation chosen below on every frame, as in\n"
-                                  "the game. Off: their sampled translation is written, including any drift the rig adds.")
+                                  "the game. Off: their sampled translation is written, including any drift the rig adds.\n"
+                                  "Either way a joint's Bone Offset (set by the importer from the clip) is added to it.")
         self.lock_rest.toggled.connect(lambda on: self.lock_source.setEnabled(on))
         f.addRow("", self.lock_rest)
         self.lock_source = _combo(LOCK_SOURCES)
@@ -382,6 +388,7 @@ class Fallout4SettingsPanel(QtWidgets.QWidget):
             _set_combo(self.bake_l, "on" if s.get("bakeWeaponIKTargetL") == "on" else "off")
             _set_combo(self.bake_m, "on" if s.get("bakeWeaponIKTargetLMirror") == "on" else "off")
             self.annotations.setChecked(bool(s["embedAnnotations"]))
+            self.bone_names.setChecked(bool(s.get("writeBoneNames")))
             self._new_clip_defaults = dict(s.get("newClipDefaults") or {})
             _set_combo(self.partial, _tri(s["partialExport"], "listed", "all"))
             self.partial_bones.setText(", ".join(s.get("partialBones") or []))
@@ -448,6 +455,7 @@ class Fallout4SettingsPanel(QtWidgets.QWidget):
             "bakeWeaponIKTargetL": self.bake_l.currentData(),
             "bakeWeaponIKTargetLMirror": self.bake_m.currentData(),
             "embedAnnotations": self.annotations.isChecked(),
+            "writeBoneNames": self.bone_names.isChecked(),
             "partialExport": _untri(self.partial.currentData(), "listed"),
             "newClipDefaults": dict(getattr(self, "_new_clip_defaults", {}) or {}),
             "partialBones": [b.strip() for b in self.partial_bones.text().split(",") if b.strip()],

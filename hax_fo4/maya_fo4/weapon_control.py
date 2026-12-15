@@ -142,7 +142,7 @@ class Plan(object):
             self.default.update(choice)
         self.receiver = wa.receiver_for(entry, view)
         self.first_person = view == "1st"
-        self.use = (lambda p: wa.first_person_path(lib, p)) if self.first_person else nr.game_path
+        self.use = self._resolver(lib, self.first_person)
         self._asm = {}
         self.base = self.asm(self.default)
         self.rec_path = self.base.report["receiver"]
@@ -152,6 +152,25 @@ class Plan(object):
         self.warnings = []
         self.dropped = []
         self.assemblies = 0
+        self.exhaustive = os.environ.get("FO4_PLAN_EXHAUSTIVE", "0") == "1"      # every slot tried for every option
+        self.long_way = []          # options whose filtered table disagreed with an assembly and were done the long way
+        self._cand = None
+
+    @staticmethod
+    def _resolver(lib, first_person):
+        """The file of a part for this view, each answer kept for the life of the plan: the first person sibling of a
+        file is looked for on disk and in the archives, and the plan asks for the same few hundred files thousands of
+        times."""
+        from . import weapon_assembly as wa
+        if not first_person:
+            return nr.game_path
+        memo = {}
+
+        def use(path):
+            if path not in memo:
+                memo[path] = wa.first_person_path(lib, path)
+            return memo[path]
+        return use
 
     # ---- assemblies
     def asm(self, choice):
@@ -161,7 +180,16 @@ class Plan(object):
         # tables twice then; the second run reuses the first run's assemblies).
         parts = tuple(_ordered_parts(self.entry, self.slots, choice))
         if parts not in self._asm:
-            self._asm[parts] = wa.assemble(self.lib, self.receiver, list(parts), first_person=self.first_person)
+            a = wa.assemble(self.lib, self.receiver, list(parts), first_person=self.first_person, use=self.use)
+            # looked up once per assembly, not once per option that asks about it
+            a.rec_list = self._receiver_nodes(a)
+            a.rec_index = {id(n): i for i, n in enumerate(a.rec_list)}
+            roots = {}
+            for n in a.root.walk():
+                if n.kind == "part":
+                    roots.setdefault((n.source or "").lower(), n)
+            a.part_roots = roots
+            self._asm[parts] = a
         return self._asm[parts]
 
     def _receiver_nodes(self, asm):
@@ -209,32 +237,148 @@ class Plan(object):
 
     # ---- values
     def option_value(self, slot, idx, choice):
-        """(attached, anchor index, root local relative to the anchor, {subtree index: local}) of one
-        option in one combination; attached False when it cannot plug in."""
+        """(attached, anchor index, root local relative to the anchor, {subtree index: local}, root world, follow) of
+        one option in one combination; attached False when it cannot plug in.
+
+        follow is None, or ("Bone1/Bone2", ((parent of Bone1 relative to the anchor, Bone1 rest local), (parent of Bone2
+        relative to Bone1, Bone2 rest local), ...), root relative to the last bone) when the option hangs below bone
+        nodes of another part (the SCAR-H's charging handle plugs into a socket on the lower receiver's WeaponBolt): in
+        game that part rides those bones, so the bench builds it below nodes the bones drive. An option whose own root
+        is a bone node is placed by weapon_assembly.drive as before."""
         c = dict(choice)
         c[slot] = idx
         asm = self.asm(c)
         model = self.by_slot[slot]["options"][idx]["model"]
-        root = self._part_root(asm, model)
+        root = asm.part_roots.get(self.use(model).lower())
         if root is None:
-            return (False, None, None, None, None)
-        anchor = self._anchor(asm, root)
-        rec_nodes = self._receiver_nodes(asm)
-        aidx = next(i for i, n in enumerate(rec_nodes) if n is anchor)
+            return (False, None, None, None, None, None)
+        anchor = root.parent
+        while anchor is not None and id(anchor) not in asm.rec_index:
+            anchor = anchor.parent
+        aidx = asm.rec_index[id(anchor)]
         rel = anchor.world().inverse() * root.world()
         locals_ = {i: self._key(n.local) for i, n in enumerate(self._subtree(root)) if i and not n.bone}
-        return (True, aidx, self._key(rel), locals_, self._key(root.world()))
+        follow = None
+        chain = []
+        b = root.parent
+        while b is not None and b is not anchor:
+            if b.bone and b.parent is not None:
+                chain.append(b)
+            b = b.parent
+        if chain and not root.bone:
+            chain.reverse()                      # outermost bone first
+            steps, prev = [], anchor
+            for bn in chain:
+                steps.append((self._key(prev.world().inverse() * bn.parent.world()), self._key(bn.local)))
+                prev = bn
+            follow = ("/".join(bn.bone for bn in chain), tuple(steps), self._key(prev.world().inverse() * root.world()))
+        return (True, aidx, self._key(rel), locals_, self._key(root.world()), follow)
 
     def receiver_value(self, choice):
         asm = self.asm(choice)
         return {i: self._key(n.local) for i, n in enumerate(self._receiver_nodes(asm)) if i and not n.bone}
 
-    def _deps(self, fn, own_slot=None):
-        """Slots whose options change fn(choice), varied one at a time from the default."""
+    # ---- which slots can matter to an option at all
+    def _candidates(self, slot):
+        """Slots that can change where an option of this slot sits or what is inside it, from the names in the files
+        alone (no assembly). An option's value is its place relative to the receiver node it hangs from, and the
+        locals of its own nodes, so what can change it is:
+          * what places it or one of the parts it hangs from: for it and for every slot it can hang from (they offer a
+            socket for its plugs; and the slots those hang from, and so on): the slots that offer such a socket or a
+            "<X>Move" socket for the attach point, the slots that plug into the same socket name (they compete for
+            it), and the slots that plug into that "<X>Move" socket;
+          * what changes its own nodes: slots that offer a socket named after one of its nodes (an unused socket
+            remaps that node), the slots that plug into such a socket, and slots holding a node of the same name
+            that is a driven bone or a remapped node (the first of a name wins).
+        This is a filter, not a proof: _tables checks every table it makes this way against assemblies of random
+        combinations and works an option out the long way when one disagrees."""
+        if getattr(self, "_cand", None) is None:
+            from . import weapon_assembly as wa
+            info = {}
+            for s in self.slots:
+                plugs, socks, names = set(), set(), set()
+                for o in s["options"]:
+                    if not o["model"]:
+                        continue
+                    try:
+                        nif = self.lib.nif(self.use(o["model"]))
+                    except Exception:
+                        continue
+                    plugs |= {p[2:] for p in nif.connect_children}
+                    socks |= {c["name"][2:] for c in nif.connect_parents}
+                    names |= {b.name for b in nif.blocks if isinstance(b, nr.Node) and b.name}
+                info[s["slot"]] = (plugs, socks, names)
+            keys = list(info)
+            driven = set(wa.DRIVEN_BONES)
+            all_socks = set().union(*[v[1] for v in info.values()]) if info else set()
+
+            def node_names(tails):
+                return tails | {"C" + t for t in tails} | {"C-" + t for t in tails}
+
+            special = node_names(all_socks) | driven
+            parents, moves, inner = {}, {}, {}
+            for a in keys:
+                pa, sa, na = info[a]
+                move_tails = {t + "Move" for t in pa}
+                par, mv, inn = set(), set(), set()
+                for b in keys:
+                    if b == a:
+                        continue
+                    pb, sb, nb = info[b]
+                    if sb & pa:
+                        par.add(b)
+                    if (sb & (pa | move_tails)) or (pb & (pa | move_tails)):
+                        mv.add(b)
+                    naming = {t for t in sb if na & node_names({t})}          # b's sockets that name a node of a
+                    if naming or (na & nb & special):
+                        inn.add(b)
+                    if naming:
+                        inn |= {c for c in keys if c != a and info[c][0] & naming}
+                parents[a], moves[a], inner[a] = par, mv, inn
+            cand = {}
+            for a in keys:
+                anc, stack = set(), list(parents[a])
+                while stack:
+                    x = stack.pop()
+                    if x not in anc and x != a:
+                        anc.add(x)
+                        stack.extend(parents[x])
+                c = set(moves[a]) | set(inner[a]) | anc
+                for x in anc:
+                    c |= moves[x]
+                c.discard(a)
+                cand[a] = c
+            self._cand = cand
+        return self._cand.get(slot, set())
+
+    def _agrees(self, fn, slot, idx, deps, table, tries=3):
+        """True when the table of an option gives what an assembly gives in a few random combinations of every slot."""
+        import random
+        import zlib
+        rng = random.Random(zlib.crc32(("%s|%d" % (slot, idx)).encode()))
+        tried = self._candidates(slot)
+        left_out = [s for s in self.slots if s["slot"] != slot and s["slot"] not in tried and len(s["options"]) > 1]
+        if not left_out:
+            return True
+        want = table.get(tuple(self.default[d] for d in deps))
+        for _ in range(tries):
+            # Every slot the filter left out takes a random option at once, the others stay at their default: the
+            # value must be the default one. (Random options on the tried slots too would also trip on what the
+            # one-at-a-time search cannot see, with or without the filter.)
+            c = dict(self.default)
+            for s in left_out:
+                c[s["slot"]] = rng.randrange(len(s["options"]))
+            c[slot] = idx
+            if fn(c) != want:
+                return False
+        return True
+
+    def _deps(self, fn, own_slot=None, only=None):
+        """Slots whose options change fn(choice), varied one at a time from the default; with only, just those slots."""
         base = fn(self.default)
         deps = []
         for s in self.slots:
-            if s["slot"] == own_slot:
+            if s["slot"] == own_slot or (only is not None and s["slot"] not in only):
                 continue
             for i in range(len(s["options"])):
                 if i == self.default[s["slot"]]:
@@ -300,6 +444,8 @@ class Plan(object):
             self.default = {k: v for k, v in self.default.items() if k in self.by_slot}
             self.options = {}
             self.warnings = []
+            self.long_way = []
+            self._cand = None
             self.base = self.asm(self.default)
             self.rec_nodes = self._receiver_nodes(self.base)
             self._tables()
@@ -311,23 +457,34 @@ class Plan(object):
                 if not o["model"]:
                     continue
                 fn = (lambda choice, slot=s["slot"], i=idx: self.option_value(slot, i, choice))
-                deps = self._deps(fn, s["slot"])
-                deps, table = self._table(fn, deps)
+                if self.exhaustive:
+                    deps = self._deps(fn, s["slot"])
+                    deps, table = self._table(fn, deps)
+                else:
+                    # Only the slots that can matter by name are tried (a weapon with 185 options needed 14,000
+                    # trial assemblies the long way); the result is checked, and done the long way when it fails.
+                    deps = self._deps(fn, s["slot"], only=self._candidates(s["slot"]))
+                    deps, table = self._table(fn, deps)
+                    if not self._agrees(fn, s["slot"], idx, deps, table):
+                        self.long_way.append((s["slot"], o["label"]))
+                        deps = self._deps(fn, s["slot"])
+                        deps, table = self._table(fn, deps)
                 attached = [v for v in table.values() if v[0]]
                 if not attached:
                     continue
                 # One tree per receiver node the option hangs from (a magazine can sit on the magazine
                 # bone's node with one grip and on another socket with another): each instance shows
                 # only in its own combinations.
+                # An option that rides a bone of another part in some combinations gets its own tree there too.
                 instances = []
-                for anchor in sorted({v[1] for v in attached}):
-                    first = next(c for c, v in table.items() if v[0] and v[1] == anchor)
+                for key in sorted({_instance_key(v) for v in attached}):
+                    first = next(c for c, v in table.items() if v[0] and _instance_key(v) == key)
                     c = dict(self.default)
                     c.update(zip(deps, first))
                     c[s["slot"]] = idx
                     root = self._part_root(self.asm(c), o["model"])
-                    sub = {combo: (v if (v[0] and v[1] == anchor) else (False,) + tuple(v[1:])) for combo, v in table.items()}
-                    instances.append({"anchor": anchor, "root": root, "table": sub})
+                    sub = {combo: (v if (v[0] and _instance_key(v) == key) else (False,) + tuple(v[1:])) for combo, v in table.items()}
+                    instances.append({"anchor": key[0], "follow": key[1], "root": root, "table": sub})
                 self.options[(s["slot"], idx)] = {"slot": s["slot"], "index": idx, "label": o["label"], "model": o["model"],
                                                   "deps": deps, "table": table, "instances": instances}
         deps = self._deps(self.receiver_value)
@@ -336,11 +493,164 @@ class Plan(object):
         self.assemblies = len(self._asm)
 
 
+# --------------------------------------------------------------------------- the plan, kept on disk
+# A weapon with many options needs thousands of trial assemblies for its tables (the SCAR-H: 14,877, half a minute).
+# The finished plan depends only on the entry, the view, the chosen parts and the NIF files, so it is kept in the
+# toolkit's data folder (plancache\<key>.pkl, safe to delete) and read back on the next import of the same weapon.
+PLAN_CACHE_VERSION = 3          # 3: options below another part's bone node follow that bone
+PLAN_KEY_SKIP = ("id", "name", "thumbnail", "created", "modified", "status", "review", "user", "category", "presets",
+                 "control_offset", "control_scale", "source_folder", "default_notes", "pose")
+
+
+def _plan_cache_folder():
+    from . import user_paths
+    p = os.path.join(user_paths.data_folder(), "plancache")
+    if not os.path.isdir(p):
+        os.makedirs(p)
+    return p
+
+
+def _plan_key(entry, lib, view, choice):
+    """A digest of everything the plan is made from: the entry (without the fields that do not reach it), the view,
+    the chosen parts, the bytes of every NIF it reads and the code that makes it."""
+    import hashlib
+    from . import weapon_assembly as wa
+    h = hashlib.sha1()
+    h.update(("v%d|%s|" % (PLAN_CACHE_VERSION, view)).encode())
+    h.update(json.dumps({k: v for k, v in entry.items() if k not in PLAN_KEY_SKIP}, sort_keys=True, default=str).encode())
+    h.update(json.dumps(sorted((choice or {}).items())).encode())
+    for mod in (__file__, wa.__file__, nr.__file__):
+        src = mod[:-1] if mod.endswith(".pyc") else mod
+        st = os.stat(src)
+        h.update(("%s|%d|%d|" % (os.path.basename(src), st.st_size, int(st.st_mtime))).encode())
+    first = view == "1st"
+    files = {wa.receiver_for(entry, view)}
+    for s in slot_options(entry):
+        for o in s["options"]:
+            if o["model"]:
+                files.add(o["model"])
+    for f in sorted(x for x in files if x):
+        path = wa.first_person_path(lib, f) if first else nr.game_path(f)
+        h.update(path.lower().encode())
+        try:
+            h.update(hashlib.sha1(lib.read(path)).digest())
+        except Exception:
+            h.update(b"missing")
+    return h.hexdigest()
+
+
+def _plan_save(plan, path):
+    import pickle
+    import sys
+    from . import weapon_assembly as wa
+    ids = {}
+
+    def note(node):
+        for n in node.walk():
+            if n.nif is not None and n.block is not None:
+                ids[id(n.block)] = (n.nif.path, n.block.index)
+            for nif, blk in n.shapes:
+                ids[id(blk)] = (nif.path, blk.index)
+
+    def top(n):
+        while n.parent is not None:
+            n = n.parent
+        return n
+
+    note(plan.base.root)
+    for op in plan.options.values():
+        for inst in op["instances"]:
+            note(top(inst["root"]))
+
+    class P(pickle.Pickler):
+        def persistent_id(self, obj):
+            if isinstance(obj, nr.NifFile):
+                return ("nif", obj.path)
+            got = ids.get(id(obj))
+            if got is not None and isinstance(obj, nr.Block):
+                return ("blk", got[0], got[1])
+            return None
+
+    data = {"base": plan.base, "options": plan.options, "receiver_values": plan.receiver_values, "slots": plan.slots,
+            "default": plan.default, "rec_path": plan.rec_path, "warnings": plan.warnings, "dropped": plan.dropped,
+            "assemblies": plan.assemblies}
+    limit = sys.getrecursionlimit()
+    sys.setrecursionlimit(max(limit, 100000))
+    try:
+        tmp = path + ".tmp"
+        with open(tmp, "wb") as fh:
+            P(fh, protocol=pickle.HIGHEST_PROTOCOL).dump(data)
+        os.replace(tmp, path)
+    finally:
+        sys.setrecursionlimit(limit)
+
+
+def _plan_load(path, entry, lib, view):
+    import pickle
+    import sys
+    from . import weapon_assembly as wa
+
+    class U(pickle.Unpickler):
+        def persistent_load(self, pid):
+            if pid[0] == "nif":
+                return lib.nif(pid[1])
+            blk = lib.nif(pid[1]).blocks[pid[2]]
+            if blk.index != pid[2]:
+                raise ValueError("block numbering changed")
+            return blk
+
+    limit = sys.getrecursionlimit()
+    sys.setrecursionlimit(max(limit, 100000))
+    try:
+        with open(path, "rb") as fh:
+            data = U(fh).load()
+    finally:
+        sys.setrecursionlimit(limit)
+    plan = Plan.__new__(Plan)
+    plan.entry, plan.lib, plan.view = entry, lib, view
+    plan.receiver = wa.receiver_for(entry, view)
+    plan.first_person = view == "1st"
+    plan.use = Plan._resolver(lib, plan.first_person)
+    plan._asm = {}
+    for k, v in data.items():
+        setattr(plan, k, v)
+    plan.by_slot = {s["slot"]: s for s in plan.slots}
+    plan.rec_nodes = plan._receiver_nodes(plan.base)
+    return plan
+
+
+def cached_plan(entry, lib, view, choice=None, log=None):
+    """(plan, from_cache). The plan of a weapon, read from the plan cache when this weapon, view and choice of parts
+    were planned before with the same files and code; made and stored otherwise. FO4_PLAN_CACHE=0 turns the cache off.
+    Any failure of the cache falls back to making the plan."""
+    log = log or (lambda m: None)
+    path = None
+    if os.environ.get("FO4_PLAN_CACHE", "1") != "0":
+        try:
+            path = os.path.join(_plan_cache_folder(), _plan_key(entry, lib, view, choice) + ".pkl")
+            if os.path.isfile(path):
+                return _plan_load(path, entry, lib, view), True
+        except Exception as e:
+            log("NOTE: the stored attachment plan was not used (%s); working it out again." % e)
+    plan = Plan(entry, lib, view, choice).build_tables()
+    if path:
+        try:
+            _plan_save(plan, path)
+        except Exception as e:
+            log("NOTE: the attachment plan was not stored (%s); the next import works it out again." % e)
+    return plan, False
+
+
 # --------------------------------------------------------------------------- Maya side
 
 def _cmds():
     import maya.cmds as cmds
     return cmds
+
+
+def _instance_key(v):
+    """(anchor index, bone the option rides or "") of an attached option value."""
+    return (v[1], v[5][0] if len(v) > 5 and v[5] else "")
 
 
 def _matrix_from_key(key):
@@ -614,10 +924,17 @@ class offsets_at_rest(object):
     def __init__(self, namespace=""):
         self.namespace = namespace or ""
         self.saved = []
+        self.rig_grip = {}      # {channel: value} the rig's weapon control held as a plain pose before the import
 
     def __enter__(self):
         cmds = _cmds()
         for ctrl in offset_controls(self.namespace):
+            # The grip an earlier bake left on the rig's weapon control as a plain value (bake_to_offset needs it when
+            # this import appends a clip: the import overwrites it).
+            rig_ctrl = (cmds.listRelatives(ctrl, parent=True, fullPath=True) or [None])[0]
+            if rig_ctrl and not any(cmds.keyframe("%s.%s" % (rig_ctrl, a), query=True, keyframeCount=True)
+                                    for a in ("tx", "ty", "tz", "rx", "ry", "rz")):
+                self.rig_grip = {a: cmds.getAttr("%s.%s" % (rig_ctrl, a)) for a in ("tx", "ty", "tz", "rx", "ry", "rz")}
             for a in ("tx", "ty", "tz", "rx", "ry", "rz"):
                 plug = "%s.%s" % (ctrl, a)
                 src = cmds.listConnections(plug, source=True, destination=False, plugs=True) or []
@@ -643,6 +960,158 @@ class offsets_at_rest(object):
             except Exception:
                 pass
         return False
+
+
+def bake_to_offset(namespace="", start=None, end=None, log=None, old_grip=None):
+    """Move the weapon's animation from the rig's weapon control (Weapon_R) onto the weapon controller (the sphere).
+
+    The weapon follows  WeaponOffset.matrix x Weapon_R.matrix.  On every frame in start..end where Weapon_R has a key,
+    its matrix is read; its translate and rotate keys in the range are removed and it holds the pose it has on the
+    first of those frames (the grip the clip starts in); the sphere is keyed with what is left, so that the weapon is
+    where Weapon_R alone had it. The sphere is therefore at zero on the clip's first frame, and its channels are the
+    weapon's own axes there: rotate X pitches it, rotate Y rolls it about the barrel, rotate Z turns it left and
+    right; translate Y is along the barrel. Had the whole hand-to-weapon rotation gone onto the sphere (as it first
+    did, with Weapon_R at zero), its middle rotation would sit near 60 to 90 degrees on most grips, where the other
+    two turn about almost the same axis and no channel does one thing (gimbal lock).
+    The sphere's own values and keys inside the range are replaced, like those of any control a clip is imported onto:
+    composing them would carry the end of an earlier clip into the next one. Its keys outside the range stay. The
+    sphere turns about its pivot at the middle of the weapon, which is what makes the curves pleasant to edit.
+    Returns {"control", "rig_control", "frames", "largest_change", "replaced"} (largest_change: how far the weapon is
+    from where Weapon_R alone had it, over the keyed frames, 0 within float noise; replaced: the sphere had values or
+    keys in the range) or None when there is no weapon controller or Weapon_R has no keys there."""
+    # old_grip: {channel: value} Weapon_R held as a plain pose before this clip was imported (offsets_at_rest.rig_grip),
+    # for a clip appended to a timeline: see the comment at sphere_out below.
+    import maya.api.OpenMaya as om
+    cmds = _cmds()
+    log = log or (lambda m: None)
+    found = offset_controls(namespace or "")
+    if not found:
+        return None
+    ctrl = found[0]
+    rig_ctrl = (cmds.listRelatives(ctrl, parent=True, fullPath=True) or [None])[0]
+    if not rig_ctrl:
+        return None
+    chans = ("tx", "ty", "tz", "rx", "ry", "rz")
+    for node in (ctrl, rig_ctrl):
+        for a in chans:
+            plug = "%s.%s" % (node, a)
+            if cmds.getAttr(plug, lock=True):
+                log("Weapon controller: %s is locked, the weapon's animation stays on %s." % (plug, rig_ctrl.split("|")[-1]))
+                return None
+            src = cmds.listConnections(plug, source=True, destination=False) or []
+            if src and not cmds.nodeType(src[0]).startswith("animCurve"):
+                log("Weapon controller: %s is driven by %s, the weapon's animation stays on %s."
+                    % (plug, src[0], rig_ctrl.split("|")[-1]))
+                return None
+    span = {} if start is None or end is None else {"time": (float(start), float(end))}
+    rig_times = set()
+    for a in chans:
+        rig_times.update(cmds.keyframe("%s.%s" % (rig_ctrl, a), query=True, timeChange=True, **span) or [])
+    if not rig_times:
+        return None
+    times = sorted(rig_times)
+    replaced = any(cmds.keyframe("%s.%s" % (ctrl, a), query=True, keyframeCount=True, **span) for a in chans) or \
+        any(abs(cmds.getAttr("%s.%s" % (ctrl, a), time=times[0])) > 1e-9 for a in chans)
+
+    def product(t):
+        a = om.MMatrix(cmds.getAttr(ctrl + ".matrix", time=t))
+        b = om.MMatrix(cmds.getAttr(rig_ctrl + ".matrix", time=t))
+        return a * b
+
+    before = [om.MMatrix(cmds.getAttr(rig_ctrl + ".matrix", time=t)) for t in times]
+    grip = {a: cmds.getAttr("%s.%s" % (rig_ctrl, a), time=times[0]) for a in chans}     # the pose the clip starts in
+    for a in chans:
+        cmds.cutKey(rig_ctrl, attribute=a, clear=True, **span)
+    rig_keyed = any(cmds.keyframe("%s.%s" % (rig_ctrl, a), query=True, keyframeCount=True) for a in chans)
+    # Another clip's keys outside this range, on Weapon_R or on the sphere: an earlier bake left Weapon_R without keys,
+    # holding that clip's grip as a plain value, and its animation on the sphere. Setting a new plain grip here would
+    # move that clip's weapon (31 units on a rifle reload followed by a pistol reload, 2026-12-14). The old grip is
+    # keyed where that clip's sphere keys start, and this clip's grip is held with stepped keys across its range.
+    sphere_out = sorted(t for a in chans for t in (cmds.keyframe("%s.%s" % (ctrl, a), query=True, timeChange=True) or [])
+                        if t < times[0] - 1e-6 or t > times[-1] + 1e-6)
+    outside = rig_keyed or bool(sphere_out)
+    if sphere_out and not rig_keyed and old_grip:
+        for a in chans:
+            cmds.setKeyframe(rig_ctrl, attribute=a, time=sphere_out[0], value=old_grip[a], inTangentType="linear", outTangentType="step")
+    for a in chans:
+        if outside:                 # keys of another clip remain outside this range: hold the grip across this one
+            for t in (times[0], times[-1]):
+                cmds.setKeyframe(rig_ctrl, attribute=a, time=t, value=grip[a], inTangentType="linear", outTangentType="step")
+        else:
+            cmds.setAttr("%s.%s" % (rig_ctrl, a), grip[a])
+    cmds.dgdirty(rig_ctrl)          # a stepped key set at the current time is not read until the node is told (measured)
+    rest_inv = om.MMatrix(cmds.getAttr(rig_ctrl + ".matrix", time=times[0])).inverse()
+    pivot = om.MVector(*cmds.getAttr(ctrl + ".rotatePivot")[0])
+    order = cmds.getAttr(ctrl + ".rotateOrder")
+    for a in chans:
+        cmds.cutKey(ctrl, attribute=a, clear=True, **span)
+    for t, m in zip(times, before):
+        n = m * rest_inv
+        tm = om.MTransformationMatrix(n)
+        e = tm.rotation(asQuaternion=False).reorder(order)
+        rot = om.MEulerRotation(e.x, e.y, e.z, order).asMatrix()
+        tr = om.MVector(n[12], n[13], n[14]) + om.MVector(om.MPoint(pivot) * rot) - pivot
+        for a, v in zip(chans, (tr.x, tr.y, tr.z, math.degrees(e.x), math.degrees(e.y), math.degrees(e.z))):
+            cmds.setKeyframe(ctrl, attribute=a, time=t, value=v)
+    curves = [c for a in ("rx", "ry", "rz")
+              for c in (cmds.listConnections("%s.%s" % (ctrl, a), source=True, destination=False, type="animCurve") or [])]
+    if len(curves) == 3:
+        cmds.filterCurve(curves, filter="euler")
+    worst = 0.0
+    for t, m in zip(times, before):
+        now = product(t)
+        worst = max(worst, max(abs(now[i] - m[i]) for i in range(16)))
+    out = {"control": ctrl.split("|")[-1], "rig_control": rig_ctrl.split("|")[-1], "frames": len(times),
+           "largest_change": round(worst, 6), "replaced": bool(replaced)}
+    log("Weapon controller: the weapon's animation is on %s (%d keyed frames), %s holds the grip of the first frame "
+        "(within %.5f of the clip).%s"
+        % (out["control"], out["frames"], out["rig_control"], worst,
+           " The values and keys %s had on these frames were replaced; untick the option on import to keep them as a layer "
+           "on top of the clip." % out["control"] if replaced else ""))
+    return out
+
+
+def _weapon_control_place(cmds, om, grp, rig_ctrl, offset, scale):
+    """(centre, radius, offset as a list, scale factor) of the weapon controller's sphere in the rig weapon control's
+    space, or None when the weapon shows no mesh."""
+    inv = om.MMatrix(cmds.getAttr(rig_ctrl + ".worldInverseMatrix[0]"))      # the pivot lives in the weapon control's space
+    bounds = _visible_bounds(cmds, om, grp, inv)
+    if not bounds:
+        return None
+    lo, hi = bounds
+    centre = [0.5 * (lo[k] + hi[k]) for k in range(3)]
+    off = [float(v) for v in (offset or (0.0, 0.0, 0.0))][:3]
+    root = (cmds.listConnections(grp + ".fo4WeaponRoot", source=True, destination=False) or [None])[0]
+    if root and any(off):
+        v = om.MVector(*off) * (om.MMatrix(cmds.getAttr(root + ".worldMatrix[0]")) * inv)
+        centre = [centre[0] + v.x, centre[1] + v.y, centre[2] + v.z]
+    size = math.sqrt(sum((hi[k] - lo[k]) ** 2 for k in range(3)))
+    factor = float(scale) if scale else 1.0
+    radius = min(9.0, max(2.5, 0.1 * size)) * max(0.05, factor)
+    return centre, radius, off, factor
+
+
+def retune_weapon_control(grp, offset=None, scale=None):
+    """Move the pivot and resize the sphere of a weapon's controller in place, without touching the weapon: the Weapon
+    builder calls it when its pivot or size numbers change. The sphere's curve points and the control's pivots are set;
+    no node is made or deleted. Returns {"control", "pivot", "radius"} or None when the group has no controller."""
+    import maya.api.OpenMaya as om
+    cmds = _cmds()
+    ctrl = offset_control_of(grp)
+    if not ctrl:
+        return None
+    rig_ctrl = (cmds.listRelatives(ctrl, parent=True, fullPath=True) or [None])[0]
+    place = _weapon_control_place(cmds, om, grp, rig_ctrl, offset, scale) if rig_ctrl else None
+    if not place:
+        return None
+    centre, radius, _off, _factor = place
+    cmds.setAttr(ctrl + ".rotatePivot", *centre)
+    cmds.setAttr(ctrl + ".scalePivot", *centre)
+    shapes = cmds.listRelatives(ctrl, shapes=True, fullPath=True, type="nurbsCurve") or []      # in the order made
+    for shape, line in zip(shapes, _sphere_lines(centre, radius)):
+        for i, pt in enumerate(line):
+            cmds.setAttr("%s.controlPoints[%d]" % (shape, i), *pt)
+    return {"control": ctrl.split("|")[-1], "pivot": [round(v, 3) for v in centre], "radius": round(radius, 2)}
 
 
 def add_weapon_control(grp, bench, namespace="", offset=None, log=None, scale=None):
@@ -675,20 +1144,10 @@ def add_weapon_control(grp, bench, namespace="", offset=None, log=None, scale=No
     if not rig_ctrl:
         return None
     rig_ctrl = cmds.ls(rig_ctrl, long=True)[0]
-    inv = om.MMatrix(cmds.getAttr(rig_ctrl + ".worldInverseMatrix[0]"))      # the pivot lives in the weapon control's space
-    bounds = _visible_bounds(cmds, om, grp, inv)
-    if not bounds:
+    place = _weapon_control_place(cmds, om, grp, rig_ctrl, offset, scale)
+    if not place:
         return None
-    lo, hi = bounds
-    centre = [0.5 * (lo[k] + hi[k]) for k in range(3)]
-    off = [float(v) for v in (offset or (0.0, 0.0, 0.0))][:3]
-    root = (cmds.listConnections(grp + ".fo4WeaponRoot", source=True, destination=False) or [None])[0]
-    if root and any(off):
-        v = om.MVector(*off) * (om.MMatrix(cmds.getAttr(root + ".worldMatrix[0]")) * inv)
-        centre = [centre[0] + v.x, centre[1] + v.y, centre[2] + v.z]
-    size = math.sqrt(sum((hi[k] - lo[k]) ** 2 for k in range(3)))
-    factor = float(scale) if scale else 1.0
-    radius = min(9.0, max(2.5, 0.1 * size)) * max(0.05, factor)
+    centre, radius, off, factor = place
 
     name = wa._unique(cmds, ((namespace + "_") if namespace else "") + OFFSET_CONTROL)
     ctrl = cmds.createNode("transform", name=name, parent=rig_ctrl, skipSelect=True)
@@ -1068,7 +1527,7 @@ def build_bench(entry, namespace="", view="3rd", parts=None, shading=None, lib=N
             if s["slot"] in parts:
                 want = nr.game_path(parts[s["slot"]] or "").lower()
                 choice[s["slot"]] = next((i for i, o in enumerate(s["options"]) if nr.game_path(o["model"]).lower() == want), 0)
-    plan = Plan(entry, lib, view, choice).build_tables()
+    plan, plan_cached = cached_plan(entry, lib, view, choice, log)
     t_plan = time.time() - t0
     chosen = {s["slot"]: s["options"][plan.default[s["slot"]]]["model"] for s in plan.slots if s["options"][plan.default[s["slot"]]]["model"]}
     made = {}
@@ -1102,13 +1561,30 @@ def build_bench(entry, namespace="", view="3rd", parts=None, shading=None, lib=N
         for inst in op["instances"]:
             table = inst["table"]
             sub = {}
-            top = wa.make_tree(cmds, om, inst["root"], rec_maya[inst["anchor"]], tag, shading, sg_grey, sg_glass, sub, prune_parts=True)
+            parent = rec_maya[inst["anchor"]]
+            follow = inst.get("follow")
+            if follow:
+                # per bone: the bone's parent at rest -> a node the bone drives (weapon_assembly.drive), starting at
+                # the bone's rest local (what stays when the rig has no such bone) -> ... -> the option
+                for k, bone in enumerate(follow.split("/")):
+                    fp = cmds.createNode("transform", name=wa._unique(cmds, tag + "Follow" + bone), parent=parent, skipSelect=True)
+                    fp = cmds.ls(fp, long=True)[0]
+                    g.select_matrix(deps, table, fp, lambda v, k=k: v[5][1][k][0] if v[5] else None)
+                    bp = cmds.createNode("transform", name=wa._unique(cmds, tag + bone + "Follow"), parent=fp, skipSelect=True)
+                    bp = cmds.ls(bp, long=True)[0]
+                    g.select_matrix(deps, table, bp, lambda v, k=k: v[5][1][k][1] if v[5] else None)
+                    cmds.addAttr(bp, longName="fo4WeaponBone", dataType="string")
+                    cmds.setAttr(bp + ".fo4WeaponBone", bone, type="string")
+                    cmds.addAttr(bp, longName="fo4NifName", dataType="string")
+                    cmds.setAttr(bp + ".fo4NifName", bone, type="string")
+                    parent = bp
+            top = wa.make_tree(cmds, om, inst["root"], parent, tag, shading, sg_grey, sg_glass, sub, prune_parts=True)
             for a, v in (("fo4WeaponSlot", slot), ("fo4WeaponOption", op["label"])):
                 cmds.addAttr(top, longName=a, dataType="string")
                 cmds.setAttr("%s.%s" % (top, a), v, type="string")
             n_opts += 1
             if not inst["root"].bone:
-                n_switch += g.select_matrix(deps, table, top, lambda v: v[2]) > 1
+                n_switch += g.select_matrix(deps, table, top, (lambda v: v[5][2]) if follow else (lambda v: v[2])) > 1
             # nodes inside the option that empty sockets move (a front sight to the end of a long barrel)
             nodes = Plan._subtree(inst["root"])
             for ni in sorted({i for v in table.values() if v[0] for i in v[3]}):
@@ -1137,6 +1613,7 @@ def build_bench(entry, namespace="", view="3rd", parts=None, shading=None, lib=N
     cmds.setAttr(ctrl + "." + INFO_ATTR, json.dumps(info), type="string")
     report = {"slots": len(plan.slots), "options": sum(len(s["options"]) for s in plan.slots), "option_trees": n_opts,
               "assemblies": plan.assemblies, "moved_receiver_nodes": moved, "seconds_plan": round(t_plan, 3),
+              "plan_from_cache": plan_cached,
               "seconds": round(time.time() - t0, 3), "warnings": plan.warnings, "control": ctrl}
     log("Weapon bench %s: %d slots, %d options, %d option trees built (%.2f s)." % (ctrl.split("|")[-1], report["slots"],
                                                                                    report["options"], n_opts, report["seconds"]))

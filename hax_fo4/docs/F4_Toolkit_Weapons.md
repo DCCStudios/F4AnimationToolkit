@@ -91,7 +91,9 @@ The rig has a control for every weapon bone (`Weapon_R`, `WeaponMagazine_R`, `We
 
 - **It rides the weapon.** A clip keys `Weapon_R`; the sphere and its pivot travel with that animation and stay at the middle of the gun.
 - **Its own pivot.** It turns about the centre of the sphere, in the weapon's own directions, not about the weapon bone at the hand.
-- **It is a layer on top of a clip.** With its channels at zero an imported clip plays exactly as without it. Its keys add to the clip. Importing a clip while it is turned leaves it turned and puts the clip underneath.
+- **The grip lives in the rig's zero pose group** (human rig 2.2.8, power armor rig 2.2.6-pa). After an import `Weapon_R` reads zero and `ZeroWeapon_R` holds the grip of the clip's first frame. On an older rig `Weapon_R` holds the grip as plain values. The weapon plays the same either way. Measured on the hunting rifle reload in both views: weapon bone with the bake on against off 0.0, the controller at zero on the first frame, `Weapon_R` at zero with no keys.
+- **An imported clip lands on it by default.** The HKX importer's option "Put the weapon's animation on the weapon controller" is ticked: the clip's weapon motion is keyed on `WeaponOffset`, and the rig's small weapon control `Weapon_R` holds the grip of the clip's first frame, with no animation. The sphere is at zero on that frame and its channels are the weapon's own axes: rotate X pitches it, rotate Y rolls it about the barrel, rotate Z turns it left and right, translate Y moves it along the barrel. The weapon plays the same either way (checked on a rifle reload: no difference in the weapon and hand bones). The values and keys the sphere had on the imported frames are replaced; its keys on other frames stay.
+- **Unticked, it is a layer on top of a clip.** The clip's keys go on `Weapon_R`. With the sphere's channels at zero the clip plays exactly as without it, and its keys add to the clip. Importing a clip while it is turned leaves it turned and puts the clip underneath.
 - **Translate and rotate are keyable.** Scale is locked.
 - **It exports.** The exporter reads the weapon bone, which carries the offset.
 - **It goes with the weapon.** Removing the weapon removes the control and its keys and puts the rig's own connections back.
@@ -113,8 +115,10 @@ The import turns the rig's own switch for the part controls on (`Main.weaponPart
 ### Options
 
 - "Set the weapon part controls to this weapon's seated pose" (on by default) sets the 13 part controls (bolt, three extras, magazine and its five children, both optics, trigger) so their bones hold the weapon's seated values, whatever `Main.weaponRest` says. Controls keep their space. A control that already carries animation (a clip imported before the weapon) is left alone, so importing a weapon after its animation never changes the animation; the log names the controls it left.
+- On the human rig 2.2.8 and the power armor rig 2.2.6-pa the seated pose goes into the part controls' zero pose groups (`ZeroWeaponBolt_R` and so on) and the controls read zero. The builder preview does the same (pieces 0.0 units from their place in the files, both views). Their channels then move each part from its seat, along and about the part's own axes as it sits there. A control that carries keys is keyed on the current frame instead and its group is left alone. Reset pose keeps the weapon seated; Reset to rig defaults takes the seat away with everything else. See the rig guide, "Zero pose groups", and Rig utilities, "Zero pose".
 - "Seated pose from": "Clip seat where the study has one" uses the values vanilla clips of the weapon hold (37 weapons) and falls back to the NIF. "The NIF's node layout" puts each part exactly where the mesh has it.
 - "Also set Weapon_R to this weapon's grip" (off by default) sets the weapon in the hand from the clip preset. `WeaponLeft_L` and the four IK targets are never changed.
+- Mod weapons made for an extended skeleton: when a part names a bone the game skeleton does not have (for example `WeaponTopCover` or `WeaponBarrel1`), the import says so in the log and lists the bones. Those parts are shown and move with the weapon, but they cannot be animated or exported yet.
 - "Key the controls on the current frame": off sets a held pose with no keys; on keys the seated pose on the current frame. Animated controls are skipped either way (see above).
 - "Show game textures" (on by default) gives each shape its game material. Off gives the plain grey look. The choice is remembered and shared with Props.
 - "Texture size": the largest texture side loaded, 512, 1024 (default), 2048 or full size. Smaller is faster on the first import of a weapon and uses less memory.
@@ -124,6 +128,7 @@ The import turns the rig's own switch for the part controls on (`Main.weaponPart
 ### Weapon pose from a clip, presets
 
 - Choose an idle or reload of the weapon ("Choose clip..." or drop it on the field), pick the frame, press "Apply the clip's weapon pose". `Weapon_R`, `WeaponLeft_L` and the part controls are set to that frame in their default spaces.
+- On a rig with zero pose groups the pose goes into the groups and the controls read zero (held pose), as for the seated pose.
 - Pick a preset and press "Apply the preset". "Save the current pose" stores the weapon bones of the current frame under a name in `Documents\maya\fo4_weapon_poses`.
 
 ## Textures

@@ -228,6 +228,8 @@ class RetargetPanel(QtWidgets.QWidget):
                     self.log.say("A first person clip has no power armor rig bake; it can be written as an .hkx.")
                 else:
                     rep = rt.apply_to_pa_rig(res, t, self.bake_mode.currentData())
+                    if rep.get("bone_lengths"):
+                        self.log.say(rep["bone_lengths"])
                     self.log.say("Baked on the rig: %s" % json.dumps({g: round(v["max_rotation_deg"], 4)
                                                                      for g, v in rep.get("check", {}).items() if g != "world"}))
             elif t == PA_JOINTS:

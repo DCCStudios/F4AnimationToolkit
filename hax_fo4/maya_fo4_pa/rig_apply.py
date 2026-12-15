@@ -180,6 +180,15 @@ def apply(res, namespace="", mode="mixed", start=0, verify=True):
         raise RuntimeError("first person results go on the human rig (the PA first person skeleton is the human one)")
     ctrl_bone = json.loads(cmds.getAttr(info + ".controlBoneMap"))
     spaces = json.loads(cmds.getAttr(info + ".spaceSwitch"))
+    # A retarget starts a new animation: bone lengths an imported HKX clip left on the game joints do not belong to it.
+    bone_lengths_line = ""
+    try:
+        from maya_fo4 import bone_offsets
+        bone_lengths_line = bone_offsets.clear_for_new_animation(ns.rstrip(":"))
+        if bone_lengths_line:
+            print("[PA retarget] " + bone_lengths_line)
+    except Exception:
+        pass
     # Targets are placed in game space times the master placement, so the result stands where Master_M put the armor.
     gs = _mm(ns + "fo4_game_space.worldMatrix[0]") * master_placement(ns)
     for c, sp in spaces.items():
@@ -295,6 +304,8 @@ def apply(res, namespace="", mode="mixed", start=0, verify=True):
                 cmds.setKeyframe(plug, time=start + f)
     cmds.currentTime(now)
     report = {"mode": mode, "frames": len(res.frames), "controls": len(pairs) + len(extras) + 2 * len(ik)}
+    if bone_lengths_line:
+        report["bone_lengths"] = bone_lengths_line
     if verify:
         report["check"] = sample_back(res, ns, start)
     return report

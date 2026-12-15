@@ -1052,7 +1052,7 @@ def compare(guess, truth):
 # --------------------------------------------------------------------------- Maya side
 
 def preview(p, namespace=None, view="3rd", replace=True, textured=None, log=None):
-    """Show a proposal: on the rig in namespace (assembled live, NIF seated pose) or, when
+    """Show a proposal: on the rig in namespace (assembled live, in its seated pose) or, when
     namespace is None, as a static weapon at the origin. Returns the display group."""
     from . import weapon_assembly as wa
     import maya.cmds as cmds
@@ -1064,7 +1064,10 @@ def preview(p, namespace=None, view="3rd", replace=True, textured=None, log=None
         grp, _asm = wa.build_static(entry, view=view, name="fo4WeaponBuilderPreview", textured=textured)
         cmds.addAttr(grp, longName="fo4BuilderPreview", attributeType="bool", defaultValue=True)
         return grp
-    rep = wa.import_weapon(entry, namespace=namespace, view=view, set_pose=False, replace=replace, log=log, textured=textured)
+    # The seated pose is set as a library import sets it: without it the magazine, bolt, trigger and the other pieces
+    # on their own bones stand where the rig's bones rest, off the weapon, and the weapon controller's sphere, which
+    # is put at the middle of what shows, lands off it too. Controls that carry animation are left alone.
+    rep = wa.import_weapon(entry, namespace=namespace, view=view, set_pose=True, replace=replace, log=log, textured=textured)
     cmds.addAttr(rep["group"], longName="fo4BuilderPreview", attributeType="bool", defaultValue=True)
     return rep["group"]
 

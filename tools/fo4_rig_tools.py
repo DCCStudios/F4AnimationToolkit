@@ -92,6 +92,31 @@ def _table(attr, namespace):
     return json.loads(cmds.getAttr("%s.%s" % (rig_info(namespace), attr)))
 
 
+def _zero_pose_groups(namespace=""):
+    """{control: group}, both with the namespace, from fo4RigInfo.zeroPose (rig 2.2.8 and 2.2.6-pa: a group whose
+    matrix feeds the control's offsetParentMatrix, holding the control's natural pose). {} on older rigs."""
+    ns = _ns(namespace)
+    info = rig_info(namespace)
+    try:
+        if not cmds.attributeQuery("zeroPose", node=info, exists=True):
+            return {}
+        rec = json.loads(cmds.getAttr(info + ".zeroPose") or "{}")
+    except Exception:
+        return {}
+    out = {}
+    for c, e in (rec.get("controls") or {}).items():
+        if cmds.objExists(ns + c) and cmds.objExists(ns + e.get("holder", "")):
+            out[ns + c] = ns + e["holder"]
+    return out
+
+
+def _channels_matrix(values, order):
+    """Local matrix of a plain transform (no pivots, rotate axis or scale) from its tx..rz values in degrees."""
+    m = om.MEulerRotation(math.radians(values["rx"]), math.radians(values["ry"]), math.radians(values["rz"]), order).asMatrix()
+    m[12], m[13], m[14] = values["tx"], values["ty"], values["tz"]
+    return m
+
+
 def _optional_table(attr, namespace):
     """A fo4RigInfo JSON record that older rigs do not have: {} when it is missing."""
     info = rig_info(namespace)
@@ -1355,10 +1380,23 @@ def _mirror_pose(side="R2L", namespace="", space="Main", selected_only=False):
         vals = {n: {a: cmds.getAttr("%s.%s" % (n, a)) for a in chans} for n in cands}
         local = {n: om.MMatrix(cmds.getAttr(n + ".matrix")) for n in cands}
         free = {n: all(cmds.getAttr("%s.%s" % (n, a), settable=True) for a in chans) for n in cands}
+        # Rig 2.2.8 / 2.2.6-pa: a centre control with a zero pose group (AnimObjectA_M, AnimObjectB_M, PelvisArmor_M)
+        # holds part of its pose in that group. The reflection is taken in the frame the control has with its channels
+        # AND its group at zero (the rig's rest, as before), applied to the whole pose (control x group), and the control
+        # gets that pose less what its group holds; the group is left as it is. Without a group nothing below changes.
+        groups = {n: g for n, g in _zero_pose_groups(namespace).items() if n in vals}
+        gvals = {g: {a: cmds.getAttr("%s.%s" % (g, a)) for a in chans} for g in groups.values()}
+        gmat = {n: _channels_matrix(gvals[g], cmds.getAttr(g + ".rotateOrder")) for n, g in groups.items()}
         for n, v in vals.items():
             for a in v:
                 if cmds.getAttr("%s.%s" % (n, a), settable=True):
                     cmds.setAttr("%s.%s" % (n, a), 0.0)
+        for g, v in gvals.items():
+            for a in v:
+                if cmds.getAttr("%s.%s" % (g, a), settable=True):
+                    cmds.setAttr("%s.%s" % (g, a), 0.0)
+        if gvals:
+            cmds.dgdirty(list(gvals) + list(groups))
         mx = om.MMatrix([-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1])
         for n in cands:
             if not free[n]:
@@ -1366,7 +1404,16 @@ def _mirror_pose(side="R2L", namespace="", space="Main", selected_only=False):
             frame = om.MMatrix(cmds.getAttr(n + ".offsetParentMatrix")) * om.MMatrix(cmds.getAttr(n + ".parentMatrix[0]"))
             rot = om.MTransformationMatrix(frame).asRotateMatrix()
             refl = rot * mx * rot.inverse()
-            centre[n] = refl * local[n] * refl
+            if n in gmat:
+                centre[n] = refl * (local[n] * gmat[n]) * refl * gmat[n].inverse()
+            else:
+                centre[n] = refl * local[n] * refl
+        for g, v in gvals.items():
+            for a, x in v.items():
+                if cmds.getAttr("%s.%s" % (g, a), settable=True):
+                    cmds.setAttr("%s.%s" % (g, a), x)
+        if gvals:
+            cmds.dgdirty(list(gvals) + list(groups))
         for n, v in vals.items():
             for a, x in v.items():
                 if cmds.getAttr("%s.%s" % (n, a), settable=True):

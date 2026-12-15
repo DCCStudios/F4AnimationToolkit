@@ -244,13 +244,22 @@ class Shape(Block):
         self.vertex_desc = 0
         self.vertex_flags = 0
         self.vertex_size = 0
-        self.positions = []
-        self.uvs = []
-        self.normals = []
-        self.colors = []
-        self.weights = []
-        self.bone_indices = []
-        self.triangles = []
+
+    # The vertex arrays are decoded when something first asks for one. Reading a file for its nodes, sockets and
+    # materials (the weapon builder opens hundreds that way) then costs no geometry; the mesh code that does want the
+    # arrays sees the same lists as before.
+    GEOMETRY = ("positions", "uvs", "normals", "colors", "weights", "bone_indices", "triangles")
+
+    def __getattr__(self, name):
+        if name in Shape.GEOMETRY or (name in ("tangents", "bitangents") and "_geom" in self.__dict__):
+            for k in Shape.GEOMETRY:
+                self.__dict__.setdefault(k, [])
+            geom = self.__dict__.pop("_geom", None)
+            if geom is not None:
+                geom[0]._decode_shape(self, *geom[1:])
+            if name in self.__dict__:
+                return self.__dict__[name]
+        raise AttributeError(name)
 
 
 class SkinInstance(Block):
@@ -505,7 +514,13 @@ class NifFile:
         if off != vsize:
             raise NifError("shape %r: computed vertex size %d != descriptor size %d (flags 0x%03X)"
                            % (b.name, off, vsize, flags))
-        base = r.p
+        if base_check := (r.p + data_size > len(d)):
+            raise NifError("shape %r: its vertex data runs past the end of the file" % b.name)
+        b._geom = (self, r.p, full, flags, num_verts, num_tris, vsize, o_pos, o_uv, o_nrm, o_col, o_skin)
+
+    def _decode_shape(self, b, base, full, flags, num_verts, num_tris, vsize, o_pos, o_uv, o_nrm, o_col, o_skin):
+        """Fill a shape's vertex arrays (Shape.__getattr__ calls this the first time one is read)."""
+        d = self.data
         pos_fmt = "<3f" if full else "<3e"
         if self.read_tangents and o_nrm >= 0 and flags & VF_TANGENT:
             # Bitangent X follows the position, Y is the normal's 4th byte, Z the tangent's 4th byte.
@@ -517,7 +532,33 @@ class NifFile:
                 b.tangents.append([n[4] / 127.5 - 1.0, n[5] / 127.5 - 1.0, n[6] / 127.5 - 1.0])
                 bx = struct.unpack_from(bx_fmt, d, o + o_pos + bx_off)[0] if o_pos >= 0 else 0.0
                 b.bitangents.append([bx, n[3] / 127.5 - 1.0, n[7] / 127.5 - 1.0])
-        for v in range(num_verts):
+        try:
+            import numpy as np
+        except ImportError:
+            np = None
+        if np is not None and num_verts:
+            # The same values as the loop below (half floats widen exactly; the byte maths is the same expression in
+            # doubles), a hundred times faster on a weapon with hundreds of meshes.
+            rows = np.frombuffer(d, dtype=np.uint8, count=num_verts * vsize, offset=base).reshape(num_verts, vsize)
+
+            def floats(off, count, kind):
+                width = 4 if kind == "<f4" else 2
+                return np.ascontiguousarray(rows[:, off:off + count * width]).view(kind).astype(np.float64).tolist()
+            if o_pos >= 0:
+                b.positions = floats(o_pos, 3, "<f4" if full else "<f2")
+            if o_uv >= 0:
+                b.uvs = floats(o_uv, 2, "<f2")
+            if o_nrm >= 0:
+                b.normals = (rows[:, o_nrm:o_nrm + 3].astype(np.float64) / 127.5 - 1.0).tolist()
+            if o_col >= 0:
+                b.colors = (rows[:, o_col:o_col + 4].astype(np.float64) / 255.0).tolist()
+            if o_skin >= 0:
+                b.weights = floats(o_skin, 4, "<f2")
+                b.bone_indices = rows[:, o_skin + 8:o_skin + 12].tolist()
+            num_verts_loop = 0
+        else:
+            num_verts_loop = num_verts
+        for v in range(num_verts_loop):
             o = base + v * vsize
             if o_pos >= 0:
                 b.positions.append(list(struct.unpack_from(pos_fmt, d, o + o_pos)))
@@ -614,7 +655,12 @@ class NifFile:
         return out
 
     def children_of(self, node):
-        return [self.blocks[c] for c in node.children if 0 <= c < len(self.blocks) and isinstance(self.blocks[c], (Node, Shape))]
+        # kept on the node: the swap plan copies the same trees thousands of times
+        kids = node.__dict__.get("_kids")
+        if kids is None:
+            kids = node.__dict__["_kids"] = [self.blocks[c] for c in node.children
+                                              if 0 <= c < len(self.blocks) and isinstance(self.blocks[c], (Node, Shape))]
+        return kids
 
     def hierarchy(self):
         """Depth-first pre-order list of (node, parent_node_or_None) from the root."""

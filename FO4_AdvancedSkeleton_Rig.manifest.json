@@ -1,19 +1,4 @@
 {
- "breakingChanges": {
-  "controlAxes": "control axes equal the game joint axes (left: game); rotate orders unchanged; old scenes: fo4_rig_tools.convert_scene_axes",
-  "ikControlJoints": "rig 2.1.0: IKArm_L/R, IKLeg_L/R, IKExtraArm_L/R and IKExtraLeg_L/R are joints (node type joint, tag fo4ControlJoint); rotate channels keep the game joint axes of 2.0.0, translate channels are world X, Y, Z at rest (2.0.0: the game joint's frame). Scenes with IK keys made on 2.0.0: fo4_rig_tools.convert_scene_axes(namespace, source='2.0.0'); on 1.3.0 or 1.4.0: source='1.4.0'. No control or keyable attribute removed or renamed.",
-  "ikSpaces": "rig 2.2.0: IKArm_L/R and IKLeg_L/R have a keyable space enum (hands COG default, World, the other hand; feet World default, COG) in place of AdvancedSkeleton's followMain, followRoot and followChest, which are out of the channel box and drive nothing. The IK hands' default changed from World (AS followMain 10) to COG. Scenes made on 2.1.x or older with IK hand or foot keys: fo4_rig_tools.convert_scene_spaces(namespace) (keeps the world motion).",
-  "lines": [
-   "IKArm_L: node type transform -> joint",
-   "IKArm_R: node type transform -> joint",
-   "IKExtraArm_L: node type transform -> joint",
-   "IKExtraArm_R: node type transform -> joint",
-   "IKExtraLeg_L: node type transform -> joint",
-   "IKExtraLeg_R: node type transform -> joint",
-   "IKLeg_L: node type transform -> joint",
-   "IKLeg_R: node type transform -> joint"
-  ]
- },
  "controls": {
   "AnimObjectA_M": {
    "attributes": {
@@ -7017,8 +7002,23 @@
      "keyable": false,
      "type": "enum"
     },
+    "cameraHandle": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
     "cameraVis": {
      "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "crosshair": {
+     "default": 1.0,
+     "keyable": false,
+     "type": "bool"
+    },
+    "crosshairFollowsCamera": {
+     "default": 0.0,
      "keyable": false,
      "type": "bool"
     },

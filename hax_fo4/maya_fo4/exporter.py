@@ -90,6 +90,9 @@ DEFAULT_SETTINGS = {
     "bakeWeaponIKTargetL": "off",       # "off", "on": opt in per clip, never by default
     "bakeWeaponIKTargetLMirror": "off",
     "embedAnnotations": True,
+    "writeBoneNames": False,            # each track's bone name into the clip (hkaAnnotationTrack.trackName), full and
+                                        # partial clips. The game does not read it; Open Animation Replacer's planned
+                                        # dynamic bones use it to match tracks to bones by name
     "annotationTimeOffset": "auto",     # "auto", or seconds added to each event time; HCT adds 1e-5
     "partialExport": "auto",            # "auto", True (only partialBones), False (every bone)
     "partialBones": [],                 # HKX bone names
@@ -325,6 +328,7 @@ def write_options(settings):
         "identity_binding": settings["identityBinding"],
         "container_name": settings["containerName"],
         "resource_data": bool(settings["resourceData"]),
+        "track_names": bool(settings.get("writeBoneNames")),
         "spline_fit": settings.get("splineFit") or None,
         "spline_faithful": bool(settings.get("splineFaithful")),
     }
@@ -408,7 +412,7 @@ def _sample_kwargs(settings, namespace, exclude):
     return {"namespace": namespace, "exclude": exclude, "strict_namespace": namespace is not None,
             "skeleton": settings["skeleton"], "missing": settings["missingBones"], "log": log,
             "lock_translation": settings.get("lockRestTranslations", True),
-            "lock_source": settings.get("lockedTranslationSource", "hkx_reference")}
+            "lock_source": settings.get("lockedTranslationSource", "hkx_reference"), "fix_offsets": True}
 
 
 def compose_sequence(parts, segments, continuous):
@@ -1157,6 +1161,17 @@ def resolve_settings(settings, sampled, context=None, log_fn=None):
     if used:
         line += ". Applied: " + ", ".join(used)
     log_fn(line)
+    # The record names another rig than the scene has: a log line while the two rigs behave alike, a warning when they
+    # differ in whether the controls follow bone lengths.
+    try:
+        from . import bone_offsets as _bo2
+        made_on = (m.get("record") or {}).get("rigVersion")
+        rig_now = import_record.rig_version(((sampled.get("source") or {}).get("namespace")) or "") if made_on else None
+        changed = _bo2.rig_change_line(made_on, rig_now) if (made_on and rig_now and made_on != rig_now) else ""
+        if changed:
+            warnings.append(changed)
+    except Exception:
+        pass
     if state == "unrelated":
         lost = _record_facts(m.get("record"))
         warnings.append("The import record for this range does not match its keys any more (%s), so it was ignored. Not "
@@ -1648,6 +1663,13 @@ def _external_annotation_check(annotations, duration, clip_name, report, clip=No
 
 def clip_warnings(clip, sampled, settings, report):
     """Warnings and errors about the finished clip and the sampling, added to report."""
+    try:
+        from fo4hkx import limits as _limits
+        errs, warns = _limits.check_bone_set(clip.get("bone_names") or [])
+        report["errors"].extend(errs)
+        report["warnings"].extend(warns)
+    except ImportError:
+        pass
     src = sampled.get("source") or {}
     fps = float(clip["fps"])
     rec = settings.get("_import_record") or {}
@@ -1683,6 +1705,20 @@ def clip_warnings(clip, sampled, settings, report):
         report["warnings"].append("The game space node (%s) is scaled %s. Root is measured against it, so its scale divides "
                                   "the Root track. Set its scale back to 1 and scale nothing above the game skeleton."
                                   % (src.get("game_space"), tuple(round(s, 4) for s in gss)))
+    # Bone lengths (bone_offsets): an offset on a game joint is written into the clip. Right for the imported clip it
+    # came from, wrong for anything else, so every export that writes one says so, in the warnings and the summary.
+    try:
+        from . import bone_offsets as _bo
+        lengths = _bo.export_warning(src.get("bone_offsets") or {}, src.get("bone_offsets_broken") or [])
+        if lengths:
+            report["warnings"].append(lengths)
+        # A scene made on a rig whose controls did not follow bone lengths, now on one whose controls do: a limb that
+        # was imported in IK with an offset on it has changed pose. Said here, in the warnings and the summary.
+        old_ik = _bo.old_rig_ik_warning(src.get("namespace") or "")
+        if old_ik:
+            report["warnings"].append(old_ik)
+    except Exception:
+        pass
     if src.get("filled_from_rest"):
         by_design = skeleton_data.BONES_WITHOUT_JOINT.get(sampled.get("skeleton"), ())
         report["warnings"].append("No joint for %d bone(s); their reference pose was written: %s%s"
@@ -1968,6 +2004,10 @@ def _show_summary(good, bad, settings):
     for r in warned[:6]:
         lines.append("")
         lines.append("%s, %d warning(s): %s" % (os.path.basename(r["fbx"]), len(r["warnings"]), r["warnings"][0][:200]))
+        # The bone length warning is always shown: it changes what the clip looks like in game.
+        for w in r["warnings"][1:]:
+            if w.startswith("Bone lengths:"):
+                lines.append(w[:320])
     try:
         cmds.confirmDialog(title="Fallout 4 HKX Export", message="\n".join(lines), button=["OK"],
                            defaultButton="OK", cancelButton="OK", dismissString="OK",

@@ -59,6 +59,7 @@ DEFAULT_OPTIONS = {
     "identity_binding": "keep",
     "container_name": "Merged Animation Container",
     "resource_data": False,
+    "track_names": False,               # True: each annotation track carries its bone's name
     "backend": "auto",
     "spline_fit": None,
     "spline_faithful": False,
@@ -485,6 +486,7 @@ def _write_fo4hkx(clip, opts):
                            track_to_bone=list(clip["bone_indices"]), float_frames=floats,
                            float_to_slot=(list(clip.get("float_slots") or []) or None) if floats else None,
                            annotations=ann, blend_hint=int(clip.get("blend_hint", 0)), root_motion=motion,
+                           track_names=[str(n) for n in clip["bone_names"]] if opts.get("track_names") else None,
                            skeleton_name=clip.get("skeleton_name") or "Root")
     sync = opts.get("sync_offset")
     out = model.Clip(animation=anim, container_name=opts["container_name"],

@@ -293,14 +293,16 @@ def _socket_transform(cp):
     return nr.Transform.from_quat_wxyz(cp["q_wxyz"], cp["t"], cp.get("s", 1.0))
 
 
-def assemble(lib, receiver, parts=(), first_person=False):
+def assemble(lib, receiver, parts=(), first_person=False, use=None):
     """Assemble a receiver and parts (data paths) the way the engine does. Returns an Assembly.
 
     parts is a list of data paths in the order they are applied. A part whose plugs match no
     socket of the receiver or of a part placed before it is left out and listed in
     report["skipped"]. first_person uses each file's _1st or _1 sibling where one exists.
+    use: the function that gives a part's file for this view, when the caller keeps one (the swap plan does: looking
+    for the first person siblings on disk in each of its thousands of assemblies took most of their time).
     """
-    use = (lambda p: first_person_path(lib, p)) if first_person else nr.game_path
+    use = use or ((lambda p: first_person_path(lib, p)) if first_person else nr.game_path)
     rec_path = use(receiver)
     report = {"receiver": rec_path, "first_person": bool(first_person), "attached": [], "skipped": [],
               "remaps": [], "warnings": [], "skinned": []}
@@ -389,6 +391,17 @@ def assemble(lib, receiver, parts=(), first_person=False):
                 top.local = top.parent.world().inverse() * target if top.parent is not None else target
                 report["moved"].append({"part": other["path"], "attach_point": "P-" + tail, "by": name, "from": prov["path"]})
     # Remapped nodes: sockets that name a node and carry no part.
+    # The first node of each name in depth-first pre-order, found once: the tree no longer changes shape from here on
+    # (the remaps below move nodes, they do not reparent them), and searching it per socket was a third of the time of
+    # the thousands of trial assemblies a weapon with many options needs.
+    first_named = {}
+    stack = [root]
+    while stack:
+        n = stack.pop()
+        if n.name not in first_named:
+            first_named[n.name] = n
+        if n.children:
+            stack.extend(reversed(n.children))
     for pi, prov in enumerate(providers):
         for cp in prov["nif"].connect_parents:
             if (pi, cp["name"]) in used:
@@ -396,7 +409,7 @@ def assemble(lib, receiver, parts=(), first_person=False):
             # The node is named after the socket tail, or after the plug form of it (CFrontSight,
             # C-FrontSight for P-FrontSight: iron sight parts carry their front sight that way).
             tail = cp["name"][2:]
-            node = _find_named(root, tail) or _find_named(root, "C" + tail) or _find_named(root, "C-" + tail)
+            node = first_named.get(tail) or first_named.get("C" + tail) or first_named.get("C-" + tail)
             if node is None or node.name in DRIVEN_BONES or node.parent is None:
                 continue
             parent = prov["top"] if not cp["parent"] else (_find_named(prov["top"], cp["parent"]) or prov["top"])
@@ -784,6 +797,7 @@ def drive(grp, namespace=""):
     cmds.xform(root, matrix=[1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], objectSpace=True)
     cmds.connectAttr(mm + ".matrixSum", root + ".offsetParentMatrix", force=True)
     driven = {}
+    undriven = []
     for node in cmds.listRelatives(root, allDescendents=True, type="transform", fullPath=True) or []:
         if not cmds.attributeQuery("fo4WeaponBone", node=node, exists=True):
             continue
@@ -791,6 +805,10 @@ def drive(grp, namespace=""):
         i = skel.index(bone)
         joint = lower.get(bone.lower())
         if i < 0 or not joint:
+            # A bone the skeleton (or this rig) does not have: the part is shown and rides the weapon, but nothing
+            # can animate it. undriven_bones() reports it.
+            if bone and bone.lower() != "weapon" and bone not in undriven:
+                undriven.append(bone)
             continue
         parent_joint = lower.get(skel.bones[skel.parents[i]].lower())
         if not parent_joint:
@@ -801,7 +819,19 @@ def drive(grp, namespace=""):
         cmds.xform(node, matrix=[1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], objectSpace=True)
         cmds.connectAttr(mm + ".matrixSum", node + ".offsetParentMatrix", force=True)
         driven[bone] = node
+    if not cmds.attributeQuery("fo4WeaponUndrivenBones", node=grp, exists=True):
+        cmds.addAttr(grp, longName="fo4WeaponUndrivenBones", dataType="string")
+    cmds.setAttr(grp + ".fo4WeaponUndrivenBones", ",".join(sorted(undriven)), type="string")
     return driven
+
+
+def undriven_bones(grp):
+    """Bones this weapon's parts name that the skeleton does not have (mod weapons built for an extended skeleton).
+    Their parts are shown but cannot be animated."""
+    cmds = _cmds()
+    if not grp or not cmds.objExists(grp) or not cmds.attributeQuery("fo4WeaponUndrivenBones", node=grp, exists=True):
+        return []
+    return [b for b in (cmds.getAttr(grp + ".fo4WeaponUndrivenBones") or "").split(",") if b]
 
 
 def remove(grp):
@@ -991,7 +1021,12 @@ def import_weapon(weapon, namespace="", view=None, parts=None, set_pose=True, po
             asm = assemble(lib, receiver_for(entry, view), ordered, first_person=(view == "1st"))
             grp = build(asm, namespace, entry["name"], entry["id"], view, chosen, shading=shading)
         driven = drive(grp, namespace)
-        report = {"group": grp, "assembly": asm.report, "driven": sorted(driven), "pose": None,
+        extra = undriven_bones(grp)
+        if extra:
+            log("%d part bone(s) of this weapon are not in the game skeleton: %s. Those parts are shown and move with "
+                "the weapon, but they cannot be animated or exported. The weapon was made for an extended skeleton."
+                % (len(extra), ", ".join(extra[:12]) + (" and %d more" % (len(extra) - 12) if len(extra) > 12 else "")))
+        report = {"group": grp, "assembly": asm.report, "driven": sorted(driven), "undriven_bones": extra, "pose": None,
                   "materials": shading.report if shading else {"textured": False}, "control": control, "bench": bench_report}
         if shading and shading.report["missing"]:
             message = texture_source_message()

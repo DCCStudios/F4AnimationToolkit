@@ -8,6 +8,7 @@
   {"id": "exporter", "title": "Exporter", "files": ["hax_fo4/docs/FO4_Exporter_Guide.md"]},
   {"id": "weapons", "title": "Weapons", "files": ["hax_fo4/docs/F4_Toolkit_Weapons.md"]},
   {"id": "mocap", "title": "Mocap", "files": ["hax_fo4/docs/F4_Toolkit_Mocap.md"]},
+  {"id": "nif", "title": "NIF animation", "files": ["hax_fo4/docs/F4_Toolkit_NIF_Animation.md"]},
   {"id": "pa", "title": "Power armor rig", "files": ["docs/pa/FO4_PA_Rig_Guide.md", "docs/pa/Retargeting_Guide.md"]},
   {"id": "as", "title": "AdvancedSkeleton tools", "files": ["docs/rig/AdvancedSkeleton_Compatibility.md"]},
   {"id": "install", "title": "Install and package", "files": ["hax_fo4/docs/Deployment.md", "hax_fo4/docs/Release_Dependencies.md"]}
@@ -25,6 +26,10 @@
   "hkx_importer": "toolkit#hkx-importer",
   "hkx_inspector": "toolkit#animation-exporter-hkx-inspector-power-armor-retarget",
   "mocap_retarget": "mocap#the-short-version",
+  "nif_animation": "nif#import-a-nif",
+  "nif": "nif#import-a-nif",
+  "sequences": "nif#how-sequences-sit-on-the-timeline",
+  "text keys": "nif#text-keys",
   "pa_retarget": "pa#retargeting-human-animation-to-power-armor",
   "props": "weapons#props",
   "rig_utilities": "toolkit#rig-utilities",

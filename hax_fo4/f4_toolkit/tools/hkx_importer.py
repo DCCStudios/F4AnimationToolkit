@@ -121,6 +121,26 @@ class ImporterPanel(QtWidgets.QWidget):
                                       "export. A clip of the same name gets the new range.")
         self.exporter_clip.setChecked(True)
         form.addRow("Exporter", self.exporter_clip)
+        self.bake_weapon = QtWidgets.QCheckBox("Put the weapon's animation on the weapon controller")
+        self.bake_weapon.setToolTip("With a weapon imported: the clip's weapon motion is keyed on the weapon controller (the green "
+                                    "sphere, which turns about the middle of the weapon) and the rig's small weapon control holds the "
+                                    "grip of the clip's first frame. The sphere starts at zero and its channels are the weapon's own "
+                                    "axes: rotate X pitch, rotate Y roll about the barrel, rotate Z left and right. The weapon plays "
+                                    "the same either way. Unticked, the keys stay on the rig's weapon control "
+                                    "and the sphere is a layer on top.")
+        self.bake_weapon.setChecked(True)
+        form.addRow("Weapon", self.bake_weapon)
+        self.zero_pose = QtWidgets.QCheckBox("Weapon controls and IK hands read zero on the first frame")
+        self.zero_pose.setToolTip("The pose each weapon control, anim object control and IK hand has on the clip's first frame goes into\n"
+                                  "the control's zero pose group, and the control is keyed from zero. Its rotate channels are then the\n"
+                                  "object's own axes and stay away from gimbal lock (a weapon in the hand reads about 80 degrees on its\n"
+                                  "middle rotate channel otherwise, where the other two fight each other). The game bones are the same\n"
+                                  "either way. A control the clip turns so far from its first frame that more frames would sit near\n"
+                                  "gimbal lock that way stays in its rest frame, and the log names it.\n"
+                                  "Needs the human rig 2.2.8 or the power armor rig 2.2.6-pa; on an older rig the import\n"
+                                  "says so and keys the controls as before. Unticked: the controls are keyed in their rest frames.")
+        self.zero_pose.setChecked(False)
+        form.addRow("Zero pose", self.zero_pose)
         form.addRow("", self.replace_marks)
         form.addRow("", self.drop_empty)
         ob.addWidget(frame)
@@ -226,6 +246,29 @@ class ImporterPanel(QtWidgets.QWidget):
                                   "the exporter window afterwards: an open window keeps its own copy of the list."))
         lay.addWidget(frame)
 
+        # ---- bone lengths: what the rig's game joints hold off the rest pose (maya_fo4.bone_offsets)
+        frame, box = common.section("Bone lengths")
+        self.lengths = common.maya_fo4("bone_offsets")
+        self.lengths_note = common.note("")
+        box.addWidget(self.lengths_note)
+        self.lengths_read = common.button("Read from the rig", self.read_lengths,
+                                          "Reads the Bone Offset of every game joint of the rig under Working on and lists the "
+                                          "bones that are off the rig's rest length, at the current frame and over their keys. "
+                                          "An offset that lost its connection to the joint (a deleted node, a swapped reference) "
+                                          "is reconnected.")
+        self.lengths_select = common.button("Select these joints", self.select_lengths,
+                                            "Selects the game joints that carry a Bone Offset. The Channel Box then shows "
+                                            "Bone Offset X, Y and Z, which you can edit and key like any channel.")
+        self.lengths_reset = common.button("Reset to the rig's lengths", self.reset_lengths,
+                                           "Sets every Bone Offset of the rig to zero and removes its keys, so the mesh and an "
+                                           "export are back at the rig's rest lengths. One undo step.")
+        box.addWidget(common.flow(self.lengths_read, self.lengths_select, self.lengths_reset))
+        box.addWidget(common.note("Some clips hold a bone at another length than the rig's rest pose, and the game shows that. The "
+                                  "import puts it on the game joint as Bone Offset: the mesh stands where the game puts it and an "
+                                  "export writes the rest pose plus the offset. On rigs from 2.2.7 and 2.2.5-pa the controls follow it; on older "
+                                  "rigs they keep the rig's own lengths."))
+        lay.addWidget(frame)
+
         frame, box = common.section("Result of the last import")
         self.result = QtWidgets.QTreeWidget()
         self.result.setColumnCount(3)
@@ -268,6 +311,7 @@ class ImporterPanel(QtWidgets.QWidget):
         self._target_changed()
         self._idle()
         self._show_options()
+        self.refresh_lengths()
 
     # ---- state
     def set_limbs(self, arms, legs):
@@ -408,6 +452,65 @@ class ImporterPanel(QtWidgets.QWidget):
         else:
             self.rest_note.setText("This rig has no weapon rest switch. Weapon part controls use the third person rest pose.")
         self._hands_weapon_applicable()
+        self.refresh_lengths()
+
+    # ---- bone lengths
+    def refresh_lengths(self):
+        """The Bone lengths section: what the rig under Working on holds now."""
+        try:
+            ns = common.require_rig()
+            rows = self.lengths.list_offsets(ns)
+            text = self.lengths.summary(ns, rows)        # one read of the rig, not two
+        except Exception as e:
+            rows, text = [], "No rig to read: %s" % e
+        # A scene made on a rig whose controls did not follow bone lengths, on one whose controls do: limbs imported in
+        # IK with an offset changed pose. Shown with the bone lengths, where the animator picks the working rig.
+        try:
+            old_ik = self.lengths.old_rig_ik_warning(common.require_rig()) if rows else ""
+        except Exception:
+            old_ik = ""
+        if old_ik:
+            text += "\n\nWARNING. " + old_ik
+            if getattr(self, "_old_ik_said", None) != old_ik:
+                self._old_ik_said = old_ik
+                self.log.say("WARNING: " + old_ik)
+        self.lengths_note.setText(text)
+        return rows
+
+    def read_lengths(self):
+        """Read from the rig: reconnect what lost its connection, then read."""
+        got = common.guarded(self.log, lambda: self.lengths.repair(common.require_rig()))
+        if got and got[0]:
+            self.log.say("Bone Offset reconnected to its joint: %s." % ", ".join(got[0]))
+        if got and got[1]:
+            self.log.say("Bone Offset that cannot be connected (the viewport does not show it, and an export leaves it out): %s."
+                         % "; ".join("%s (%s)" % x for x in got[1]))
+        rows = self.refresh_lengths()
+        self.log.say("Bone lengths: %s" % self.lengths_note.text())
+        return rows
+
+    def select_lengths(self):
+        found = common.guarded(self.log, lambda: self.lengths.select(common.require_rig()))
+        self.refresh_lengths()
+        if found:
+            self.log.say("Selected %d game joint(s) with a Bone Offset. See Bone Offset X, Y, Z in the Channel Box." % len(found))
+        elif found is not None:
+            self.log.say("Nothing to select: no bone of this rig is off its rest length.")
+        return found
+
+    def reset_lengths(self):
+        done = common.guarded(self.log, lambda: self.lengths.reset(common.require_rig()))
+        if done:
+            self.log.say("Bone lengths reset to the rig's own on %d bone(s): %s. Undo brings them back."
+                         % (len(done), ", ".join(done[:8]) + (" ..." if len(done) > 8 else "")))
+        elif done is not None:
+            self.log.say("Nothing to reset: no bone of this rig is off its rest length.")
+        left = list(self.lengths.LAST_SKIPPED)
+        if left:
+            self.log.say("Left as they are, because the channel is locked or driven: %s. An export writes them."
+                         % "; ".join("%s (%s)" % x for x in left[:8]))
+        self.refresh_lengths()
+        return done
 
     def browse(self):
         path = common.choose_file(self, "HKX file to import", "hkx_import", "Havok animation (*.hkx)", self.path.path())
@@ -502,6 +605,8 @@ class ImporterPanel(QtWidgets.QWidget):
             "annotations": self.bookmarks.isChecked(),
             "replace_bookmarks": self.replace_marks.isChecked(),
             "exporter_clip": self.exporter_clip.isChecked(),
+            "bake_weapon_control": self.bake_weapon.isChecked(),
+            "zero_pose": self.zero_pose.isChecked(),
             "translation": self.translation.currentData(),
             "scale": self.scale.currentData(),
             "missing_tracks": self.missing.currentData(),
@@ -531,6 +636,13 @@ class ImporterPanel(QtWidgets.QWidget):
             top.setExpanded(bool(rows) and len(rows) <= 8)
             return top
 
+        lengths = rep.get("bone_offsets") or {}
+        if lengths.get("bones") or lengths.get("not_shown") or lengths.get("cleared"):
+            top = group("Bone lengths the clip holds (now on the rig)",
+                        [(text.split(" ", 1)[0], text.split(" ", 1)[-1], "Bone Offset on the game joint") for text in lengths.get("bones") or []]
+                        + [(b, "not written", why) for b, why in lengths.get("not_shown") or []]
+                        + [(b, "back to the rig's length", "left by the clip before") for b in lengths.get("cleared") or []])
+            top.setExpanded(True)
         tw = sorted((fid.get("twist") or {}).items(), key=lambda kv: -kv[1][1])
         if tw:
             group("Twist bones (forearm and upper arm)", [(b, "%.3f deg" % v[1], v[0]) for b, v in tw])
@@ -583,6 +695,7 @@ class ImporterPanel(QtWidgets.QWidget):
             if ok:
                 self.last_report = ok[-1]["report"]
                 self.show_result(self.last_report)
+            self.refresh_lengths()
         return res
 
     # ---- run
@@ -625,6 +738,7 @@ class ImporterPanel(QtWidgets.QWidget):
                 rep = self.importer.import_to_skeleton(path, opts, log=self.log.say)
             self.last_report = rep
             self.show_result(rep)
+            self.refresh_lengths()
             return rep
         except self.importer.ImportCancelled:
             self.log.say("Import cancelled.")

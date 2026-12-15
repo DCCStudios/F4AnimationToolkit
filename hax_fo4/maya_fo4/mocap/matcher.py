@@ -353,6 +353,31 @@ class _NullGuard(object):
         return False
 
 
+def zero_pose_for_retarget(namespace="", log=None):
+    """Empty the zero pose groups of the IK controls before a retarget (see _run). A control with keys gets the group's
+    pose back on every key (zero_pose.clear); a control without keys under a keyed group has nothing to keep (the
+    retarget keys it), so the group's keys are removed and the group goes to zero. Returns the controls handled, [] on
+    a rig without the groups."""
+    from .. import zero_pose
+    log = log or _log_default
+    if not zero_pose.supported(namespace):
+        return []
+    done = []
+    for c, h in sorted(zero_pose.holders(namespace).items()):
+        if not zero_pose._bare(c).startswith("IK") or not zero_pose.status_of(c)["holds"]:
+            continue
+        rep = zero_pose.clear([c])
+        if rep["failed"] or zero_pose.status_of(c)["holds"]:
+            for a in zero_pose.CHANNELS:
+                cmds.cutKey(h, attribute=a, clear=True)
+                cmds.setAttr("%s.%s" % (h, a), 0.0)
+        done.append(zero_pose._bare(c))
+    if done:
+        log("Zero pose: the groups of %s are back at zero for the retarget, their poses are on the controls (the MoCap "
+            "Matcher measures its offsets with the groups at zero)." % ", ".join(done))
+    return done
+
+
 def _run(path, rig_ns, o, log, step):
     out = {}
     ns_rig = (rig_ns.rstrip(":") + ":") if rig_ns else ""
@@ -360,6 +385,23 @@ def _run(path, rig_ns, o, log, step):
     for pns in cmds.namespaceInfo(":", listOnlyNamespaces=True) or []:
         if pns.startswith("MOCAPPREVIEW"):
             fbxsource.delete_source({"group": pns + ":" + fbxsource.GROUP, "namespace": pns})
+    # A retarget starts a new animation: bone lengths an imported HKX clip left on the game joints do not belong to it.
+    try:
+        from .. import bone_offsets
+        line = bone_offsets.clear_for_new_animation(rig_ns.rstrip(":") if rig_ns else "", log)
+        if line:
+            out["bone_lengths"] = line
+    except Exception:
+        pass
+    # Zero pose groups (human rig 2.2.8, power armor 2.2.6-pa) above the IK hands: the matcher's point and orient
+    # constraints keep their offsets in the IK control's parent frame, which includes the group, and measure them right
+    # after Go to Build Pose has set the group to zero. A group keyed per clip (a batch import) then brings its own values
+    # back on other frames and the hands land elsewhere (8 units, 66 degrees measured). So the groups' poses go back onto
+    # the controls first (zero_pose.clear: the world pose on every key stays), and the matcher works on groups at zero.
+    try:
+        out["zero_pose"] = zero_pose_for_retarget(rig_ns.rstrip(":") if rig_ns else "", log)
+    except Exception as exc:
+        log("Zero pose: the IK hands' groups were left as they are (%s)." % exc)
     info = step("1 import MoCap skeleton", fbxsource.import_fbx, path, None, True, log)
     out["source"] = {k: info[k] for k in ("name", "namespace", "fps", "frames", "first", "last", "key_step", "resampled",
                                            "preset", "preset_score", "meshes", "cameras")}

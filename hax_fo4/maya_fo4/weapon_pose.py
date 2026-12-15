@@ -144,6 +144,8 @@ def _apply_pose(pose, key=False, namespace=None, log=None):
                     cmds.setAttr(plug, value)
         if not key:
             from . import space_switch
+            from . import zero_pose
+            zero_pose.zero_static(nodes, log)      # already there when the import zeroed them; a rig option may be off
             for entry in space_switch.list_space_controls(namespace=ns):
                 node, attr = entry["key_plug"].rsplit(".", 1)
                 if cmds.keyframe(node, attribute=attr, query=True, keyframeCount=True):
@@ -274,12 +276,13 @@ def set_bone_locals(bones, namespace=None, key=False, log=None):
 def _set_bone_locals(bones, namespace=None, key=False, log=None):
     import maya.api.OpenMaya as om
     from . import space_switch
+    from . import zero_pose
     log = log or (lambda m: None)
     ns = namespace or ""
     joints, control_of = _rig_maps(ns)
     skel = skeleton_data.get("3rd")
     items = sorted(((b, v) for b, v in bones.items() if skel.index(b) >= 0), key=lambda kv: skel.index(kv[0]))
-    report = {"controls": [], "missing": [b for b in bones if skel.index(b) < 0], "keyed": [], "residual": {}}
+    report = {"controls": [], "missing": [b for b in bones if skel.index(b) < 0], "keyed": [], "residual": {}, "zeroed": []}
     now = cmds.currentTime(query=True)
     channels_all = ("tx", "ty", "tz", "rx", "ry", "rz")
 
@@ -318,11 +321,16 @@ def _set_bone_locals(bones, namespace=None, key=False, log=None):
             if key or had_keys:
                 cmds.setKeyframe(ctrl, attribute=channels, time=now)
                 report["keyed"].append(ctrl.split(":")[-1])
+            else:
+                # A held pose goes into the control's zero pose group (rigs that have them), so the control reads zero
+                # in it: the bone stays where it was just put. A keyed control keeps its group as it is.
+                report["zeroed"] += zero_pose.zero_static([ctrl], log)
             report["controls"].append(ctrl.split(":")[-1])
             report["residual"][bone] = [float(err[0]), float(err[1])]
         worst = max(report["residual"].values(), key=lambda e: e[0] + e[1]) if report["residual"] else [0.0, 0.0]
-        log("Seated pose set on %d controls (largest residual %.2g units, %.2g degrees)%s."
-            % (len(report["controls"]), worst[0], worst[1], ", keyed on frame %g" % now if report["keyed"] else ""))
+        log("Seated pose set on %d controls (largest residual %.2g units, %.2g degrees)%s%s."
+            % (len(report["controls"]), worst[0], worst[1], ", keyed on frame %g" % now if report["keyed"] else "",
+               "; %d of them read zero in it, the pose is in their zero pose groups" % len(report["zeroed"]) if report["zeroed"] else ""))
         return report
     finally:
         cmds.undoInfo(closeChunk=True)

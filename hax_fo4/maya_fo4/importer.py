@@ -33,6 +33,7 @@ import maya.cmds as cmds
 import maya.mel as mel
 
 from . import annotations as annmod
+from . import bone_offsets
 from . import clip as clipmod
 from . import hkx_backend
 from . import import_record
@@ -42,6 +43,7 @@ from . import rig_twist
 from . import scene as scenemod
 from . import skeleton_data
 from . import space_switch
+from . import zero_pose
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 DEFAULT_MAPPING = os.path.join(DATA_DIR, "control_map_advancedskeleton.json")
@@ -83,6 +85,13 @@ DEFAULT_OPTIONS = {
                                   # skeleton is "auto" and the evidence is weak or conflicts
     "annotations": True,          # create timeline bookmarks
     "replace_bookmarks": False,   # delete bookmarks inside the clip range first
+    "bake_weapon_control": True,  # with a weapon in the scene: the weapon's animation goes onto the weapon controller
+                                  # (the sphere, weapon_control.bake_to_offset) and Weapon_R stays at rest
+    "zero_pose": True,            # rigs with zero pose groups (human 2.2.8, power armor 2.2.6-pa): the pose each weapon
+                                  # control, anim object control and IK hand has on the clip's first frame goes into the
+                                  # control's group, so the control's keys start at zero and stay away from gimbal lock
+                                  # (zero_pose). False: the groups go to zero and the controls are keyed in their rest
+                                  # frames, as on older rigs. The game bones are the same either way
     "exporter_clip": True,        # add a clip entry (the file's name, the imported range) to the Hax Game Exporter's list
     "paired_placement": True,     # rig import of a paired clip: stand the character where its SyncAnimOffset puts it, with
                                   # the master control (only when that control is at rest and has no keys)
@@ -115,6 +124,8 @@ DEFAULT_OPTIONS = {
     "fixup_pass": True,           # after the bake, re-match controls whose game bone is still off the clip, frame
                                   # by frame (an IK chain can evaluate late inside the bake, see _fixup_pass)
     "fix_twist_wrap": True,       # call fo4_rig_tools.fix_twist_wrap on both arms when the rig tools have it
+    "bone_offsets": True,         # a bone the clip holds off its skeleton's rest pose, and the rig cannot translate, gets
+                                  # that offset on its game joint (bone_offsets). False: the rig's own lengths, as before
     "fidelity": True,             # sample the game joints afterwards and compare them with the clip
     "preset": None,               # "exact" or "animator", see PRESETS. Options given explicitly win.
     "control_namespace": None,
@@ -127,8 +138,9 @@ PRESETS = {
         "label": "Exact copy of the clip",
         "options": {"mode": "fk", "limb_modes": {}, "twist": "bake", "bake_other_mode": False, "key_reduction": "static"},
         "expect": ("Every limb in FK and twist keyed from the clip: game bones match the clip to about 0.001 degrees, "
-                   "hands and feet to about 0.006 units. footLock stays at the rig default. Translation on rotation-only "
-                   "bones and bone scale are not reproduced and are listed after the import."),
+                   "hands and feet to about 0.006 units. footLock stays at the rig default. A bone the clip holds at another "
+                   "length than the rig's rest pose gets a Bone Offset on its game joint, listed after the import. Bone "
+                   "scale is not reproduced."),
     },
     "animator": {
         "label": "Animator friendly",
@@ -728,14 +740,27 @@ def _write_channel(node, attr, times, values, curve_type, report):
         report["skipped_channels"].append("%s.%s (%s)" % (node.split("|")[-1], attr, state))
         return False
     unit = om.MTime.uiUnit()
+    fresh = False
     if state == "curve" and _APPEND["range"] is not None and len(times):
         curve = src
         cmds.cutKey(curve, time=(times[0].asUnits(unit) - 1e-3, times[len(times) - 1].asUnits(unit) + 1e-3), clear=True)
     else:
+        fresh = True
         if state == "curve":
             cmds.delete(src)
         curve = cmds.createNode(curve_type, name="%s_%s" % (node.split("|")[-1].split(":")[-1], attr), skipSelect=True)
         cmds.connectAttr(curve + ".output", "%s.%s" % (node, attr), force=True)
+    if fresh and len(times):
+        # A curve this import made with createNode: its keys go in through the API, one call for the whole channel
+        # (1.6 million setKeyframe calls were a quarter of a 480 fps import). Undo removes the node and redo puts the
+        # same node back, keys included (measured in Maya 2025), so the import stays one undo step.
+        sel = om.MSelectionList()
+        sel.add(curve)
+        oma.MFnAnimCurve(sel.getDependNode(0)).addKeys(
+            om.MTimeArray(list(times)), om.MDoubleArray([float(v) for v in values]),
+            oma.MFnAnimCurve.kTangentLinear, oma.MFnAnimCurve.kTangentLinear)
+        report["curves"] += 1
+        return True
     # values arrive in Maya's internal units (radians, centimetres), as the API wants them.
     # setAttr reads the scene's units.
     if curve_type == "animCurveTA":
@@ -748,6 +773,98 @@ def _write_channel(node, attr, times, values, curve_type, report):
         cmds.setKeyframe(curve, time=times[i].asUnits(unit), value=values[i] * scale,
                          inTangentType="linear", outTangentType="linear")
     report["curves"] += 1
+    return True
+
+
+_CONSTRAINT_TYPES = ("pointConstraint", "orientConstraint", "parentConstraint", "aimConstraint", "scaleConstraint")
+
+_TANGENTS = {"auto": "kTangentAuto", "spline": "kTangentSmooth", "clamped": "kTangentClamped", "linear": "kTangentLinear",
+             "flat": "kTangentFlat", "step": "kTangentStep", "stepnext": "kTangentStepNext", "plateau": "kTangentPlateau",
+             "fixed": "kTangentFixed"}
+
+
+def _bake_by_reading(bake, start, end, step):
+    """Bake every constrained channel in one pass over the clip's samples. Returns False, with the scene untouched,
+    when a channel is not driven straight by a constraint (a pairBlend on a keyed control: bakeResults handles that).
+
+    bakeResults walks the clip once per attribute group and evaluates the rig on every sample of every walk. Here time
+    is stepped once and every channel is read on each sample while all the constraints are still connected, so the
+    rig is evaluated once per sample and no channel is rewired before the last read. The keys are the same as
+    bakeResults with simulation, a key on every sample and minimizeRotation (measured: every value within 2e-21 on
+    the 480 fps SCAR-H idle). The curves are made with createNode and keyed through the API, one call per channel,
+    so the import stays one undo step.
+    """
+    unit = om.MTime.uiUnit()
+    count = int(round((end - start) / step)) + 1
+    times = [start + i * step for i in range(count)]
+    jobs = []
+    for ctrl, attrs in bake.items():
+        for a in attrs:
+            plug_name = "%s.%s" % (ctrl, a)
+            src = cmds.listConnections(plug_name, source=True, destination=False, skipConversionNodes=False) or []
+            if len(src) != 1 or cmds.nodeType(src[0]) not in _CONSTRAINT_TYPES:
+                return False
+            sel = om.MSelectionList()
+            sel.add(plug_name)
+            plug = sel.getPlug(0)
+            api = plug.attribute().apiType()
+            if api in (om.MFn.kDoubleAngleAttribute, om.MFn.kFloatAngleAttribute):
+                kind = "TA"
+            elif api in (om.MFn.kDoubleLinearAttribute, om.MFn.kFloatLinearAttribute):
+                kind = "TL"
+            else:
+                kind = "TU"
+            jobs.append((ctrl, a, plug, kind, []))
+    if not jobs:
+        return True
+    was = cmds.currentTime(query=True)
+    try:
+        for t in times:
+            oma.MAnimControl.setCurrentTime(om.MTime(t, unit))
+            for _c, _a, plug, kind, vals in jobs:
+                if kind == "TA":
+                    vals.append(plug.asMAngle().asRadians())
+                elif kind == "TL":
+                    vals.append(plug.asMDistance().asCentimeters())
+                else:
+                    vals.append(plug.asDouble())
+    finally:
+        cmds.currentTime(was, update=True)
+    itt = (cmds.keyTangent(query=True, g=True, inTangentType=True) or ["auto"])[0]
+    ott = (cmds.keyTangent(query=True, g=True, outTangentType=True) or ["auto"])[0]
+    itt = getattr(oma.MFnAnimCurve, _TANGENTS.get(itt, "kTangentAuto"))
+    ott = getattr(oma.MFnAnimCurve, _TANGENTS.get(ott, "kTangentAuto"))
+    weighted = bool(cmds.keyTangent(query=True, g=True, weightedTangents=True))
+    mtimes = om.MTimeArray([om.MTime(t, unit) for t in times])
+    two_pi = 2.0 * math.pi
+    # Every check and every curve before the first connection: a NaN or infinite sample (a degenerate constraint) or
+    # a failure here deletes the new curves and leaves the constraints connected for bakeResults.
+    if any(not math.isfinite(v) for _c, _a, _p, _k, vals in jobs for v in vals):
+        return False
+    made = []
+    try:
+        for ctrl, a, _plug, kind, vals in jobs:
+            if kind == "TA":
+                # minimizeRotation: each key the turn of the previous key's value nearest to it.
+                for i in range(1, len(vals)):
+                    vals[i] += round((vals[i - 1] - vals[i]) / two_pi) * two_pi
+            long_attr = cmds.attributeQuery(a, node=ctrl, longName=True)
+            curve = cmds.createNode("animCurve" + kind, name="%s_%s" % (ctrl.split("|")[-1].split(":")[-1], long_attr),
+                                    skipSelect=True)
+            made.append(curve)
+            sel = om.MSelectionList()
+            sel.add(curve)
+            fn = oma.MFnAnimCurve(sel.getDependNode(0))
+            if weighted:
+                fn.setIsWeighted(True)
+            fn.addKeys(mtimes, om.MDoubleArray(vals), itt, ott)
+    except Exception:
+        live = [c for c in made if cmds.objExists(c)]
+        if live:
+            cmds.delete(live)
+        return False
+    for (ctrl, a, _plug, _kind, _vals), curve in zip(jobs, made):
+        cmds.connectAttr(curve + ".output", "%s.%s" % (ctrl, a), force=True)
     return True
 
 
@@ -1462,20 +1579,46 @@ def _correct_straight_poles(pole_jobs, rows, skel, tmp, real_joints, start, step
     return out
 
 
-def _fit_locked_translations(clip, tmp, real_joints):
+def _fit_locked_translations(clip, tmp, real_joints, decisions=None):
     """(a copy of the clip whose tracks of translation locked bones hold the rig's own local translation, the bones
     changed). The rig's value is read from the temporary skeleton, which stands in the rig's pose with the clip's
-    parent table: for the armor's hand that is its place below ForeArm3, where the rig itself has it below ForeArm1."""
+    parent table: for the armor's hand that is its place below ForeArm3, where the rig itself has it below ForeArm1.
+    decisions (bone_offsets.analyse): a bone the clip holds off its own skeleton's rest pose keeps that offset on top
+    of the rig's value, as the game joint will after the import."""
     fixed = {}
+    decisions = decisions or {}
     for t, b in enumerate(clip["bone_indices"]):
         real = real_joints.get(b)
         if real and b < len(tmp) and scenemod.is_translation_locked(real):
             fixed[t] = tuple(cmds.getAttr(tmp[b] + ".translate")[0])
     if not fixed:
         return clip, []
+
+    def value(t, f):
+        d = decisions.get(clip["bone_indices"][t])
+        if d is None:
+            return fixed[t]
+        off = bone_offsets.offset_at(d, f)
+        return (fixed[t][0] + off[0], fixed[t][1] + off[1], fixed[t][2] + off[2])
     out = dict(clip)
-    out["frames"] = [[(fixed[t], tr[1], tr[2]) if t in fixed else tr for t, tr in enumerate(row)] for row in clip["frames"]]
+    out["frames"] = [[(value(t, f), tr[1], tr[2]) if t in fixed else tr for t, tr in enumerate(row)]
+                     for f, row in enumerate(clip["frames"])]
     return out, [clip["bone_names"][t] for t in sorted(fixed)]
+
+
+def _add_ik_chain(temp_group, skel, tmp):
+    """A second bare skeleton under the temporary group, joint for joint in the pose of the first: the rig's own chain
+    while the game joints carry bone length offsets (bone_offsets.rig_model_rows). IK controls are matched to it."""
+    joints = []
+    for i, bone in enumerate(skel.bones):
+        safe = "".join(ch if ch.isalnum() or ch == "_" else "_" for ch in bone)
+        parent = temp_group if skel.parents[i] < 0 else joints[skel.parents[i]]
+        j = cmds.createNode("joint", name="fo4tmpik_" + safe, parent=parent, skipSelect=True)
+        j = cmds.ls(j, long=True)[0]
+        cmds.setAttr(j + ".segmentScaleCompensate", 0)
+        cmds.xform(j, worldSpace=True, matrix=cmds.xform(tmp[i], q=True, worldSpace=True, matrix=True))
+        joints.append(j)
+    return joints
 
 
 def _build_temp_skeleton(skel, game_space, real_joints, placement=None):
@@ -1992,12 +2135,21 @@ def import_to_rig(clip_or_path, mapping=None, options=None, log=None):
         if held is not None:
             with held:
                 report = _import_to_rig(clip_or_path, mapping, options, log)
-            if held.moved():
+            if held.moved() and not merged_options(options).get("bake_weapon_control", True):
                 text = "The weapon offset control keeps its values and keys: they play on top of the imported clip."
                 log(text)
                 report.setdefault("notes", []).append(text)
         else:
             report = _import_to_rig(clip_or_path, mapping, options, log)
+        if merged_options(options).get("bake_weapon_control", True):
+            try:
+                baked = weapon_control.bake_to_offset(ns, report.get("start_frame"), report.get("end_frame"), log,
+                                                      old_grip=held.rig_grip if held is not None else None)
+            except Exception as ex:
+                baked = None
+                log("Weapon controller: the animation stays on the rig's weapon control (%s)." % ex)
+            if baked:
+                report["weapon_control"] = baked
         _attach_game_pose(report)
         if merged_options(options).get("fidelity", True):
             _attach_fidelity(report, log)
@@ -2237,6 +2389,9 @@ def animates_cam_target(clip, skel, pos_tol=0.01, rot_tol=0.5):
     return False
 
 
+FIDELITY_FPS = 60.0
+
+
 def _attach_fidelity(report, log):
     """Sample the game joints over the imported range and compare them with the clip the import used."""
     from . import import_fidelity as fidmod
@@ -2251,15 +2406,34 @@ def _attach_fidelity(report, log):
     if undo_on:
         cmds.undoInfo(stateWithoutFlush=False)
     try:
-        sampled = sampling.sample_clip(report["start_frame"], report["end_frame"], fps=clip["fps"], namespace=report.get("namespace"),
-                                       skeleton=report["skeleton"], log=lambda m: None)
+        # A clip above FIDELITY_FPS is checked on every k-th frame (and its last): each sample steps the scene, and
+        # the 2801 frames of a 480 fps clip took 30 seconds to visit. Neighbouring frames of such a clip differ by
+        # less than the error the check looks for.
+        count = len(clip["frames"])
+        stride = max(1, int(clip["fps"] // FIDELITY_FPS))
+        picks = list(range(0, count, stride))
+        if picks[-1] != count - 1:
+            picks.append(count - 1)
+        if stride > 1:
+            step = _scene_fps() / clip["fps"]
+            sampled = sampling.sample_clip(times=[report["start_frame"] + i * step for i in picks], fps=clip["fps"] / stride,
+                                           namespace=report.get("namespace"), skeleton=report["skeleton"], log=lambda m: None)
+            checked = dict(clip, frames=[clip["frames"][i] for i in picks])
+        else:
+            sampled = sampling.sample_clip(report["start_frame"], report["end_frame"], fps=clip["fps"], namespace=report.get("namespace"),
+                                           skeleton=report["skeleton"], log=lambda m: None)
+            checked = clip
         if report.get("master_placement"):
             _remove_placement(sampled, report["master_placement"], report.get("namespace") or "")
-        fid = fidmod.fidelity(clip, sampled, report["skeleton"], report.get("_coverage"), report.get("ignored_channels"))
+        fid = fidmod.fidelity(checked, sampled, report["skeleton"], report.get("_coverage"), report.get("ignored_channels"))
+        fid["stride"] = stride
         fid["context"] = {"kind": report["skeleton"],
                           "ik_arms": any(report.get("limb_modes", {}).get(l) == "ik" for l in ("arm_L", "arm_R"))}
         report["fidelity"] = fid
         report["fidelity_lines"] = summary_notes(report, clip) + fidmod.summary_lines(fid)
+        if stride > 1:
+            report["fidelity_lines"].append("Fidelity measured on %d of the %d clip frames: one in %d (%g per second) and the last."
+                                            % (len(picks), count, stride, clip["fps"] / stride))
         for line in report["fidelity_lines"]:
             log(line)
     except Exception as e:
@@ -2288,6 +2462,7 @@ def _import_to_rig(clip_or_path, mapping=None, options=None, log=None):
               "coverage_gaps": [], "ignored_channels": [], "fixup": {}, "twist_wrap": None}
     del _KEY_RECORDS[:]
     cancelled = False
+    offset_state = {}       # the bone length offsets as they were, to put back when the import fails
     if opts["annotations"]:
         annmod._ensure_plugin()      # Maya's own bookmark plugin. Loading it inside the chunk would flush the undo queue.
     cmds.undoInfo(openChunk=True, chunkName="FO4 import HKX to rig")
@@ -2471,9 +2646,39 @@ def _import_to_rig(clip_or_path, mapping=None, options=None, log=None):
                                         bone_index=lambda name: _bone_index(skel, name, ns))
         report["coverage_gaps"], report["ignored_channels"] = fidmod.coverage_gaps(coverage, clip, kind)
         report["_coverage"] = coverage
+        # Bones the rig cannot translate from a clip: rotation only joints, and a free joint no control translates
+        # (the power armor's Pelvis). What the clip holds there off the rest pose becomes an offset on the game joint
+        # (bone_offsets), so those bones leave the lists of what the rig ignores or cannot reproduce.
+        carried = set(b for b in real_joints if b in coverage and coverage[b]["translation"] is None)
+        decisions = bone_offsets.analyse(clip, skel, carried) if opts.get("bone_offsets", True) else {}
+        if decisions:
+            names = set(d["bone"] for d in decisions.values())
+            report["ignored_channels"] = [x for x in report["ignored_channels"] if not (x[0] in names and x[1] == "translation")]
+            report["coverage_gaps"] = [g for g in report["coverage_gaps"] if not (g.split(":")[0] in names and "the clip moves it" in g)]
         for gap in report["coverage_gaps"]:
             log("NOT REPRODUCED: " + gap)
 
+        # Zero pose groups (zero_pose): at zero over the clip's range while the constraint offsets are measured and the
+        # controls are baked, so the rig is at rest; after the bake each takes its control's pose on the first frame.
+        # Before the controls are rested: this dirties the controls (their parent matrix changes), and a control that
+        # keeps keys of an earlier clip would read those again; the block below puts it at zero for the measuring.
+        zp_handled = {}
+        try:
+            offset_state["zero_pose"] = zero_pose.snapshot(zero_pose.holders(ctrl_ns))
+        except Exception:
+            pass
+        if opts["zero_controls_first"]:
+            try:
+                if zero_pose.supported(ctrl_ns):
+                    zp_handled = zero_pose.import_begin(
+                        [ctrl for e, ctrl, _i in entries if e.get("constraint", "orient") in ("orient", "parent")], start, end,
+                        _APPEND["range"] is not None)
+                elif opts.get("zero_pose", True) and any(str(e.get("bone") or "").lower().startswith("weapon") for e, _c, _i in entries):
+                    report["notes"].append(zero_pose.unsupported_message(ctrl_ns))
+                    log("ZERO POSE: " + zero_pose.unsupported_message(ctrl_ns))
+            except Exception as ex:
+                zp_handled = {}
+                log("ZERO POSE: not used for this import (%s)." % ex)
         # rest the controls, then measure offsets against a temp skeleton in the same pose
         if opts["zero_controls_first"]:
             for _e, ctrl, _i in entries:
@@ -2504,16 +2709,47 @@ def _import_to_rig(clip_or_path, mapping=None, options=None, log=None):
                                        "clip's first frame, for the whole clip." % (", ".join(animated), start))
         except Exception:
             placement = None
+        # Bone length offsets (bone_offsets): every one the rig has goes to zero first, so the rig is measured at its
+        # own lengths; the clip's own are written further down, just before the bake.
+        # Every joint of the rig's namespace that has one, not only this clip's joint set: a first person clip has no
+        # armor bones, and an offset a third person clip left on one must not stay behind. What was there is kept
+        # (offset_state) and put back if the import fails or is cancelled.
+        appending = _APPEND["range"] is not None
+        # A scene whose offsets were made at import time on an older rig, opened against a rig that has them built in:
+        # hand the joints back to the rig's own nodes and drop the scene's failed addAttr edits (bone_offsets.adopt).
+        try:
+            bone_offsets.adopt(ns, log)          # it logs what it did, with its counts
+        except Exception:
+            pass
+        # Rigs from human 2.2.7 and power armor 2.2.5-pa on: the controls follow the offsets (FK groups, IK chains, leg
+        # solve), so IK controls are matched to the clip's own hands and feet.
+        controls_follow = bone_offsets.rig_follows(ns)
+        in_set = set(cmds.ls(list(real_joints.values()), long=True) or [])
+        offset_others = [j for j in bone_offsets.offset_joints(ns) if j not in in_set]
+        offset_state["snapshot"] = bone_offsets.snapshot(bone_offsets.offset_joints(ns))
+        offset_state["namespace"] = ns
+        had_offsets, offsets_locked = bone_offsets.clear_for_import(list(real_joints.values()) + offset_others, start, appending)
         temp_group, tmp = _build_temp_skeleton(skel, game_space, real_joints, placement)
         # What the controls are baked from. A clip of a skeleton with other bone lengths than the rig (power armor first
         # person) is played with the rig's lengths on the bones the rig drives in rotation only, so a free bone below one
         # (the weapon in the hand) keeps the clip's own local values. The record and the fidelity check keep the clip.
         bake_clip = clip
         if kind in skeleton_data.RIG_PROPORTIONS_DIFFER:
-            bake_clip, fitted = _fit_locked_translations(clip, tmp, real_joints)
+            bake_clip, fitted = _fit_locked_translations(clip, tmp, real_joints, decisions)
             if fitted:
                 log("%d rotation only bones keep the rig's own lengths for the bake (%s ...): the %s skeleton has other "
                     "proportions than this rig." % (len(fitted), ", ".join(fitted[:4]), skeleton_data.label(kind)))
+
+        # With offsets on the game joints of a rig whose controls do not follow them (before 2.2.7 and 2.2.5-pa), the
+        # rig's own joints stand elsewhere than the bones: IK controls and poles are matched to the rig's chain (same
+        # rotations, the rig's lengths), so the IK solve gives the clip's rotations and the offsets then put the bones
+        # where the clip has them. A rig that follows solves at the clip's lengths: its IK controls go on the clip's
+        # own hands and feet, like every other clip.
+        ik_tmp, ik_rows = tmp, None
+        if decisions and not controls_follow and any(e.get("group") == "ik" for e, _c, _i in entries):
+            rig_t = {b: tuple(cmds.getAttr(tmp[b] + ".translate")[0]) for b in carried if b < len(tmp)}
+            ik_rows = bone_offsets.rig_model_rows(_full_rows(bake_clip, skel), skel.parents, carried, rig_t)
+            ik_tmp = _add_ik_chain(temp_group, skel, tmp)
 
         bake = {}   # control -> list of attributes
         rows = None
@@ -2531,10 +2767,11 @@ def _import_to_rig(clip_or_path, mapping=None, options=None, log=None):
             skip_t = [a[1] for a in ("tx", "ty", "tz") if a not in free_t]
             skip_r = [a[1] for a in ("rx", "ry", "rz") if a not in free_r]
             attrs = []
+            src = ik_tmp if e.get("group") == "ik" else tmp
             if kind_c == "pole":
                 if rows is None:
                     rows = _full_rows(bake_clip, skel)
-                pts = pole_positions(rows, skel.parents, idx[0], idx[1], idx[2], e.get("distance_scale", 1.0),
+                pts = pole_positions(ik_rows or rows, skel.parents, idx[0], idx[1], idx[2], e.get("distance_scale", 1.0),
                                      rest_row=skel.reference_pose)
                 loc = cmds.createNode("transform", name="fo4tmp_pole_" + e["control"], parent=temp_group, skipSelect=True)
                 loc = cmds.ls(loc, long=True)[0]
@@ -2547,16 +2784,16 @@ def _import_to_rig(clip_or_path, mapping=None, options=None, log=None):
                     pole_jobs.append((e["control"], ctrl, idx, pts, free_t))
             elif kind_c == "parent":
                 if len(skip_t) < 3 or len(skip_r) < 3:
-                    made += cmds.parentConstraint(tmp[idx[0]], ctrl, maintainOffset=True,
+                    made += cmds.parentConstraint(src[idx[0]], ctrl, maintainOffset=True,
                                                   skipTranslate=skip_t or "none", skipRotate=skip_r or "none")
                     attrs = free_t + free_r
             elif kind_c == "point":
                 if len(skip_t) < 3:
-                    made += cmds.pointConstraint(tmp[idx[0]], ctrl, maintainOffset=True, skip=skip_t or "none")
+                    made += cmds.pointConstraint(src[idx[0]], ctrl, maintainOffset=True, skip=skip_t or "none")
                     attrs = free_t
             else:
                 if len(skip_r) < 3:
-                    made += cmds.orientConstraint(tmp[idx[0]], ctrl, maintainOffset=True, skip=skip_r or "none")
+                    made += cmds.orientConstraint(src[idx[0]], ctrl, maintainOffset=True, skip=skip_r or "none")
                     attrs = free_r
             if attrs:
                 bake[ctrl] = attrs
@@ -2597,18 +2834,51 @@ def _import_to_rig(clip_or_path, mapping=None, options=None, log=None):
         # key the temp skeleton, then bake the controls
         key_joints(bake_clip, {t: tmp[b] for t, b in enumerate(clip["bone_indices"]) if b < len(tmp)}, start, "always", "never", report,
                    tick=lambda done, total: _tick(opts, 0.15 + 0.25 * done / max(total, 1), "Keying the source skeleton"))
+        if ik_rows is not None:
+            model = clipmod.new_clip(clip["fps"], skel.bones, list(range(len(skel))), ik_rows, kind)
+            key_joints(model, {b: ik_tmp[b] for b in range(len(skel))}, start, "always", "never", {})
         if not bake:
             raise RuntimeError("No control of the mapping exists in this scene (namespace %r). Nothing to bake." % ctrl_ns)
+        # The clip's bone lengths onto the game joints, before the bake: the constraints above were measured with the rig
+        # at its own lengths, and a control whose space hangs below a game joint (the weapon in the hand) has to be baked
+        # with that joint where the clip puts it, or the weapon would trail the hand by the offset.
+        written, not_shown = bone_offsets.apply(decisions, real_joints, {b: real_joints.get(skel.parents[b]) for b in decisions},
+                                                start, step, len(clip["frames"]), appending, others=offset_others)
+        # A channel the import could not write (locked, or driven by a layer or a driver) is named, never an error.
+        not_shown = not_shown + [x for x in offsets_locked if x[0] not in [n for n, _w in not_shown]]
+        # An offset that stays in use on a joint of this clip is wired in the frame of this clip's skeleton (the armor's
+        # hand: ForeArm3 for a first person clip, its scene parent for a third person one).
+        rewired = []
+        for b, joint in sorted(real_joints.items()):
+            if bone_offsets.has(joint) and skel.parents[b] >= 0:
+                state = bone_offsets.check_wiring(joint, real_joints.get(skel.parents[b]), always=True)
+                if state == "repaired":
+                    rewired.append(skel.bones[b])
+                elif state != "ok" and skel.bones[b] not in [n for n, _w in not_shown]:
+                    not_shown.append((skel.bones[b], state[1]))
+        line, per_bone = bone_offsets.warning_lines({b: d for b, d in decisions.items() if d["bone"] in written}, not_shown,
+                                                    kind in skeleton_data.RIG_PROPORTIONS_DIFFER, follows=controls_follow)
+        cleared = [n for n in had_offsets if n not in written]
+        report["bone_offsets"] = {"line": line, "bones": per_bone, "written": written, "not_shown": not_shown,
+                                  "cleared": cleared, "rewired": rewired, "controls_follow": controls_follow,
+                                  "largest": max([d["largest"] for d in decisions.values()] or [0.0])}
+        if line:
+            report["notes"].append(line)
+            log("BONE LENGTHS: " + line)
+        if cleared:
+            report["notes"].append(bone_offsets.cleared_line(cleared))
+            log(bone_offsets.cleared_line(cleared))
         groups = {}
         for ctrl, attrs in bake.items():
             groups.setdefault(tuple(attrs), []).append(ctrl)
         # The bake is one Maya command. Baking in steps was tried and gives wrong keys, because
         # the first step already rewires the constrained channels.
         _tick(opts, 0.4, "Baking the controls")
-        for attrs, ctrls in groups.items():
-            cmds.bakeResults(ctrls, time=(start, end), sampleBy=step, simulation=True, attribute=list(attrs),
-                             disableImplicitControl=True, preserveOutsideKeys=True, sparseAnimCurveBake=False,
-                             minimizeRotation=True)
+        if not (opts.get("_fast_bake", True) and _bake_by_reading(bake, start, end, step)):
+            for attrs, ctrls in groups.items():
+                cmds.bakeResults(ctrls, time=(start, end), sampleBy=step, simulation=True, attribute=list(attrs),
+                                 disableImplicitControl=True, preserveOutsideKeys=True, sparseAnimCurveBake=False,
+                                 minimizeRotation=True)
         _tick(opts, 0.9, "Cleaning up")
         live = [c for c in made if cmds.objExists(c)]
         if live:
@@ -2625,7 +2895,7 @@ def _import_to_rig(clip_or_path, mapping=None, options=None, log=None):
         if pole_jobs:
             if rows is None:
                 rows = _full_rows(bake_clip, skel)
-            report["straight_poles"] = _correct_straight_poles(pole_jobs, rows, skel, tmp, real_joints, start, step, log,
+            report["straight_poles"] = _correct_straight_poles(pole_jobs, ik_rows or rows, skel, tmp, real_joints, start, step, log,
                                                                game_group=temp_group)
         # The wrap fix edits the twist rings, which move the forearm twist bones; it runs before
         # the fixup pass so the controls that hang below those bones are matched afterwards.
@@ -2641,6 +2911,11 @@ def _import_to_rig(clip_or_path, mapping=None, options=None, log=None):
         if not opts["keep_temp"]:
             cmds.delete(temp_group)
             temp_group = None
+        zp_done = []
+        if zp_handled and opts.get("zero_pose", True):
+            # Here every baked control has a key on every frame, so moving the first frame's pose into the group and
+            # rewriting the keys on top of it is exact; the key reduction below then works on the zeroed curves.
+            zp_done = zero_pose.import_finish({c: h for c, h in zp_handled.items() if c in bake}, start, end, appending, log)
         if hands_plan:
             # The weapon and the planned hands get their spaces from the plan below, never back to the old ones (a hand
             # back in Weapon space while the weapon still follows the hand would be the loop the plan avoids).
@@ -2676,6 +2951,31 @@ def _import_to_rig(clip_or_path, mapping=None, options=None, log=None):
             report["hands_follow_weapon"] = apply_hands_follow_weapon(hands_plan, ctrl_ns, start, end, log)
             report["notes"].append(report["hands_follow_weapon"]["line"])
             log(report["hands_follow_weapon"]["line"])
+        if zp_handled and opts.get("zero_pose", True):
+            # A space switch after the bake (the two blocks above) changes what a control reads: zero those again.
+            kept_again, moved_again = [], []
+            again = zero_pose.import_finish({c: h for c, h in zp_handled.items() if c in bake}, start, end, appending, log,
+                                            kept=kept_again, moved=moved_again)
+            kept = {k[0]: k for k in kept_again}            # the second pass decides: it sees the final spaces
+            moved = {m[0]: m for m in moved_again}
+            names = sorted((set(zp_done) | set(again)) - set(kept))
+            first = [n for n in names if n not in moved]
+            line = ("Zero pose: %d control(s) read zero on the clip's first frame; their groups (Zero<Control>) hold the pose "
+                    "they have there, so their rotate channels are the object's own axes: %s."
+                    % (len(first), ", ".join(first[:8]) + (" and %d more" % (len(first) - 8) if len(first) > 8 else ""))) if first else ""
+            if moved:
+                line += ((" " if line else "Zero pose: ") + "Zeroed on another frame of the clip, where clearly fewer frames sit "
+                         "near gimbal lock (the frame is recorded on the group, fo4ZeroReference): %s."
+                         % ", ".join("%s frame %g (%d frames near lock against %d from the first frame)" % m for m in sorted(moved.values())))
+            if kept:
+                line += ((" " if line else "Zero pose: ") + "Kept in their rest frame, where clearly fewer frames sit near gimbal "
+                         "lock: %s." % ", ".join("%s (%d frames from the first frame against %d)" % (k[0], k[1], k[2]) for k in sorted(kept.values())))
+            report["zero_pose"] = {"controls": names, "rezeroed": again, "kept": sorted(kept.values()),
+                                   "moved": sorted(moved.values()), "line": line}
+            if line:
+                log(line)
+        elif zp_handled:
+            report["zero_pose"] = {"controls": [], "rezeroed": [], "line": "", "off": True}
         # Rig 1.4.0 hides the AnimObject control curves by default; a clip that moves those bones keyed them,
         # so they are shown (only Hidden -> Shown; nothing else changes the switch).
         moved = animated_anim_objects(clip, skel)
@@ -2725,6 +3025,17 @@ def _import_to_rig(clip_or_path, mapping=None, options=None, log=None):
         for c in made:
             if cmds.objExists(c):
                 cmds.delete(c)
+        # The offsets are written before the bake: a failure after that must not leave the bones moved with no animation.
+        try:
+            zero_pose.restore(offset_state.get("zero_pose"))
+        except Exception:
+            pass
+        if "snapshot" in offset_state:
+            try:
+                bone_offsets.restore(offset_state["snapshot"], offset_state.get("namespace"))
+            except Exception as e:
+                log("WARNING: could not put the bone length offsets back after the failed import (%s). Check HKX importer, "
+                    "Bone lengths." % e)
         raise
     finally:
         # Each clean-up step is guarded and the chunk closes in an inner finally: an error in a clean-up step must
