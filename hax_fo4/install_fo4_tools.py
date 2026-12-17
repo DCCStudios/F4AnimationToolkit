@@ -1865,6 +1865,9 @@ def _install(scripts, out, shelf, rig, maya_env, textures, discard_journal, live
                 os.makedirs(docs, exist_ok=True)
                 shutil.copy2(path, os.path.join(docs, os.path.basename(path)))
                 n_docs += 1
+            images = os.path.join(HERE, "docs", "images")       # pictures the guides show, found by name
+            if os.path.isdir(images):
+                n_docs += _copy_tree(images, os.path.join(docs, "images"))
             staged.append((tk, p["toolkit"], "copied %s (%d files, %d guide documents)" % (TOOLKIT, count, n_docs)))
             lt = os.path.join(staging, LAUNCHER)
             with open(lt, "w", encoding="utf-8", newline="\n") as fh:

@@ -18,6 +18,8 @@ Measured results, the per clip table and known limits are in `docs\research\19_m
 
 ## The short version
 
+![The Mocap retarget panel.|420](images/tool_mocap_retarget.png)
+
 1. Open the rig scene.
 2. F4 Toolkit, Animation, Mocap retarget.
 3. File: pick the FBX. The line under it shows the skeleton type, frame range and the rate of the keys.
@@ -31,13 +33,13 @@ The panel runs the matcher's own steps in the order its window lists them, and a
 
 | Step | Matcher | What happens |
 |---|---|---|
-| Zero pose groups | no | Added, on the human rig 2.2.8 and the power armor rig 2.2.6-pa: the IK hands' zero pose groups go back to zero and their poses go back onto `IKArm_L` and `IKArm_R` (Rig utilities "Put back"; the world pose on every key stays). The matcher measures its constraint offsets in the IK control's parent frame with the groups at zero, and a group keyed per clip by a batch import put the hands 8 units off without this. The retarget keys the IK hands in their rest frames; select them and press "Zero here" afterwards if you want them to read zero. |
-| 1 Import the MoCap skeleton | yes | The FBX lands in namespace `MOCAP` under the group `MOCAP:AnimImport`. The scene keeps its 30 fps; Maya's importer converts key times. Rotation curves of the source switch to quaternion interpolation, so samples between keys do not wrap. |
+| Zero pose groups | no | Added, on the human rig 2.2.8 and the power armor rig 2.2.6-pa. The IK hands' zero pose groups go back to zero, and their poses go back onto `IKArm_L` and `IKArm_R`. |
+| 1 Import the MoCap skeleton | yes | The FBX lands in namespace `MOCAP` under the group `MOCAP:AnimImport`. *Timing and interpolation below.* |
 | Mapping | yes | The preset is typed into the matcher's Side and Joints fields. |
 | 2 Scan | yes | The matcher's namespace field gets `MOCAP`. |
-| 3 Scale the MoCap skeleton | yes, by hand | Added: the group is scaled so the source's leg length (hip joint to ankle) equals the rig's. The matcher copies hip and IK foot positions in the source's own units, so without this a UE clip in centimetres is 1.4 times too big for the human rig. |
+| 3 Scale the MoCap skeleton | yes, by hand | Added: the group is scaled so the source's leg length (hip joint to ankle) equals the rig's. |
 | Placement | no | Added: the group is turned and moved so the clip's first frame stands at the origin facing +Z. The exporter's "Align to Root at the first frame" expects that. |
-| 4 Zero-out and align | yes, by hand | Added, replacing zero-out: the source's rest pose is keyed on frame -1, turned so every mapped bone points where the rig's bone points in its build pose, and the rig is put in its build pose. See "Calibration" below. |
+| 4 Zero-out and align | yes, by hand | Added, replacing zero-out: the source's rest pose is keyed on frame -1, and the rig is put in its build pose. See "Calibration" below. |
 | Connect | yes | `asMappingUIFunction MoCapConnect` on frame -1. |
 | Bake | yes | `asMoCapMatcherBake` from frame -1 to the clip's end, in DG evaluation with cached playback off; your evaluation mode comes back afterwards. |
 | Disconnect | yes | `asMoCapMatcherDisconnect`. |
@@ -49,6 +51,25 @@ The panel runs the matcher's own steps in the order its window lists them, and a
 All of it is one undo step. Frame -1 holds the rig's build pose afterwards, as in the user's Skyrim import workflow; the clip runs from its first frame (frame 1 when the file's frame 0 is a T pose).
 
 The matcher constrains both the FK and the IK controls, so both are baked. Arms and Legs in the panel only set `FKIKBlend` afterwards. You can switch a limb later without re-running anything.
+
+#### Zero pose groups
+
+- **The pose stays.** This is Rig utilities "Put back". The world pose on every key stays.
+- **Why it runs.** The matcher measures its constraint offsets in the IK control's parent frame with the groups at zero. Without this step, a group keyed per clip by a batch import put the hands 8 units off.
+- **Afterwards.** The retarget keys the IK hands in their rest frames. If you want them to read zero, select them and press "Zero here".
+
+#### 1 Import the MoCap skeleton
+
+- **Timing.** The scene keeps its 30 fps. Maya's importer converts key times.
+- **No wrapping.** Rotation curves of the source switch to quaternion interpolation, so samples between keys do not wrap.
+
+#### 3 Scale the MoCap skeleton
+
+The matcher copies hip and IK foot positions in the source's own units. **Without this step a UE clip in centimetres is 1.4 times too big** for the human rig.
+
+#### 4 Zero-out and align
+
+The source's rest pose on frame -1 is turned so every mapped bone points where the rig's bone points in its build pose. *"Calibration" below has the details.*
 
 ## Calibration
 
@@ -100,14 +121,31 @@ Moving `RootMotion_M` does not move the body (the rig keeps the body in world sp
 
 | Button | What it does |
 |---|---|
-| Lock feet | Finds the spans where the source foot is planted (slower than 15 units per second, within 3 units of its lowest point, at least 3 frames) and holds each IK foot at its mean position over the span. On the 3 frames before and after a span the correction fades out, so a step keeps its own motion. Use it with legs in IK. |
-| Floor fix | Moves `RootX_M`, both IK legs and their pole vectors up or down by one amount so the lowest point of the game foot and toe joints meets the floor (heights measured against the build pose). With the source in the scene it matches the source's own lowest foot point instead of the floor, because a foot lying on its side in a kneel or a fall sits lower than its standing height. Without the source, use it on standing and walking clips only. |
+| Lock feet | Finds the spans where the source foot is planted and holds each IK foot at its mean position over the span. Use it with legs in IK. |
+| Floor fix | Moves `RootX_M`, both IK legs and their pole vectors up or down by one amount so the feet meet the floor. Without the source, use it on standing and walking clips only. |
 | Slide report | Prints how far each foot moves over its planted spans, next to the source's own slide. |
 | Make loop | Blends the last N frames so the last frame equals the first one. Horizontal travel of `RootX_M` and `RootMotion_M` is left alone, so a walk keeps moving. |
 | Trim | Removes control keys outside the two frames and moves the clip to the new start frame. |
 | Reduce keys | Maya's simplify filter with the tolerance in the box. |
 | Smooth | Maya's smooth filter on the baked curves, then an Euler filter. |
 | Measure against the source | The numbers in the report: bone direction error per segment, end effectors, hips, foot slide, floor, knees and elbows, flips at half frames. Needs the source kept in the scene. |
+
+#### Lock feet
+
+A source foot counts as planted when all of these hold:
+
+| Test | Limit |
+|---|---|
+| Speed | Slower than 15 units per second |
+| Height | Within 3 units of its lowest point |
+| Length | At least 3 frames |
+
+**The correction fades.** On the 3 frames before and after a span the correction fades out, so a step keeps its own motion.
+
+#### Floor fix
+
+- **What meets the floor.** The lowest point of the game foot and toe joints, with heights measured against the build pose.
+- **With the source in the scene**, it matches the source's own lowest foot point instead of the floor. A foot lying on its side in a kneel or a fall sits lower than its standing height.
 
 ## Power armor
 

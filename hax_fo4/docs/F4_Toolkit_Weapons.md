@@ -8,6 +8,8 @@ All three show meshes for display only. A weapon or prop is a group at the top o
 
 ## Weapon browser
 
+![The Weapon browser panel.|480](images/tool_weapon_setup.png)
+
 ### Pick and import
 
 1. Type in the search box, pick a category (pistol, rifle, automatic, shotgun, heavy, launcher, energy, melee, thrown) or a source: "Built-in" (100 game weapons: 81 from Fallout4, 4 from Automatron, 5 from Far Harbor, 10 from Nuka-World) or "User weapons" (the ones you made with the Weapon builder, marked "(user)").
@@ -208,6 +210,8 @@ The pictures in the browser and of user weapons are made the same way for every 
 
 ## Weapon builder
 
+![The Weapon builder panel.|480](images/tool_weapon_builder.png)
+
 ### Step by step
 
 1. Open the Weapon builder (under "Rig", or the "Weapon builder" button of the browser).
@@ -276,6 +280,8 @@ The "Your library" list in the builder shows your weapons:
 Export writes a `.f4weapon` file (a zip with the weapon's settings and picture). It does not contain meshes or textures: the other person needs the same mod. When they import it, mod folders that do not exist on their computer are looked up by folder name under their mods folder when one is given (`weapon_library.import_file(path, mods_root=...)` from a script); otherwise the log names the missing folders, and "Edit" points the weapon at the right place.
 
 ## Props
+
+![The Props panel.|480](images/tool_props.png)
 
 Shows an animation object on the AnimObject bones: `AnimObjectA`, `AnimObjectB`, `AnimObjectL1` to `L3`, `AnimObjectR1` to `R3`. The prop rides its bones, so what you key on the AnimObject controls shows on the mesh.
 

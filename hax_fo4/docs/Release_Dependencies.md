@@ -12,7 +12,7 @@ Everything below sits in `hax_fo4\`, so one zip of that folder plus the rig scen
 |---|---|---|
 | Maya package | `maya_fo4\` | importer, exporter process, sampler, annotations, space switch, FK/IK match, rig utilities, weapon and prop tools, mocap helpers, the user locations (`user_paths.py`) |
 | Package data | `maya_fo4\data\` | skeleton tables (`skeleton_3rd.json`, `skeleton_1st.json`), the AdvancedSkeleton control map, export presets, space switch extras, annotation vocabulary, rules and parameter lists, weapon poses, the weapon catalogue with its thumbnails (`data\weapons\`) |
-| Shipped weapon textures | `maya_fo4\data\weapons\textures\` | the materials and textures of the 100 catalogue weapons, every part included, so the browser shows textures without a game install. 1,328 MB (1.3 GB) on 2026-11-15: 410 material files, 1,095 DDS files no larger than 1024 pixels, 402 PNG conversions, `index.json`. Made by `materials.ship_catalogue_textures()` (see below). The installer copies them by default; `--textures in-place` leaves them in the release folder and records `weapon_textures_folder`, `--textures skip` leaves them out. |
+| Shipped weapon textures | `maya_fo4\data\weapons\textures\` | the materials and textures of the 100 catalogue weapons, every part included, so the browser shows textures without a game install. **1.3 GB.** *Details below the table.* |
 | Mocap data | `maya_fo4\mocap\data\` | mapping presets and the rest pose table of the UE5 mannequin |
 | HKX library | `fo4hkx\` | reads and writes the files; standard library only |
 | Power armor package | `maya_fo4_pa\` | power armor retarget, with the four vanilla skeletons in `maya_fo4_pa\data\` (human and power armor, third and first person: every field of the game's `skeleton.hkx`, rebuilt byte for byte) |
@@ -22,6 +22,21 @@ Everything below sits in `hax_fo4\`, so one zip of that folder plus the rig scen
 | Installer | `install_fo4_tools.py` | install, uninstall, status; journalled on disk, options `--rig`, `--no-rig`, `--maya-env`, `--textures copy, in-place, skip` |
 | Rig folder helper | `maya_fo4\fo4rig_root.py` | a copy of the rig's `tools\fo4rig_root.py` (same bytes; a test compares them), so the toolkit can set and repair `FO4RIG_ROOT` without the rig's tools folder |
 | Guides | `docs\` | toolkit, exporter, weapons, mocap guides and this file |
+
+**Shipped weapon textures.** `materials.ship_catalogue_textures()` makes them (see below). On 2026-11-15 they took 1,328 MB (1.3 GB):
+
+- 410 material files.
+- 1,095 DDS files, no larger than 1024 pixels.
+- 402 PNG conversions.
+- `index.json`.
+
+What the installer does with them:
+
+| Option | Result |
+|---|---|
+| Default | Copies them |
+| `--textures in-place` | Leaves them in the release folder and records `weapon_textures_folder` |
+| `--textures skip` | Leaves them out |
 
 The rig is a separate part of the release: `FO4_Rig_Final.ma`, `FO4_AdvancedSkeleton_Rig.ma` with its `.manifest.json`, `FO4_Environment.ma`, the power armor equivalents, `FO4_BaseScene.ma`, and the rig's `tools\` folder (`fo4_rig_tools.py`, `fo4_selector.py` and the build scripts). The importer finds `fo4_rig_tools.py` in a `tools` folder beside or one level above the rig file, or where `FO4_RIG_TOOLS` points. The mocap panel finds it the same way from the rig in the scene (`user_paths.find_rig_tools`: the referenced rig file's folder, `fo4RigInfo.toolsFolder` when a rig records one, the open scene's folder, then the `rig_tools_folder` location), so it works when the rig is referenced from another folder. Without the tools, the twist wrap fix after an import or a mocap retarget is skipped (the tool says so) and the rig utility buttons that call it are greyed out with the reason.
 

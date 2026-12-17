@@ -459,8 +459,9 @@ class LinkContext(object):
     heading_anchor(gid, t)  the anchor of the heading titled t (heading_key match) in guide gid, or None
     """
 
-    def __init__(self, guide_id="", guide_for_file=None, anchor_for=None, heading_anchor=None):
+    def __init__(self, guide_id="", guide_for_file=None, anchor_for=None, heading_anchor=None, image_path=None):
         self.guide_id = guide_id
+        self._image_path = image_path   # image_path(target, part) -> absolute file path or None
         self._guide_for_file = guide_for_file
         self._anchor_for = anchor_for
         self._heading_anchor = heading_anchor
@@ -468,6 +469,9 @@ class LinkContext(object):
 
     def guide_for_file(self, name):
         return self._guide_for_file(name) if self._guide_for_file else None
+
+    def image_path(self, target, part=0):
+        return self._image_path(target, part) if self._image_path else None
 
     def anchor_for(self, gid, slug):
         return self._anchor_for(gid, slug) if self._anchor_for else slug
@@ -613,6 +617,15 @@ def _inline(s, st):
             p.append(code)
             i = k + (j - i)
             continue
+        if c == "!" and i + 1 < n and s[i + 1] == "[":
+            m = _match_link(s, i + 1)
+            if m:
+                alt, target, end = m
+                flush()
+                h.append(_image_html(target, inline_plain(alt), st))
+                p.append(re.sub(r"\s*\|\s*\d+\s*$", "", inline_plain(alt)))
+                i = end
+                continue
         if c == "[":
             m = _match_link(s, i)
             if m:
@@ -671,6 +684,40 @@ def _inline(s, st):
         i += 1
     flush()
     return "".join(h), "".join(p)
+
+
+IMAGE_MAX_PX = 820      # an image wider than this is shown at this width; the file keeps its own size
+
+
+def _png_size(path):
+    """(width, height) of a PNG from its header, or None."""
+    try:
+        with open(path, "rb") as fh:
+            head = fh.read(24)
+        if head[:8] == b"\x89PNG\r\n\x1a\n":
+            import struct
+            return struct.unpack(">II", head[16:24])
+    except OSError:
+        pass
+    return None
+
+
+def _image_html(target, alt, st):
+    """An image from the guide's images. A file that is not found shows its caption in place of the picture.
+    A caption ending in |N (![The importer|420](images/x.png)) shows the picture N pixels wide."""
+    want = None
+    m = re.match(r"^(.*?)\s*\|\s*(\d+)\s*$", alt or "")
+    if m:
+        alt, want = m.group(1), int(m.group(2))
+    path = st.ctx.image_path(target, st.part) if st.ctx is not None else None
+    if not path:
+        return '<i>[Picture not found: %s]</i>' % esc(alt or target)
+    from urllib.parse import quote
+    url = "file:///" + quote(path.replace("\\", "/"), safe="/:")
+    size = _png_size(path)
+    w = want or (size[0] if size else None)
+    width = ' width="%d"' % min(w, IMAGE_MAX_PX) if w else ""
+    return '<img src="%s"%s alt="%s">' % (attr(url), width, attr(alt))
 
 
 def _text_html(text, st):
@@ -748,6 +795,7 @@ DARK = {
     "heading": "#f2f2f2", "link": "#7ab8ff", "code_bg": "#33373d", "code_fg": "#e8d9a8", "block_bg": "#1f2226",
     "block_head": "#2a2e33", "border": "#4a4f56", "th_bg": "#353a40", "alt_bg": "#262a2e", "row_bg": "#202326",
     "accent": "#3d8fd6", "page_bg": "#1b1d20",
+    "h1_fg": "#ffd479", "h2_fg": "#ffd479", "h3_fg": "#8fd0ff", "h4_fg": "#b6e3a8", "strong": "#ffffff", "em": "#a9d4ff",
 }
 
 
@@ -762,13 +810,15 @@ def stylesheet(theme=None):
     return """
 body { color: %(text)s; }
 p { margin-top: 0px; margin-bottom: %(pgap)s; line-height: 140%%; }
-p.h1 { font-size: %(h1)s; font-weight: bold; color: %(heading)s; margin-top: %(h1top)s; margin-bottom: %(h1gap)s; line-height: 120%%; }
-p.h2 { font-size: %(h2)s; font-weight: bold; color: %(heading)s; margin-top: %(h2top)s; margin-bottom: %(hgap)s; line-height: 120%%; }
-p.h3 { font-size: %(h3)s; font-weight: bold; color: %(heading)s; margin-top: %(h3top)s; margin-bottom: %(hgap)s; line-height: 120%%; }
-p.h4 { font-size: %(h4)s; font-weight: bold; color: %(heading)s; margin-top: %(h4top)s; margin-bottom: %(hgap)s; }
+p.h1 { font-size: %(h1)s; font-weight: bold; color: %(h1_fg)s; text-decoration: underline; margin-top: %(h1top)s; margin-bottom: %(h1gap)s; line-height: 120%%; }
+p.h2 { font-size: %(h2)s; font-weight: bold; color: %(h2_fg)s; text-decoration: underline; margin-top: %(h2top)s; margin-bottom: %(hgap)s; line-height: 120%%; }
+p.h3 { font-size: %(h3)s; font-weight: bold; color: %(h3_fg)s; margin-top: %(h3top)s; margin-bottom: %(hgap)s; line-height: 120%%; }
+p.h4 { font-size: %(h4)s; font-weight: bold; color: %(h4_fg)s; margin-top: %(h4top)s; margin-bottom: %(hgap)s; }
 p.h5, p.h6 { font-size: %(h5)s; font-weight: bold; color: %(muted)s; margin-top: %(h4top)s; margin-bottom: %(hgap)s; }
 p.missing { color: %(muted)s; }
-a { color: %(link)s; text-decoration: none; }
+a { color: %(link)s; text-decoration: underline; }
+b { color: %(strong)s; }
+i { color: %(em)s; }
 code { font-family: %(mono)s; font-size: %(code)s; color: %(code_fg)s; background-color: %(code_bg)s; }
 code.link { color: %(link)s; text-decoration: underline; }
 pre { font-family: %(mono)s; font-size: %(code)s; color: %(text)s; margin-top: 0px; margin-bottom: 0px; white-space: pre-wrap; }

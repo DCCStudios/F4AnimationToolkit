@@ -274,6 +274,9 @@ Line widths by control class: `Master_M` 3, `Main` and `RootX_M` 2.5, FK control
 | `sightedBlend`, `zoomOffsetX/Y/Z` | 0 | Preview of aiming down sights: moves the eye by blend x (x right, y forward, z up). Typical: iron sights about (0, 0, -0.25), scopes (0, -5, 0). It is a preview only and never exports. |
 | `orbitYaw`, `orbitPitch`, `orbitDistance` | 180, -8, 160 | The third person convenience camera |
 | `worldFov`, `cameraVis` | 70, on | Information, and the camera icons |
+| `crosshair` | on | **Crosshair (first person).** A white crosshair at the centre of the first person picture (human rig 2.2.9, power armor 2.2.7-pa). Channel box, not keyable. |
+| `cameraHandle` | on | **Camera handle (first person).** The camera icon in the top left of the first person picture. Click it to select `Camera_M`. Channel box, not keyable. |
+| `crosshairFollowsCamera` | off | **Crosshair follows camera** (human 2.2.13, power armor 2.2.11-pa). Off: the crosshair keeps the aim of the unanimated camera. On: it stays at the picture centre, as the game's HUD crosshair does. |
 
 `FirstPersonCam` sits exactly on the game `Camera` bone and looks where the game camera looks, so animate the camera with `Camera_M`. `CameraControl_M.translateZ` is added to the FOV, in degrees, as the engine does: key it to animate FOV. X and Y of that bone drive an image space effect in game and show nothing in Maya.
 
@@ -284,6 +287,27 @@ import fo4_rig_tools as frt
 frt.look_through(first_person=True)     # and frt.look_through(False) to go back
 frt.set_mesh_mode("FirstPerson")
 ```
+
+#### Selecting and steering the first person camera
+
+![The first person view with the .44 revolver: the camera handle top left and the crosshair at the centre. Control curves are hidden for the picture.|640](../../hax_fo4/docs/images/fp_camera_handle_and_crosshair.png)
+
+You can select and move the camera without leaving the first person view:
+
+1. **Look through `FirstPersonCam`.**
+2. **Click the camera handle** in the top left of the picture. It is a shape on `Camera_M`, so the click selects `Camera_M`.
+3. **Steer with Maya's Alt navigation** while `Camera_M` is selected:
+   - *Alt + left drag* turns the view about the eye.
+   - *Alt + middle drag* moves it sideways.
+   - *Alt + right drag* moves it forward.
+4. **Let go.** The move lands on `Camera_M`, where you key it like any control. It exports with the clip.
+
+Good to know:
+
+- **Nothing else moves the camera.** With `Camera_M` not selected, Alt navigation in this view does nothing. That keeps a stray tumble from changing your animation.
+- **Steering needs the F4 Toolkit open** (human rig 2.2.12, power armor 2.2.10-pa). With it closed the camera stays held. The handle still selects `Camera_M`, and the move and rotate tools still work on it.
+- **The crosshair and `Camera_M`.** By default the crosshair shows where the camera aims with `Camera_M` at rest, so you can see how far an animated camera turns away. Turn on `crosshairFollowsCamera` to keep it at the picture centre.
+- The F4 Toolkit guide, Rig utilities, has the details on keys and undo.
 
 For first person work you normally want three things together: `meshMode` FirstPerson, look through `FirstPersonCam`, and `Main.weaponRest` FirstPerson. They are separate switches on purpose.
 
@@ -581,7 +605,15 @@ Rig utilities, section "Zero pose". Select controls, press "Zero here".
 |---|---|---|
 | 2.2.8 | this version | everything above |
 | 2.2.7 or older | this version | as before. The import says once that the rig has no zero pose groups; "Zero here" and the other buttons are off and say which rig versions have them. |
-| 2.2.8 | older | The older tools do not know the groups and never set one, so with every group at zero they work as on 2.2.7. In a scene the newer tools have touched, measured with the 2.2.7 tools: the scene plays the same and exports the same bytes; their import into a scene with a seated weapon lands within 0.0005 units of the newer tools' import; their seat and space switch keep the pose exactly. Their Reset to rig defaults leaves the groups holding their poses, so the rig is then not at the file's rest. Install the tools with the rig. |
+| 2.2.8 | older | They work as on 2.2.7 while every group is at zero. **Install the tools with the rig.** *Details below the table.* |
+
+**Rig 2.2.8 with older tools.** The older tools do not know the groups and never set one, so with every group at zero they work as on 2.2.7. Measured with the 2.2.7 tools in a scene the newer tools have touched:
+
+* The scene plays the same and exports the same bytes.
+* Their import into a scene with a seated weapon lands within 0.0005 units of the newer tools' import.
+* Their seat and space switch keep the pose exactly.
+
+**One difference.** Their Reset to rig defaults leaves the groups holding their poses, so the rig is then not at the file's rest.
 
 Promote the rig and install the tools in one step, then reload the F4 Toolkit (or restart Maya) before working: a Maya that was open during the install still runs the older tools until then.
 

@@ -22,7 +22,14 @@ Updating does not need Maya closed. A Maya with the toolkit loaded writes a sess
 - It replaces a package folder file by file if another program holds one of its files. That file's new copy waits beside it (`<file>.fo4new`) and goes into place the next time Maya starts the toolkit.
 - It leaves a marker, and the toolkit shows a note: "The toolkit was updated to version ... Reload to use it."
 
-After an update, the shelf button or Reload loads the new version. The shelf button reloads only when something changed: an install, an edited toolkit file or a changed rig tool. Otherwise it just brings the window forward, and while an import or export runs it shows the note instead. Reload loads everything again: every module of `f4_toolkit`, `maya_fo4`, `maya_fo4_pa` and `fo4hkx`, the rig's tools loaded from the rig folder (`fo4_rig_tools` and its siblings), and the launcher. It also closes and reopens the window and the guide where they were, starts the scene jobs once, and installs AdvancedSkeleton's Mirror fix from the new code. The note also offers Reload when the rig's tools change on disk without an install. One case needs a restart: an install that patched the exporter's files again while Maya has the exporter loaded. Maya keeps the exporter module it loaded, so the note says to restart Maya before you export, but only then. In measurements, no installed file was held by Maya, even with the toolkit, the guide, the weapon browser's thumbnails, an imported clip and the exporter window open.
+**After an update, the shelf button or Reload loads the new version.**
+
+- **The shelf button** reloads only when something changed: an install, an edited toolkit file or a changed rig tool. Otherwise it just brings the window forward. While an import or export runs, it shows the note instead.
+- **Reload loads everything again.** That is every module of `f4_toolkit`, `maya_fo4`, `maya_fo4_pa` and `fo4hkx`, the rig's tools loaded from the rig folder (`fo4_rig_tools` and its siblings), and the launcher. It also closes and reopens the window and the guide where they were, starts the scene jobs once, and installs AdvancedSkeleton's Mirror fix from the new code.
+- **Rig tools changed on disk.** The note also offers Reload when the rig's tools change on disk without an install.
+- **One case needs a restart.** An install that patched the exporter's files again while Maya has the exporter loaded. Maya keeps the exporter module it loaded, so the note says to restart Maya before you export, but only then.
+
+*In measurements, Maya held no installed file, even with the toolkit, the guide, the weapon browser's thumbnails, an imported clip and the exporter window open.*
 
 Settings has "Update the toolkit from the project folder". It runs the installer of the folder the toolkit was installed from, with the same scripts folder, rig folder and textures setting, shows its output, and reloads. It does not touch the open scene. It is offered only while that folder still exists.
 
@@ -30,9 +37,28 @@ Uninstall refuses while a Maya has the toolkit loaded: close Maya first.
 
 `<release folder>` is the folder you unpacked, the one that holds `hax_fo4` and the rig files. This also adds an F4Toolkit button to `prefs\shelves\shelf_Custom.mel`. Use `--shelf <file>` for another shelf file or `--no-shelf` for none.
 
-Rig folder. Rig 1.3.0 scenes find the rig through the variable `FO4RIG_ROOT`. The installer adds one line for it to `Maya.env` beside the scripts folder (`Documents\maya\2025\Maya.env`), under a marker line, and keeps every other byte of that file. The rig folder is the release folder when the rig files are there; `--rig <folder>` names another, `--no-rig` skips it. A `FO4RIG_ROOT` line you wrote yourself is left as it is. The folder also goes into `scripts\hax_exporter_data\fo4_install_settings.json`, which the toolkit reads (setting `rig_folder`, see Locations). The toolkit sets the variable for the session at every start, in case Maya.env was not read.
+**Rig folder.** Rig 1.3.0 scenes find the rig through the variable `FO4RIG_ROOT`. The installer adds one line for it to `Maya.env` beside the scripts folder (`Documents\maya\2025\Maya.env`), under a marker line, and keeps every other byte of that file. The rig folder is the release folder when the rig files are there; `--rig <folder>` names another, `--no-rig` skips it. A `FO4RIG_ROOT` line you wrote yourself is left as it is. The folder also goes into `scripts\hax_exporter_data\fo4_install_settings.json`, which the toolkit reads (setting `rig_folder`, see Locations). The toolkit sets the variable for the session at every start, in case Maya.env was not read.
 
-Weapon textures and the two forms. A Full release ships the game textures of the catalogue weapons (`maya_fo4\data\weapons\textures`, 1.3 GB); a Lite release does not, and its weapon tools read your game files. `--textures copy` (the default) installs the shipped textures; a reinstall keeps the installed copy when it holds the same files. `--textures in-place` leaves them in the release folder and points the toolkit at them (setting `weapon_textures_folder`), for a release folder that stays on disk. `--lite` (or `--textures skip`) installs the Lite form, also from a Full release. The installer prints the form and the installed size (measured: Full 2,231 files, 1,335 MB; Lite 323 files, 7.2 MB), and the manifest records the form, so uninstall and an upgrade between forms stay exact. The rig's own body, head, outfit, Pip-Boy and power armor textures (`textures\` beside the rig files, 60 files, 57.9 MB on rig 1.4.0) and the Selector page (`as_selector\`) belong to the rig and ship in both forms, with the run time rig tools (`fo4_rig_tools`, `fo4_panel` for the Control Panel layout's buttons, `fo4_selector`, `fo4rig_root`, `fo4rig_textures`, `fo4rig_common`).
+**Weapon textures and the two forms.** A Full release ships the game textures of the catalogue weapons (`maya_fo4\data\weapons\textures`, 1.3 GB). A Lite release does not, and its weapon tools read your game files.
+
+| Option | What it does |
+|---|---|
+| `--textures copy` *(default)* | Installs the shipped textures. A reinstall keeps the installed copy when it holds the same files. |
+| `--textures in-place` | Leaves them in the release folder and points the toolkit at them (setting `weapon_textures_folder`), for a release folder that stays on disk |
+| `--lite` (or `--textures skip`) | Installs the Lite form, also from a Full release |
+
+The installer prints the form and the installed size. The manifest records the form, so uninstall and an upgrade between forms stay exact. Measured:
+
+| Form | Files | Size |
+|---|---|---|
+| Full | 2,231 | 1,335 MB |
+| Lite | 323 | 7.2 MB |
+
+**Both forms ship the rig's own files.** These belong to the rig:
+
+- The rig's own body, head, outfit, Pip-Boy and power armor textures (`textures\` beside the rig files, 60 files, 57.9 MB on rig 1.4.0).
+- The Selector page (`as_selector\`).
+- The run time rig tools: `fo4_rig_tools`, `fo4_panel` for the Control Panel layout's buttons, `fo4_selector`, `fo4rig_root`, `fo4rig_textures`, `fo4rig_common`.
 
 With Maya open, also the first time: drag `hax_fo4\f4_toolkit\INSTALL_F4_TOOLKIT.mel` into the viewport. It asks once, installs, and puts the button on the shelf that is open. On a first install, restart Maya before you export, so the exporter loads its patched files.
 
@@ -47,7 +73,14 @@ To remove everything: the same command with `uninstall`. Removed files go to `sc
 
 Install and uninstall change everything or nothing. They first check that both exporter files can be patched (or reverted) and read, that no file to be written or moved is read-only, and that a shelf file you named exists. If a check fails they stop with a message and change nothing (exit code 2); an exporter file another program holds open is such a refusal. Then they stage the new files, move the old ones aside and put the new ones in place; an error on the way undoes every step (exit code 1). Exit code 0 means done. A clean-up step that fails after a finished install (a staging folder held by another program) is a warning, and the next run finishes it.
 
-Every step is written to a journal on disk (`hax_exporter_data\fo4_install_journal.jsonl`) before it happens. If the run is killed or the machine stops, the next install or uninstall reads the journal first and says what it did: a run that had not finished is undone ("rolled back"), a run that had finished gets its clean-up ("rolled forward"). Staging folders and write probes left by such a run go then too. The installer checks every journal line first: a journal of the wrong shape or of another version, or one that names a path outside the install targets (the scripts folder, the Maya.env file, the shelf folder), is refused with nothing changed (exit 2). If you did not edit it, run the same command again with `--discard-journal`: the journal is deleted without acting on it, then check the scripts folder or reinstall. One run at a time: a second install or uninstall on the same scripts folder while one is working refuses with exit 2 and changes nothing (the lock `hax_exporter_data\fo4_install.lock` is an operating system lock, so a run that was killed never blocks the next one). Kill tests: see the A9 and A10 reports, status sections.
+**A journal on disk.** The installer writes every step to a journal (`hax_exporter_data\fo4_install_journal.jsonl`) before it happens.
+
+- **After a killed run.** If the run is killed or the machine stops, the next install or uninstall reads the journal first and says what it did. A run that had not finished is undone ("rolled back"). A run that had finished gets its clean-up ("rolled forward"). Staging folders and write probes left by such a run go then too.
+- **A bad journal is refused.** The installer checks every journal line first. It refuses a journal of the wrong shape or of another version, or one that names a path outside the install targets (the scripts folder, the Maya.env file, the shelf folder), with nothing changed (exit 2).
+- **If you did not edit it**, run the same command again with `--discard-journal`. That deletes the journal without acting on it. Then check the scripts folder or reinstall.
+- **One run at a time.** A second install or uninstall on the same scripts folder while one is working refuses with exit 2 and changes nothing. The lock `hax_exporter_data\fo4_install.lock` is an operating system lock, so a run that was killed never blocks the next one.
+
+*Kill tests: see the A9 and A10 reports, status sections.*
 
 The installer keeps a manifest of what it owns (`hax_exporter_data\fo4\install_manifest.json`) and a list of the backups it made (`fo4_backups\fo4_ownership.json`). Files it finds in its way that it did not write, for example an older partial install, are moved aside and put back by uninstall; `--purge-backups` never deletes them, also not on a second uninstall after the first one put them back. Your toolkit data folder (`Documents\maya\fo4_toolkit`: the weapon library and the texture cache) is never touched by install, reinstall, uninstall or purge.
 
@@ -79,17 +112,46 @@ The line follows the scene by itself: a selection change, a scene opened, a rig 
 
 ### Settings: text size
 
-"Settings" at the bottom opens the toolkit's own settings. "Text size" scales all text in the toolkit, its panels, dialogs it opens (Locations) and tooltips, from 80 % to 250 % in steps of 5 %. 100 % is the toolkit's first size; the default is 150 %. The text changes as you drag and is saved when you let go, in your toolkit settings file (`settings.json`, key `ui_text_scale`, in the toolkit data folder), so a reinstall keeps it. "Reset to default" goes back to 150 %. Widths and heights that must follow the text (list heights, the weapon pictures, margins, the window's first size) grow with it. The size is on top of Maya's own interface scaling and Windows display scaling, which reach the toolkit through Maya's font and Qt; Maya's own windows and other tools keep their fonts. "Locations..." opens the dialog with the folders the tools read from.
+"Settings" at the bottom opens the toolkit's own settings. "Locations..." there opens the dialog with the folders the tools read from.
+
+**"Text size"** scales all text in the toolkit, its panels, dialogs it opens (Locations) and tooltips.
+
+| | Value |
+|---|---|
+| Range | 80 % to 250 %, in steps of 5 % |
+| Default | **150 %** |
+| The toolkit's first size | 100 % |
+
+- **Saved when you let go.** The text changes as you drag. The toolkit saves it when you let go, in your toolkit settings file (`settings.json`, key `ui_text_scale`, in the toolkit data folder), so a reinstall keeps it.
+- **"Reset to default"** goes back to 150 %.
+- **Sizes follow the text.** Widths and heights that must follow the text grow with it: list heights, the weapon pictures, margins, the window's first size.
+- **On top of Maya's scaling.** The size is on top of Maya's own interface scaling and Windows display scaling, which reach the toolkit through Maya's font and Qt. Maya's own windows and other tools keep their fonts.
 
 ### Panels
 
-What you do first in a panel stays at the top (the file to import, the folder to analyse) and its main button stays at the bottom (Import, Retarget, Switch space); only the options between them scroll, and a panel always opens scrolled to its top. Options that do not apply are hidden until they do (the importer shows the additive options only for an additive clip, "Resample to" only in resample mode); a button that cannot act yet is off and its tooltip says why. Path fields take a file or folder dragged from Explorer and a pasted path with or without quotes, and each "Choose..." dialog starts in the folder that field used last (kept in `settings.json`), for HKX files else in your animation folder (Locations).
+- **Fixed top and bottom.** What you do first in a panel stays at the top (the file to import, the folder to analyse). Its main button stays at the bottom (Import, Retarget, Switch space). Only the options between them scroll, and a panel always opens scrolled to its top.
+- **Hidden until they apply.** Options that do not apply are hidden until they do. The importer shows the additive options only for an additive clip, and "Resample to" only in resample mode. A button that cannot act yet is off, and its tooltip says why.
+- **Path fields** take a file or folder dragged from Explorer, and a pasted path with or without quotes.
+- **"Choose..." dialogs** start in the folder that field used last (kept in `settings.json`). For HKX files they otherwise start in your animation folder (Locations).
 
 At the bottom: "About" lists the tools, "Guide" opens the guide window (every guide of the tools, with search; the "?" beside a page or the Working on line opens its section), "Settings" the text size, "Reload" loads the toolkit's code again (use it after you add or edit a tool). The toolkit's scene-open checks (the conversion note, the rig reference repair) are `scriptJob`s kept in one registry that survives a Reload: each Reload kills the old job before it registers the new one, so there is always one of each, and closing the toolkit kills them all.
 
 ## Start a scene
 
-Scene setup, "New animation scene": pick `FO4_Rig_Final.ma` from the rig folder and press "Create the scene". The new scene opens the final scene, so the rig comes in without a namespace and the environment in `ENV`, with 30 fps, the playback range and the camera the rig lane set, and the textured rig's viewport setting (alpha cut prepass). The scene is renamed to "Scene name" (default `FO4_Animation.ma`) in the rig folder and is not saved yet. Rig 1.3.0 references the rig and the environment as `$FO4RIG_ROOT/<file>`, so you can save the scene in any folder while `FO4RIG_ROOT` names the rig folder (the installer sets it); tested: a scene saved into an unrelated folder opened in a fresh Maya session with its rig and keys. Older rigs use bare file names, which resolve only beside the rig files. A namespace typed in the box moves the rig into that namespace, through `$FO4RIG_ROOT` when that resolves.
+![The Scene setup panel.|420](images/tool_scene_setup.png)
+
+**Scene setup, "New animation scene".**
+
+1. Pick `FO4_Rig_Final.ma` from the rig folder.
+2. Press "Create the scene".
+
+What you get:
+
+- **The final scene, opened.** The rig comes in without a namespace and the environment in `ENV`. The scene has 30 fps, the playback range and the camera the rig lane set, and the textured rig's viewport setting (alpha cut prepass).
+- **Not saved yet.** The scene is renamed to "Scene name" (default `FO4_Animation.ma`) in the rig folder.
+- **Save it in any folder (rig 1.3.0).** Rig 1.3.0 references the rig and the environment as `$FO4RIG_ROOT/<file>`. You can save the scene in any folder while `FO4RIG_ROOT` names the rig folder (the installer sets it). *Tested: a scene saved into an unrelated folder opened in a fresh Maya session with its rig and keys.*
+- **Older rigs** use bare file names, which resolve only beside the rig files.
+- **A namespace** typed in the box moves the rig into that namespace, through `$FO4RIG_ROOT` when that resolves.
 
 "Repair rig reference" (Rig utilities) loads a rig reference that did not resolve, from the rig folder, and keeps your animation and the portable path. When you open a scene whose rig did not load, the toolkit shows a note with that button (never in batch mode, never a blocking dialog).
 
@@ -102,7 +164,11 @@ For a paired clip, "Add a second rig" references the rig again under a name pref
 Move `Master_M` to place a character with its root; `Main` offsets the body over a fixed root. `Master_M` (the outer ring) moves everything, the game Root included; `Main` is now the sub control and no longer moves Root. The final scene opens with arms and legs in IK and the spine in FK.
 
 - The HKX importer, the mocap retarget and the power armor retarget put their result where `Master_M` placed the character: the import builds its temporary skeleton at that placement, the mocap retarget runs with `Master_M` at rest (AdvancedSkeleton's Go to Build Pose would otherwise zero it) and puts it back, so the baked controls, the root motion and the kept source skeleton move with it. Tested with `Master_M` moved (50, 0, 30) and turned 45 degrees: every sampled bone equals the import at rest times that placement (8e-14 units), `RootMotion_M` gets the same keys, `Master_M` and its keys stay, and the export equals the export at rest.
-- The export rule (audit A11, defect 1). `Master_M` is placement: where the character stands, not animation. The exporter reads `Master_M` at the clip's first frame and takes that placement out of the Root track before anything else runs, for every clip kind: normal, additive (hint 1 and 2), paired, first and third person, and clips without a Root track. Animation of `Master_M` during the clip stays in Root as root motion. `Main` is the body offset over a fixed Root, so it goes into the body tracks relative to Root; on an additive clip it goes into the body deltas, never into Root or the reference frame. Measured on the four additive test clips (hint 1 and 2, first and third person) with `Master_M` moved (50, 0, 30) and turned 45 degrees: Root equals the rest export. Before this fix Root was 50 units and 45 degrees off.
+- **The export rule** *(audit A11, defect 1)*. `Master_M` is placement: where the character stands, not animation.
+  - The exporter reads `Master_M` at the clip's first frame and takes that placement out of the Root track before anything else runs. That holds for every clip kind: normal, additive (hint 1 and 2), paired, first and third person, and clips without a Root track.
+  - Animation of `Master_M` during the clip stays in Root as root motion.
+  - `Main` is the body offset over a fixed Root, so it goes into the body tracks relative to Root. On an additive clip it goes into the body deltas, never into Root or the reference frame.
+  - Measured on the four additive test clips (hint 1 and 2, first and third person) with `Master_M` moved (50, 0, 30) and turned 45 degrees: **Root equals the rest export**. Before this fix Root was 50 units and 45 degrees off.
 - A scaled `Master_M` or `Main` is refused by the import, the mocap retarget, the power armor retarget and the export, with nothing changed: a clip cannot hold a scaled character. (The rig locks those scale channels, so this only happens when someone unlocks them.) A keyed `Master_M` is stated in the import summary: the import uses its placement at the current frame.
 - Paired clips: place the partner with `Master_M`. Its SyncAnimOffset follows (moved 58.31 units for a (50, 0, 30) placement, tracks unchanged); a `Main` offset leaves the offset where it was and moves the body inside the tracks instead. The section "Paired animations" has the whole workflow.
 
@@ -112,16 +178,31 @@ Every FK control and the IK hand and foot controls turn about their game joint's
 
 - The toolkit computes every control value through matrices, so the importer, the FK/IK match, the space switcher, weapon seating, the power armor retarget and the mocap helpers give the same game joints on 2.0.0 as on 1.4.0. Measured: HKX imports (Exact copy and Animator friendly, third and first person) within 2e-7 units and 4e-6 degrees, the hunting rifle and the 10mm pistol seated in first and third person within 4e-8 units, the power armor retarget within 3e-6 units. The mocap floor fix, foot lock and loop move controls in world space, so they do not depend on which way a control's translate channels point.
 - **Animation made on an older rig.** When a scene's rig reference points at 2.0.0 but its animation was keyed on 1.4.0 or older, the same keys give another pose (75 degrees off on a walk). Rig utilities, "Convert scene to this rig", runs the rig's `convert_scene_axes`: it re-keys the control rotations (and IK hand and foot translations) so the game joints keep the pose they had. It asks first and is one undo step. Measured on a walk: the game joints come back within 0.002 units and 0.011 degrees, and the export equals the 1.4.0 export (6.6e-5 units).
-- The toolkit knows which rig a scene was animated on: on first use in a scene it records the rig version on a node in the scene (`fo4ToolkitScene.animatedRigVersions`), and import records carry the rig version they were made on. The rig decides which versions need converting (rig 2.1.0: animation made on 1.0.0 to 1.4.0 and on 2.0.0, listed in `fo4RigInfo.controlAxes["convertFrom"]` and answered by `fo4_rig_tools.needs_axes_conversion`). When the recorded version needs it, opening the scene (with the toolkit started) shows a note with the button; it never blocks. The button is enabled only then, or when the version is unknown and the rig holds keys (a rig that already held keys before the toolkit first saw the scene). For an unknown version it asks which rig the animation was made on, offering the versions the rig converts from and "this rig's version: nothing to do"; answering this rig's version only records it. The toolkit never converts animation recorded as this rig's own version, and the rig refuses a second conversion of the same scene. The scene is recorded as the new version only after a conversion succeeds, so a refused or failed one leaves the record as it was. Recording the version does not mark an unsaved scene as modified: opening a scene and closing it does not ask to save it.
+- **The toolkit knows which rig a scene was animated on.** On first use in a scene it records the rig version on a node in the scene (`fo4ToolkitScene.animatedRigVersions`). Import records carry the rig version they were made on.
+  - **The rig decides which versions need converting.** Rig 2.1.0: animation made on 1.0.0 to 1.4.0 and on 2.0.0, listed in `fo4RigInfo.controlAxes["convertFrom"]` and answered by `fo4_rig_tools.needs_axes_conversion`.
+  - **A note, never a block.** When the recorded version needs it, opening the scene (with the toolkit started) shows a note with the button.
+  - **When the button is on.** Only then, or when the version is unknown and the rig holds keys (a rig that already held keys before the toolkit first saw the scene).
+  - **Unknown version.** The button asks which rig the animation was made on. It offers the versions the rig converts from and "this rig's version: nothing to do". Answering this rig's version only records it.
+  - **No double conversion.** The toolkit never converts animation recorded as this rig's own version, and the rig refuses a second conversion of the same scene.
+  - **Recorded only after success.** The scene is recorded as the new version only after a conversion succeeds, so a refused or failed one leaves the record as it was.
+  - **No save prompt.** Recording the version does not mark an unsaved scene as modified: opening a scene and closing it does not ask to save it.
 - Rig 2.1.0 makes the IK and IKExtra controls joints, tagged `fo4ControlJoint`. The toolkit takes only the rig's own `ControlSet` (in the namespace of its `fo4RigInfo`) and that tag as the mark of a control; a set of another name never hides a joint. A joint that carries a game bone's identity (named by the export set or the rig info, or the only joint with its bone index) and is also marked as a control is refused with the node's name, and the exporter refuses to write when a game bone has no joint (the rig skeleton has 95 bones in third person, 94 in first person, 110 on power armor) instead of filling it with the reference pose.
 - Import records survive the conversion: the exporter compares a record made on another rig version by the game joints' pose, and the toolkit's conversion also re-takes the fingerprint of the controls it converted, so records written before rig versions were recorded survive too.
 - **AdvancedSkeleton's Mirror.** On 2.0.0 AS's own Mirror (Pose > Mirror) copies the channels of FK limbs and fingers, which is wrong for game axes. Use the Mirror pose buttons in Rig utilities (the rig's `mirror_pose`, which mirrors those pairs as the game joints need). The rig's tools have `install_as_mirror_fix`, which wraps AS's Mirror for the session without touching AS's files; the toolkit runs it whenever AdvancedSkeleton is loaded with a 2.0.0 rig in the scene (at toolkit start, on Rig utilities and before Mirror pose) and logs its state, and AS's own Mirror is then right too. With older rig tools that lack it, the log says so once.
 - IK hand and foot controls (rig 2.0.0): both their rotation and their translate channels are in the game hand's and foot's frame, so moving an IK foot along its Y does not move it straight up in world. The toolkit's own tools (import, match, mocap floor fix, foot lock, loop) work in world space through matrices and do not depend on it.
 - FK to IK on the arm (from the rig guide): "On the arm, the vanilla elbow bends 31 degrees at rest in a plane whose normal is 7 degrees off the game forearm's Z, and AS's IK hinge follows that plane. If you bend an FK elbow about its control Z and then switch to IK, the upper arm roll differs by 5.79 degrees. That happens with AS's switch and with `frt.switch_limb_exact`, and the positions still match. No IK channel rolls the UpperArm joint itself: the twist rings drive only the twist bones. So a non-planar elbow bend cannot be represented in IK. A bend about AS's hinge switches exactly, and IK to FK is exact."
-- **IK spaces (rig 2.2.0).** Rig 2.2.0 gives the IK hand and foot controls a `space` instead of AdvancedSkeleton's follow attributes: IK hands follow COG by default (also World and the other hand), IK feet World (also COG). The space switcher lists them as "Left hand IK", "Right hand IK", "Left foot IK" and "Right foot IK" and refuses to make each hand follow the other. An HKX import keys them in their default spaces on the start frame and says so in its summary: COG suits most clips, and a hand that holds still in the world can be switched afterwards with the pose kept. Reset pose keeps the spaces as they are; Reset to rig defaults puts them back to the defaults. Animation made before 2.2.0 needs the rig's `convert_scene_spaces` (the old follow behaviour was World): "Convert scene to this rig" runs every conversion the rig says the scene needs, control axes first, then the spaces, each refusing a second run, and records the scene as the new rig only when all succeeded. The mocap retarget sets the IK spaces to their defaults before the matcher bakes.
+- **IK spaces (rig 2.2.0).** Rig 2.2.0 gives the IK hand and foot controls a `space` instead of AdvancedSkeleton's follow attributes.
+  - **Defaults.** IK hands follow COG by default (also World and the other hand). IK feet follow World (also COG).
+  - **Space switcher.** It lists them as "Left hand IK", "Right hand IK", "Left foot IK" and "Right foot IK", and refuses to make each hand follow the other.
+  - **HKX import.** It keys them in their default spaces on the start frame and says so in its summary. COG suits most clips. A hand that holds still in the world can be switched afterwards with the pose kept.
+  - **Resets.** Reset pose keeps the spaces as they are. Reset to rig defaults puts them back to the defaults.
+  - **Animation made before 2.2.0** needs the rig's `convert_scene_spaces` (the old follow behaviour was World). "Convert scene to this rig" runs every conversion the rig says the scene needs: control axes first, then the spaces, each refusing a second run. It records the scene as the new rig only when all succeeded.
+  - **Mocap.** The mocap retarget sets the IK spaces to their defaults before the matcher bakes.
 - A rig that says which earlier versions need converting (a rig tools function, or "convertFrom" or "axesVersion" in `fo4RigInfo.controlAxes`) decides when the toolkit offers the conversion; without such a statement the toolkit offers it for animation made below 2.0.0. A scene recorded on the rig's own version is never offered it.
 
 ## HKX importer
+
+![The HKX importer with a rifle reload chosen: the line under the path describes the clip.|420](images/tool_hkx_importer.png)
 
 Imports a Fallout 4 `.hkx` onto the rig controls, or onto the joints of a scene without a rig.
 
@@ -138,7 +219,15 @@ Imports a Fallout 4 `.hkx` onto the rig controls, or onto the joints of a scene 
 
 One Ctrl+Z removes the import, also its bookmarks and the import records on the Root joint. Redo brings it back. The import replaces the animation on every control it bakes.
 
-The import records are JSON on the Root joint (`fo4ClipInfo`). The exporter and the importer check every field of a record when they read it: its type, that numbers are finite and in range, and sizes against the clip (frame and sample counts, at most four reference frame samples per frame, track lists of at most 256 bones). A damaged field (a `gamePose` that is not a table, a frame rate that is text, a sample count of 1e99) is left out with a warning that names the Root node and the field, and the record works without that fact; a record without a usable frame range is ignored. The export never fails on a record and never runs away on one (audit A12, N3: a sample count of 1e99 used to run until memory ran out).
+**The import records are JSON on the Root joint** (`fo4ClipInfo`). The exporter and the importer check every field of a record when they read it:
+
+- Its type.
+- That numbers are finite and in range.
+- Sizes against the clip: frame and sample counts, at most four reference frame samples per frame, track lists of at most 256 bones.
+
+**A damaged field is left out.** Examples are a `gamePose` that is not a table, a frame rate that is text, or a sample count of 1e99. A warning names the Root node and the field, and the record works without that fact. A record without a usable frame range is ignored.
+
+**The export never fails on a record** and never runs away on one. *Audit A12, N3: a sample count of 1e99 used to run until memory ran out.*
 
 ### Additive clips
 
@@ -151,12 +240,47 @@ An additive clip (blend hint 1 or 2) stores differences from a base pose, not a 
 
 ### Presets
 
-| Preset | What it sets | What to expect |
+| Preset | What it sets | Use it for |
 |---|---|---|
-| Exact copy of the clip (default) | every limb FK, twist from the clip, `footLock` at the rig default | game bones match the clip to about 0.001 degrees, hands and feet to about 0.006 units. On the first person hunting rifle reload: limb bones 0.000 degrees, twist bones 0.03 degrees. |
-| Animator friendly | every limb IK, autotwist on | Hands and feet stay within 0.02 units of the clip and the weapon within 0.003. The pose looks the same, but the IK chain, not the clip, decides how far the upper arm, forearm, thigh and calf turn about their own length, and the twist bones follow the rig's rule. Measured on 48 clips (`docs\research\21_fidelity_limits_recheck.md`, rerun after the fixes of that report): third person upper arms turn up to 18 degrees away from the clip on 95 percent of frames and 52 degrees at worst; first person upper arms stay within 0.2 degrees on 95 percent of frames (147 at worst, on a frame bent less than 20 degrees). On a frame where an arm or leg is straight (bent less than 1 degree) the clip gives no elbow or knee direction. The importer then turns the pole about the limb until the rig's upper arm or thigh has the clip's roll, measured on the rig after the bake. On 60 clips (those 48 and 12 from audit A13) the straight frames came back within 0.01 degrees, arms and legs, first and third person; the rule before put first person arms up to 178.5 degrees off. Where a straight run meets a bent frame, the pole jumps by the roll the IK chain gets wrong on that bent frame: 6 of 240 pole controls jump further than before, the largest from 12.4 to 49.9 units (a third person arm whose bent frames the IK chain leaves 72.7 degrees off). The twist bones below the upper arm follow the rig's rule there too. In world space, which is what the skin follows, one twist bone got worse by more than 2 degrees on 95 percent of frames (a third person melee clip, 27.8 to 30.4). In the HKX's local values, measured against an upper arm that is now right, four first person clips show up to 47 degrees more on their upper twist bones. Upper arm twist bones are about 19 degrees off on a typical third person clip (55 at worst) and 25 to 30 degrees on a typical first person clip, up to 168. On the body mesh, a typical third person clip moves arm vertices less than 1 unit; the worst tenth move them 2 to 3 units, which shows as a twisted upper arm. Use Exact copy when the export must match the clip, and for first person clips. |
+| **Exact copy of the clip** *(default)* | Every limb FK, twist from the clip, `footLock` at the rig default | Exports that must match the clip, and **every first person clip** |
+| **Animator friendly** | Every limb IK, autotwist on | Third person clips you will rework by hand, where the IK controls matter more than an exact match |
 
-Changing a limb or the twist makes the preset "Custom". Import first person clips with twist from the clip: vanilla first person upper arm twist follows no single rule (in 23 first person clips the share of the upper arm twist that `UpperTwist2` keeps runs from 0.01 to 1.84 per arm, against the rig's 0.53), so the rig's automatic twist leaves those bones about 25 degrees off on a typical clip and up to 168 on the worst. The file line under the path says so for a first person clip.
+#### Exact copy of the clip
+
+- **Game bones match the clip** to about 0.001 degrees; hands and feet to about 0.006 units.
+- *First person hunting rifle reload:* limb bones 0.000 degrees, twist bones 0.03 degrees.
+
+#### Animator friendly
+
+**What stays exact.** Hands and feet stay within 0.02 units of the clip, and the weapon within 0.003. The pose looks the same.
+
+**What changes.** The IK chain, not the clip, decides how far the upper arm, forearm, thigh and calf turn about their own length. The twist bones follow the rig's rule.
+
+How far that is, measured on 48 clips *(`docs\research\21_fidelity_limits_recheck.md`, rerun after that report's fixes)*:
+
+| | Typical (95 percent of frames) | Worst |
+|---|---|---|
+| Third person upper arm roll | Up to 18 degrees off | 52 degrees |
+| First person upper arm roll | Within 0.2 degrees | 147 degrees, on a frame bent less than 20 degrees |
+| Third person upper arm twist bones | About 19 degrees off | 55 degrees |
+| First person upper arm twist bones | 25 to 30 degrees off | 168 degrees |
+| Body mesh, third person | Arm vertices move less than 1 unit | The worst tenth of clips move them 2 to 3 units: *a visibly twisted upper arm* |
+
+**Straight limbs.** On a frame where an arm or leg is bent less than 1 degree, the clip gives no elbow or knee direction. The importer then turns the pole until the rig's upper arm or thigh has the clip's roll, measured on the rig after the bake.
+
+- On 60 clips (those 48 and 12 from audit A13), straight frames came back **within 0.01 degrees**, arms and legs, first and third person. *The rule before put first person arms up to 178.5 degrees off.*
+- Where a straight run meets a bent frame, the pole jumps by the roll the IK chain gets wrong on that bent frame. 6 of 240 pole controls jump further than before; the largest went from 12.4 to 49.9 units *(a third person arm the IK chain leaves 72.7 degrees off on its bent frames)*.
+
+**Twist bones on straight frames.** They follow the rig's rule there too.
+
+- *In world space*, which the skin follows: one twist bone got worse by more than 2 degrees on 95 percent of frames (a third person melee clip, 27.8 to 30.4).
+- *In the HKX's local values*, against an upper arm that is now right: four first person clips show up to 47 degrees more on their upper twist bones.
+
+**Use Exact copy** when the export must match the clip, and for first person clips.
+
+Changing a limb or the twist makes the preset **Custom**.
+
+**Import first person clips with twist from the clip.** Vanilla first person upper arm twist follows no single rule. In 23 first person clips, the share of the upper arm twist that `UpperTwist2` keeps runs from 0.01 to 1.84 per arm, against the rig's 0.53. The rig's automatic twist therefore leaves those bones about 25 degrees off on a typical clip, and up to 168 on the worst. *The file line under the path warns about this for a first person clip.*
 
 ### FK or IK per limb
 
@@ -172,11 +296,43 @@ Changing a limb or the twist makes the preset "Custom". Import first person clip
 
 ### Key reduction
 
-After the bake, "Key reduction" (or the preset) thins the keys. "A key at each end on channels that hold one value" is exact (two keys with straight tangents, so a later import in a batch cannot bend the segment; rotation is thinned only when all three rotate channels of the control hold one value) and is what "Exact copy of the clip" does. "Also thin the FO4 extra controls" (what "Animator friendly" does) also removes keys on the anim object, weapon part and camera controls that a straight line between their neighbours reproduces within 0.001 units and 0.01 degrees, and the result states the largest change it measured on any frame (on your canteen clip: 0.0005 units and 0.005 degrees). "Off" keeps a key on every frame.
+After the bake, "Key reduction" (or the preset) thins the keys.
+
+| Choice | What it does | Preset |
+|---|---|---|
+| "A key at each end on channels that hold one value" | **Exact.** Two keys with straight tangents, so a later import in a batch cannot bend the segment. | Exact copy of the clip |
+| "Also thin the FO4 extra controls" | Also removes keys on the anim object, weapon part and camera controls that a straight line between their neighbours reproduces within 0.001 units and 0.01 degrees | Animator friendly |
+| "Off" | Keeps a key on every frame | |
+
+- **Rotation** is thinned only when all three rotate channels of the control hold one value.
+- **The result states the largest change** "Also thin the FO4 extra controls" measured on any frame. *On your canteen clip: 0.0005 units and 0.005 degrees.*
 
 ### Twist
 
-"From the clip" turns autotwist off and keys each ring's `twistOffset` with the twist of the clip's twist bone. The rings are not rotated. "Rig computes twist" leaves autotwist on and the rings at zero, and the twist bones then follow the rig's rule. After the bake the importer runs the rig tools' twist wrap fix (`fo4_rig_tools.fix_twist_wrap`, found in the `tools` folder beside the rig files or in the folder `FO4_RIG_TOOLS` names) on both arms, and decides each crossing against the clip. Where the rig's automatic twist jumps past 180 degrees, the importer tries the arm with and without the unwind and keeps whichever puts the twist bones closer to the clip on the frames from that crossing to the next one, judged by the median over those frames (up to 40), so one frame cannot outvote the rest. Vanilla clips flip their twist bones at plus or minus 180 degrees instead of turning on, and some snap the hand across in a single frame; those crossings are left as the clip has them. A crossing the rig's own IK solve makes, with the clip's twist bones continuous, is unwound. The import log names each crossing, what was done and both distances. Measured on 60 clips (the 48 of report 21 and 12 from audit A13): of 51 crossings in IK and FK imports, 8 were unwound (all in IK imports, the kneeling grenade throw among them) and 43 left; on the first person missile launcher reload the forearm twist bones stay within 0.2 degrees after the hand snaps at frame 63 (120.8 degrees before this rule). A batch import decides each clip against its own source. The Rig utilities button "Fix twist wrap" has no clip to compare with: it unwinds a crossing when the twist stays on the far side a frame later (a snap that comes back is left alone) and names every unwind it makes in the script editor.
+| Choice | What it does |
+|---|---|
+| "From the clip" | Turns autotwist off and keys each ring's `twistOffset` with the twist of the clip's twist bone. The rings are not rotated. |
+| "Rig computes twist" | Leaves autotwist on and the rings at zero. The twist bones then follow the rig's rule. |
+
+**The twist wrap fix.** After the bake the importer runs the rig tools' twist wrap fix (`fo4_rig_tools.fix_twist_wrap`) on both arms, and decides each crossing against the clip. *It finds the fix in the `tools` folder beside the rig files, or in the folder `FO4_RIG_TOOLS` names.*
+
+- **Where the rig's automatic twist jumps past 180 degrees**, the importer tries the arm with and without the unwind. It keeps whichever puts the twist bones closer to the clip on the frames from that crossing to the next one. It judges by the median over those frames (up to 40), so one frame cannot outvote the rest.
+- **Crossings the clip has are left.** Vanilla clips flip their twist bones at plus or minus 180 degrees instead of turning on, and some snap the hand across in a single frame. Those crossings stay as the clip has them.
+- **Crossings the IK solve makes are unwound.** That is a crossing the rig's own IK solve makes while the clip's twist bones are continuous.
+- **The import log** names each crossing, what was done and both distances.
+- **A batch import** decides each clip against its own source.
+
+Measured on 60 clips (the 48 of report 21 and 12 from audit A13):
+
+| Crossings in IK and FK imports | Count |
+|---|---|
+| All | 51 |
+| Unwound | 8, all in IK imports, the kneeling grenade throw among them |
+| Left | 43 |
+
+On the first person missile launcher reload the hand snaps at frame 63. The forearm twist bones stay within 0.2 degrees after it, against 120.8 degrees before this rule.
+
+**The Rig utilities button "Fix twist wrap"** has no clip to compare with. It unwinds a crossing when the twist stays on the far side a frame later (a snap that comes back is left alone). It names every unwind it makes in the script editor.
 
 ### What the import tells you
 
@@ -196,7 +352,18 @@ A bone scaled to zero on some frames (a hidden prop) keeps the rotation of the f
 
 ### Bone lengths
 
-Some clips hold a bone at another length than the rig's rest pose, and the game shows that: the power armor idle has thighs and calves 7.5 units shorter, the first person desk terminal clips pull the neck 22.4 units. The rig drives those bones in rotation only. The import puts the difference on the game joint as Bone Offset (the attribute `fo4BoneOffset`, X, Y, Z): the mesh stands where the game puts it and an export writes the rest pose plus the offset. A bone the clip moves gets a key on every frame. On rigs from human 2.2.7 and power armor 2.2.5-pa the controls follow: FK controls sit on their bones, and IK hands and feet solve at the clip's lengths, so an IK control sits on the hand or foot. On older rigs the controls keep the rig's own lengths, so a control can sit a little off its bone. A scene whose offsets were made on an older rig keeps them when the rig is updated; the first import, export or "Read from the rig" tidies its leftover reference edits, and the log says so with its counts (only failed edits that name `fo4BoneOffset` are removed, and a scene node you wired something into is left and named).
+Some clips hold a bone at another length than the rig's rest pose, and the game shows that. For example:
+
+- The power armor idle has thighs and calves 7.5 units shorter.
+- The first person desk terminal clips pull the neck 22.4 units.
+
+**The import keeps it as Bone Offset.** The rig drives those bones in rotation only. The import puts the difference on the game joint as Bone Offset (the attribute `fo4BoneOffset`, X, Y, Z). The mesh stands where the game puts it, and an export writes the rest pose plus the offset. A bone the clip moves gets a key on every frame.
+
+**Where the controls sit.**
+
+- **Rigs from human 2.2.7 and power armor 2.2.5-pa.** The controls follow. FK controls sit on their bones, and IK hands and feet solve at the clip's lengths, so an IK control sits on the hand or foot.
+- **Older rigs.** The controls keep the rig's own lengths, so a control can sit a little off its bone.
+- **A scene whose offsets were made on an older rig** keeps them when the rig is updated. The first import, export or "Read from the rig" tidies its leftover reference edits, and the log says so with its counts. *Only failed edits that name `fo4BoneOffset` are removed, and a scene node you wired something into is left and named.*
 
 Update the rig and the toolkit together. A toolkit older than this one on a rig from 2.2.7 or 2.2.5-pa refuses the offsets of an imported clip, and its warning names a node called `<joint>_fo4Offset_needsNewerF4Toolkit`: install this toolkit. A scene made on an older rig with a limb in IK and a bone length offset on it changes pose on the newer rig. The export's warnings, this panel's Bone lengths note and Rig utilities say which limbs ("Bone lengths, pose changed by the rig update"): import the clip again, or fix the IK controls by hand and press "I have checked this scene" in Rig utilities.
 
@@ -207,7 +374,13 @@ The Bone lengths section of the panel reads the rig under Working on:
 - Select these joints: selects the game joints that carry an offset. The Channel Box shows Bone Offset X, Y, Z; edit and key them like any channel.
 - Reset to the rig's lengths: every offset to zero, keys removed. One undo step. An export then writes the rest pose on these bones, as before 2026-12-14.
 
-A clip with nothing to carry puts every offset back to zero when it is imported (in a batch: inside its own frame range), and the result list names the bones it cleared. A channel you locked or drive yourself is left alone and named. Offsets stay until something clears them and every export writes them, with a warning that names the bones: before you key a new animation on a rig that holds some, press Reset to the rig's lengths, or Reset to rig defaults in Rig utilities. Reset pose keeps them and says so. The mocap retarget and the power armor retarget reset them themselves. A limb imported in IK works too: its IK control is baked where the rig's own chain ends, which is off the mesh by the offsets above it.
+**A clip with nothing to carry clears the offsets.** It puts every offset back to zero when it is imported (in a batch: inside its own frame range), and the result list names the bones it cleared. A channel you locked or drive yourself is left alone and named.
+
+**Offsets stay until something clears them**, and every export writes them, with a warning that names the bones. Before you key a new animation on a rig that holds some, press Reset to the rig's lengths, or Reset to rig defaults in Rig utilities.
+
+- Reset pose keeps them and says so.
+- The mocap retarget and the power armor retarget reset them themselves.
+- A limb imported in IK works too. Its IK control is baked where the rig's own chain ends, which is off the mesh by the offsets above it.
 
 ### Weapon controls
 
@@ -222,7 +395,11 @@ For a first person clip the import sets `Main.weaponRest` to FirstPerson before 
 - Why: a weapon in the hand reads about 80 degrees on the middle rotate channel of `Weapon_R` otherwise, where rotate X and rotate Z turn about almost the same axis (gimbal lock). From zero, each rotate channel turns the object about one of its own axes.
 - The game bones are the same with the option on and off (measured: 1e-9 units with the Exact preset, 0.0007 units and 0.009 degrees with Animator friendly, which is the key reduction working on other curves).
 - The control's channels are then the change from the first frame, not the clip's own local values.
-- The reference frame. Per control and clip the import counts the keyed frames whose middle angle comes within 20 degrees of 90, for every keyed frame as the frame the control reads zero on, and for the rest frame. The first frame is used unless another keyed frame leaves at least 3 frames, and 5 percent of the clip's keyed frames, fewer; then the rest frame only by the same margin. The margin keeps the choice from flipping on a frame that sits at the 20 degree edge. The log names every control zeroed on another frame ("WeaponLeft_L frame 13 (0 frames near lock against 39 from the first frame)") or kept in its rest frame, and the group records it (`fo4ZeroReference`), so a second import, "Zero the whole scene" and Rig utilities agree.
+- **The reference frame.** Per control and clip, the import counts the keyed frames whose middle angle comes within 20 degrees of 90. It counts them for every keyed frame as the frame the control reads zero on, and for the rest frame.
+  - **The first frame wins by default.** It is used unless another keyed frame leaves at least 3 frames, and 5 percent of the clip's keyed frames, fewer. After that, the rest frame wins only by the same margin.
+  - **Why a margin.** It keeps the choice from flipping on a frame that sits at the 20 degree edge.
+  - **The log** names every control zeroed on another frame ("WeaponLeft_L frame 13 (0 frames near lock against 39 from the first frame)") or kept in its rest frame.
+  - **The group records it** (`fo4ZeroReference`), so a second import, "Zero the whole scene" and Rig utilities agree.
 - A batch import gives each clip its own zero: the group is keyed with a stepped key at each clip's first frame.
 - With hands in IK following the weapon, the hands are zeroed again after they move into Weapon space.
 - On a rig without the groups the import says so once ("ZERO POSE: This rig ... has no zero pose groups") and keys the controls as before.
@@ -237,7 +414,34 @@ On a rig whose IK hands have a `Weapon` space (rig 2.2.2 and later), "Hands in I
 - Both hands, Right hand only, Left hand only: those IK hands.
 - Hands that grip the weapon: the import measures, on the clip's own game joints, how far each hand moves against the Weapon bone. A hand counts as gripping when it stays within 1 unit and 10 degrees of where it holds the weapon on every frame. The summary lists both hands with their drift and which were chosen. The left hand usually leaves the weapon during reloads, and in some third person cover reloads the right hand does too (the vanilla hunting rifle cover reloads move it 2 to 21 units off the weapon), so read the summary.
 
-A hand can only follow the weapon while the weapon does not follow that hand, so with this option the weapon control ends in COG ("Default spaces" or "Weapon in COG") or World ("Weapon in World"). With "Keep the scene's spaces" the weapon control must already be in COG or World. If it follows a hand, or a script asks for a hand space, the import is refused before anything changes, with the reason. The weapon and the hands are baked as usual, then the weapon control moves to COG or World and the hands to Weapon space, each with its world motion kept on every frame. Their spaces are keyed on the start frame, and the fidelity check afterwards compares the game joints with the clip as for any import. An arm imported in FK keeps its IK hand as it is, and the import says so. "Return the weapon controls to their old spaces afterwards" only returns the weapon part controls when the hands follow the weapon: the weapon control stays in COG or World and the IK hands stay in Weapon space. Its tooltip and the import summary say so. (It never moves the IK hands and feet back, with or without this option.) An untouched clip imported this way exports to the same clip as one imported without it, within 0.000001 units and 0.0001 degrees (checked on 20 clips). The export matches to float rounding, not byte for byte, because the hands are evaluated through the weapon control. Switching an arm between FK and IK with Rig utilities' FK/IK switch keeps its Weapon space; AdvancedSkeleton's own FK to IK puts the hand's `space` back to COG, so switch the hand to Weapon space again afterwards (Space switcher, "Weapon drives the hands"). With the hands following the weapon, Maya's parallel evaluation runs the arms, the weapon and their helpers as one serial group (not a cycle). It cost about 18 percent of playback speed on the hunting rifle reloads: 150 to 122 frames per second first person, 113 to 94 third person (rig 2.2.2, parallel evaluation, viewport stepping in a minimized window on the test machine). In a batch import each clip decides for itself, and "Hands that grip the weapon" measures every clip. From a script: `{"hands_follow_weapon": "both"}` (or "right", "left", "grip", "off").
+**The weapon control leaves the hands.** A hand can only follow the weapon while the weapon does not follow that hand. So with this option the weapon control ends in COG ("Default spaces" or "Weapon in COG") or World ("Weapon in World").
+
+- **"Keep the scene's spaces".** The weapon control must already be in COG or World.
+- **Refused before anything changes.** If the weapon control follows a hand, or a script asks for a hand space, the import is refused with the reason.
+
+**What the import does.**
+
+1. It bakes the weapon and the hands as usual.
+2. It moves the weapon control to COG or World and the hands to Weapon space, each with its world motion kept on every frame.
+3. It keys their spaces on the start frame.
+4. The fidelity check afterwards compares the game joints with the clip, as for any import.
+
+**Details.**
+
+- **An arm imported in FK** keeps its IK hand as it is, and the import says so.
+- **"Return the weapon controls to their old spaces afterwards"** only returns the weapon part controls when the hands follow the weapon. The weapon control stays in COG or World, and the IK hands stay in Weapon space. Its tooltip and the import summary say so. *(It never moves the IK hands and feet back, with or without this option.)*
+- **Switching FK and IK.** Rig utilities' FK/IK switch keeps the arm's Weapon space. AdvancedSkeleton's own FK to IK puts the hand's `space` back to COG, so switch the hand to Weapon space again afterwards (Space switcher, "Weapon drives the hands").
+- **Batch import.** Each clip decides for itself, and "Hands that grip the weapon" measures every clip.
+- **From a script:** `{"hands_follow_weapon": "both"}` (or "right", "left", "grip", "off").
+
+**The export matches.** An untouched clip imported this way exports to the same clip as one imported without it, within 0.000001 units and 0.0001 degrees *(checked on 20 clips)*. The match is to float rounding, not byte for byte, because the hands are evaluated through the weapon control.
+
+**Playback costs about 18 percent.** With the hands following the weapon, Maya's parallel evaluation runs the arms, the weapon and their helpers as one serial group (not a cycle). On the hunting rifle reloads *(rig 2.2.2, parallel evaluation, viewport stepping in a minimized window on the test machine)*:
+
+| View | Frames per second before | With the hands following |
+|---|---|---|
+| First person | 150 | 122 |
+| Third person | 113 | 94 |
 
 ### Annotations from the clip
 
@@ -251,15 +455,44 @@ On the game Root joint of the rig or skeleton:
 
 | Attribute | Content |
 |---|---|
-| `fo4ImportedClipInfo` | JSON list, one record per import, newest last: `sourcePath`, `startFrame`, `endFrame`, `sceneFps`, `fps`, `duration`, `numFrames`, `keepTiming`, `skeleton` (and `skeletonReason`), `blendHint`, `additive` (the base an additive clip was composed onto), `trackBones`, `hasReferenceFrame`, `referenceFrameSamples`, `referenceFrameForward`, `referenceFrameUp`, `variants`, `syncOffset` (a paired clip's 16 stored floats), `rootFirstFrame`, `annotationTimeOffset`, `emptyAnnotations`, `class`, `rotationQuant`, `bindingStored`, `referenceFrameComponents`, `fpsOriginal` with `numFramesOriginal` when the clip was resampled, and `fingerprint`: per control (or joint) the key count and sums of the key times and values in the clip's range. The exporter compares the fingerprint with the keys at export time to tell an untouched clip from an edited one or from unrelated keys, and follows keys that moved (see the exporter guide). An import removes only the records whose whole range it covers; an overlapped neighbour keeps its record. |
+| `fo4ImportedClipInfo` | JSON list, one record per import, newest last. *Fields below.* |
 | `fo4ImportedRootMotion` | The reference frame as JSON when the import left it in place, with `clip_duration`, `sample_count`, `frames` and `fps`. Removed by any import that does not store one. |
 | `fo4ImportedBlendHint` | Blend hint of the last import: 2 additive, 1 additive deprecated, 0 normal |
 
 They survive save, reopen and referencing, and undo removes them with the import.
 
+#### What a clip record holds
+
+| Group | Fields |
+|---|---|
+| Where it came from | `sourcePath`, `class` |
+| Timing | `startFrame`, `endFrame`, `sceneFps`, `fps`, `duration`, `numFrames`, `keepTiming`; `fpsOriginal` and `numFramesOriginal` when the clip was resampled |
+| Skeleton and tracks | `skeleton` (and `skeletonReason`), `trackBones`, `bindingStored` |
+| Kind | `blendHint`, `additive` *(the base an additive clip was composed onto)* |
+| Root motion | `hasReferenceFrame`, `referenceFrameSamples`, `referenceFrameForward`, `referenceFrameUp`, `referenceFrameComponents`, `rootFirstFrame` |
+| Paired | `syncOffset` *(the 16 stored floats)* |
+| Container | `variants`, `rotationQuant` |
+| Events | `annotationTimeOffset`, `emptyAnnotations` |
+| Change detection | `fingerprint`: per control (or joint), the key count and the sums of key times and values in the clip's range |
+
+- **The fingerprint** lets the exporter tell an untouched clip from an edited one or from unrelated keys, and follow keys that moved *(see the exporter guide)*.
+- **Overlapping imports.** An import removes only the records whose whole range it covers. An overlapped neighbour keeps its record.
+
 ### Batch import
 
-"Batch import a folder" imports every `.hkx` of a folder one after another from the start frame, with the settings above, `Gap` empty frames apart, and keys outside each clip's range are kept, so earlier clips stay. The frame rate setting works as for one clip on one shared timeline: "Set" may set the scene to the first clip's rate when it is a common one, and keys every later clip whose rate differs at its own times (the scene rate never changes in the middle of a batch); "Keep the clip's timing" keys every clip at its own times; "Resample" resamples them all. Every clip becomes an entry of the Hax Game Exporter's clip list (scene node `haxGameExporterData`, attribute `clipData`), named after its file; a second file with the same name gets `_2`, `_3`, and an existing exporter clip of that name with another range is kept. Close and reopen the exporter window afterwards: an open window keeps its own copy of the list and writes it back on its next save. One undo removes the whole batch.
+"Batch import a folder" imports every `.hkx` of a folder one after another from the start frame, with the settings above, `Gap` empty frames apart. Keys outside each clip's range are kept, so earlier clips stay. **One undo removes the whole batch.**
+
+**Frame rates on one shared timeline.** The frame rate setting works as for one clip:
+
+- **"Set"** may set the scene to the first clip's rate when it is a common one. It keys every later clip whose rate differs at its own times. The scene rate never changes in the middle of a batch.
+- **"Keep the clip's timing"** keys every clip at its own times.
+- **"Resample"** resamples them all.
+
+**The exporter's clip list.** Every clip becomes an entry of the Hax Game Exporter's clip list (scene node `haxGameExporterData`, attribute `clipData`), named after its file.
+
+- A second file with the same name gets `_2`, `_3`.
+- An existing exporter clip of that name with another range is kept.
+- **Close and reopen the exporter window afterwards.** An open window keeps its own copy of the list and writes it back on its next save.
 
 Keep first and third person clips in separate scenes. `Main.weaponRest` (what zero means on the weapon part controls) is one setting for the whole scene, not a key, so in a batch that mixes the two views the clips of the other view export their weapon part bones against the wrong rest pose (up to 180 degrees on the bolt). The batch says so, and the export warns when the weapon rest does not match the clip's skeleton.
 
@@ -276,6 +509,8 @@ batch_import.import_folder(r"D:\anims\reloads", target="rig", gap=10, options={"
 `progress` takes a function `(fraction, text)` that returns `False` to cancel. The report holds `fidelity`, `fidelity_lines`, `coverage_gaps`, `ignored_channels`, `notes`, `fixup`, `key_reduction`, `additive`, `reset_failures` and `clip_info`. Options added in the integration pass: `additive` ("auto", "base", "raw"), `additive_base` ("reference", "clip"), `additive_base_clip`, `additive_base_frame`, `empty_annotations` ("keep", "drop"), `key_reduction` ("off", "static", "extras"), `skeleton_ask` (a function `(kind, confidence, reason)` that returns "1st", "3rd" or None). `importer.ImportRefused` is raised for an import that cannot be done as asked; nothing is changed then.
 
 ## Space switcher
+
+![The Space switcher panel.|420](images/tool_space_switcher.png)
 
 Changes what a control follows without moving it in the world. It reads the rig's own table (`fo4RigInfo.spaceSwitch`): `Weapon_R` and `WeaponLeft_L` (RightHand, LeftHand, World, COG) and the 17 weapon part controls (Weapon, RightHand, LeftHand, World, COG).
 
@@ -318,6 +553,8 @@ ss.switch_space(["B:WeaponMagazine_R"], "World", mode="range", start=20, end=40,
 
 ## Annotation editor
 
+![The Annotation editor panel.|420](images/tool_annotation_editor.png)
+
 Annotations are the events the game reads from a clip, such as `FootLeft`, `weaponFire`, `reloadComplete` and `SoundPlay.<sound>`. In Maya each one is a timeline bookmark: the bookmark's name is the event text and its start frame the event time. This is the storage the Skyrim workflow of the exporter uses (`timeSliderBookmark` nodes), so bookmarks made with the Skyrim tools or Maya's Bookmark Manager show up here and the other way round. The typical sets below use the position format of the Skyrim preset files (`frame0`, `frameX+3`).
 
 1. Pick the clip: the playback range, the whole scene, or one of the exporter's clips in this scene. Type the export name (the clip type comes from it: `WPNReload` is a reload) or pick the clip type.
@@ -325,7 +562,24 @@ Annotations are the events the game reads from a clip, such as `FootLeft`, `weap
 3. To change: select a row, edit, press "Apply to selected". To remove: select rows and press "Remove selected".
 4. "Insert a typical set" adds events at vanilla-typical timings: reload (reloadComplete, initiateStart, reloadEnd 11, 7 and 6 frames before the end), single and automatic fire, melee (HitFrame on the current frame with weaponSwing and preHitFrame 5 frames before and attackStop 21 after), throw, footsteps with sync points on the foot plants found on the game feet, and the paired clip end.
 
-The Check list shows every problem with its severity, rule id and confidence: errors (empty text, whitespace anywhere in the text, such as "Foot Left", a time outside the clip, a missing parameter, a bare sound name, a malformed camera shake, a probable typo, a reload without `reloadComplete`, a fire clip without `weaponFire`, a throw without its pair, a melee attack without `HitFrame`), warnings (spelling case, unknown events, graph input events such as `attackStart` from the full list of 1,002, a bone the skeleton lacks, a draw without a load, a cull without an uncull, off-grid times) and hints (exact duplicates, which vanilla has in 60 clips; a sound or animation object that vanilla does not define, which is normal for a mod's own names; the frame rate). "Fix the selected spelling" and "Fix every spelling" write the suggested text (canonical case, the typo's correction, the text without whitespace). The exporter runs the same check on export, from the same table: the rules marked `blocksExport` in `data\annotation_validation_rules.json` (empty text, whitespace, a time outside the clip, a missing parameter) stop the write, everything else is reported. An event the import recorded is not held against the clip: while a bookmark still holds the text the import gave it, no blocking rule about its text applies (empty text, whitespace, a missing parameter: vanilla has `SoundStop`, `CameraShake` and `SoundPlay.` without one), and a source time past the end or between frames is a note. Rename the bookmark and the rules apply to it as to your own. Census: all 14,398 readable vanilla clips, as untouched imports, pass with none refused (4 were refused before this fix).
+**The Check list** shows every problem with its severity, rule id and confidence.
+
+- **Errors.** Empty text, whitespace anywhere in the text (such as "Foot Left"), a time outside the clip, a missing parameter, a bare sound name, a malformed camera shake, a probable typo. Missing events: a reload without `reloadComplete`, a fire clip without `weaponFire`, a throw without its pair, a melee attack without `HitFrame`.
+- **Warnings.** Spelling case, unknown events, graph input events such as `attackStart` (from the full list of 1,002), a bone the skeleton lacks, a draw without a load, a cull without an uncull, off-grid times.
+- **Hints.** Exact duplicates, which vanilla has in 60 clips. A sound or animation object that vanilla does not define, which is normal for a mod's own names. The frame rate.
+
+**Fixing spelling.** "Fix the selected spelling" and "Fix every spelling" write the suggested text: canonical case, the typo's correction, the text without whitespace.
+
+**The exporter runs the same check** on export, from the same table. The rules marked `blocksExport` in `data\annotation_validation_rules.json` stop the write: empty text, whitespace, a time outside the clip, a missing parameter. Everything else is reported.
+
+**Imported events are not held against the clip.** While a bookmark still holds the text the import gave it:
+
+- No blocking rule about its text applies: empty text, whitespace, a missing parameter. *Vanilla has `SoundStop`, `CameraShake` and `SoundPlay.` without one.*
+- A source time past the end or between frames is a note.
+
+Rename the bookmark and the rules apply to it as to your own.
+
+*Census: all 14,398 readable vanilla clips, as untouched imports, pass with none refused (4 were refused before this fix).*
 
 Your plugin's names: set the option variable `fo4AnnotationPlugins` to your plugin files (paths joined by `;`), or the environment variable `FO4_ANNOTATION_PLUGINS`, and the check reads the animation objects and sound descriptors they define (read only, through `maya_fo4.plugin_reader`), so those names raise nothing at all. From a script: `maya_fo4.annotations.set_plugin_paths([r"...\Animated Consumables.esp"])`. `AnimObjUnequip.<name>` with a name is valid.
 
@@ -333,13 +587,43 @@ From a script: `maya_fo4.annotations.validate_clip_annotations(annotations, dura
 
 ## Rig utilities
 
+![The Rig utilities panel.|420](images/tool_rig_utilities.png)
+
 Every name is read from the rig and its manifest (`fo4RigInfo.manifestFile`, found beside the rig file). A control whose attribute the rig lacks is greyed out and its tooltip says why.
 
-- Reset selected controls and Reset pose (all controls) put every keyable attribute back to the manifest default and leave each limb in the FK or IK mode it is in, so a reset mid-shot never flips a limb. Space switches, view settings and `Master_M` (where the character stands) stay too; select `Master_M` and use Reset selected controls to reset it. "Reset to rig defaults" restores everything as the rig file opens: pose, FK/IK blends (arms and legs IK, spine FK on rig 1.4.0), space switches, view and mesh settings, outfit, hair colour and `Master_M`. Each is one undo step. A locked or connected channel is never unlocked: the log names each one that stayed off its default. On a rig without a manifest, Reset pose falls back to every keyable channel of the controls and still keeps `Master_M`. Two attributes differ from the rig file after Reset to rig defaults on rig 2.1.0, because the rig's manifest and its file disagree: `IKSpine3_M.followRoot` (manifest 0, file 10) and `Main.jointVis` (manifest on, file off). The manifest belongs to the rig, so that is for the rig to settle. Visibility channels are left alone by design. "Check the rig against its manifest" lists controls, attributes and rotate orders that differ.
+- **Reset selected controls and Reset pose (all controls)** put every keyable attribute back to the manifest default. Each limb stays in the FK or IK mode it is in, so a reset mid-shot never flips a limb.
+  - Space switches, view settings and `Master_M` (where the character stands) stay too. To reset `Master_M`, select it and use Reset selected controls.
+  - **"Reset to rig defaults"** restores everything as the rig file opens: pose, FK/IK blends (arms and legs IK, spine FK on rig 1.4.0), space switches, view and mesh settings, outfit, hair colour and `Master_M`.
+  - Each is one undo step.
+  - **A locked or connected channel is never unlocked.** The log names each one that stayed off its default.
+  - **On a rig without a manifest**, Reset pose falls back to every keyable channel of the controls and still keeps `Master_M`.
+  - **Two known differences on rig 2.1.0.** After Reset to rig defaults, two attributes differ from the rig file, because the rig's manifest and its file disagree: `IKSpine3_M.followRoot` (manifest 0, file 10) and `Main.jointVis` (manifest on, file off). The manifest belongs to the rig, so that is for the rig to settle.
+  - Visibility channels are left alone by design.
+  - **"Check the rig against its manifest"** lists controls, attributes and rotate orders that differ.
 - Select all controls (the rig's `ControlSet`) and Select export joints (the 95 game joints).
-- FK/IK switch with match, per limb. The match keeps the game bones where they are: legs both ways and arms to FK within 1e-3 units and 0.1 degrees (measured on the rig without a namespace and on a second rig `B`). An arm switched to IK keeps the hand and the elbow; the IK chain sets the roll of the upper arm and forearm, which the match cannot change. "Key the switch on the current frame" is on by default and switches this frame only: the blend steps to the new mode here and back on the next frame, and the matched controls get hold keys on the frames before and after, so every other whole frame keeps its pose and so does every point between the frame before and this frame. Between this frame and the next the blend holds the new mode while the body moves on, so the switched limb differs from the clip at half frames there: on the submachine gun reload, switched at frame 40, the left arm by up to 3.5 units at frames 40.25 to 40.75 and the right leg by 0.02 units (audit A9 measured 0.2 to 0.43 units on its cases). The exporter samples whole frames only, so the HKX does not see it; scrub on whole frames to judge the switch. Unticked on a blend that has keys, the log says the switch will not stick. A locked channel the match needs stops it with a message and changes nothing. The log says when the match could not hold the bones in place, and how far off they are. One undo removes the switch.
+- **FK/IK switch with match, per limb.** The match keeps the game bones where they are.
+  - **Accuracy.** Legs both ways and arms to FK within 1e-3 units and 0.1 degrees *(measured on the rig without a namespace and on a second rig `B`)*.
+  - **Arms to IK.** An arm switched to IK keeps the hand and the elbow. The IK chain sets the roll of the upper arm and forearm, which the match cannot change.
+  - **"Key the switch on the current frame"** is on by default and switches this frame only. The blend steps to the new mode here and back on the next frame. The matched controls get hold keys on the frames before and after, so every other whole frame keeps its pose, and so does every point between the frame before and this frame.
+  - **Half frames after the switch.** Between this frame and the next, the blend holds the new mode while the body moves on, so the switched limb differs from the clip at half frames there. On the submachine gun reload, switched at frame 40, the left arm is off by up to 3.5 units at frames 40.25 to 40.75 and the right leg by 0.02 units. *Audit A9 measured 0.2 to 0.43 units on its cases.*
+  - **The HKX does not see it.** The exporter samples whole frames only. Scrub on whole frames to judge the switch.
+  - **Unticked** on a blend that has keys, the log says the switch will not stick.
+  - **Refusals.** A locked channel the match needs stops it with a message and changes nothing. The log says when the match could not hold the bones in place, and how far off they are.
+  - One undo removes the switch.
 - First person view: look through `FirstPersonCam` or back through the perspective camera, `View_M.meshMode`, `View_M.fov` with the angle the camera shows (fov plus the `Camera Control` bone's translate Z), the sighted preview (`sightedBlend` and the zoom offset).
-- Steering the first person camera (human rig 2.2.12, power armor rig 2.2.10-pa). Select `Camera_M` (the camera icon in the top left of the picture selects it), look through `FirstPersonCam` and use Maya's own navigation: Alt + left drag turns the view about the eye, Alt + middle drag moves it sideways, Alt + right drag moves it forward. With `Camera_M` not selected the camera does not move: the rig holds its own translate and rotate at zero with transform limits, and the toolkit lifts them only while `Camera_M` is selected. When you let go of the mouse the move goes onto `Camera_M` and the camera's own channels go back to zero, so the camera stays where you steered it and the move is keyed and exported like any control. Auto Key keys the `Camera_M` channels that already have keys. Maya never puts a camera move on the undo queue; the move onto `Camera_M` is one undo step, and that undo puts the camera back where it was before the drag. With the toolkit closed, or "Alt navigation steers the first person camera" off, the camera stays held whatever is selected. The scene is saved with the camera held, so it opens locked without the toolkit too. With Auto Key off, a move on an animated `Camera_M` is lost at the next frame change, as for any animated control: key it with "Key camera" or S. Steering during playback keys the frame you let go on. "Key camera" keys `Camera_M`'s translate and rotate on this frame. Older rigs (2.2.11, 2.2.9-pa) work the same while the toolkit is open; update the rig reference so the camera is held with the toolkit closed as well. The crosshair in the first person view (`View_M` "Crosshair (first person)") keeps the direction the camera has with `Camera_M` at rest, so steering the camera or animating `Camera_M` turns the view and not the crosshair; it shows where the unanimated view aims. Turn on `View_M` "Crosshair follows camera" (human rig 2.2.13, power armor 2.2.11-pa) to keep it at the picture centre instead, as the game's HUD crosshair is.
+![The first person view with the .44 revolver: the camera handle top left selects Camera_M, the crosshair sits at the centre. Control curves are hidden for the picture.|640](images/fp_camera_handle_and_crosshair.png)
+
+- **Steering the first person camera** (human rig 2.2.12, power armor rig 2.2.10-pa). Select `Camera_M` (the camera icon in the top left of the picture selects it), look through `FirstPersonCam` and use Maya's own navigation:
+  - **Alt + left drag** turns the view about the eye.
+  - **Alt + middle drag** moves it sideways.
+  - **Alt + right drag** moves it forward.
+  - **Only while `Camera_M` is selected.** With `Camera_M` not selected the camera does not move. The rig holds its own translate and rotate at zero with transform limits, and the toolkit lifts them only while `Camera_M` is selected.
+  - **The move lands on `Camera_M`.** When you let go of the mouse, the move goes onto `Camera_M` and the camera's own channels go back to zero. The camera stays where you steered it, and the move is keyed and exported like any control.
+  - **Keys.** Auto Key keys the `Camera_M` channels that already have keys. With Auto Key off, a move on an animated `Camera_M` is lost at the next frame change, as for any animated control: key it with "Key camera" or S. Steering during playback keys the frame you let go on. "Key camera" keys `Camera_M`'s translate and rotate on this frame.
+  - **Undo.** Maya never puts a camera move on the undo queue. The move onto `Camera_M` is one undo step, and that undo puts the camera back where it was before the drag.
+  - **Held otherwise.** With the toolkit closed, or "Alt navigation steers the first person camera" off, the camera stays held whatever is selected. The scene is saved with the camera held, so it opens locked without the toolkit too.
+  - **Older rigs** (2.2.11, 2.2.9-pa) work the same while the toolkit is open. Update the rig reference so the camera is held with the toolkit closed as well.
+  - **The crosshair.** The crosshair in the first person view (`View_M` "Crosshair (first person)") keeps the direction the camera has with `Camera_M` at rest. Steering the camera or animating `Camera_M` turns the view and not the crosshair, so it shows where the unanimated view aims. Turn on `View_M` "Crosshair follows camera" (human rig 2.2.13, power armor 2.2.11-pa) to keep it at the picture centre instead, as the game's HUD crosshair is.
 - Body mesh (`View_M.bodyMesh` on rig 1.2.0 and later, else `Main.bodyMesh`), Pip-Boy (`View_M.pipboy`, rig 1.2.0), hair (`View_M.hair`, rig 1.3.0), weapon rest (`Main.weaponRest`), the environment's visibility (`ENV:Environment`), the visibility switches on `Main`. The names come from `fo4RigInfo.meshVisibility`. Rig 1.3.0 textures its own meshes (`fo4RigInfo.meshSources`); the props panel's "texture the rig meshes" leaves those meshes as they are.
 - Outfit (`View_M.outfit`: None or Vault111) and Hair colour (`View_M.hairColor`: the game's 22 hair colours, JetBlack at open), rig 1.4.0. Both lists are read from the rig, so an outfit a later rig adds appears without a toolkit change.
 - "Show the AnimObject controls" (`View_M.animObjectControls`, rig 1.4.0, hidden at open). Hidden controls stay keyed and selectable. An HKX import that moves an AnimObject bone, or a prop the Props tool attaches to one, shows them and says so in one line (the import summary, the Props log); nothing else changes the switch.
@@ -375,6 +659,8 @@ Use these FK/IK buttons rather than AdvancedSkeleton's own switch: the AS switch
 The Weapon browser (it replaces the former Weapon setup tool) puts a vanilla weapon mesh on the rig by its picture, swaps its parts per socket, and sets the weapon part controls from a clip or a preset. Props attaches a prop mesh to an AnimObject bone. Both show meshes for display only, in groups at the top of the Outliner (`fo4Weapon_<rig>`, `fo4Prop_<rig>_<name>`) that the exporter never sees and the rig tools leave alone: reset pose, select all controls, a new scene and a reference reload do not touch them, and only these two tools remove them. Everything about them is in [F4_Toolkit_Weapons.md](F4_Toolkit_Weapons.md).
 
 ## Animation exporter, HKX inspector, power armor retarget
+
+![The HKX inspector panel.|420](images/tool_hkx_inspector.png)
 
 The Animation exporter button opens the Hax Game Exporter directly. A scene that is on another export process is set to Fallout 4 first (one undo step). The inspector shows what an `.hkx` holds and verifies it. The power armor retarget moves a human animation onto the power armor: "From" is a human `.hkx` file or a human rig of the scene (over a frame range), "To" a power armor rig (its controls baked, legs IK with the feet locked and arms FK by default), the power armor game skeleton, or only an `.hkx` file; it needs `maya_fo4_pa` beside `maya_fo4` and says so when it is missing.
 
@@ -495,7 +781,16 @@ def create_widget(parent):
     return Panel(parent)
 ```
 
-Rules: `TOOL` needs `name`. Define `create_widget(parent)` for a panel or `launch()` for a tool with its own window. A `refresh()` method is called each time the page is shown and when the Working on target changes. `common.require_rig()` is the rig to act on; it raises with the sentence to show when there is none (no rig, or several and none chosen), so never pick a rig yourself. Give fixed sizes through `common.sized()` and `common.px()` so they follow the text size, mark the first control and the run row with `common.pin(panel, top=[...], bottom=[...])`, and switch a control that only applies sometimes with `common.depends(widget, on, why)`. Do nothing at import time except define things: no hooks, no script jobs, no plugins.
+Rules:
+
+- `TOOL` needs `name`.
+- Define `create_widget(parent)` for a panel, or `launch()` for a tool with its own window.
+- A `refresh()` method is called each time the page is shown and when the Working on target changes.
+- `common.require_rig()` is the rig to act on. It raises with the sentence to show when there is none (no rig, or several and none chosen), so **never pick a rig yourself**.
+- Give fixed sizes through `common.sized()` and `common.px()` so they follow the text size.
+- Mark the first control and the run row with `common.pin(panel, top=[...], bottom=[...])`.
+- Switch a control that only applies sometimes with `common.depends(widget, on, why)`.
+- **Do nothing at import time except define things**: no hooks, no script jobs, no plugins.
 
 ## When something goes wrong
 

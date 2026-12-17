@@ -79,6 +79,26 @@ def rig_folder():
     return os.environ.get("FO4RIG_ROOT", "").strip()
 
 
+def find_image(target, doc_path=None):
+    """Absolute path of a guide picture, or None. Looked for beside the guide file first (a path relative to it),
+    then by name in the shared images folders: <toolkit>\\docs\\images when installed, hax_fo4\\docs\\images in the
+    project. Web addresses are not loaded."""
+    target = (target or "").strip()
+    if not target or re.match(r"[a-z]+://", target, re.I):
+        return None
+    native = target.replace("/", os.sep)
+    places = []
+    if doc_path:
+        places.append(os.path.join(os.path.dirname(doc_path), native))
+    name = os.path.basename(native)
+    places.append(os.path.join(TOOLKIT_DIR, "docs", "images", name))
+    places.append(os.path.join(os.path.dirname(TOOLKIT_DIR), "docs", "images", name))
+    for p in places:
+        if os.path.isfile(p):
+            return os.path.abspath(p)
+    return None
+
+
 def candidates(rel):
     """Places a guide file may be, in order (they may not exist)."""
     name = os.path.basename(rel)
@@ -194,7 +214,11 @@ class Library(object):
         return self._heading_keys.get(tab_id, {}).get(key)
 
     def link_context(self, tab_id):
-        return md.LinkContext(tab_id, self.guide_for_file, self.anchor_for, self.heading_anchor)
+        tab = self.tab(tab_id)
+
+        def image_path(target, part):
+            return find_image(target, tab.parts[part].path if tab is not None and 0 <= part < len(tab.parts) else None)
+        return md.LinkContext(tab_id, self.guide_for_file, self.anchor_for, self.heading_anchor, image_path)
 
     def render(self, tab_id):
         """(html, links) of a tab. A missing file shows what was looked for instead of its text."""

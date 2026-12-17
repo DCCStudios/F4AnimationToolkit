@@ -13,6 +13,8 @@ This pass covers animation and skin binding on meshes that already exist in a NI
 
 ## Import a NIF
 
+![The NIF animation panel with JailDoor01.nif chosen: its Open and Close sequences are listed under the path.|480](images/tool_nif_animation.png)
+
 1. Open F4 Toolkit, Animation, NIF animation.
 2. Choose the NIF. The line under the path says what the file holds: block count, sequences and their lengths, the bones it is skinned to, and any notes kept in the file.
 3. Press Import the NIF.

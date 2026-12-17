@@ -80,6 +80,41 @@ def _contrast(a, b):
     return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
 
 
+# The guide's text fonts, first installed wins: (family, size factor, letter spacing in percent). Bahnschrift ships with
+# Windows 10 and 11: squared DIN shapes at a normal width. Agency FB (with Office) has the same shapes but is narrow, so
+# it gets a little more size and letter spacing.
+GUIDE_FONTS = (("Bahnschrift", 1.0, 100.0), ("Agency FB", 1.08, 103.0))
+
+
+def guide_font_entry():
+    """(family, size factor, letter spacing) of the first installed font of GUIDE_FONTS, else ("", 1.0, 100.0)."""
+    try:
+        have = set(QtGui.QFontDatabase.families())
+    except Exception:
+        have = set()
+    for entry in GUIDE_FONTS:
+        if entry[0] in have:
+            return entry
+    return ("", 1.0, 100.0)
+
+
+def guide_family():
+    """The guide's text font family, or "" for the application's own font."""
+    return guide_font_entry()[0]
+
+
+def guide_font(px):
+    """The guide font at a pixel size, with the letter spacing; the application font when neither guide font is there."""
+    f = QtGui.QFont(QtWidgets.QApplication.font())
+    family, _size, spacing = guide_font_entry()
+    if family:
+        f.setFamily(family)
+        if spacing != 100.0:
+            f.setLetterSpacing(QtGui.QFont.SpacingType.PercentageSpacing, spacing)
+    f.setPixelSize(max(1, int(px)))
+    return f
+
+
 def palette_theme(base_px):
     """The reading pane's colours, worked out from the application palette, and the text size."""
     pal = QtWidgets.QApplication.palette()
@@ -94,6 +129,8 @@ def palette_theme(base_px):
         link = QtGui.QColor("#7ab8ff" if dark else "#0b5cad")
     accent = pal.color(QtGui.QPalette.ColorRole.Highlight)
     code_fg = _mix(text, QtGui.QColor("#f0c674" if dark else "#8a4b00"), 0.55)
+    if dark:
+        text = _mix(text, white, 0.6)          # brighter body text on the dark page
     t = {
         "base_px": base_px, "mono": "Consolas, 'Courier New', monospace", "page_bg": page.name(), "text": text.name(),
         "muted": _mix(text, page, 0.32).name(), "heading": _mix(text, white if dark else black, 0.45).name(),
@@ -104,6 +141,10 @@ def palette_theme(base_px):
         "accent": accent.name(),
         "mark_bg": "#8a6a10" if dark else "#ffe08a", "mark_fg": "#ffffff" if dark else "#000000",
         "current_bg": "#e08a1e" if dark else "#ff9d2e", "current_fg": "#000000",
+        # Colours that tell the kinds of text apart: headings by level, bold, italics.
+        "h1_fg": "#ffd479" if dark else "#8a5a00", "h2_fg": "#ffd479" if dark else "#8a5a00",
+        "h3_fg": "#8fd0ff" if dark else "#0b5cad", "h4_fg": "#b6e3a8" if dark else "#2e7d32",
+        "strong": "#ffffff" if dark else "#000000", "em": "#a9d4ff" if dark else "#1f4e79",
     }
     return t
 
@@ -503,6 +544,86 @@ class GuidePage(QtWidgets.QWidget):
         self.window_.section_changed(self)
 
 
+class GuideTabBar(QtWidgets.QTabBar):
+    """The guide's tabs, drawn here so one tab can have its own colour (a style sheet cannot pick a tab).
+
+    The open tab is bold, on a lighter background, underlined in the accent colour. Others are muted and
+    turn brighter under the mouse. The tab whose data is START_TAB ("Start here") is green in every state."""
+
+    START_TAB = "start"
+    START_COLOUR = "#3fae6a"
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setMouseTracking(True)
+        self.colours = {}
+
+    def set_colours(self, theme, pad):
+        self.colours = dict(theme)
+        self.pad = pad
+        self.updateGeometry()
+        self.update()
+
+    def _bold(self):
+        f = QtGui.QFont(self.font())
+        f.setBold(True)
+        return f
+
+    def tabSizeHint(self, index):
+        pad = getattr(self, "pad", 4)
+        fm = QtGui.QFontMetrics(self._bold())
+        return QtCore.QSize(fm.horizontalAdvance(self.tabText(index)) + pad * 6 + 2, fm.height() + pad * 2 + 4)
+
+    def minimumTabSizeHint(self, index):
+        return self.tabSizeHint(index)
+
+    def leaveEvent(self, event):
+        self.update()
+        super().leaveEvent(event)
+
+    def mouseMoveEvent(self, event):
+        self.update()
+        super().mouseMoveEvent(event)
+
+    def paintEvent(self, event):
+        c = self.colours
+        if not c:
+            return super().paintEvent(event)
+        painter = QtGui.QPainter(self)
+        painter.setRenderHint(QtGui.QPainter.RenderHint.Antialiasing, False)
+        hover = self.tabAt(self.mapFromGlobal(QtGui.QCursor.pos()))
+        start = QtGui.QColor(self.START_COLOUR)
+        for i in range(self.count()):
+            r = self.tabRect(i).adjusted(0, 0, -2, 0)
+            if not r.intersects(event.rect()):
+                continue
+            selected = i == self.currentIndex()
+            is_start = self.tabData(i) == self.START_TAB
+            bg = QtGui.QColor(c["th_bg"] if selected else c["block_bg"])
+            if is_start:
+                bg = _mix(bg, start, 0.32 if selected else 0.18)
+            painter.fillRect(r, bg)
+            painter.setPen(QtGui.QColor(c["border"]))
+            painter.drawRect(r.adjusted(0, 0, -1, -1))
+            line = start if is_start else (QtGui.QColor(c["accent"]) if selected else
+                                          QtGui.QColor(c["border"]) if i == hover else bg)
+            painter.fillRect(QtCore.QRect(r.left(), r.bottom() - 2, r.width(), 3), line)
+            if is_start:
+                fg = start.lighter(135) if selected or i == hover else start
+            else:
+                fg = QtGui.QColor(c["heading"] if selected else c["text"] if i == hover else c["muted"])
+            painter.setFont(self._bold() if selected else self.font())
+            painter.setPen(fg)
+            painter.drawText(r.adjusted(0, 0, 0, -3), QtCore.Qt.AlignmentFlag.AlignCenter, self.tabText(i))
+        painter.end()
+
+
+class GuideTabs(QtWidgets.QTabWidget):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setTabBar(GuideTabBar(self))
+
+
 class ResultDelegate(QtWidgets.QStyledItemDelegate):
     """Draws a search result: its "Guide > Section" line and the snippet with the words marked."""
 
@@ -653,7 +774,7 @@ class GuideWindow(QtWidgets.QWidget):
         rl.addWidget(self.results_label)
         rl.addWidget(self.results, 1)
         self.results_box.setVisible(False)
-        self.tabs = QtWidgets.QTabWidget()
+        self.tabs = GuideTabs()
         self.tabs.setObjectName("F4GuideTabs")
         self.tabs.setDocumentMode(True)
         self.tabs.currentChanged.connect(self._tab_changed)
@@ -734,8 +855,11 @@ class GuideWindow(QtWidgets.QWidget):
         base = base_font_px()
         self.ui_px = max(8, int(round(base * self.scale)))
         self.base_px = max(8, int(round(base * self.scale * self.zoom)))
-        self.ui_font = QtGui.QFont(QtWidgets.QApplication.font())
-        self.ui_font.setPixelSize(self.ui_px)
+        size = guide_font_entry()[1]
+        if size != 1.0:
+            self.base_px = max(8, int(round(self.base_px * size)))
+            self.ui_px = max(8, int(round(self.ui_px * size)))
+        self.ui_font = guide_font(self.ui_px)
         self.setFont(self.ui_font)
         self.theme = palette_theme(self.base_px)
         from .markdown_html import stylesheet
@@ -743,14 +867,16 @@ class GuideWindow(QtWidgets.QWidget):
         pad = max(3, int(self.ui_px * 0.3))
         accent = self.theme["accent"]
         self.setStyleSheet(
-            "QWidget#%(n)s, QWidget#%(n)s QWidget { font-size: %(px)dpx; }\n"
+            "QWidget#%(n)s, QWidget#%(n)s QWidget { font-size: %(px)dpx;%(family)s }\n"
             "QLineEdit#F4GuideSearch { padding: %(pad)dpx %(pad2)dpx; }\n"
             "QTreeWidget#F4GuideContents::item { padding: %(ipad)dpx 2px; }\n"
             "QTreeWidget#F4GuideContents::item:selected { background-color: %(acc)s; color: #ffffff; }\n"
             "QLabel#F4GuideResultsLabel { font-weight: bold; padding: %(pad)dpx 0px; }\n"
             "QLabel#F4GuideSource, QLabel#F4GuideMessage { color: %(muted)s; }\n"
             % {"n": OBJECT_NAME, "px": self.ui_px, "pad": pad, "pad2": pad * 2, "ipad": max(1, pad // 2), "acc": accent,
-               "muted": self.theme["muted"]})
+               "muted": self.theme["muted"],
+               "family": (' font-family: "%s";' % guide_family()) if guide_family() else ""})
+        self.tabs.tabBar().set_colours(self.theme, pad)
         m = max(4, int(self.ui_px * 0.5))
         self._outer.setContentsMargins(m, m, m, m)
         self._outer.setSpacing(m)
@@ -762,9 +888,7 @@ class GuideWindow(QtWidgets.QWidget):
         self.zoom_in_button.setEnabled(self.zoom < ZOOM_STEPS[-1] - 1e-6)
 
     def _font(self):
-        f = QtGui.QFont(QtWidgets.QApplication.font())
-        f.setPixelSize(self.base_px)
-        return f
+        return guide_font(self.base_px)
 
     def column_px(self, page=None):
         """The text column's width cap. A tab with a table of many columns gets a wider column."""
@@ -828,7 +952,7 @@ class GuideWindow(QtWidgets.QWidget):
             for tab in self.lib.tabs:
                 p = GuidePage(self, tab)
                 self.pages[tab.id] = p
-                self.tabs.addTab(p, tab.title)
+                self.tabs.tabBar().setTabData(self.tabs.addTab(p, tab.title), tab.id)
         for i, tab in enumerate(self.lib.tabs):
             self.pages[tab.id].set_tab(tab)
             missing = [os.path.basename(part.rel) for part in tab.parts if part.missing]

@@ -6,6 +6,8 @@ Library: `<toolkit folder>\hax_fo4\maya_fo4_pa\`. The core (`skeletons.py`, `ret
 
 ## Quick start
 
+![The Power armor retarget panel.|480](../../hax_fo4/docs/images/tool_pa_retarget.png)
+
 Script editor in Maya:
 
 ```python

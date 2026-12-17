@@ -419,12 +419,33 @@ Read from `AdvancedSkeleton.mel` (1,102 procedures; the window is the `AdvancedS
 | Face | the whole Face section | an AS face setup (`FaceFitSkeleton`, `FaceControlSet`) | yes |
 | Pose | Driving Systems (`asDsCreate`), Corrective Shapes, Pose Functions (`asPoseAdd`, `asPoseStore`) | controls, `DrivingSystem`, meshes for correctives | yes |
 | Tools | SelectorDesigner, PoserDesigner, WalkDesigner (`asWalkDesigner`, `asWDStart`, `asWDBake`), AnimationTester, NameMatcher, ML tools, Google GNM, NVIDIA MotionBricks, AnimationsUnreal | FK control names (`FKShoulder_R` ...), `RootX_M`, `Main.height`; WalkDesigner reads the fit joint `Ankle` for grounding when it exists | yes |
-| Display, Optimize, Updates, Publish, Export | MotionSystem show and hide, `asJointsVisibility`, `asDisplayRigRLA`, Delete Unused Nodes, `asRemoveAllUnusedInfluences`, `asRemoveAllUnusedAttributes`, `asPruneSmallWeights`, `asDeleteUnusedJoints`, `asTagAllControllers`, Green-fix, NaN-fix, `asSetDisplayLayersToR`, `asGoToBuildPose bodySetup`, `asPublish`, `asReBuildDagPose`, `asExportFbxBrowser`, `asExportBodyRig`, ControlRig, Playground, Flow Studio, Mannequin, zip export | `ControlSet`, `buildPose.udAttr` and `udExtraAttr`, `DeformationSystem`, skinClusters, `RootMotion_M` (FBX top joint) | partly |
+| Display, Optimize, Updates, Publish, Export | The tools of these five sections. *Full list below the table.* | `ControlSet`, `buildPose.udAttr` and `udExtraAttr`, `DeformationSystem`, skinClusters, `RootMotion_M` (FBX top joint) | partly |
 | Selector and picker: File, Edit | Create Reference (`asReferenceBrowser`), Reference Editor, Replace, Export Fbx, Refresh and Filter of the namespace menu, set (`asSetNameSpaceFromSelection`) | `<ns>:Main.version` (the namespace menu lists rigs by it), `<ns>:Group` (namespace from selection) | yes (option menu) |
 | Selector and picker: buttons and right-click menus | select (`asSelect`), Key (`asKey`), LinearKey, FKIK Align and Switch (`asAlignFK2IK`, `asSwitchFK2IK` ...), selection and keyed highlighting (`asSelChange`) | control names; FKIK controls' `startJoint`, `middleJoint`, `endJoint`; `FKX`/`IKX` joints; `FitSkeleton.useOffsetParentMatrix` | yes |
 | Selector and picker: Display | Controls (`asControlsVisibilityToggle`, also the ` hotkey), Set HotKey, GimbalLock, FaceCtrls detach | `MotionSystem` of every rig | no |
 | Selector and picker: Pose | Copy, Paste (`asCopyToClipBoard 0`), Reset (`asGoToBuildPose`), Tpose (`asGoToTPose`, needs FKExtra and IKExtra controls), Mirror and options (`asMirror`, optionVars `asMOSide`, `asMOSpace`, `asMOAxis`, `asMOSelOnly`) | `ControlSet`, `buildPose`, `FitSkeleton.run`, keyable attributes, `_R`/`_L` partners, name patterns (FK*, IK*, Pole*, Roll*, RootX_M) that pick each control's mirror rule | yes |
-| Selector and picker: Anim | Copy, Paste (`asCopyToClipBoard 1`), Clean (`asDeleteStaticChannels`), Bake window (`asAnimBake`: Extra to Controls, Controls to Extra, QuickIK to FK, FK to IK and IK to FK per limb), SwitchFKIK (`asAutoSwitchFKIK`), SwitchPivot, PivotControl, QuickIK, HumanIK, MoCapMatcher, MoCapLibrary, ARKit, MocapX, MetaHumanAnimator, VideoMoCap, Auto lipsync, Audio2Face, Deformable, TimeEcho | `ControlSet` members whose names contain "Extra" (and their controls), FK control to AS joint names, FKIK controls, the playback range | yes |
+| Selector and picker: Anim | Copy, Paste, Clean, the Bake window, SwitchFKIK and the other Anim tools. *Full list below the table.* | `ControlSet` members whose names contain "Extra" (and their controls), FK control to AS joint names, FKIK controls, the playback range | yes |
 | Selector and picker: Dynamics, Parent | Controller dynamics, JointChain dynamics (needs fit joints for depth on offset parent matrix rigs), HairSystem, Remove, Set Initial State, Interactive Playback, Bake; Add parent constraint (`asParentAdd`) | FK controls and AS joints, `FitSkeleton.useOffsetParentMatrix`, fit joints | yes |
 | Picker only | Load and Unload tabs (references `pickerFiles\scenes\biped.ma` in namespace `picker_biped`), Embed Picker (script node and `Main.picker`), Isolate, Brightness, Colors from Geometry | control names equal to picker item names | yes |
 | Hotkeys and menus | Ctrl+Shift click on a Selector menu item makes a shelf button (`asHotKeyCheck`); the ` key toggles controls; AS adds no right-click or marking menu on controls in the viewport (the right-click menus are on the Selector buttons) | none | - |
+
+#### Display, Optimize, Updates, Publish, Export
+
+The features (entry procedures):
+
+* MotionSystem show and hide, `asJointsVisibility`, `asDisplayRigRLA`.
+* Delete Unused Nodes, `asRemoveAllUnusedInfluences`, `asRemoveAllUnusedAttributes`, `asPruneSmallWeights`, `asDeleteUnusedJoints`.
+* `asTagAllControllers`, Green-fix, NaN-fix, `asSetDisplayLayersToR`, `asGoToBuildPose bodySetup`.
+* `asPublish`, `asReBuildDagPose`.
+* `asExportFbxBrowser`, `asExportBodyRig`, ControlRig, Playground, Flow Studio, Mannequin, zip export.
+
+#### Selector and picker: Anim
+
+The features (entry procedures):
+
+* **Copy, Paste** (`asCopyToClipBoard 1`).
+* **Clean** (`asDeleteStaticChannels`).
+* **Bake window** (`asAnimBake`): Extra to Controls, Controls to Extra, QuickIK to FK, FK to IK and IK to FK per limb.
+* **SwitchFKIK** (`asAutoSwitchFKIK`), SwitchPivot, PivotControl, QuickIK.
+* HumanIK, MoCapMatcher, MoCapLibrary, ARKit, MocapX, MetaHumanAnimator, VideoMoCap.
+* Auto lipsync, Audio2Face, Deformable, TimeEcho.
