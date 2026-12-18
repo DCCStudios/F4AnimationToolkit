@@ -204,7 +204,8 @@ class BuilderPanel(QtWidgets.QWidget):
                                  common.button("Duplicate", self.duplicate, "Copy the selected weapon under a new name"),
                                  common.button("Remove from the library", self.remove_entry, "Delete the selected weapon from your library"),
                                  common.button("Rescan its folder", self.rescan, "Read the weapon's folder again and update it where its files changed")))
-        box.addWidget(common.row(common.button("Export as .f4weapon...", self.export_entry, "Save the selected weapon as one .f4weapon file to share"),
+        box.addWidget(common.row(common.button("Export as .f4weapon...", self.export_entry, "Save the weapon picked in the list, or the library weapon "
+                                                                "open in the builder, as one .f4weapon file to share"),
                                  common.button("Import a .f4weapon...", self.import_entry, "Add a weapon from a .f4weapon file")))
         lay.addWidget(frame)
         self.log = common.LogBox("FO4 Weapon builder", 80)
@@ -253,6 +254,17 @@ class BuilderPanel(QtWidgets.QWidget):
     def _picked_entry(self):
         item = self.library.currentItem() if hasattr(self, "library") else None
         return item.data(QtCore.Qt.UserRole) if item is not None else None
+
+    def _target_entry(self):
+        """The weapon picked in "Your library", else the library weapon open in the builder (Edit in the builder)."""
+        return self._picked_entry() or ((self.current or {}).get("entry_id") if getattr(self, "current", None) else None)
+
+    def _no_target(self):
+        """Why there is no weapon to act on, for the log."""
+        if getattr(self, "current", None) and not self.current.get("entry_id"):
+            return ("The weapon in the builder is not in your library yet. Press \"Add to library\" first, or pick a "
+                    "weapon in the \"Your library\" list above these buttons.")
+        return "Pick a weapon in the \"Your library\" list above these buttons first."
 
     # ------------------------------------------------------------------ source
     def browse_folder(self):
@@ -640,7 +652,7 @@ class BuilderPanel(QtWidgets.QWidget):
     def edit_entry(self, entry_id):
         def go():
             if not entry_id:
-                self.log.say("Pick a weapon in your library first.")
+                self.log.say(self._no_target())
                 return None
             entry = self.wl.get(entry_id)
             p, changes = self.wb.reopen(entry, log=self.log.say)
@@ -669,9 +681,9 @@ class BuilderPanel(QtWidgets.QWidget):
 
     def duplicate(self):
         def go():
-            eid = self._picked_entry()
+            eid = self._target_entry()
             if not eid:
-                self.log.say("Pick a weapon in your library first.")
+                self.log.say(self._no_target())
                 return None
             e = self.wl.duplicate(eid)
             self.log.say("Copied to %s." % e["name"])
@@ -684,7 +696,7 @@ class BuilderPanel(QtWidgets.QWidget):
         def go():
             eid = entry_id or self._picked_entry()
             if not eid:
-                self.log.say("Pick a weapon in your library first.")
+                self.log.say(self._no_target())
                 return None
             if ask and QtWidgets.QMessageBox.question(self, "Remove", "Delete %s from your library?" % eid) != QtWidgets.QMessageBox.Yes:
                 return None
@@ -697,9 +709,9 @@ class BuilderPanel(QtWidgets.QWidget):
 
     def rescan(self, entry_id=None):
         def go():
-            eid = entry_id or self._picked_entry()
+            eid = entry_id or self._target_entry()
             if not eid:
-                self.log.say("Pick a weapon in your library first.")
+                self.log.say(self._no_target())
                 return None
             entry = self.wl.get(eid)
             p, changes = self.wb.reopen(entry, log=self.log.say)
@@ -713,9 +725,9 @@ class BuilderPanel(QtWidgets.QWidget):
 
     def export_entry(self, path=None, entry_id=None):
         def go():
-            eid = entry_id or self._picked_entry()
+            eid = entry_id or self._target_entry()
             if not eid:
-                self.log.say("Pick a weapon in your library first.")
+                self.log.say(self._no_target())
                 return None
             target = path
             if not target:
@@ -723,7 +735,8 @@ class BuilderPanel(QtWidgets.QWidget):
             if not target:
                 return None
             self.wl.export_entry(eid, target)
-            self.log.say("Exported to %s." % target)
+            self.log.say("Exported %s to %s (as saved in your library: save changes first to include them)."
+                         % (self.wl.get(eid)["name"], target))
             return target
         return common.guarded(self.log, go)
 

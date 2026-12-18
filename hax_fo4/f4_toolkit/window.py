@@ -1295,6 +1295,12 @@ def session_start():
         rig_axes.session_start(log=lambda m: cmds.warning("[F4 Toolkit] " + m))
     except Exception as e:
         cmds.warning("[F4 Toolkit] rig 2.0 axes check failed: %s" % e)
+    try:
+        # Weapon and prop textures that point at missing files: a warning naming the Weapons tool's Fix texture paths.
+        from maya_fo4 import jobs, materials
+        jobs.register("weapon_texture_check", "SceneOpened", materials.warn_missing_textures)
+    except Exception as e:
+        cmds.warning("[F4 Toolkit] the texture path check was not set up: %s" % e)
 
 
 def _fill(parent, tool=None):

@@ -1087,6 +1087,8 @@ class ShadingContext(object):
             game = (spec.get("textures") or {}).get({"spec": "smooth_spec"}.get(role, role)) or ""
             cmds.addAttr(f, longName="fo4GamePath", dataType="string")
             cmds.setAttr(f + ".fo4GamePath", game, type="string")
+            cmds.addAttr(f, longName="fo4TexRole", dataType="string")      # for Fix texture paths
+            cmds.setAttr(f + ".fo4TexRole", role, type="string")
             try:
                 cmds.setAttr(f + ".colorSpace", "Raw" if raw else "sRGB", type="string")
             except Exception:
@@ -1322,3 +1324,169 @@ def texture_rig_meshes(namespace="", log=None):
 def grey_rig_meshes(namespace=""):
     """Back to the rig's own grey materials. Returns how many meshes were restored."""
     return sum(1 for mesh, _p in rig_meshes(namespace) if restore_mesh_materials(mesh))
+
+
+# --------------------------------------------------------------------------- texture paths in a scene
+
+GAME_ATTR = "fo4GamePath"            # on every file node the ShadingContext makes: the game texture it shows
+
+
+def scene_texture_nodes():
+    """The file nodes of imported weapons and props (they carry fo4GamePath)."""
+    import maya.cmds as cmds
+    return [f for f in cmds.ls(type="file") or []
+            if cmds.attributeQuery(GAME_ATTR, node=f, exists=True) and cmds.getAttr(f + "." + GAME_ATTR)]
+
+
+def missing_texture_nodes():
+    """scene_texture_nodes() whose file is not on disk: a cleared or moved texture cache, a toolkit installed
+    elsewhere, a mod folder that moved, or a scene from another computer. Each path is checked once."""
+    import maya.cmds as cmds
+    seen = {}
+    out = []
+    for f in scene_texture_nodes():
+        p = cmds.getAttr(f + ".fileTextureName") or ""
+        if p not in seen:
+            seen[p] = bool(p) and os.path.isfile(p)
+        if not seen[p]:
+            out.append(f)
+    return out
+
+
+def scene_mod_folders():
+    """Mod folders the scene's weapons and props were read from, where they exist on this computer: the mod folders of
+    each imported weapon's library entry (fo4WeaponId; a .f4weapon import already pointed them here), then the part of
+    an absolute part NIF path (fo4NifFile) before its meshes folder."""
+    import maya.cmds as cmds
+    from . import weapon_assembly as wa
+    out = []
+    for g in cmds.ls("*.fo4WeaponId", recursive=True, objectsOnly=True) or []:
+        try:
+            entry = wa.catalogue_entry(cmds.getAttr(g + ".fo4WeaponId") or "")
+        except Exception:
+            entry = None
+        for f in (wa.entry_folders(entry) if entry else []):
+            if f not in out:
+                out.append(f)
+    for n in cmds.ls("*.fo4NifFile", recursive=True, objectsOnly=True) or []:
+        p = cmds.getAttr(n + ".fo4NifFile") or ""
+        i = p.replace("/", "\\").lower().find("\\meshes\\")
+        if i > 0 and os.path.isdir(p[:i]) and p[:i] not in out:
+            out.append(p[:i])
+    return out
+
+
+def _texture_params(cmds, f):
+    """(role, max_size, alpha_test, alpha_ref, material path) of a file node, from its name (<base>_<role>) and the
+    fo4MaterialKey of its shading group ("<spec key>|<max size>|<version>|<shader>"; a NIF spec key holds the alpha
+    test flag and threshold, a material key is the .bgsm/.bgem path)."""
+    import re
+    role = cmds.getAttr(f + ".fo4TexRole") if cmds.attributeQuery("fo4TexRole", node=f, exists=True) else ""
+    if role not in ("diffuse", "normal", "glow"):
+        # Nodes made before fo4TexRole: <base>_<role>, maybe with a number Maya added on a name clash; a file
+        # feeding a bump2d is a normal map whatever its name.
+        m = re.search(r"_(diffuse|normal|glow)\d*$", f.split("|")[-1].split(":")[-1])
+        role = m.group(1) if m else "diffuse"
+        if cmds.listConnections(f + ".outAlpha", type="bump2d"):
+            role = "normal"
+    max_size, alpha_test, ref, material = texture_max(), False, 128, None
+    for sg in cmds.listConnections(f + ".message", type="shadingEngine") or []:
+        if not cmds.attributeQuery("fo4MaterialKey", node=sg, exists=True):
+            continue
+        parts = (cmds.getAttr(sg + ".fo4MaterialKey") or "").rsplit("|", 3)
+        if len(parts) != 4:
+            continue
+        try:
+            max_size = int(parts[1])
+        except ValueError:
+            pass
+        if parts[0].startswith("nif|"):
+            p = parts[0].split("|")
+            if len(p) >= 7:
+                alpha_test = p[5] == "1"
+                try:
+                    ref = int(float(p[6]))
+                except ValueError:
+                    pass
+        elif parts[0]:
+            material = parts[0]
+        break
+    return role, max_size, alpha_test, ref, material
+
+
+def fix_texture_paths(extra_folders=(), log=None, progress=None):
+    """Point every weapon and prop file node whose file is missing at a file that exists: the same texture found
+    again (loose in a mod folder, the shipped copy, the cache) or made again in the texture cache from the game
+    files, with the alpha cut-out, palette and size cap of the original import. progress(i, n) may return False to
+    stop. Returns {"checked", "missing", "fixed": [node], "not_found": [game path], "errors": [text]}."""
+    import maya.cmds as cmds
+    log = log or (lambda m: None)
+    nodes = scene_texture_nodes()
+    todo = [f for f in nodes if not os.path.isfile(cmds.getAttr(f + ".fileTextureName") or "")]
+    report = {"checked": len(nodes), "missing": len(todo), "fixed": [], "not_found": [], "errors": []}
+    if not todo:
+        return report
+    folders = [f for f in extra_folders if f] + scene_mod_folders()
+    log("Looking for %d missing textures (mod folders of this scene: %s)." % (len(todo), ", ".join(folders) or "none"))
+    lib = asset_library(folders)
+    cmds.undoInfo(openChunk=True, chunkName="F4 Toolkit: Fix texture paths")
+    try:
+        _fix_nodes(cmds, lib, todo, report, progress)
+    finally:
+        cmds.undoInfo(closeChunk=True)
+    if report["fixed"]:
+        try:
+            cmds.ogs(reloadTextures=True)
+        except Exception:
+            pass
+    return report
+
+
+def _fix_nodes(cmds, lib, todo, report, progress):
+    for i, f in enumerate(todo):
+        if progress and progress(i, len(todo)) is False:
+            break
+        game = cmds.getAttr(f + "." + GAME_ATTR)
+        role, max_size, alpha_test, ref, material = _texture_params(cmds, f)
+        alpha_ref, palette = None, None
+        try:
+            if role == "diffuse":
+                if material:
+                    # The cut-out and palette come from the material file: without it the texture would come back
+                    # plain, which looks right but is not, so it counts as not found.
+                    mat = lib.material(material)
+                    if mat is None:
+                        if material not in report["not_found"]:
+                            report["not_found"].append(material)
+                        continue
+                    if mat["alpha_test"]:
+                        alpha_ref = mat["alpha_test_ref"]
+                    t = mat["textures"]
+                    if mat.get("grayscale_to_palette") and t.get("greyscale") and mat["kind"] == "bgsm":
+                        palette = [t["greyscale"], float(mat.get("grayscale_to_palette_scale", 1.0))]
+                        if lib.source_id(palette[0]) is None:
+                            if palette[0] not in report["not_found"]:
+                                report["not_found"].append(palette[0])
+                            continue
+                elif alpha_test:
+                    alpha_ref = ref
+            new = prepare_texture(lib, game, role, alpha_ref, max_size, palette=palette)
+            if new and os.path.isfile(new):
+                cmds.setAttr(f + ".fileTextureName", new.replace("\\", "/"), type="string")
+                report["fixed"].append(f)
+            elif game not in report["not_found"]:
+                report["not_found"].append(game)
+        except Exception as e:                   # one bad node (a locked attribute, an unreadable file) does not stop the rest
+            report["errors"].append("%s (%s): %s" % (game, f, e))
+
+
+def warn_missing_textures():
+    """SceneOpened: say when weapon or prop textures point at missing files. Only checks files, never reads the game."""
+    import maya.cmds as cmds
+    try:
+        n = len(missing_texture_nodes())
+    except Exception:
+        return
+    if n:
+        cmds.warning("[F4 Toolkit] %d weapon or prop texture%s in this scene point at missing files. In the toolkit's "
+                     "Weapons tool press \"Fix texture paths\"." % (n, "" if n == 1 else "s"))

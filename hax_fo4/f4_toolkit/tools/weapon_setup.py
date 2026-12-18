@@ -218,8 +218,13 @@ class WeaponPanel(QtWidgets.QWidget):
         box.addWidget(self.plain_view)
         box.addWidget(common.row(common.button("Show textures in the viewports", self.show_viewport_textures,
                                                "Turn on texture display in every viewport (the same as pressing 6 in each)"),
+                                 common.button("Fix texture paths", self.fix_texture_paths,
+                                               "Weapons and props in this scene whose texture files are missing (a cleared or "
+                                               "moved texture cache, a scene from another computer): find each texture again "
+                                               "or make it again from your game and mod files"),
                                  common.button("Clear texture cache", self.clear_cache,
-                                               "Delete the converted textures. They are made again on the next import.")))
+                                               "Delete the converted textures. They are made again on the next import; press "
+                                               "Fix texture paths for the weapons already in this scene.")))
         self.fetch_one = common.button("Fetch this weapon's textures", lambda: self.fetch_textures(False),
                                        "Copy the picked weapon's materials and textures from your game files into your toolkit data "
                                        "folder (weapon_textures), so it shows textured later without the game files")
@@ -753,6 +758,39 @@ class WeaponPanel(QtWidgets.QWidget):
             return rep
         return common.guarded(self.log, go)
 
+    def fix_texture_paths(self):
+        def go():
+            missing = self.mt.missing_texture_nodes()
+            if not missing:
+                self.log.say("Every weapon and prop texture in this scene points at a file that exists (%d checked)."
+                             % len(self.mt.scene_texture_nodes()))
+                return None
+            dlg = QtWidgets.QProgressDialog("Finding textures", "Stop", 0, len(missing), self)
+            dlg.setWindowTitle("Fix texture paths")
+            dlg.setWindowModality(QtCore.Qt.WindowModal)
+            dlg.setMinimumDuration(300)
+
+            def progress(i, n):
+                dlg.setValue(i)
+                dlg.setLabelText("Texture %d of %d" % (i + 1, n))
+                QtWidgets.QApplication.processEvents()
+                return not dlg.wasCanceled()
+            try:
+                rep = self.mt.fix_texture_paths(log=self.log.say, progress=progress)
+            finally:
+                dlg.close()
+            self.log.say("Fixed %d of %d missing textures." % (len(rep["fixed"]), rep["missing"]))
+            if rep["not_found"]:
+                self.log.say("Not found in your game or mod files: %s. %s" % (
+                    ", ".join(rep["not_found"][:8]) + (" and %d more" % (len(rep["not_found"]) - 8) if len(rep["not_found"]) > 8 else ""),
+                    common.maya_fo4("user_paths").missing_message(["game_data_folder", "texture_folders", "mod_folders"],
+                                                                  "these textures cannot be found") or
+                    "Check Locations: the mod folder may have moved."))
+            for e in rep["errors"][:5]:
+                self.log.say("Error: %s" % e)
+            return rep
+        return common.guarded(self.log, go)
+
     def clear_cache(self):
         def go():
             import shutil
@@ -760,6 +798,9 @@ class WeaponPanel(QtWidgets.QWidget):
             n = len(os.listdir(folder))
             shutil.rmtree(folder, ignore_errors=True)
             self.log.say("Deleted %d converted textures from %s." % (n, folder))
+            gone = len(self.mt.missing_texture_nodes())
+            if gone:
+                self.log.say("%d textures of this scene's weapons used them: press Fix texture paths to make them again." % gone)
             return n
         return common.guarded(self.log, go)
 
