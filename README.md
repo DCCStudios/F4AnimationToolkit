@@ -53,14 +53,21 @@ It leaves these in place, for you to delete if you want them gone:
 - the Hax Game Exporter itself, in the scripts folder
 - backups of what was removed, in `Documents\maya\2025\scripts\hax_exporter_data\fo4_backups`
 - your toolkit settings, weapon library and texture cache, in `Documents\maya\fo4_toolkit`
-- AdvancedSkeleton, if the toolkit downloaded it (about 100 MB in `Documents\maya\fo4_toolkit\AdvancedSkeleton_v6.945`), and its shelf button
+- AdvancedSkeleton, if the toolkit downloaded it (about 100 MB in `Documents\maya\fo4_toolkit\AdvancedSkeleton_v6.945`), and its shelf buttons or shelf
 - this folder and your scenes
 
 ## AdvancedSkeleton
 
 The rigs are AdvancedSkeleton rigs. They play, import and export without AdvancedSkeleton installed. Its own tools need it: the picker and Selector, the Control Panel, Mirror, and the MoCap Matcher that the mocap retarget uses.
 
-When the toolkit opens and finds no AdvancedSkeleton, it asks whether to download it. If you say yes, it downloads the version the rigs were built with (6.945, 47 MB) from its makers' site, [animationstudios.com.au](https://animationstudios.com.au), checks the file, unpacks it into `Documents\maya\fo4_toolkit` and adds its shelf button. You can also do this later from Settings in the toolkit, or point the toolkit at an AdvancedSkeleton you already have (Settings, Locations).
+When the toolkit opens and finds no AdvancedSkeleton, it asks whether you already have it installed:
+
+- **Yes, locate it.** Pick your `AdvancedSkeleton.mel`. The toolkit remembers it and offers to add any of its shelf buttons you don't have yet.
+- **No, download it.** Choose where the shelf buttons go first: the current shelf, or a shelf of their own (named `AdvancedSkeleton` unless you type another name). The toolkit then downloads the version the rigs were built with (6.945, 47 MB) from its makers' site, [animationstudios.com.au](https://animationstudios.com.au), checks the file and unpacks it into `Documents\maya\fo4_toolkit`.
+
+Either way you get the same five buttons AdvancedSkeleton's own installer makes: AdvancedSkeleton, Selector:biped, Selector:face, picker and panel (the Control Panel). Buttons already on a shelf are not added twice.
+
+You can do this later from Settings in the toolkit. If AdvancedSkeleton is already set up but some of its buttons are missing, Settings has "Add the missing shelf buttons...".
 
 AdvancedSkeleton is made by Animation Studios, not by this project, and is not included here. It is free for personal, educational and non-commercial use; commercial use needs a licence from its makers.
 

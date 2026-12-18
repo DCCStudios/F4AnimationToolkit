@@ -807,7 +807,9 @@ class RigPanel(QtWidgets.QWidget):
         panel = os.path.join(folder, "AdvancedSkeletonFiles", "panel", "panel.mel") if folder else None
         if not panel or not os.path.isfile(panel):
             self.log.say("AdvancedSkeleton is loaded, but its Control Panel (AdvancedSkeletonFiles\\panel\\panel.mel) was not found "
-                         "beside it%s. The panel comes with AdvancedSkeleton 6.9 and later." % (" (%s)" % folder if folder else ""))
+                         "beside it%s. The panel comes with AdvancedSkeleton 6.9 and later. To update: press the "
+                         "AdvancedSkeleton shelf button, open the About section, press Check For Updates, then Update."
+                         % (" (%s)" % folder if folder else ""))
             return
         ns = self.namespace()
         layout = (ns + ":Panel3D") if ns else "Panel3D"

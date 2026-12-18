@@ -734,12 +734,39 @@ class BuilderPanel(QtWidgets.QWidget):
                 src, _ = QtWidgets.QFileDialog.getOpenFileName(self, "Import weapon", "", "F4 weapon (*.f4weapon)")
             if not src:
                 return None
-            e = self.wl.import_file(src, mods_root=mods_root)
+            # The sharer's paths: kept when they exist here, otherwise the user says where they are.
+            shared = self.wl.read_file(src)
+            folder_map, plugin_map = {}, {}
+            start = ""
+            for f in shared.get("mod_folders") or []:
+                if os.path.isdir(f) or mods_root:
+                    continue
+                new = QtWidgets.QFileDialog.getExistingDirectory(
+                    self, "%s: where is the mod folder \"%s\" on this computer?" % (shared.get("name", "Weapon"),
+                                                                                    os.path.basename(os.path.normpath(f))), start)
+                if new:
+                    folder_map[f] = new
+                    start = os.path.dirname(new)
+            for p in shared.get("plugins") or []:
+                if os.path.isfile(p) or os.path.isfile(self.wl.remap(p, folder_map)):
+                    continue
+                guess = os.path.dirname(self.wl.remap(p, folder_map))
+                new, _ = QtWidgets.QFileDialog.getOpenFileName(
+                    self, "%s: where is the plugin \"%s\" on this computer?" % (shared.get("name", "Weapon"), os.path.basename(p)),
+                    guess if os.path.isdir(guess) else start, "Plugins (*.esp *.esm *.esl)")
+                if new:
+                    plugin_map[p] = new
+            e = self.wl.import_file(src, mods_root=mods_root, folder_map=folder_map, plugin_map=plugin_map)
             if not e.get("thumbnail") and not e.get("missing_folders"):
                 e = self.wl.save(e, thumbnail=self.picture(e))         # the file carried no picture: make one here
+            gaps = []
             if e.get("missing_folders"):
-                self.log.say("Imported %s, but these mod folders are not on this computer: %s. Edit the weapon to point at them."
-                             % (e["name"], ", ".join(e["missing_folders"])))
+                gaps.append("these mod folders are not on this computer: %s" % ", ".join(e["missing_folders"]))
+            if e.get("missing_plugins"):
+                gaps.append("these plugins were not found, so its plugin-based slots are missing: %s"
+                            % ", ".join(e["missing_plugins"]))
+            if gaps:
+                self.log.say("Imported %s, but %s. Delete it and import it again to point at them." % (e["name"], "; ".join(gaps)))
             else:
                 self.log.say("Imported %s." % e["name"])
             self.refresh()

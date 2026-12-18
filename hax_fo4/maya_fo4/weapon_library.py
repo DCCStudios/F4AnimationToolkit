@@ -7,7 +7,7 @@
     wl.duplicate("user:ak74m", "AK74M copy")
     wl.remove("user:ak74m")
     wl.export_entry("user:ak74m", "<share folder>/ak74m.f4weapon")
-    wl.import_file("<share folder>/ak74m.f4weapon", mods_root="<your mods folder>")
+    wl.import_file("<share folder>/ak74m.f4weapon", folder_map={old: new}, plugin_map={old: new})
 
 Folder: user_paths.weapon_library_folder() (toolkit data folder\\weapon_library). Each weapon is
 <slug>.json with its picture in thumbnails\\<slug>.png. An entry has every field the built-in
@@ -18,7 +18,10 @@ scanned), mod_folders (folders searched first for meshes, materials and textures
 receiver, per socket choices, pose source), created and modified dates.
 
 An exported .f4weapon file is a zip with entry.json and thumbnail.png. Mod folders are kept as
-absolute paths; on import, mods_root replaces their parent folder when they do not exist.
+absolute paths. On import a folder or plugin is kept when it exists at the same path; the Weapon builder asks
+for the others and passes the answers as folder_map (old mod folder: new) and plugin_map (old plugin: new). A
+plugin inside a remapped mod folder follows that folder. mods_root (older callers) still finds a missing mod
+folder by its name under that folder.
 """
 import datetime
 import json
@@ -148,29 +151,55 @@ def export_entry(entry_id, path):
     return path
 
 
-def import_file(path, mods_root=None, replace=False):
-    """Add a weapon from a .f4weapon file. Mod folders that do not exist here are looked up by
-    their folder name under mods_root. replace=False gives the weapon a new id when one with its
-    id exists. Returns the saved entry with "missing_folders" listing folders still not found."""
+def read_file(path):
+    """The entry inside a .f4weapon file, as the sharer saved it (their paths)."""
+    with zipfile.ZipFile(path, "r") as z:
+        return json.loads(z.read("entry.json").decode("utf-8"))
+
+
+def remap(path, folder_map):
+    """path with the first folder_map key it lies in (the folder itself or below it) replaced by that key's value.
+    Slashes and case do not matter; an unmapped path comes back unchanged."""
+    if not path:
+        return path
+    n = os.path.normpath(path)
+    for old, new in (folder_map or {}).items():
+        o = os.path.normpath(old)
+        if n.lower() == o.lower() or n.lower().startswith(o.lower() + os.sep):
+            return os.path.normpath(new) + n[len(o):]
+    return path
+
+
+def import_file(path, mods_root=None, replace=False, folder_map=None, plugin_map=None):
+    """Add a weapon from a .f4weapon file. A mod folder or plugin that exists at the same path is kept. Others:
+    folder_map {old folder: new folder} and plugin_map {old plugin: new plugin} (the Weapon builder asks the user);
+    a plugin inside a remapped folder follows it; mods_root finds a folder by its name under it. replace=False gives
+    the weapon a new id when one with its id exists. Returns the saved entry with "missing_folders" and
+    "missing_plugins" listing what is still not found."""
     with zipfile.ZipFile(path, "r") as z:
         e = json.loads(z.read("entry.json").decode("utf-8"))
         thumb_data = z.read("thumbnail.png") if "thumbnail.png" in z.namelist() else None
-    fixed, missing = [], []
+    fmap = {}
     for f in e.get("mod_folders") or []:
         if os.path.isdir(f):
-            fixed.append(f)
             continue
-        cand = os.path.join(mods_root, os.path.basename(os.path.normpath(f))) if mods_root else None
-        if cand and os.path.isdir(cand):
-            fixed.append(cand)
-        else:
-            fixed.append(f)
-            missing.append(f)
-    old_folders = e.get("mod_folders") or []
-    e["mod_folders"] = fixed
-    for i, f in enumerate(old_folders):
-        if fixed[i] != f and e.get("source_folder", "").lower().startswith(f.lower()):
-            e["source_folder"] = fixed[i] + e["source_folder"][len(f):]
+        new = (folder_map or {}).get(f)
+        if not new and mods_root:
+            cand = os.path.join(mods_root, os.path.basename(os.path.normpath(f)))
+            new = cand if os.path.isdir(cand) else None
+        if new:
+            fmap[f] = new
+    e["mod_folders"] = [remap(f, fmap) for f in e.get("mod_folders") or []]
+    if e.get("source_folder"):
+        e["source_folder"] = remap(e["source_folder"], fmap)
+    plugins = []
+    for p in e.get("plugins") or []:
+        if not os.path.isfile(p):
+            p = (plugin_map or {}).get(p) or remap(p, fmap)
+        plugins.append(p)
+    e["plugins"] = plugins
+    missing = [f for f in e["mod_folders"] if not os.path.isdir(f)]
+    missing_plugins = [p for p in plugins if not os.path.isfile(p)]
     if not replace and get(e.get("id", "")):
         e["id"] = unique_id(e.get("name"))
     tmp_thumb = None
@@ -183,4 +212,5 @@ def import_file(path, mods_root=None, replace=False):
     if tmp_thumb and os.path.isfile(tmp_thumb):
         os.remove(tmp_thumb)
     saved["missing_folders"] = missing
+    saved["missing_plugins"] = missing_plugins
     return saved

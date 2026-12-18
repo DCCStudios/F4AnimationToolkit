@@ -376,11 +376,16 @@ class SettingsPanel(QtWidgets.QWidget):
         frame, box = common.section("AdvancedSkeleton")
         self.as_info = common.note("")
         box.addWidget(self.as_info)
-        self.as_button = common.button("Download and set up AdvancedSkeleton", lambda: install_advanced_skeleton(self, ask=False),
-                                       "Downloads the AdvancedSkeleton version the rigs were built with from animationstudios.com.au, "
-                                       "unpacks it into the toolkit's data folder and adds its shelf button. Free for "
+        self.as_button = common.button("Set up AdvancedSkeleton...", lambda: install_advanced_skeleton(self, ask=False),
+                                       "Asks whether you already have AdvancedSkeleton. Yes: pick your AdvancedSkeleton.mel. No: "
+                                       "download the version the rigs were built with from animationstudios.com.au into the "
+                                       "toolkit's data folder. Either way you choose the shelf for its five buttons. Free for "
                                        "non-commercial use; commercial use needs a licence from its makers.")
-        box.addWidget(common.row(self.as_button))
+        self.as_shelf_button = common.button("Add the missing shelf buttons...", lambda: add_advanced_skeleton_buttons(self),
+                                             "Adds the AdvancedSkeleton shelf buttons no shelf has yet (AdvancedSkeleton, "
+                                             "Selector:biped, Selector:face, picker, panel), on the current shelf or a shelf "
+                                             "of their own.")
+        box.addWidget(common.row(self.as_button, self.as_shelf_button))
         lay.addWidget(frame)
         self.show_as_info()
 
@@ -419,13 +424,31 @@ class SettingsPanel(QtWidgets.QWidget):
         except Exception as e:
             self.as_info.setText("AdvancedSkeleton could not be looked for: %s" % e)
             return
+        try:
+            missing = asi.addable(have) if have else []
+            gone = asi.unavailable(have) if have else []
+        except Exception:
+            missing, gone = None, []
         if have:
-            self.as_info.setText("Found: %s. The rig's AdvancedSkeleton tools (picker, Selector, Control Panel, Mirror, MoCap "
-                                 "Matcher) use it." % have)
+            text = ("Found: %s. The rig's AdvancedSkeleton tools (picker, Selector, Control Panel, Mirror, MoCap Matcher) "
+                    "use it." % have)
+            if missing is None:
+                text += " The shelves could not be checked for its buttons."
+            elif missing:
+                text += " Shelf buttons not on any shelf yet: %s." % ", ".join(missing)
+            elif not gone:
+                text += " All five of its shelf buttons are on a shelf."
+            if gone:
+                text += (" This AdvancedSkeleton is too old to have: %s. %s" % (", ".join(gone), asi.UPDATE_HINT))
+            self.as_info.setText(text)
         else:
             self.as_info.setText("Not found. The rig plays, imports and exports without it; the picker, Selector, Control Panel, "
                                  "Mirror and the mocap retarget need it. %s" % asi.LICENCE)
-        common.depends(self.as_button, not have, "AdvancedSkeleton is already set up.")
+        common.depends(self.as_button, not have, "AdvancedSkeleton is already set up. To use a different copy, change "
+                       "advanced_skeleton_mel in Locations.")
+        common.depends(self.as_shelf_button, bool(have) and missing != [],
+                       "Every AdvancedSkeleton shelf button this version has is already on a shelf." if have
+                       else "Set up AdvancedSkeleton first.")
 
     def _show_percent(self, value):
         self.percent.setText("%d %%" % value)
@@ -1056,9 +1079,131 @@ def _control_widget():
     return wrapInstance(int(ptr), QtWidgets.QWidget) if ptr else None
 
 
+def _as_title():
+    return "%s: AdvancedSkeleton" % TITLE
+
+
+def _refresh_as_info():
+    live = instance()
+    page = live.widgets.get(SETTINGS_PAGE) if live is not None and hasattr(live, "widgets") else None
+    if page is not None and hasattr(page, "show_as_info"):
+        page.show_as_info()
+
+
+def ask_as_shelf(parent, asi, labels, optional=False):
+    """Ask where the AdvancedSkeleton shelf buttons go. Returns "" for the current shelf, a shelf name for a shelf of
+    their own, or None when the user cancelled (optional: "Skip the buttons")."""
+    dlg = QtWidgets.QDialog(parent)
+    dlg.setWindowTitle(_as_title())
+    lay = QtWidgets.QVBoxLayout(dlg)
+    lay.addWidget(common.note("AdvancedSkeleton's shelf buttons: %s. Where should they go?" % ", ".join(labels)))
+    try:
+        current = asi.current_shelf()
+    except Exception:
+        current = ""
+    own = QtWidgets.QRadioButton("A separate shelf, named:")
+    here = QtWidgets.QRadioButton("The current shelf (%s)" % current if current else "The current shelf")
+    name = QtWidgets.QLineEdit(asi.DEFAULT_SHELF)
+    name.setValidator(QtGui.QRegularExpressionValidator(QtCore.QRegularExpression(r"[A-Za-z_][A-Za-z0-9_]*"), name))
+    name.setToolTip("Letters, digits and underscores. A shelf that already has this name gets the buttons.")
+    own.setChecked(True)
+    lay.addWidget(own)
+    lay.addWidget(name)
+    lay.addWidget(here)
+    buttons = QtWidgets.QDialogButtonBox()
+    ok = buttons.addButton("Add the buttons", QtWidgets.QDialogButtonBox.AcceptRole)
+    buttons.addButton("Skip the buttons" if optional else "Cancel", QtWidgets.QDialogButtonBox.RejectRole)
+    buttons.accepted.connect(dlg.accept)
+    buttons.rejected.connect(dlg.reject)
+    lay.addWidget(buttons)
+
+    def update(*_):
+        name.setEnabled(own.isChecked())
+        ok.setEnabled(here.isChecked() or asi.valid_shelf_name(name.text()))
+    own.toggled.connect(update)
+    name.textChanged.connect(update)
+    update()
+    if dlg.exec() != QtWidgets.QDialog.Accepted:
+        return None
+    return name.text() if own.isChecked() else ""
+
+
+def _add_as_buttons(parent, asi, mel_path, shelf):
+    """Add the missing buttons to shelf ("" = current). Returns a sentence for the result message."""
+    try:
+        shelf_name, added = asi.add_shelf_buttons(mel_path, shelf or None)
+    except Exception as e:
+        cmds.warning("[F4 Toolkit] the AdvancedSkeleton shelf buttons were not added: %s" % e)
+        return "The shelf buttons were not added: %s" % e
+    text = ("Added to the shelf %s: %s." % (shelf_name, ", ".join(added)) if added
+            else "Its shelf buttons were already on a shelf.")
+    gone = asi.unavailable(mel_path)
+    if gone:
+        text += ("\n\nNot added, because this AdvancedSkeleton does not have them: %s. %s Then use Settings, "
+                 "\"Add the missing shelf buttons...\"." % (", ".join(gone), asi.UPDATE_HINT))
+    return text
+
+
+def locate_advanced_skeleton(parent=None):
+    """Ask for the user's own AdvancedSkeleton.mel, remember it, then offer the shelf buttons it lacks. Returns the
+    path, or "" when the user cancelled."""
+    asi = common.maya_fo4("as_install")
+    start = os.path.join(os.path.expanduser("~"), "Documents", "maya")
+    while True:
+        path, _ = QtWidgets.QFileDialog.getOpenFileName(parent, "Where is AdvancedSkeleton.mel?", start,
+                                                        "AdvancedSkeleton.mel (AdvancedSkeleton.mel);;MEL files (*.mel)")
+        if not path:
+            return ""
+        reason = asi.check_mel(path)
+        if not reason:
+            break
+        QtWidgets.QMessageBox.warning(parent, _as_title(), reason + "\n\nPick it again, or press Cancel in the file dialog.")
+        start = os.path.dirname(path)
+    mel_path = asi.use_existing(path)
+    try:
+        missing = asi.addable(mel_path)
+    except Exception:
+        missing = None
+    message = "The toolkit will use:\n%s" % mel_path
+    if missing is None:
+        message += "\n\nMaya's shelves could not be checked. Add the buttons later from Settings."
+    elif missing:
+        shelf = ask_as_shelf(parent, asi, missing, optional=True)
+        if shelf is not None:
+            message += "\n\n" + _add_as_buttons(parent, asi, mel_path, shelf)
+    else:
+        message += "\n\nIts shelf buttons are already on a shelf."
+        gone = asi.unavailable(mel_path)
+        if gone:
+            message += "\n\nThis AdvancedSkeleton does not have: %s. %s" % (", ".join(gone), asi.UPDATE_HINT)
+    QtWidgets.QMessageBox.information(parent, _as_title(), message)
+    _refresh_as_info()
+    return mel_path
+
+
+def add_advanced_skeleton_buttons(parent=None):
+    """Settings: add the AdvancedSkeleton shelf buttons no shelf has yet."""
+    try:
+        asi = common.maya_fo4("as_install")
+        mel_path = asi.found()
+        missing = asi.addable(mel_path)
+    except Exception as e:
+        QtWidgets.QMessageBox.warning(parent, _as_title(), str(e))
+        return
+    if missing is None:
+        QtWidgets.QMessageBox.warning(parent, _as_title(), "Maya's shelves could not be read.")
+    elif mel_path and missing:
+        shelf = ask_as_shelf(parent, asi, missing)
+        if shelf is not None:
+            QtWidgets.QMessageBox.information(parent, _as_title(), _add_as_buttons(parent, asi, mel_path, shelf))
+    _refresh_as_info()
+
+
 def install_advanced_skeleton(parent=None, ask=True):
-    """Download and set up AdvancedSkeleton with a progress dialog. ask: put the question first (with "Do not ask again").
-    Returns AdvancedSkeleton.mel, or "" when the user said no or it failed (the reason is shown)."""
+    """Set up AdvancedSkeleton. Asks first whether the user already has it: yes, pick that AdvancedSkeleton.mel; no,
+    choose the shelf for its buttons, then download and unpack it with a progress dialog. ask: the first-run offer,
+    which also has "Do not ask again". Returns AdvancedSkeleton.mel, or "" when the user said no or it failed (the
+    reason is shown)."""
     try:
         asi = common.maya_fo4("as_install")
     except Exception as e:
@@ -1067,22 +1212,32 @@ def install_advanced_skeleton(parent=None, ask=True):
     have = asi.found()
     if have:
         return have
-    if ask:
-        box = QtWidgets.QMessageBox(parent)
-        box.setWindowTitle("%s: AdvancedSkeleton" % TITLE)
-        box.setIcon(QtWidgets.QMessageBox.Question)
-        box.setText(asi.question_text())
-        yes = box.addButton("Download and set up", QtWidgets.QMessageBox.AcceptRole)
-        box.addButton("Not now", QtWidgets.QMessageBox.RejectRole)
-        never = box.addButton("Do not ask again", QtWidgets.QMessageBox.DestructiveRole)
-        box.exec()
-        if box.clickedButton() is never:
-            asi.set_offer_declined(True)
+    box = QtWidgets.QMessageBox(parent)
+    box.setWindowTitle(_as_title())
+    box.setIcon(QtWidgets.QMessageBox.Question)
+    box.setText(asi.question_text())
+    locate = box.addButton("Yes, locate it...", QtWidgets.QMessageBox.ActionRole)
+    get = box.addButton("No, download it", QtWidgets.QMessageBox.ActionRole)
+    box.addButton("Not now", QtWidgets.QMessageBox.RejectRole)
+    never = box.addButton("Do not ask again", QtWidgets.QMessageBox.DestructiveRole) if ask else None
+    box.exec()
+    clicked = box.clickedButton()
+    if never is not None and clicked is never:
+        asi.set_offer_declined(True)
+        return ""
+    if clicked is locate:
+        try:
+            return locate_advanced_skeleton(parent)
+        except Exception as e:
+            QtWidgets.QMessageBox.warning(parent, _as_title(), str(e))
             return ""
-        if box.clickedButton() is not yes:
-            return ""
+    if clicked is not get:
+        return ""
+    shelf = ask_as_shelf(parent, asi, [b[0] for b in asi.BUTTONS])
+    if shelf is None:
+        return ""
     dlg = QtWidgets.QProgressDialog("Downloading AdvancedSkeleton", "Cancel", 0, 1000, parent)
-    dlg.setWindowTitle("%s: AdvancedSkeleton" % TITLE)
+    dlg.setWindowTitle(_as_title())
     dlg.setWindowModality(QtCore.Qt.WindowModal)
     dlg.setMinimumDuration(0)
     dlg.setAutoClose(False)
@@ -1094,23 +1249,16 @@ def install_advanced_skeleton(parent=None, ask=True):
         return not dlg.wasCanceled()
     try:
         mel_path = asi.install(progress=progress, log=lambda m: print("[F4 Toolkit] " + m))
-        try:
-            asi.add_shelf_button(mel_path)
-        except Exception as e:
-            cmds.warning("[F4 Toolkit] the AdvancedSkeleton shelf button was not added: %s" % e)
         dlg.close()
-        QtWidgets.QMessageBox.information(parent, "%s: AdvancedSkeleton" % TITLE,
-                                          "AdvancedSkeleton %s is set up:\n%s\n\nIts button is on the current shelf." % (asi.VERSION, mel_path))
+        QtWidgets.QMessageBox.information(parent, _as_title(), "AdvancedSkeleton %s is set up:\n%s\n\n%s"
+                                          % (asi.VERSION, mel_path, _add_as_buttons(parent, asi, mel_path, shelf)))
         return mel_path
     except Exception as e:
         dlg.close()
-        QtWidgets.QMessageBox.warning(parent, "%s: AdvancedSkeleton" % TITLE, str(e))
+        QtWidgets.QMessageBox.warning(parent, _as_title(), str(e))
         return ""
     finally:
-        live = instance()
-        page = live.widgets.get(SETTINGS_PAGE) if live is not None and hasattr(live, "widgets") else None
-        if page is not None and hasattr(page, "show_as_info"):
-            page.show_as_info()
+        _refresh_as_info()
 
 
 def offer_advanced_skeleton():
