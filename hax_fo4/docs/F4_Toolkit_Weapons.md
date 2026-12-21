@@ -198,6 +198,30 @@ Times measured over the 100 built-in weapons before the textures shipped: the fi
 
 Maya's default viewport shows no textures until you press 6; "Show textures in the viewports" in the browser turns texture display on in every viewport. Without it each part shows the mean color of its texture: the diffuse and glow file nodes carry it as `defaultColor` (taken from the shipped index, or from a 64 pixel mip of the texture). Before, they kept Maya's 0.5 grey and the hunting rifle drew near white, a mean of 216 against 72, 49, 33 textured; it now draws at 90, 49, 36. Weapons imported before this change keep the grey until they are imported again.
 
+### Missing textures in a saved scene
+
+A scene stores the full path of every texture file. Those paths break when the texture cache is cleared, the mod manager moves to another drive, the library weapon is imported again under a new id, or the scene opens on another computer. On opening such a scene the toolkit warns in the Script Editor. "Fix texture paths" in the Weapons tool then finds every texture again, or makes it again in the cache, with the cut-out, palette and size cap of the first import.
+
+It searches the mod folders the scene names:
+
+* the folders saved on the weapon group (`fo4ModFolders`, written when the weapon is built and after a fix)
+* the mod folders of the weapon's library entry. When its id is gone (a weapon imported again becomes `user:scar_h_2`), the one library weapon with the same name, or the same id apart from the number, is used, and the log says which.
+* the folder each loose texture was read from (its path without the game path at its end)
+
+A folder that does not exist is looked for as on import: a remembered move, the same path on another drive, the same folder name in a Mod Organizer 2 mods folder. The log names each folder it found and each one it could not. When textures are still missing, the button asks for the mod folder once and runs again with it.
+
+A fix remembers what it found: the move goes into `moved_folders` in `settings.json` (old path to new path), the library weapon's mod folders, source folder and plugins point at the new place, and each weapon group records the folders in `fo4ModFolders`. Save the scene to keep them. The whole fix is one undo step.
+
+Measured on a SCAR-H scene from another drive layout (231 texture nodes, all missing, empty cache, library entry renamed): before this, the button fixed 3 (the vanilla textures) and listed 206 as not found. Now it fixes all 231 with no folder given.
+
+```python
+from maya_fo4 import materials as mt
+rep = mt.fix_texture_paths(log=print)                        # what the button does, without the folder question
+rep = mt.fix_texture_paths(extra_folders=[r"<mods>\SCAR-H Redux"], log=print)
+rep["moved"], rep["missing_folders"], rep["not_found"]       # what was found, what is still missing
+mt.find_scene_mod_folders(log=print)                         # only the folder search, changes nothing
+```
+
 ### Dark weapons
 
 Gun metal textures are dark, and Maya's default color management view (ACES 1.0 SDR-video) darkens dark values further, so blued steel and black polymer read as near black. "Viewport view without tone mapping (brighter textures)" in the browser switches the view to Un-tone-mapped (sRGB); unticking it puts back the view you had. It is a Maya preference (Windows > Settings/Preferences > Color Management), so it affects everything you see, not only the weapons. Diffuse maps are read as sRGB, normal maps as Raw. With the lambert material a weapon in the default ACES view is 2.5 to 3 times as bright as with the earlier standardSurface, so the switch is rarely needed.
@@ -277,7 +301,13 @@ The "Your library" list in the builder shows your weapons:
 
 ### Sharing a weapon
 
-Export writes a `.f4weapon` file (a zip with the weapon's settings and picture). It does not contain meshes or textures: the other person needs the same mod. When they import it, mod folders that do not exist on their computer are looked up by folder name under their mods folder when one is given (`weapon_library.import_file(path, mods_root=...)` from a script); otherwise the log names the missing folders, and "Edit" points the weapon at the right place.
+Export writes a `.f4weapon` file (a zip with the weapon's settings and picture). It does not contain meshes or textures: the other person needs the same mod. The file keeps the sharer's absolute mod folder paths. When it is imported, each mod folder that does not exist at that path is looked for in this order:
+
+1. a move this computer already learned (see "Missing textures in a saved scene" below)
+2. the same path on every other fixed drive, so `F:\MO2\mods\...` is found as `D:\MO2\mods\...`
+3. a folder of the same name in the mods folder of every Mod Organizer 2 install set up for Fallout 4
+
+The log names each folder found this way. Only the folders still missing open a folder picker. The weapon's plugin follows its mod folder. Whatever is found or picked is remembered, so scenes made with the sharer's paths find the folder too. From a script, `weapon_library.import_file(path, folder_map={old: new})` overrides the search, `mods_root=...` looks under one mods folder by name, and the returned entry lists `found_folders` and `missing_folders`. When a folder is still missing, the log names it, and "Edit" points the weapon at the right place.
 
 ## Props
 
@@ -322,6 +352,7 @@ With "Keep props always visible" off (the default), each prop is hidden before t
 | A first person part is missing | Its `_1` file has no connect point, so the engine does not show it either (the leather and duct tape grips of the baseball bat and rolling pin). |
 | A clip's prop says "no record found" | Add the mod's folder (and plugin) under "Prop sources", or pick one of the closest files listed and press "Attach the picked file for this name". |
 | A prop never appears on the timeline | It shows from its `AnimObjLoad` or `AnimObjDraw` bookmark. Without bookmarks (a clip imported with annotations off), tick "Keep props always visible". |
+| A saved scene opens with grey or untextured weapons, and the Script Editor says textures point at missing files | The cache was cleared, the mod folder moved, or the scene came from another computer. Press "Fix texture paths" in the Weapons tool, then save. See "Missing textures in a saved scene". |
 | First import of a big mod is slow | Textures are converted once. Lower "Texture size" for speed; later imports use the cache. |
 
 ## From a script

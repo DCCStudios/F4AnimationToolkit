@@ -751,6 +751,14 @@ def build(assembly, namespace="", title="", weapon_id="", view="3rd", parts=None
                         ("fo4WeaponParts", json.dumps(parts or {})), ("fo4WeaponReport", json.dumps(assembly.report))):
         cmds.addAttr(grp, longName=attr, dataType="string")
         cmds.setAttr("%s.%s" % (grp, attr), value, type="string")
+    # The mod folders the parts came from, saved with the scene: Fix texture paths finds them even when the library
+    # entry is renamed, removed or on another computer (materials.FOLDERS_ATTR).
+    try:
+        mod_folders = list(catalogue_entry(weapon_id).get("mod_folders") or []) if weapon_id else []
+    except Exception:
+        mod_folders = []
+    cmds.addAttr(grp, longName="fo4ModFolders", dataType="string")
+    cmds.setAttr(grp + ".fo4ModFolders", json.dumps(mod_folders), type="string")
     cmds.addAttr(grp, longName=GROUP_ATTR, attributeType="bool", defaultValue=True)
     cmds.addAttr(grp, longName="fo4WeaponUtility", attributeType="message", multi=True)
     cmds.addAttr(grp, longName="fo4WeaponRoot", attributeType="message")

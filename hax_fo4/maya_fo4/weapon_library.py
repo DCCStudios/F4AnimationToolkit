@@ -18,10 +18,13 @@ scanned), mod_folders (folders searched first for meshes, materials and textures
 receiver, per socket choices, pose source), created and modified dates.
 
 An exported .f4weapon file is a zip with entry.json and thumbnail.png. Mod folders are kept as
-absolute paths. On import a folder or plugin is kept when it exists at the same path; the Weapon builder asks
-for the others and passes the answers as folder_map (old mod folder: new) and plugin_map (old plugin: new). A
-plugin inside a remapped mod folder follows that folder. mods_root (older callers) still finds a missing mod
-folder by its name under that folder.
+absolute paths. On import a folder or plugin is kept when it exists at the same path. A missing folder is then
+looked for with user_paths.find_moved_folder (a move remembered on this computer, the same path on another drive,
+the same folder name in a Mod Organizer 2 mods folder); the Weapon builder asks only for the folders still missing
+and passes the answers as folder_map (old mod folder: new) and plugin_map (old plugin: new). folder_map wins over
+the search. A plugin inside a remapped mod folder follows that folder. mods_root (older callers) still finds a
+missing mod folder by its name under that folder. Every folder found or given is remembered (user_paths
+remember_moved_folder), so scenes made with the sharer's paths find it as well.
 """
 import datetime
 import json
@@ -175,11 +178,12 @@ def import_file(path, mods_root=None, replace=False, folder_map=None, plugin_map
     folder_map {old folder: new folder} and plugin_map {old plugin: new plugin} (the Weapon builder asks the user);
     a plugin inside a remapped folder follows it; mods_root finds a folder by its name under it. replace=False gives
     the weapon a new id when one with its id exists. Returns the saved entry with "missing_folders" and
-    "missing_plugins" listing what is still not found."""
+    "missing_plugins" listing what is still not found, and "found_folders" ({old: new}) the folders the search
+    found without folder_map or mods_root."""
     with zipfile.ZipFile(path, "r") as z:
         e = json.loads(z.read("entry.json").decode("utf-8"))
         thumb_data = z.read("thumbnail.png") if "thumbnail.png" in z.namelist() else None
-    fmap = {}
+    fmap, found = {}, {}
     for f in e.get("mod_folders") or []:
         if os.path.isdir(f):
             continue
@@ -187,8 +191,17 @@ def import_file(path, mods_root=None, replace=False, folder_map=None, plugin_map
         if not new and mods_root:
             cand = os.path.join(mods_root, os.path.basename(os.path.normpath(f)))
             new = cand if os.path.isdir(cand) else None
+        if not new:
+            # Another drive letter, another Mod Organizer 2 install, or a move this computer already learned.
+            new = user_paths.find_moved_folder(f)
+            if new:
+                found[f] = new
         if new:
             fmap[f] = new
+            try:
+                user_paths.remember_moved_folder(f, new)       # scenes made with the sharer's paths find it too
+            except OSError:
+                pass
     e["mod_folders"] = [remap(f, fmap) for f in e.get("mod_folders") or []]
     if e.get("source_folder"):
         e["source_folder"] = remap(e["source_folder"], fmap)
@@ -213,4 +226,5 @@ def import_file(path, mods_root=None, replace=False, folder_map=None, plugin_map
         os.remove(tmp_thumb)
     saved["missing_folders"] = missing
     saved["missing_plugins"] = missing_plugins
+    saved["found_folders"] = found
     return saved

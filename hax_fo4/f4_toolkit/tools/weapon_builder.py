@@ -754,6 +754,12 @@ class BuilderPanel(QtWidgets.QWidget):
             for f in shared.get("mod_folders") or []:
                 if os.path.isdir(f) or mods_root:
                     continue
+                found = self.up.find_moved_folder(f)       # another drive, a Mod Organizer 2 mods folder, a known move
+                if found:
+                    folder_map[f] = found
+                    start = os.path.dirname(found)
+                    self.log.say("Mod folder %s is %s on this computer." % (f, found))
+                    continue
                 new = QtWidgets.QFileDialog.getExistingDirectory(
                     self, "%s: where is the mod folder \"%s\" on this computer?" % (shared.get("name", "Weapon"),
                                                                                     os.path.basename(os.path.normpath(f))), start)

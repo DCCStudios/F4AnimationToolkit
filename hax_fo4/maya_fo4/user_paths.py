@@ -551,6 +551,95 @@ def mo2_instances(game="fallout4"):
     return out
 
 
+# --------------------------------------------------------------------------- moved folders
+
+# Settings key: {folder as a scene, a library entry or a .f4weapon file recorded it: where it is on this computer}.
+# fix_texture_paths and the .f4weapon import write it when they find a folder again, so the next scene or weapon with
+# the same old path is found at once.
+MOVED_KEY = "moved_folders"
+
+
+def _same(a, b):
+    return os.path.normcase(os.path.normpath(a)) == os.path.normcase(os.path.normpath(b))
+
+
+def _under(path, root):
+    """True when path is root or lies below it (slashes and case do not matter)."""
+    n, r = os.path.normcase(os.path.normpath(path)), os.path.normcase(os.path.normpath(root))
+    return n == r or n.startswith(r.rstrip("\\/") + os.sep)
+
+
+def moved_folders():
+    data = load_settings().get(MOVED_KEY)
+    return dict(data) if isinstance(data, dict) else {}
+
+
+def remember_moved_folder(old, new):
+    """Store that the folder recorded as old is new on this computer. Returns True when the settings changed."""
+    if not old or not new or _same(old, new):
+        return False
+    data = load_settings()
+    moves = data.get(MOVED_KEY) if isinstance(data.get(MOVED_KEY), dict) else {}
+    for k in list(moves):
+        if _same(k, old):
+            if _same(moves[k], new):
+                return False
+            del moves[k]
+    moves[os.path.normpath(old)] = os.path.normpath(new)
+    data[MOVED_KEY] = moves
+    save_settings(data)
+    return True
+
+
+def moved_folder_candidates(folder):
+    """Where a folder recorded on another computer, or before a drive or mod manager moved, may be now, in order:
+    a move remembered in the settings (the folder or one above it), the same path on every fixed drive, then a folder
+    of the same name in the mods folder of every Mod Organizer 2 install for Fallout 4 and beside every mod_folders
+    entry. The folder itself is not in the list; the candidates are not checked."""
+    if not folder:
+        return []
+    n = os.path.normpath(folder)
+    out = []
+
+    def add(p):
+        if p and not _same(p, n) and not any(_same(p, x) for x in out):
+            out.append(os.path.normpath(p))
+    for old, new in moved_folders().items():
+        if _under(n, old):
+            add(os.path.normpath(new) + n[len(os.path.normpath(old)):])
+    drive, rest = os.path.splitdrive(n)
+    rest = rest.lstrip("\\/")
+    if drive and rest:
+        for d in _fixed_drives():
+            add(os.path.join(d, rest))
+    name = os.path.basename(n)
+    if name:
+        parents = []
+        try:
+            parents += [i["mods"] for i in mo2_instances() if i.get("mods")]
+        except Exception:
+            pass
+        try:
+            parents += [os.path.dirname(f) for f in location("mod_folders", detect=False)]
+        except Exception:
+            pass
+        for p in parents:
+            add(os.path.join(p, name))
+    return out
+
+
+def find_moved_folder(folder):
+    """The folder when it exists, else the first of moved_folder_candidates() that exists, else None."""
+    if not folder:
+        return None
+    if os.path.isdir(folder):
+        return folder
+    for c in moved_folder_candidates(folder):
+        if os.path.isdir(c):
+            return c
+    return None
+
+
 def _is_game_data(folder):
     return bool(folder) and os.path.isfile(os.path.join(folder, "Fallout4.esm"))
 

@@ -1353,27 +1353,197 @@ def missing_texture_nodes():
     return out
 
 
-def scene_mod_folders():
-    """Mod folders the scene's weapons and props were read from, where they exist on this computer: the mod folders of
-    each imported weapon's library entry (fo4WeaponId; a .f4weapon import already pointed them here), then the part of
-    an absolute part NIF path (fo4NifFile) before its meshes folder."""
-    import maya.cmds as cmds
+FOLDERS_ATTR = "fo4ModFolders"      # on a weapon group: JSON list of the mod folders its parts were read from
+
+
+def _weapon_groups(cmds):
+    return cmds.ls("*.fo4WeaponId", recursive=True, objectsOnly=True) or []
+
+
+def weapon_entry(cmds, grp, log=None):
+    """The catalogue or library entry of a weapon group, or None. When its fo4WeaponId is gone (an entry imported
+    again under a new id, such as user:scar_h_2 for user:scar_h, or a scene from another computer), the one user
+    entry with the same name and the same id apart from a _<number> suffix, else the one with the same name, else
+    the one with the same id apart from the suffix."""
+    import re
     from . import weapon_assembly as wa
+    log = log or (lambda m: None)
+    wid = cmds.getAttr(grp + ".fo4WeaponId") or ""
+    try:
+        return wa.catalogue_entry(wid)
+    except Exception:
+        pass
+    name = cmds.getAttr(grp + ".fo4WeaponName") if cmds.attributeQuery("fo4WeaponName", node=grp, exists=True) else ""
+    base = re.sub(r"_\d+$", "", wid)
+    try:
+        from . import weapon_library
+        cands = weapon_library.entries()
+    except Exception:
+        cands = []
+    by_name = [e for e in cands if name and e.get("name") == name]
+    by_base = [e for e in cands if wid and re.sub(r"_\d+$", "", e.get("id", "")) == base]
+    for pick in ([e for e in by_name if e in by_base], by_name, by_base):
+        if len(pick) == 1:
+            log("Weapon %s: its id %r is not in the catalogue or your library; using your library's %r (%s)."
+                % (grp, wid, pick[0]["id"], pick[0].get("name", "")))
+            return pick[0]
+    log("Weapon %s: its id %r is not in the catalogue or your library%s." % (
+        grp, wid, " (%d entries could match by name or id, so none was picked)" % len(set(id(e) for e in by_name + by_base))
+        if by_name or by_base else ""))
+    return None
+
+
+def _texture_root(path, game):
+    """The folder a loose texture was read from: its path without the game path at its end, or None."""
+    if not path or not game or not os.path.isabs(path):
+        return None
+    p = os.path.normpath(path)
+    g = os.path.normpath(game).lstrip("\\/")
+    if p.lower().endswith(os.sep + g.lower()):
+        return p[:len(p) - len(g) - 1]
+    return None
+
+
+def recorded_mod_folders(log=None):
+    """The mod folders this scene names, whether or not they exist on this computer, each once:
+    [{"folder", "from", "groups", "entry"}]. Sources, in order: a weapon group's fo4ModFolders, the mod_folders of its
+    library entry (weapon_entry), the folder of each loose texture a file node points at (its path less its game
+    path), and the part of an absolute part NIF path (fo4NifFile) before its meshes folder."""
+    import maya.cmds as cmds
+    import json as _json
     out = []
-    for g in cmds.ls("*.fo4WeaponId", recursive=True, objectsOnly=True) or []:
-        try:
-            entry = wa.catalogue_entry(cmds.getAttr(g + ".fo4WeaponId") or "")
-        except Exception:
-            entry = None
-        for f in (wa.entry_folders(entry) if entry else []):
-            if f not in out:
-                out.append(f)
+
+    def add(folder, source, grp=None, entry=None):
+        if not folder:
+            return
+        folder = os.path.normpath(folder)
+        for r in out:
+            if user_paths._same(r["folder"], folder):
+                if grp and grp not in r["groups"]:
+                    r["groups"].append(grp)
+                r["entry"] = r["entry"] or entry
+                return
+        out.append({"folder": folder, "from": source, "groups": [grp] if grp else [], "entry": entry})
+    for g in _weapon_groups(cmds):
+        if cmds.attributeQuery(FOLDERS_ATTR, node=g, exists=True):
+            try:
+                for f in _json.loads(cmds.getAttr(g + "." + FOLDERS_ATTR) or "[]"):
+                    add(f, "weapon group", g)
+            except ValueError:
+                pass
+        entry = weapon_entry(cmds, g, log)
+        if entry:
+            for f in entry.get("mod_folders") or []:
+                add(f, "library entry %s" % entry.get("id"), g, entry if entry.get("user") else None)
+    ship = [os.path.normcase(os.path.abspath(f)) for f in shipped_folders() + [PACKAGED]]
+    # The package's shipped copy wherever the toolkit was when the scene was made (another computer or drive).
+    ship_tail = os.path.normcase(os.sep + os.path.join("maya_fo4", "data", "weapons", "textures"))
+    fetched_tail = os.path.normcase(os.sep + user_paths.FETCHED)
+    for f in scene_texture_nodes():
+        root = _texture_root(cmds.getAttr(f + ".fileTextureName") or "", cmds.getAttr(f + "." + GAME_ATTR) or "")
+        # The shipped and fetched copies are searched anyway, so they are no mod folder; a cache path has no game
+        # path at its end.
+        if not root:
+            continue
+        r = os.path.normcase(os.path.abspath(root))
+        if r in ship or r.endswith(ship_tail) or r.endswith(fetched_tail):
+            continue
+        add(root, "texture path")
     for n in cmds.ls("*.fo4NifFile", recursive=True, objectsOnly=True) or []:
         p = cmds.getAttr(n + ".fo4NifFile") or ""
         i = p.replace("/", "\\").lower().find("\\meshes\\")
-        if i > 0 and os.path.isdir(p[:i]) and p[:i] not in out:
-            out.append(p[:i])
+        if i > 0 and os.path.isabs(p):
+            add(p[:i], "part NIF path")
     return out
+
+
+def find_scene_mod_folders(log=None):
+    """recorded_mod_folders() found on this computer: {"folders": [existing folders], "moved": {recorded: found},
+    "missing": [recorded folders not found], "records": recorded_mod_folders()}. A folder that does not exist is
+    looked for with user_paths.find_moved_folder (a remembered move, another drive, a Mod Organizer 2 mods folder)."""
+    log = log or (lambda m: None)
+    rep = {"folders": [], "moved": {}, "missing": [], "records": recorded_mod_folders(log)}
+    for r in rep["records"]:
+        found = user_paths.find_moved_folder(r["folder"])
+        r["found"] = found
+        if found and not user_paths._same(found, r["folder"]):
+            rep["moved"][r["folder"]] = found
+            log("Mod folder %s (from the %s) is not here; found it at %s." % (r["folder"], r["from"], found))
+        elif not found:
+            rep["missing"].append(r["folder"])
+            log("Mod folder %s (from the %s) is not on this computer, and no moved copy was found." % (r["folder"], r["from"]))
+        if found and not any(user_paths._same(found, x) for x in rep["folders"]):
+            rep["folders"].append(found)
+    return rep
+
+
+def scene_mod_folders():
+    """Mod folders the scene's weapons and props were read from, where they are on this computer
+    (find_scene_mod_folders()["folders"])."""
+    return find_scene_mod_folders()["folders"]
+
+
+def _remember_folders(cmds, found, extra, fixed_any, log):
+    """After a fix: remember each moved folder in the settings, point library entries at it, and record on every
+    weapon group the folders it was read from, so this scene finds them next time without the library."""
+    import json as _json
+    from . import weapon_library
+    for old, new in found["moved"].items():
+        try:
+            user_paths.remember_moved_folder(old, new)
+        except OSError as e:
+            log("Could not remember %s -> %s in the settings: %s" % (old, new, e))
+    # A folder picked by the user stands in for a missing folder of the same name.
+    for f in extra:
+        for old in list(found["missing"]):
+            if os.path.basename(os.path.normpath(old)).lower() == os.path.basename(os.path.normpath(f)).lower():
+                found["moved"][old] = f
+                found["missing"].remove(old)
+                for r in found["records"]:
+                    if user_paths._same(r["folder"], old):
+                        r["found"] = f
+                try:
+                    user_paths.remember_moved_folder(old, f)
+                except OSError:
+                    pass
+    seen = set()
+    for r in found["records"]:
+        e = r.get("entry")
+        if not e or e["id"] in seen:
+            continue
+        seen.add(e["id"])
+        fmap = {k: v for k, v in found["moved"].items() if any(user_paths._same(k, m) for m in e.get("mod_folders") or [])}
+        if not fmap:
+            continue
+        fresh = weapon_library.get(e["id"]) or e
+        fresh["mod_folders"] = [weapon_library.remap(f, fmap) for f in fresh.get("mod_folders") or []]
+        if fresh.get("source_folder"):
+            fresh["source_folder"] = weapon_library.remap(fresh["source_folder"], fmap)
+        fresh["plugins"] = [p if os.path.isfile(p) else weapon_library.remap(p, fmap) for p in fresh.get("plugins") or []]
+        try:
+            weapon_library.save(fresh)
+            log("Library weapon %s now points at %s." % (e["id"], ", ".join(fresh["mod_folders"])))
+        except OSError as err:
+            log("Could not update library weapon %s: %s" % (e["id"], err))
+    if not fixed_any and not found["moved"]:
+        return
+    for g in _weapon_groups(cmds):
+        folders = []
+        for r in found["records"]:
+            if r.get("found") and (g in r["groups"] or not r["groups"]) and r["from"] != "part NIF path":
+                if not any(user_paths._same(r["found"], x) for x in folders):
+                    folders.append(r["found"])
+        for f in extra:
+            if not any(user_paths._same(f, x) for x in folders):
+                folders.append(f)
+        if not folders:
+            continue
+        try:
+            if not cmds.attributeQuery(FOLDERS_ATTR, node=g, exists=True):
+                cmds.addAttr(g, longName=FOLDERS_ATTR, dataType="string")
+            cmds.setAttr(g + "." + FOLDERS_ATTR, _json.dumps(folders), type="string")
+        except Exception as err:                 # a referenced or locked group keeps what it had
+            log("Could not record the mod folders on %s: %s" % (g, err))
 
 
 def _texture_params(cmds, f):
@@ -1414,26 +1584,42 @@ def _texture_params(cmds, f):
     return role, max_size, alpha_test, ref, material
 
 
-def fix_texture_paths(extra_folders=(), log=None, progress=None):
+def fix_texture_paths(extra_folders=(), log=None, progress=None, remember=True):
     """Point every weapon and prop file node whose file is missing at a file that exists: the same texture found
     again (loose in a mod folder, the shipped copy, the cache) or made again in the texture cache from the game
     files, with the alpha cut-out, palette and size cap of the original import. progress(i, n) may return False to
-    stop. Returns {"checked", "missing", "fixed": [node], "not_found": [game path], "errors": [text]}."""
+    stop.
+
+    The mod folders come from extra_folders, then find_scene_mod_folders(): folders the scene or its library entries
+    recorded, found again when a drive letter, a Mod Organizer 2 install or a computer changed. remember=True keeps
+    what was found: the move in the settings (user_paths.remember_moved_folder), the library entry's mod folders,
+    and the folders on each weapon group (fo4ModFolders, saved with the scene).
+
+    Returns {"checked", "missing", "fixed": [node], "not_found": [game path], "errors": [text], "folders": [searched
+    mod folders], "moved": {recorded folder: found}, "missing_folders": [recorded folders not found]}."""
     import maya.cmds as cmds
     log = log or (lambda m: None)
     nodes = scene_texture_nodes()
     todo = [f for f in nodes if not os.path.isfile(cmds.getAttr(f + ".fileTextureName") or "")]
-    report = {"checked": len(nodes), "missing": len(todo), "fixed": [], "not_found": [], "errors": []}
+    report = {"checked": len(nodes), "missing": len(todo), "fixed": [], "not_found": [], "errors": [],
+              "folders": [], "moved": {}, "missing_folders": []}
     if not todo:
         return report
-    folders = [f for f in extra_folders if f] + scene_mod_folders()
-    log("Looking for %d missing textures (mod folders of this scene: %s)." % (len(todo), ", ".join(folders) or "none"))
+    extra = [os.path.normpath(f) for f in extra_folders if f]
+    found = find_scene_mod_folders(log)
+    folders = extra + [f for f in found["folders"] if not any(user_paths._same(f, x) for x in extra)]
+    report["folders"] = folders
+    log("Looking for %d missing textures (mod folders: %s)." % (len(todo), ", ".join(folders) or "none"))
     lib = asset_library(folders)
     cmds.undoInfo(openChunk=True, chunkName="F4 Toolkit: Fix texture paths")
     try:
         _fix_nodes(cmds, lib, todo, report, progress)
+        if remember:
+            _remember_folders(cmds, found, extra, bool(report["fixed"]), log)
     finally:
         cmds.undoInfo(closeChunk=True)
+    report["moved"] = dict(found["moved"])
+    report["missing_folders"] = list(found["missing"])
     if report["fixed"]:
         try:
             cmds.ogs(reloadTextures=True)

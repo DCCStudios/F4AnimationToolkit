@@ -765,21 +765,45 @@ class WeaponPanel(QtWidgets.QWidget):
                 self.log.say("Every weapon and prop texture in this scene points at a file that exists (%d checked)."
                              % len(self.mt.scene_texture_nodes()))
                 return None
-            dlg = QtWidgets.QProgressDialog("Finding textures", "Stop", 0, len(missing), self)
-            dlg.setWindowTitle("Fix texture paths")
-            dlg.setWindowModality(QtCore.Qt.WindowModal)
-            dlg.setMinimumDuration(300)
+            def run(extra):
+                dlg = QtWidgets.QProgressDialog("Finding textures", "Stop", 0, len(missing), self)
+                dlg.setWindowTitle("Fix texture paths")
+                dlg.setWindowModality(QtCore.Qt.WindowModal)
+                dlg.setMinimumDuration(300)
 
-            def progress(i, n):
-                dlg.setValue(i)
-                dlg.setLabelText("Texture %d of %d" % (i + 1, n))
-                QtWidgets.QApplication.processEvents()
-                return not dlg.wasCanceled()
-            try:
-                rep = self.mt.fix_texture_paths(log=self.log.say, progress=progress)
-            finally:
-                dlg.close()
+                def progress(i, n):
+                    dlg.setValue(i)
+                    dlg.setLabelText("Texture %d of %d" % (i + 1, n))
+                    QtWidgets.QApplication.processEvents()
+                    return not dlg.wasCanceled()
+                try:
+                    return self.mt.fix_texture_paths(extra_folders=extra, log=self.log.say, progress=progress)
+                finally:
+                    dlg.close()
+            rep = run([])
             self.log.say("Fixed %d of %d missing textures." % (len(rep["fixed"]), rep["missing"]))
+            left = rep["missing"] - len(rep["fixed"])
+            if left:
+                # The scene names no folder that holds them (or none was found): ask once for the mod folder.
+                names = ", ".join(os.path.basename(f) for f in rep["missing_folders"][:3])
+                ask = QtWidgets.QMessageBox.question(
+                    self, "Fix texture paths",
+                    "%d texture%s still missing.%s\n\nPick the mod folder they came from?" % (
+                        left, " is" if left == 1 else "s are",
+                        ("\nThe scene names mod folders that are not on this computer: %s." % names) if names else ""))
+                if ask == QtWidgets.QMessageBox.Yes:
+                    start = os.path.dirname(rep["missing_folders"][0]) if rep["missing_folders"] else ""
+                    picked = QtWidgets.QFileDialog.getExistingDirectory(
+                        self, "Mod folder of the missing textures (the folder that holds textures and materials)",
+                        start if os.path.isdir(start) else "")
+                    if picked:
+                        before = len(rep["fixed"])
+                        rep2 = run([picked])
+                        rep2["fixed"] = rep["fixed"] + rep2["fixed"]
+                        rep2["missing"] = rep["missing"]
+                        rep = rep2
+                        self.log.say("With %s: fixed %d more; %d of %d missing textures fixed in all." % (
+                            picked, len(rep["fixed"]) - before, len(rep["fixed"]), rep["missing"]))
             if rep["not_found"]:
                 self.log.say("Not found in your game or mod files: %s. %s" % (
                     ", ".join(rep["not_found"][:8]) + (" and %d more" % (len(rep["not_found"]) - 8) if len(rep["not_found"]) > 8 else ""),
